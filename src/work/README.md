@@ -222,6 +222,11 @@ Things that have gone wrong before:
 - `@media` and `@container` rules that join two tests with `and` have to use `min-` and `max-`. With
   `<` in one of them, the build turns it into something browsers throw away without a word.
 - A parent's `transition` on `> :last-child` overrides a component's own.
+- The finished site loads every page's styles together, and in its own order. The development server
+  doesn't, so look at every scene in a real build (`npm run build`, `npm start`) before calling it done.
+  - `@property` registers a name everywhere. Start it with the project's name, never `--from` or `--to`.
+  - A scene restyling a library component has to be more specific than the library: `.card.card > *`.
+    A library's root is `:where(.root)`, so that a scene's own class beats it.
 - `next/font` needs `preload: false`, and its loader has to be called at the top of a file.
 - Scenes start off screen: check the first frame isn't empty.
 - Text at small sizes. Anything meant to be read should be at least 10 real pixels on a phone.

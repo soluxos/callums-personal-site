@@ -96,7 +96,7 @@
   outline-offset: calc(-3 * var(--u));
 }
 
-.placed > * {
+.placed.placed > * {
   --px: calc(1.1 * var(--u));
 
   position: absolute;

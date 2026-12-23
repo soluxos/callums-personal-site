@@ -93,8 +93,11 @@
   background: var(--page);
 }
 
-.post {
+:where(.post) {
   position: relative;
+}
+
+.post {
   overflow: clip;
   border-radius: calc(var(--text, 13) * 0.72 * var(--px));
   color: #ffffff;

@@ -184,7 +184,7 @@
   --y: 358;
 }
 
-.card > * {
+.card.card > * {
   width: 100%;
   height: 100%;
   padding: calc(17 * var(--px)) calc(18 * var(--px));
@@ -197,7 +197,7 @@
   --x: calc(var(--edge) + var(--index) * 94.6);
 }
 
-.face > * {
+.face.face > * {
   width: 100%;
   height: 100%;
 }
@@ -350,7 +350,7 @@
     --y: 220;
   }
 
-  .card > * {
+  .card.card > * {
     padding: calc(13 * var(--px)) calc(14 * var(--px)) calc(12 * var(--px));
   }
 

@@ -5,7 +5,7 @@
  * into something smaller, set --scale on the root: --scale: calc(100cqi / 933).
  */
 
-.root {
+:where(.root) {
   --px: var(--scale, 1px);
 
   /* GEL's blues and blue-greys, the same as the rest of Source. */

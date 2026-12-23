@@ -133,7 +133,7 @@
   width: calc(48 * var(--px));
 }
 
-.block svg {
+.block.block svg {
   width: calc(60 * var(--px));
   height: calc(48 * var(--px));
 }

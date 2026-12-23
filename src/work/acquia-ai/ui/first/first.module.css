@@ -5,7 +5,7 @@
  * fit the library into something smaller.
  */
 
-.root {
+:where(.root) {
   --px: var(--scale, 1px);
 
   --blue: #3e63dd;
