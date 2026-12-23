@@ -1,5 +1,6 @@
 /*
- * Four menus fill the stage, a quarter each. A fifth opens in the middle and moves them aside.
+ * Four menus fill the stage, a quarter each. A fifth opens in the middle and moves them aside. In the
+ * end it goes to the left and they're off the side, with its product where they were.
  *
  * --n       one pixel of the new navigation
  * --nav     how wide it is
@@ -24,6 +25,11 @@
   position: absolute;
   inset: 0;
   overflow: clip;
+}
+
+/* It has the whole stage to cross, so it takes a little longer. */
+.scene[data-step="leave"] {
+  --doors: 1.2s cubic-bezier(0.7, 0, 0.16, 1);
 }
 
 /* The four ------------------------------------------------------------------- */
@@ -138,7 +144,15 @@
   letter-spacing: -0.01em;
 }
 
-.scene:is([data-step="same"], [data-step="join"], [data-step="one"], [data-step="leave"]) header {
+.scene:is(
+    [data-step="same"],
+    [data-step="join"],
+    [data-step="one"],
+    [data-step="leave"],
+    [data-step="go"]
+  )
+  .items
+  > header {
   opacity: 0.45;
 }
 
@@ -381,12 +395,19 @@
   overflow: clip;
   background: #ffffff;
   clip-path: inset(0);
-  transition: clip-path var(--doors);
+  transition:
+    clip-path var(--doors),
+    transform var(--doors);
 }
 
 .scene[data-step="four"] .source {
   clip-path: inset(0 50%);
   transition: none;
+}
+
+/* All the way to the left, pushing two of them off as it goes. */
+.scene:is([data-step="leave"], [data-step="go"], [data-step="shut"]) :is(.source, .product) {
+  transform: translateX(calc(-1 * var(--nav-x)));
 }
 
 .source > div {
@@ -430,6 +451,64 @@
   }
 }
 
+/* What it opens -------------------------------------------------------------- */
+
+/* Behind the others, against the menu, and it goes where the menu goes. */
+.product {
+  --px: var(--n);
+  --fit: calc((100% - 40 * var(--n)) / 3);
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--nav-x) + var(--nav) - 1px);
+  width: calc(100cqi - var(--nav) + 1px);
+  overflow: clip;
+  border-left: max(1px, calc(1 * var(--n))) solid var(--chrome-150);
+  background: var(--page);
+  visibility: hidden;
+}
+
+.scene:is([data-step="leave"], [data-step="go"], [data-step="shut"]) .product {
+  visibility: visible;
+  transition: transform var(--doors);
+}
+
+/* Level with the logo in the menu. */
+.product .top {
+  height: calc(48 * var(--n) + var(--nav-y));
+  padding-top: var(--nav-y);
+  border-bottom: max(1px, calc(1 * var(--n))) solid var(--chrome-150);
+  background: #ffffff;
+}
+
+.product > div {
+  position: relative;
+}
+
+.page {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transform: translateY(calc(18 * var(--n)));
+  transition:
+    opacity 0.16s,
+    transform 0s 0.16s;
+}
+
+.page[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.1s,
+    transform 0.7s var(--spring-glide) 0.07s;
+}
+
+/* Only where the menu is behind it. */
+.mark {
+  display: none;
+}
+
 /* Narrower, there's room for an icon with its name underneath. ------------------ */
 
 @container (max-width: 1000px) {
@@ -440,6 +519,10 @@
     --row-high: 92px;
     --tile: 80px;
     --words: 15.5px;
+  }
+
+  .product {
+    --fit: calc((100% - 20 * var(--n)) / 2);
   }
 
   .items header {
@@ -551,5 +634,105 @@
 
   .items[data-product="building"] .was {
     border-radius: 18px;
+  }
+
+  /*
+   * The menu is as wide as the screen from the start, and only the middle of it can be seen. What's on
+   * the left of each row and what's on the right are brought in to where the edges are, and carried
+   * out with them.
+   */
+  .source {
+    --spare: calc(100cqi - var(--nav));
+
+    left: 0;
+    width: 100cqi;
+    clip-path: inset(0 var(--nav-x));
+
+    > div {
+      width: 100cqi;
+      transform: translateX(var(--nav-x));
+      transition: transform var(--doors);
+    }
+
+    li:has(> [data-section])::before {
+      clip-path: inset(0 var(--spare) calc(var(--inside) * var(--px)) 0 round calc(4 * var(--px)));
+    }
+
+    li[data-open]:has(> [data-section])::before {
+      clip-path: inset(0 var(--spare) 0 0 round calc(4 * var(--px)));
+    }
+
+    li > div::before {
+      clip-path: inset(0 var(--spare) 0 0 round calc(4 * var(--px)));
+    }
+
+    [data-section] > svg:last-child,
+    [data-section] + button {
+      translate: calc(-1 * var(--spare));
+    }
+
+    :is([data-section], [data-page])::before {
+      margin-right: var(--spare);
+    }
+  }
+
+  .scene:is([data-step="leave"], [data-step="go"], [data-step="shut"]) .source {
+    --spare: 0px;
+
+    clip-path: inset(0);
+    transform: none;
+
+    > div {
+      transform: none;
+    }
+  }
+
+  .scene[data-step="leave"] .source {
+    li:has(> [data-section])::before,
+    li > div::before {
+      transition: clip-path var(--doors);
+    }
+
+    [data-section] > svg:last-child,
+    [data-section] + button {
+      transition: translate var(--doors);
+    }
+  }
+
+  .scene[data-step="four"] .source {
+    clip-path: inset(0 50%);
+
+    * {
+      transition: none;
+    }
+  }
+
+  /* Choosing from it folds it away, and its mark is the way back in. */
+  .scene:is([data-step="go"], [data-step="shut"]) .source {
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.7s 0.45s var(--ease-out-soft);
+  }
+
+  .product {
+    --fit: calc(100% - 0px);
+
+    left: 0;
+    width: 100%;
+    border: 0;
+    transform: none !important;
+  }
+
+  .product .top [data-crumb] {
+    margin-left: calc(38 * var(--n));
+  }
+
+  .mark {
+    position: absolute;
+    top: calc(var(--nav-y) + 9 * var(--n));
+    left: calc(12 * var(--n));
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--n));
+    color: var(--chrome-600);
   }
 }

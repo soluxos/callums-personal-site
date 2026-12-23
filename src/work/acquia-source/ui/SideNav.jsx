@@ -7,8 +7,6 @@ import styles from "./nav.module.css";
 import { ORGANISATIONS, SECTIONS, stack } from "./sections";
 import ui from "./ui.module.css";
 
-const ROWS = stack.bind(null);
-
 // Rows sit in lists and menus, so their focus ring goes inside.
 const row = (...names) => [ui.control, ui.inset, ...names].filter(Boolean).join(" ");
 
@@ -115,6 +113,7 @@ const PageList = ({ section, pages, current, hovered, menu, onGo }) => (
  * over           floats above the page when it's open, as on a tablet
  * mark           leave it out when something else is drawing the drop
  * peek           the section being pointed at: its pages pop out beside it, or its name does
+ * high, sub      how tall a section's row is and a page's, for somewhere they need to be easier to hit
  *
  * Everything can be used when given `onGo`, `onPeek`, `onCollapse`, `onOrganisation` and `onMenu`.
  */
@@ -128,6 +127,9 @@ export function SideNav({
   hovered,
   organisation = ORGANISATIONS[0],
   menuShown,
+  high = 40,
+  sub = 32,
+  style,
   onGo,
   onPeek,
   onCollapse,
@@ -139,7 +141,7 @@ export function SideNav({
   const root = useRef(null);
   const timer = useRef(null);
   const quiet = useRef(false);
-  const { rows, height } = ROWS(collapsed ? null : section);
+  const { rows, height } = stack(collapsed ? null : section, { row: high, sub });
   const nested = SECTIONS.find(({ id }) => id === section)?.pages;
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -150,7 +152,7 @@ export function SideNav({
     const list = root.current.querySelector("nav");
     const px = list.firstElementChild.offsetHeight / height || 1;
     const { y, inside } = rows[section];
-    const end = (y + 40 + (collapsed ? 0 : inside)) * px + 24;
+    const end = (y + high + (collapsed ? 0 : inside)) * px + 24;
     const top = Math.max(0, Math.min(y * px, end - list.clientHeight));
     if (end > list.scrollTop + list.clientHeight || y * px < list.scrollTop) {
       list.scrollTo({ top, behavior: "smooth" });
@@ -202,6 +204,7 @@ export function SideNav({
       className={`${styles.nav} ${className}`}
       data-collapsed={collapsed || undefined}
       data-over={over || undefined}
+      style={{ "--row": high, "--sub": sub, ...style }}
       onPointerLeave={onPeek && mouse(() => point(null, 140))}
       onBlur={event => {
         if (onPeek && !root.current.contains(event.relatedTarget)) point(null, 0);
@@ -229,7 +232,6 @@ export function SideNav({
                     style={{
                       "--y": rows[item.id].y,
                       "--inside": rows[item.id].inside,
-                      "--row": 40,
                     }}
                     data-current={current || undefined}
                     data-open={open || undefined}
@@ -337,7 +339,7 @@ export function SideNav({
             className={styles.popout}
             data-popout={item.id}
             data-shown={(peek === item.id && pops(item)) || undefined}
-            style={{ "--y": rows[item.id].y, "--tall": item.pages.length * 36 + 12 }}
+            style={{ "--y": rows[item.id].y, "--tall": item.pages.length * (sub + 4) + 12 }}
             onPointerEnter={onPeek && mouse(() => clearTimeout(timer.current))}
             onKeyDown={event => {
               const pages = [...event.currentTarget.querySelectorAll("button")];
@@ -402,9 +404,14 @@ export function MenuSheet({
   onOrganisation,
   onMenu,
 }) {
-  const { rows, height } = ROWS(opened, { row: 48, sub: 38, pad: 5 });
+  const { rows, height } = stack(opened, { row: 48, sub: 40, pad: 5 });
   return (
-    <div className={styles.sheet} data-shown={shown || undefined} data-sheet="">
+    <div
+      className={styles.sheet}
+      data-shown={shown || undefined}
+      data-sheet=""
+      style={{ "--row": 48, "--sub": 40 }}
+    >
       <button
         type="button"
         className={row(styles.row, styles.organisation)}
@@ -429,7 +436,7 @@ export function MenuSheet({
               <li
                 key={item.id}
                 className={styles.section}
-                style={{ "--y": rows[item.id].y, "--inside": rows[item.id].inside, "--row": 48 }}
+                style={{ "--y": rows[item.id].y, "--inside": rows[item.id].inside }}
                 data-current={current || undefined}
                 data-open={open || undefined}
               >

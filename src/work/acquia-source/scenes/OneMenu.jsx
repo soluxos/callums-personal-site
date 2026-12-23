@@ -3,8 +3,19 @@
 import localFont from "next/font/local";
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
-import { Icon, PRODUCTS, ProductMark, SideNav, SourceUI, findSection, stack } from "../ui";
+import {
+  Icon,
+  Logo,
+  PRODUCTS,
+  ProductMark,
+  SideNav,
+  SourceUI,
+  TopBar,
+  findSection,
+  stack,
+} from "../ui";
 import styles from "./OneMenu.module.css";
+import { Page } from "./pages";
 
 // Hosting is where the engineers are.
 const mono = localFont({
@@ -21,7 +32,8 @@ const FLY = 480;
 const STEPS = [
   ["join", 2 * FLY],
   ["one", 900],
-  ["leave", 1500],
+  ["leave", 2700],
+  ["go", 2600],
   ["shut", 850],
   ["four", 1250],
   ["open", 900],
@@ -89,7 +101,7 @@ const sideOf = (product, column) => ({
 const SHOWS = [
   ["join", "administration", "Compliance"],
   ["one", "administration", "Users and teams"],
-  ["four", "sites"],
+  ["go", "sites"],
   ["assets", "codebases"],
   ["down", "insights"],
   ["portals", "assets", "Assets"],
@@ -108,14 +120,19 @@ const stateAt = (now, { goes }) => {
   return now === start + 1 ? "going" : "in";
 };
 
+// Where you are once there's only one of them: the page all four of those went to, then another.
+const PAGES = [{ section: "administration", page: "Users and teams" }, { section: "sites" }];
+
 /**
  * Four products side by side, each with a menu of its own. A new one opens between them, and
  * everything they had finds its place in it, until all that's left in each of them is the same thing.
+ * Then it pushes them off the side, and opens the product it's the menu of.
  */
 export default function OneMenu({ mode }) {
   const { step } = useLoop(STEPS, { mode, rest: "same" });
   const now = at(step);
   const { section, page } = SHOWS.findLast(({ from }) => from <= now);
+  const open = PAGES[step === "go" || step === "shut" ? 1 : 0];
   // It's full for as long as anyone can see it, and empties behind the others.
   const arrived = [...Object.values(PLACES), USERS]
     .filter(place => stateAt(step === "shut" ? at("leave") : now, place) === "in")
@@ -126,8 +143,32 @@ export default function OneMenu({ mode }) {
       <SourceUI
         className={`${styles.scene} ${mono.variable}`}
         data-step={step}
-        data-doors={{ shut: "shut", four: "shut", leave: "gone" }[step] ?? "open"}
+        data-doors={{ shut: "shut", four: "shut", leave: "gone", go: "gone" }[step] ?? "open"}
       >
+        <div className={styles.product}>
+          <TopBar
+            className={styles.top}
+            section={findSection(open.section).label}
+            page={open.page}
+          />
+          <span className={styles.mark}>
+            <Logo drop />
+            <Icon name="caret" size={12} />
+          </span>
+          <div>
+            {PAGES.map(place => (
+              <div
+                key={place.section}
+                className={styles.page}
+                data-is={place.section}
+                data-shown={place === open || undefined}
+              >
+                <Page {...place} />
+              </div>
+            ))}
+          </div>
+        </div>
+
         {MENUS.map(({ product }, column) => (
           <div key={product} className={styles.plate} {...sideOf(product, column)} />
         ))}

@@ -71,6 +71,11 @@
   overflow: visible;
 }
 
+/* Room for it above the address, and the same under every other site's name. */
+.window[data-view="sites"] h4 ~ :nth-child(n + 3) {
+  translate: 0 calc(4 * var(--px));
+}
+
 .found > i {
   position: absolute;
   inset: calc(-4 * var(--px));
@@ -87,7 +92,7 @@
 }
 
 .window[data-view="sites"] .found > i {
-  inset: calc(-4 * var(--px)) calc(-8 * var(--px));
+  inset: calc(-3 * var(--px)) calc(-8 * var(--px)) calc(-1 * var(--px));
   border-radius: calc(6 * var(--px));
 }
 

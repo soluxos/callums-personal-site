@@ -35,7 +35,7 @@
   padding: 8px 0 0;
 }
 
-.stand:has(> .levels, > .askBar, > .designer) {
+.stand:has(> .levels, > .askBar, > .designer, > .change) {
   grid-template-columns: auto;
 }
 
@@ -57,6 +57,22 @@
 
 .levels > * {
   justify-content: center;
+}
+
+.change {
+  display: grid;
+  gap: calc(12 * var(--px));
+}
+
+.change > div {
+  display: grid;
+  grid-template-columns: calc(112 * var(--px)) auto;
+  align-items: center;
+}
+
+.change dt {
+  font-size: var(--type-body);
+  color: var(--text);
 }
 
 /* Navigation -------------------------------------------------------------- */
@@ -235,7 +251,7 @@
   .stand:has(> .navigation) {
     --scale: 0.92px;
 
-    height: calc(704 * var(--px) + 40px);
+    height: calc(790 * var(--px) + 40px);
     padding: 0;
   }
 
@@ -246,6 +262,36 @@
 
   .stand:has(> .askBar) {
     --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 304);
+  }
+
+  /* Two to a row, with what each is for underneath its name. */
+  .stand:has(> .levels, > .change) {
+    --scale: 1px;
+
+    min-height: 184px;
+    margin-bottom: 0;
+    padding-inline: 8px;
+  }
+
+  .stand:has(> .levels, > .change) + h3 {
+    position: static;
+    margin: 0 var(--spacing-inset) 14px;
+    white-space: normal;
+
+    span {
+      display: block;
+      margin-left: 0;
+    }
+  }
+
+  .change {
+    gap: 14px;
+  }
+
+  .change > div {
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: 6px;
   }
 
   .stand:has(> .designer) {

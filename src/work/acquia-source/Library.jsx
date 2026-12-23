@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { arrange, Masonry } from "@/components/Masonry/Masonry";
 import { picture } from "@/components/Stage/picture";
 import styles from "./Library.module.css";
@@ -38,7 +38,22 @@ function useMoment(resting, ms) {
   return [value, setValue];
 }
 
+const PHONE = "(width < 672px)";
+const watch = onChange => {
+  const phone = matchMedia(PHONE);
+  phone.addEventListener("change", onChange);
+  return () => phone.removeEventListener("change", onChange);
+};
+const usePhone = () =>
+  useSyncExternalStore(
+    watch,
+    () => matchMedia(PHONE).matches,
+    () => false
+  );
+
 function Navigation() {
+  // Rows a thumb can't miss, on a phone. They're 0.92 of this once it's fitted in.
+  const phone = usePhone();
   const [{ section, page }, setPlace] = useState({ section: "ai", page: "Projects" });
   const [collapsed, setCollapsed] = useState(false);
   const [peek, setPeek] = useState(null);
@@ -53,6 +68,8 @@ function Navigation() {
         peek={peek}
         organisation={organisation}
         menuShown={menu}
+        high={phone ? 44 : 40}
+        sub={phone ? 44 : 32}
         onGo={(section, page = landing(section)) => {
           setPlace({ section, page });
           setPeek(null);
@@ -197,6 +214,22 @@ function Metrics() {
   );
 }
 
+/** Traffic's bounce rate and AEO's mentions: both went down, and only one of them is bad news. */
+const CHANGES = [TRAFFIC.metrics[2], AEO.metrics[0]];
+
+const Change = () => (
+  <dl className={styles.change}>
+    {CHANGES.map(([label, , change, verdict]) => (
+      <div key={label}>
+        <dt>{label}</dt>
+        <dd>
+          <Tag tone={verdict === "bad" ? "red" : "green"}>{change}</Tag>
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
 const Answer = () => (
   <div className={styles.answer}>
     <Message from="me">Publish Signal UK. The new homepage is ready to go live.</Message>
@@ -212,7 +245,7 @@ const Answer = () => (
   </div>
 );
 
-/** Sizes are columns by rows, as on the homepage. */
+/** Sizes are columns by rows, as on the homepage. The last two are small enough to share a row on a phone. */
 const PIECES = [
   ["Navigation", "One for every product", { 4: "2x4", 1: "1x3" }, Navigation],
   ["Insight", "Fix it or dismiss it", "1x2", Insights],
@@ -221,15 +254,16 @@ const PIECES = [
   ["Answer", "Shows what it used", "1x2", Answer],
   ["Metrics", "Always with the change", "1x2", Metrics],
   ["Ask bar", "Acquia AI, from anywhere", { 4: "2x1", 1: "1x1" }, Ask],
-  ["Severity", "How much it matters", { 4: "2x1", 1: "1x1" }, Levels],
+  ["Severity", "How much it matters", "1x1", Levels, true],
+  ["Change", "Down can be good", "1x1", Change, true],
 ];
 
 export default function Library() {
   const cells = arrange(PIECES.map(([, , size]) => size));
   return (
     <Masonry fit>
-      {PIECES.map(([name, use, , Piece], index) => (
-        <div key={name} {...cells[index]}>
+      {PIECES.map(([name, use, , Piece, half], index) => (
+        <div key={name} {...cells[index]} data-half={half}>
           <article className={styles.piece}>
             <SourceUI className={styles.stand}>
               <Piece />

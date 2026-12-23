@@ -1,0 +1,198 @@
+/*
+ * The real screens, cut into pieces. --by is how large each is, in screen pixels to one of its own, and
+ * each piece says how much of its picture it shows: none is ever larger than the file can carry.
+ */
+.pieces {
+  display: grid;
+  gap: 32px var(--half);
+}
+
+.pieces figcaption {
+  max-width: 44em;
+  padding: 12px var(--spacing-inset) 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+/* The menu ------------------------------------------------------------------ */
+
+/* Its two panels, exactly where they are in the picture, with nothing behind them. */
+.menu {
+  --by: 0.8px;
+  --left: 0px;
+  --top: 0px;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.menu > div {
+  position: relative;
+  flex: 1;
+  overflow: clip;
+  min-height: calc(var(--top) + 745 * var(--by));
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.menu > div > figure {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+}
+
+/* It runs to the foot of the card, however tall that is. */
+.menu > div > figure:first-child {
+  bottom: 0;
+  width: calc(239 * var(--by));
+}
+
+.menu > div > figure:last-child {
+  width: calc(198 * var(--by));
+  height: calc(240.5 * var(--by));
+  margin: calc(296.5 * var(--by)) 0 0 calc(244 * var(--by));
+}
+
+.menu > div > figure > div {
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.menu > div > figure:last-child > div {
+  border-radius: calc(7 * var(--by));
+}
+
+.menu > div > figure:first-child > div::after {
+  content: none;
+}
+
+.menu > div > figure > div > img {
+  --by: inherit;
+
+  top: 0;
+  left: 0;
+}
+
+.menu > div > figure:last-child > div > img {
+  top: calc(-296.5 * var(--by));
+  left: calc(-244 * var(--by));
+}
+
+/* The details --------------------------------------------------------------- */
+
+.tools > div,
+.patterns > div {
+  flex: none;
+  aspect-ratio: var(--across) / var(--down);
+}
+
+:is(.tools, .patterns) > div > img {
+  --by: calc(100cqi / var(--across));
+
+  top: calc(var(--from-top) * var(--by) * -1);
+  left: calc(var(--from-left) * var(--by) * -1);
+}
+
+/* The table, down to the line between two rows. */
+.tools {
+  --from-left: 240;
+  --from-top: 287;
+  --across: 358;
+  --down: 254;
+}
+
+/* One pattern, and the space around it. */
+.patterns {
+  --from-left: 299;
+  --from-top: 506;
+  --across: 273;
+  --down: 231;
+}
+
+@container (width >= 640px) {
+  .menu {
+    --by: 1.2px;
+    --left: calc((100% - 442.5 * var(--by)) / 2);
+    --top: 44px;
+  }
+
+  .menu > div > figure:first-child > div {
+    border-radius: calc(7 * var(--by)) calc(7 * var(--by)) 0 0;
+  }
+
+  /* From the filters, across to where the designer tools' own panel starts. */
+  .tools {
+    --from-top: 221;
+    --across: 696;
+    --down: 319;
+  }
+
+  .patterns {
+    --from-top: 250;
+    --across: 822;
+    --down: 488;
+  }
+}
+
+/* The details stack beside it. While that's narrow, there's less across them and more down. */
+@container (width >= 900px) {
+  .pieces {
+    grid-template: auto 1fr / minmax(0, 542px) minmax(0, 1fr);
+    gap: 24px var(--half);
+  }
+
+  .menu {
+    --by: 1.15px;
+
+    grid-row: 1 / span 2;
+  }
+
+  .tools {
+    --from-top: 287;
+    --across: 381;
+    --down: 456;
+  }
+
+  .patterns {
+    --from-top: 212;
+    --across: 412;
+    --down: 209;
+  }
+}
+
+@container (width >= 1060px) {
+  .pieces {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(54%, 860px));
+  }
+
+  .menu {
+    --by: 1px;
+  }
+
+  .tools {
+    --from-top: 221;
+    --across: 696;
+    --down: 319;
+  }
+
+  .patterns {
+    --from-top: 250;
+    --across: 822;
+    --down: 488;
+  }
+}
+
+@container (width >= 1200px) {
+  .menu {
+    --by: 1.15px;
+  }
+}
+
+@container (width >= 1700px) {
+  .menu {
+    --by: 1.33px;
+  }
+}
