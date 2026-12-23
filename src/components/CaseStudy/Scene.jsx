@@ -1,9 +1,15 @@
 "use client";
 
+import { memo } from "react";
 import { LoadContext, whenToLoad } from "@/components/Stage/ScenePhoto";
 import { LapContext } from "@/components/Stage/turns";
 import { useStage } from "@/components/Stage/useStage";
 import styles from "./CaseStudy.module.css";
+
+// The scene round it changes as the page moves. What's drawn only does when it starts or stops.
+const Picture = memo(function Picture({ of: Animation, mode }) {
+  return <Animation mode={mode} />;
+});
 
 /**
  * A grey card holding one animation. The one nearest the middle of the screen plays; the rest wait.
@@ -31,10 +37,10 @@ export default function Scene({ shape, phone, label, children: Animation, ...pro
         >
           {label ? (
             <div inert className={styles.picture}>
-              <Animation mode={mode} />
+              <Picture of={Animation} mode={mode} />
             </div>
           ) : (
-            <Animation mode={mode} />
+            <Picture of={Animation} mode={mode} />
           )}
         </div>
       </LapContext>

@@ -243,7 +243,7 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
   a piece can't take its height from its tile there.
 - A finger needs 40 pixels for anything that stands alone and 32 for rows in a list. Make the area
   larger with `@media (pointer: coarse)`, not the control.
-- `Screens` are all cropped to their `focus`, at four fifths of their real size.
+- A `Shot` takes a `from`, `zoom` or `whole` of its own under `phone`.
 
 ## Before calling it done
 

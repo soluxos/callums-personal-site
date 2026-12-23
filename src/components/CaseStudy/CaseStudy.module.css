@@ -191,8 +191,7 @@
 
 /* A tablet: words in two columns, with whatever shows them right across. */
 @container (width >= 640px) {
-  .row,
-  .screens {
+  .row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -518,87 +517,5 @@
       inset: 0;
       width: 100%;
     }
-  }
-}
-
-/* Screens ------------------------------------------------------------------- */
-
-.screens {
-  display: grid;
-  gap: 32px var(--half);
-}
-
-/* At the size it really is, moved along by as much as `--x` and `--y` say. */
-.screens figure > div {
-  position: relative;
-  overflow: clip;
-  height: 420px;
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-}
-
-.screens img {
-  --left: var(--phone-x, var(--x));
-  --top: var(--phone-y, var(--y));
-  --zoom: var(--phone-zoom, 0.8);
-
-  position: absolute;
-  top: calc(var(--top) * 1%);
-  left: calc(var(--left) * 1%);
-  width: calc(var(--width) * var(--zoom) * 1px);
-  max-width: none;
-  height: auto;
-  translate: calc(var(--left) * -1%) calc(var(--top) * -1%);
-}
-
-/* An edge for the ones that are white to theirs. */
-.screens figure > div::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgb(0 0 30 / 0.08);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.screens figcaption {
-  max-width: 44em;
-  padding: 12px var(--spacing-inset) 0;
-  font-size: 15px;
-  line-height: 1.45;
-  text-wrap: pretty;
-  color: var(--color-muted);
-}
-
-@container (width >= 640px) {
-  .screens img {
-    --left: var(--x);
-    --top: var(--y);
-    --zoom: 1;
-  }
-
-  .screens figure:first-child {
-    grid-column: 1 / -1;
-
-    > div {
-      height: auto;
-      padding: clamp(24px, 4cqi, 72px);
-    }
-
-    > div::after {
-      content: none;
-    }
-
-    img {
-      position: static;
-      width: 100%;
-      border-radius: 6px;
-      box-shadow: 0 0 0 0.5px rgb(0 0 30 / 0.12);
-      translate: none;
-    }
-  }
-
-  .screens figure:not(:first-child) > div {
-    height: clamp(420px, 37cqi, 620px);
   }
 }
