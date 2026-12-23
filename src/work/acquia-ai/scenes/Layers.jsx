@@ -5,7 +5,6 @@ import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
 import { AcquiaUI, Icon, Processing, SourceChip, Stream } from "../ui";
 import styles from "./Layers.module.css";
-import Turns from "./Turns";
 
 const STEPS = [
   ["clear", 420],
@@ -79,7 +78,7 @@ function useTrips(root, step, mode) {
 }
 
 /** Four layers of context, from the whole organisation down to one message, and what each gave. */
-function Scene({ mode }) {
+export default function Layers({ mode }) {
   const { step, index, lap } = useLoop(STEPS, { mode, rest: "answer" });
   const turn = index >= ASK ? lap + 1 : lap;
   const { said, attached, used, seconds, text } = ANSWERS[turn % ANSWERS.length];
@@ -141,13 +140,5 @@ function Scene({ mode }) {
         </div>
       </AcquiaUI>
     </Stage>
-  );
-}
-
-export default function Layers({ mode }) {
-  return (
-    <Turns place={1} mode={mode}>
-      {mode => <Scene mode={mode} />}
-    </Turns>
   );
 }

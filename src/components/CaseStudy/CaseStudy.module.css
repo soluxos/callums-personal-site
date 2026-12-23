@@ -129,7 +129,6 @@
   margin-left: -0.06em;
   font-size: clamp(88px, 27cqi, 160px);
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
   letter-spacing: -0.065em;
   line-height: 0.8;
 }

@@ -1,10 +1,12 @@
 "use client";
 
+import { LapContext } from "@/components/Stage/turns";
 import { useStage } from "@/components/Stage/useStage";
 import styles from "./CaseStudy.module.css";
 
 /**
  * A grey card holding one animation. The one nearest the middle of the screen plays; the rest wait.
+ * Two side by side take turns.
  *
  * shape  "hero" for the first one, which fits the screen. Leave it out for the rest: the chapter's
  *        layout decides how large they are.
@@ -12,25 +14,27 @@ import styles from "./CaseStudy.module.css";
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
 export default function Scene({ shape, phone, label, children: Animation, ...props }) {
-  const { ref, mode, handlers } = useStage({ autoplay: true });
+  const { ref, mode, onLap, handlers } = useStage({ autoplay: true });
   return (
-    <div
-      ref={ref}
-      {...handlers}
-      {...props}
-      className={styles.scene}
-      data-shape={shape}
-      style={phone ? { "--phone": `${phone}px` } : undefined}
-      role={label ? "img" : undefined}
-      aria-label={label}
-    >
-      {label ? (
-        <div inert className={styles.picture}>
+    <LapContext value={onLap}>
+      <div
+        ref={ref}
+        {...handlers}
+        {...props}
+        className={styles.scene}
+        data-shape={shape}
+        style={phone ? { "--phone": `${phone}px` } : undefined}
+        role={label ? "img" : undefined}
+        aria-label={label}
+      >
+        {label ? (
+          <div inert className={styles.picture}>
+            <Animation mode={mode} />
+          </div>
+        ) : (
           <Animation mode={mode} />
-        </div>
-      ) : (
-        <Animation mode={mode} />
-      )}
-    </div>
+        )}
+      </div>
+    </LapContext>
   );
 }

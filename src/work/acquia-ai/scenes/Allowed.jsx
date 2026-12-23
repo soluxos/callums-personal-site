@@ -5,7 +5,6 @@ import { useSequence } from "@/components/Stage/useSequence";
 import { AcquiaUI, Bubble, Permission, StatusTag } from "../ui";
 import styles from "./Allowed.module.css";
 import { PERMISSIONS } from "./permissions";
-import Turns from "./Turns";
 
 const STEPS = [
   ["clear", 700],
@@ -39,7 +38,7 @@ const REQUESTS = [
 ];
 
 /** All 79 things Cloud lets someone do, and the 19 an agent starts with. */
-function Scene({ mode }) {
+export default function Allowed({ mode }) {
   const step = useSequence(STEPS, { mode, rest: "settle" });
   const ticked = step !== "clear";
   const checking = REQUESTS.find(({ at }) => step.startsWith(at));
@@ -94,13 +93,5 @@ function Scene({ mode }) {
         </AcquiaUI>
       </AcquiaUI>
     </Stage>
-  );
-}
-
-export default function Allowed({ mode }) {
-  return (
-    <Turns place={0} mode={mode}>
-      {mode => <Scene mode={mode} />}
-    </Turns>
   );
 }

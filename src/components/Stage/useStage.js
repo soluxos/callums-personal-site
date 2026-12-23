@@ -27,7 +27,8 @@ function usePageVisible() {
 }
 
 // Touch screens have no hover, so the visible card nearest the middle of the screen plays instead.
-// Case studies do the same everywhere.
+// Case studies do the same everywhere. Two side by side are as near as each other, so they take turns.
+const LEVEL = 8;
 const centred = {
   cards: new Map(),
   current: null,
@@ -35,20 +36,40 @@ const centred = {
   schedule: () => {
     if (!centred.frame) centred.frame = requestAnimationFrame(centred.pick);
   },
+  /** Whatever is nearest the middle, in the order it's on the page: more than one, if they're level. */
+  nearest: () => {
+    const middle = window.innerHeight / 2;
+    const all = [...centred.cards.keys()].map(node => {
+      const { top, left, height } = node.getBoundingClientRect();
+      return { node, left, distance: Math.abs(top + height / 2 - middle) };
+    });
+    const shortest = Math.min(...all.map(({ distance }) => distance));
+    return all
+      .filter(({ distance }) => distance - shortest < LEVEL)
+      .sort((a, b) => a.left - b.left)
+      .map(({ node }) => node);
+  },
+  give: node => {
+    if (node === centred.current) return;
+    centred.cards.get(centred.current)?.(false);
+    centred.cards.get(node)?.(true);
+    centred.current = node;
+  },
   pick: () => {
     centred.frame = 0;
-    const middle = window.innerHeight / 2;
-    let nearest = null;
-    let shortest = Infinity;
-    for (const node of centred.cards.keys()) {
-      const { top, height } = node.getBoundingClientRect();
-      const distance = Math.abs(top + height / 2 - middle);
-      if (distance < shortest) [nearest, shortest] = [node, distance];
-    }
-    if (nearest === centred.current) return;
-    centred.cards.get(centred.current)?.(false);
-    centred.cards.get(nearest)?.(true);
-    centred.current = nearest;
+    const nearest = centred.nearest();
+    if (!nearest.includes(centred.current)) centred.give(nearest[0] ?? null);
+  },
+  /** `node` has come to the end. Returns whether there was anything beside it to hand over to. */
+  pass: node => {
+    const nearest = centred.nearest();
+    if (node !== centred.current || nearest.length < 2) return false;
+    centred.give(nearest[(nearest.indexOf(node) + 1) % nearest.length]);
+    return true;
+  },
+  /** Someone has picked `node` themselves, so the one beside it waits. */
+  claim: node => {
+    if (centred.cards.has(node) && centred.nearest().includes(node)) centred.give(node);
   },
   add: (node, notify) => {
     if (!centred.cards.size) {
@@ -118,8 +139,8 @@ function followPointer(node) {
  *       "play"   hovered, focused, or centred on a touch screen: the full sequence
  *
  * With `autoplay` it also plays whenever it is centred, whatever the screen. With `turns` it takes
- * turns at playing with everything else on screen that does, and `onLap` goes in LapContext so that
- * its loop can say when a turn is over.
+ * turns at playing with everything else on screen that does. `onLap` goes in LapContext, so that its
+ * loop can say when a turn is over.
  */
 export function useStage({ autoplay = false, turns = false } = {}) {
   const ref = useRef(null);
@@ -155,7 +176,16 @@ export function useStage({ autoplay = false, turns = false } = {}) {
     return () => hold(false);
   }, [turns, engaged]);
 
-  const onLap = useCallback(() => finish(ref.current), []);
+  const isEngaged = useRef(false);
+  useEffect(() => {
+    isEngaged.current = engaged;
+    if (engaged) centred.claim(ref.current);
+  }, [engaged]);
+
+  const onLap = useCallback(
+    () => finish(ref.current) || (!isEngaged.current && centred.pass(ref.current)),
+    []
+  );
 
   useEffect(() => {
     if (!reduced) return followPointer(ref.current);

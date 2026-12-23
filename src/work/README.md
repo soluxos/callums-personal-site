@@ -60,6 +60,8 @@ about a second, and want to look at each one for longer.
   five beats, that ends where it began.
 - Cards take turns playing, in reading order, so something is always happening and hardly ever two
   things at once. `useStage({ turns: true })` does this. A visitor's own hover comes first.
+- In a case study, the scene nearest the middle of the screen plays. Two side by side take turns, as
+  long as each uses `useLoop` or `useSequence`, which say when a lap is over.
 - It waits on its best frame, which is what people see most of the time. If a loop goes through several
   things, end it back on the one that says what the project is.
 - The cursor in the first card can come and work on another card (`Stage/host.js`). It's away for about
