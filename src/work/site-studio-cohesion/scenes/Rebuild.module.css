@@ -1,128 +1,121 @@
-/* A strip of parts with no end, and the one being worked on always in the middle. */
+/*
+ * A strip of screens with no end. A screen is 1408 across, and fits exactly where there's room. Where
+ * there isn't, the view moves along with whichever part is being replaced.
+ */
 
 .scene {
-  --scale: clamp(0.84px, 100cqi / 1320, 1.1px);
-  --bar: calc(52 * var(--px));
-  --top: calc(62 * var(--px));
-  --deep: calc(100cqb - var(--bar) - var(--top) - 34 * var(--px));
+  --scale: max(1px, 100cqi / 1408);
+  --long: 1408;
+  --stride: 1388;
+  --focus: var(--middle);
 
   position: absolute;
   inset: 0;
   overflow: clip;
-}
-
-.foot {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: var(--bar);
-  background: var(--night);
 }
 
 .strip {
   position: absolute;
   inset: 0;
-  left: 50%;
-  transform: translateX(calc(var(--at) * -1 * var(--px)));
-  transition: transform 1s cubic-bezier(0.6, 0, 0.1, 1);
+  transform: translateX(
+    calc(
+      var(--now) * -1 * var(--stride) * var(--px) -
+        clamp(0px, var(--focus) * var(--px) - 50cqi, var(--long) * var(--px) - 100cqi)
+    )
+  );
+  transition: transform 1.15s cubic-bezier(0.65, 0, 0.1, 1);
 }
 
-.part {
+.screen {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--x) * var(--px));
-  width: calc(var(--w) * var(--px));
+  left: calc(var(--n) * var(--stride) * var(--px));
+  display: flex;
+  gap: calc(16 * var(--px));
+  padding: 0 calc(20 * var(--px));
 }
 
-/* Only while it turns: text in perspective is never quite sharp. */
-.part[data-turning] {
-  perspective: calc(1500 * var(--px));
+.part {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: calc(48 * var(--px)) minmax(0, 1fr);
+  align-items: center;
+  width: calc(var(--size) * var(--px));
+  padding-bottom: calc(20 * var(--px));
+  font-size: calc(14 * var(--px));
+  white-space: nowrap;
 }
 
 /* AngularJS, then React ---------------------------------------------------- */
 
-.label {
-  position: absolute;
-  top: calc(28 * var(--px));
+.name {
   display: grid;
   overflow: clip;
   font-size: calc(15 * var(--px));
   font-weight: 500;
-  line-height: calc(22 * var(--px));
+  line-height: calc(24 * var(--px));
 }
 
-.label > span {
+.name > span {
   grid-area: 1 / 1;
   transition:
-    transform 0.7s var(--spring-glide),
-    opacity 0.3s;
+    transform 0.7s var(--spring-glide) 0.4s,
+    opacity 0.3s 0.4s;
 }
 
-.label > :first-child {
-  color: #777982;
+.name > :first-child {
+  color: var(--text-quiet);
 }
 
-.label > :last-child {
+.name > :last-child {
   opacity: 0;
   transform: translateY(100%);
 }
 
-.part[data-turned] .label > :first-child {
+.part[data-gone] .name > :first-child {
   opacity: 0;
   transform: translateY(-100%);
 }
 
-.part[data-turned] .label > :last-child {
+.part[data-gone] .name > :last-child {
   opacity: 1;
   transform: none;
 }
 
-.card {
-  position: absolute;
-  top: var(--top);
-  left: 0;
-  width: 100%;
-  height: var(--deep);
-  transform-style: preserve-3d;
-  transition: transform 1.05s cubic-bezier(0.5, 0, 0.1, 1);
+.panel {
+  position: relative;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  overflow: clip;
+  background: #ffffff;
+  white-space: normal;
 }
 
-.part[data-turned] .card {
-  transform: rotateY(180deg);
-}
-
-.face {
+.panel > :first-child {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  box-shadow: var(--lift-2);
-}
-
-.face:last-child {
-  background: #ffffff;
-  transform: rotateY(180deg);
-}
-
-.face > * {
   width: 100%;
   height: 100%;
+  isolation: isolate;
+}
+
+/* Until its code starts to go there's nothing under it, or it would show between the lines. */
+.part:not([data-gone]) .panel {
+  background: #1b1d23;
+}
+
+.part:not([data-gone]) .panel > :first-child {
+  visibility: hidden;
 }
 
 /* Tests -------------------------------------------------------------------- */
 
 .test {
-  position: absolute;
-  bottom: 0;
-  left: 0;
   display: flex;
   align-items: center;
-  gap: calc(9 * var(--px));
-  height: var(--bar);
-  font-size: calc(14 * var(--px));
-  white-space: nowrap;
-  color: #a2a3a9;
+  gap: calc(8 * var(--px));
+  color: var(--text-quiet);
   transition: color 0.3s;
 }
 
@@ -144,7 +137,7 @@
 }
 
 .test i::before {
-  border: calc(2 * var(--px)) solid #55565c;
+  border: calc(2 * var(--px)) solid #c3c5cb;
 }
 
 .test i::after {
@@ -159,12 +152,8 @@
   transition: scale 0.5s var(--spring-snap) 0.08s;
 }
 
-.test[data-state="running"] {
-  color: #ffffff;
-}
-
-.test[data-state="running"] i::before {
-  border-color: var(--yellow) #55565c #55565c;
+.part[data-gone]:not([data-passed]) .test i::before {
+  border-top-color: var(--blue);
   animation: spin 0.7s linear infinite;
 }
 
@@ -174,47 +163,43 @@
   }
 }
 
-.test[data-state="passed"] {
-  color: #ffffff;
+.part[data-passed] .test {
+  color: var(--text);
 }
 
-.test[data-state="passed"] i::after,
-.test[data-state="passed"] svg {
+.part[data-passed] .test i::after,
+.part[data-passed] .test svg {
   scale: 1;
 }
 
 /* Parts put together only for this ------------------------------------------ */
 
 .canvas {
-  overflow: clip;
-  padding: 0 calc(14 * var(--px));
+  padding: 0 calc(12 * var(--px));
 }
 
 .canvas > :first-child {
   display: flex;
   gap: calc(5 * var(--px));
-  padding: calc(14 * var(--px)) 0 calc(10 * var(--px));
+  padding: calc(12 * var(--px)) 0 calc(10 * var(--px));
 }
 
 .editor {
-  overflow: clip;
-  padding: calc(14 * var(--px));
+  padding: calc(12 * var(--px));
   background: var(--charcoal);
   color: #ffffff;
 }
 
 .builder {
-  --u: calc(var(--w) / 1100 * var(--px));
-
-  overflow: clip;
+  --u: calc(748 / 1100 * var(--px));
 }
 
 .publish {
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-columns: 1fr auto auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
-  gap: calc(14 * var(--px));
+  gap: calc(16 * var(--px));
   padding: calc(16 * var(--px));
 }
 
@@ -225,19 +210,48 @@
 }
 
 .publish h4 {
-  grid-column: 1 / -1;
-  font-size: calc(20 * var(--px));
+  font-size: calc(24 * var(--px));
   font-weight: 500;
 }
 
-/* The next part along is always near enough to see. */
+/* Upright: every part is the same width, and has the view to itself. */
 @container (max-aspect-ratio: 1) {
   .scene {
-    --scale: calc(100cqi / 452);
-    --top: calc(72 * var(--px));
+    --scale: calc(100cqi / 352);
+    --long: 1032;
+    --stride: 1020;
+    --focus: calc(176 + var(--part) * 340);
+    /* Long enough for the view to get there first. */
+    --pause: 320ms;
   }
 
-  .label {
-    top: calc(36 * var(--px));
+  .strip {
+    transition-duration: 0.8s;
+  }
+
+  .screen {
+    gap: calc(12 * var(--px));
+    padding: 0 calc(12 * var(--px));
+  }
+
+  .part {
+    width: calc(328 * var(--px));
+    padding-bottom: calc(12 * var(--px));
+  }
+
+  .builder {
+    --sheet: calc(328 * var(--px));
+    --overlap: 0.86;
+    --last-links: none;
+    --u: max(328 / 560 * var(--px), 0.56px);
+  }
+
+  .publish {
+    grid-template-columns: 1fr auto;
+  }
+
+  .publish h4 {
+    grid-column: 1 / -1;
+    font-size: calc(21 * var(--px));
   }
 }

@@ -5,14 +5,16 @@
  */
 
 .scene {
-  --scale: clamp(0.9px, 100cqi / 1240, 1.25px);
+  --scale: clamp(1px, 100cqi / 1240, 1.25px);
   --edge: calc(28 * var(--px));
   --gap: calc(14 * var(--px));
   --top: calc(30 * var(--px));
   --side: calc(232 * var(--px));
   --middle: calc(400 * var(--px));
   --page: calc(100cqi - 2 * var(--edge) - 2 * var(--gap) - var(--side) - var(--middle));
-  --u: calc(var(--page) / 1100);
+  /* The site fills its window, and never gets too small to read. */
+  --sheet: var(--page);
+  --u: max(var(--page) / 1100, 0.62px);
   --first: calc((var(--middle) - 28 * var(--px)) / 372);
   --mx: calc(var(--pointer-x, 0) * var(--px));
   --my: calc(var(--pointer-y, 0) * var(--px));
@@ -167,6 +169,14 @@
   width: calc(190 * var(--px));
 }
 
+/* Only just wide enough for all three. */
+@container (width < 1200px) {
+  .scene {
+    --middle: 336px;
+    --overlap: 0.76;
+  }
+}
+
 /* Medium: the elements dock along the bottom, and settings open over the page ---------------- */
 
 @container (width < 1080px) {
@@ -237,6 +247,14 @@
   }
 }
 
+/* The site's own narrow layout. */
+@container (width < 860px) {
+  .scene {
+    --overlap: 0.86;
+    --last-links: none;
+  }
+}
+
 /* Narrow: the page, then the layout it's made from ------------------------------------------- */
 
 @container (width < 640px) {
@@ -246,8 +264,7 @@
     --fold: clamp(250px, 49cqb, 316px);
     --middle: calc(100cqi - 2 * var(--edge));
     --page: calc(100cqi - 2 * var(--edge));
-    --wide: 760;
-    --u: calc(var(--page) / 760);
+    --u: max(var(--page) / 560, 0.58px);
     --strip: 84px;
   }
 

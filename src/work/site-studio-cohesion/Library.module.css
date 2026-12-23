@@ -23,7 +23,13 @@
 }
 
 .stand {
-  --scale: min(1px, (100cqi - 2 * var(--spacing-inset)) / 288, (100cqb - 58px) / var(--tall));
+  /* How wide a piece is in design pixels. */
+  --room: 288;
+  --scale: min(
+    288px / var(--room),
+    (100cqi - 2 * var(--spacing-inset)) / var(--room),
+    (100cqb - 58px) / var(--tall)
+  );
 
   position: absolute;
   inset: 0 0 42px;
@@ -32,6 +38,11 @@
   align-content: center;
   justify-content: center;
   padding: 8px var(--spacing-inset) 0;
+}
+
+/* Narrower to begin with, so they're still easy to read in a narrow column. */
+.stand:has(> .layout, > .settings, > .elements, > .publish) {
+  --room: 256;
 }
 
 .row {
@@ -119,12 +130,12 @@
 
 .settings {
   display: grid;
-  gap: calc(18 * var(--px));
+  gap: calc(12 * var(--px));
 }
 
 .settings > h4 {
   overflow: clip;
-  padding: calc(14 * var(--px)) calc(16 * var(--px));
+  padding: calc(10 * var(--px)) calc(16 * var(--px));
   background: #ffffff;
   box-shadow: var(--lift-1);
   font-family: var(--inspace-font), system-ui, sans-serif;
@@ -142,10 +153,29 @@
 /* Smaller pieces ----------------------------------------------------------- */
 
 .publish {
-  --px: calc(1.15 * var(--scale));
-
   display: grid;
-  justify-content: center;
+  gap: calc(12 * var(--px));
+}
+
+.publish > :first-child {
+  position: relative;
+  overflow: clip;
+  height: calc(150 * var(--px));
+  background: #ffffff;
+}
+
+/* A page nobody can see yet. */
+.publish > :first-child img {
+  opacity: 0.35;
+  filter: grayscale(1);
+  transition:
+    opacity 0.4s,
+    filter 0.4s;
+}
+
+.publish[data-on] > :first-child img {
+  opacity: 1;
+  filter: none;
 }
 
 .elements {
@@ -185,12 +215,8 @@
   scale: 1;
 }
 
-.stand:has(> [class*="swatches"], > .history) {
+.stand:has(> .history, > .pictures) {
   grid-template-columns: minmax(0, 1fr);
-}
-
-.pictures {
-  --px: calc(1.1 * var(--scale));
 }
 
 .pictures [role="radiogroup"] > * {
@@ -199,53 +225,6 @@
 
 .pictures [role="radiogroup"] span {
   overflow: clip;
-}
-
-.icons {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 46px));
-  justify-content: center;
-  color: #44454d;
-}
-
-.icons > span {
-  --fill-hover: var(--blue);
-  --fill-press: var(--blue-press);
-  --ink-hover: #ffffff;
-
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-}
-
-.type > span {
-  display: block;
-  margin: 0 0 20px -5px;
-  font-size: min(116px, 34cqi);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.8;
-}
-
-.type p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 7px 0;
-  border-top: 1px solid var(--line-soft);
-  color: var(--text-quiet);
-}
-
-.type p > * {
-  color: var(--text);
-}
-
-.type b {
-  font-size: 17px;
-}
-
-.type strong {
-  font-size: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -274,19 +253,15 @@
   }
 
   .stand:has(.layout) {
-    --least: 403;
+    --least: 365;
   }
 
   .stand:has(.settings) {
-    --least: 408;
+    --least: 395;
   }
 
   .stand:has(.elements) {
-    --least: 252;
-  }
-
-  .stand:has(.styles) {
-    --least: 212;
+    --least: 214;
   }
 
   .stand:has(.styleEditor) {

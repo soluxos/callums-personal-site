@@ -20,23 +20,21 @@ function* pieces(line) {
   }
 }
 
-/** Code in an editor, coloured in. */
-export default function Code({ children }) {
+/** Old code in an editor, coloured in. Once it's `gone` it has been deleted, from its last line up. */
+export default function Code({ children, gone }) {
+  const lines = children.trim().split("\n");
   return (
-    <pre className={styles.code}>
-      {children
-        .trim()
-        .split("\n")
-        .map((line, number) => (
-          <code key={number}>
-            {[...pieces(line)].map(([kind, text], index) => (
-              <span key={index} data-kind={kind}>
-                {text}
-              </span>
-            ))}
-            {"\n"}
-          </code>
-        ))}
+    <pre className={styles.code} data-gone={gone || undefined} style={{ "--lines": lines.length }}>
+      {[...lines, ""].map((line, number) => (
+        <code key={number} style={{ "--n": lines.length - number }}>
+          {[...pieces(line)].map(([kind, text], index) => (
+            <span key={index} data-kind={kind}>
+              {text}
+            </span>
+          ))}
+          {"\n"}
+        </code>
+      ))}
     </pre>
   );
 }

@@ -1,22 +1,18 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import Swatches from "@/components/CaseStudy/Swatches";
 import { arrange, Masonry } from "@/components/Masonry/Masonry";
 import styles from "./Library.module.css";
-import { COLOURS, HOME, PHOTOS } from "./scenes/Inspace";
+import { COLOURS, HOME, PHOTO_NAMES, PHOTOS } from "./scenes/Inspace";
 import Photo from "./scenes/Photo";
 import { inspaceFont } from "./scenes/siteFonts";
 import {
   Bar,
-  Button,
   Choices,
   charcoal,
-  control,
   Element,
   ElementGroup,
   Field,
-  Icon,
   IconButton,
   LayoutCanvas,
   Menu,
@@ -131,8 +127,11 @@ function StyleEditor() {
 
 /* Layout canvas ------------------------------------------------------------ */
 
-const LAYOUT = change(HOME, "f-row", () => ({ closed: true }));
-const WIDTH = 288;
+const LAYOUT = ["f-row", "o-quote"].reduce(
+  (layout, id) => change(layout, id, () => ({ closed: true })),
+  HOME
+);
+const WIDTH = 256;
 
 function Layout() {
   const [layout, setLayout] = useState(LAYOUT);
@@ -200,7 +199,7 @@ function Layout() {
     ["Delete", () => removeOne(menu)],
   ];
   // It opens upwards from the last few rows, where there's no room under them.
-  const down = row && row.y + 34 + menuHeight(items) < 420;
+  const down = row && row.y + 34 + menuHeight(items) < 372;
 
   return (
     <div ref={root} className={styles.layout}>
@@ -265,8 +264,6 @@ function HeadingSettings() {
                   <i key={name} style={{ background: value }} />
                 ))}
               </Choices>
-            </Settings>
-            <Settings title="Font sizing and alignment">
               <Select label="Text align" options={ALIGN} value={align} onChange={setAlign} />
             </Settings>
           </Bar>
@@ -278,33 +275,13 @@ function HeadingSettings() {
 
 /* Smaller pieces ----------------------------------------------------------- */
 
-function Buttons() {
-  const [state, setState] = useState(null);
-  useEffect(() => {
-    if (!state) return;
-    const busy = state === "busy";
-    const timer = setTimeout(() => setState(busy ? "done" : null), busy ? 900 : 1300);
-    return () => clearTimeout(timer);
-  }, [state]);
-  return (
-    <div className={styles.row}>
-      <Button state={state} onClick={() => state || setState("busy")}>
-        Save
-      </Button>
-      <Button kind="outline" onClick={() => setState(null)}>
-        Cancel
-      </Button>
-      <p className="sr-only" role="status">
-        {state === "done" ? "Saved" : ""}
-      </p>
-    </div>
-  );
-}
-
 function Publish() {
   const [on, setOn] = useState(true);
   return (
-    <div className={`${scaled} ${styles.publish}`}>
+    <div className={styles.publish} data-on={on || undefined}>
+      <div>
+        <Photo name="square" width={320} />
+      </div>
       <PublishSwitch on={on} onChange={setOn} />
     </div>
   );
@@ -312,7 +289,7 @@ function Publish() {
 
 const GROUPS = [
   ["Layout elements", ["container", "row"]],
-  ["Content elements", ["heading", "paragraph"]],
+  ["Content elements", ["heading"]],
 ];
 
 function Elements() {
@@ -366,24 +343,6 @@ function History() {
   );
 }
 
-const PALETTE = [
-  ["Action", "#0e68a7"],
-  ["Holds others", "#fec231"],
-  ["Published", "#6cb400"],
-  ["Panel", "#333333"],
-  ["Heading", "#212121"],
-  ["Border", "#b5b6ba"],
-];
-
-const Colours = () => <Swatches colours={PALETTE} radius="0px" />;
-
-function TextField() {
-  const [value, setValue] = useState("Container - Hero");
-  return <Field label="Name" value={value} onChange={setValue} maxLength={40} />;
-}
-
-const PHOTO_NAMES = ["Lounge", "Desks", "Terrace"];
-
 function Pictures() {
   const [active, setActive] = useState(0);
   return (
@@ -391,7 +350,7 @@ function Pictures() {
       <Choices label="Image" names={PHOTO_NAMES} active={active} onChange={setActive}>
         {PHOTOS.map(name => (
           <span key={name}>
-            <Photo name={name} width={140} />
+            <Photo name={name} width={260} />
           </span>
         ))}
       </Choices>
@@ -399,87 +358,18 @@ function Pictures() {
   );
 }
 
-function Bars() {
-  const [open, setOpen] = useState("Font");
-  const [size, setSize] = useState(30);
-  const [ground, setGround] = useState(1);
-  const toggle = title => () => setOpen(open === title ? null : title);
-  return (
-    <div className={`${charcoal} ${styles.styles}`}>
-      <Bar title="Font" open={open === "Font"} onToggle={toggle("Font")}>
-        <Settings title="Font sizing and alignment">
-          <NumberField label="Font size" value={size} min={12} max={120} onChange={setSize} />
-        </Settings>
-      </Bar>
-      <Bar title="Background" open={open === "Background"} onToggle={toggle("Background")}>
-        <Settings title="Background color">
-          <Choices
-            label="Color"
-            names={["White", "Yellow", "Plum"]}
-            active={ground}
-            onChange={setGround}
-          >
-            {["#ffffff", "#f3c623", "#6b1f49"].map(value => (
-              <i key={value} style={{ background: value }} />
-            ))}
-          </Choices>
-        </Settings>
-      </Bar>
-    </div>
-  );
-}
-
-const ICONS = [
-  ...["plus", "undo", "redo", "search", "eye"],
-  ...["edit", "pencil", "cog", "bin", "check"],
-  ...["collapse", "expand", "dots", "grip", "popout"],
-  ...["xl", "lg", "sm", "xs", "resize"],
-  ...["list", "tree", "home", "reload", "close"],
-];
-
-const Icons = () => (
-  <div className={styles.icons}>
-    {ICONS.map(name => (
-      <span key={name} className={control}>
-        <Icon name={name} size={20} />
-      </span>
-    ))}
-  </div>
-);
-
-const Type = () => (
-  <div className={styles.type}>
-    <span>Aa</span>
-    <p>
-      <b>Panel title</b> 17 bold
-    </p>
-    <p>
-      <strong>Setting</strong> 14 bold
-    </p>
-    <p>
-      <span>Element</span> 13 regular
-    </p>
-  </div>
-);
-
 /**
  * Sizes are columns by rows, as on the homepage, and the last number is how tall a piece is in
  * design pixels, so it can shrink to fit. Every one of these can be used.
  */
 const PIECES = [
-  ["Style editor", "A size for every screen", { 4: "2x3", 1: "1x4" }, StyleEditor, 420],
-  ["Layout canvas", "Boxes inside boxes", "1x3", Layout, 430],
-  ["Settings", "All about one element", "1x3", HeadingSettings, 450],
-  ["Button", "Blue for the main one", "1x1", Buttons, 80],
-  ["Switch", "Green means live", "1x1", Publish, 80],
-  ["Element", "Click one to add it", "1x2", Elements, 262],
-  ["Icon", "One set, everywhere", "1x2", Icons, 230],
-  ["Colour", "Click one to copy it", { 4: "2x1", 1: "1x1" }, Colours, 80],
-  ["Type", "Roboto, throughout", "1x2", Type, 230],
+  ["Style editor", "A size for every screen", { 4: "2x3", 1: "1x4" }, StyleEditor, 400],
+  ["Layout canvas", "Boxes inside boxes", "1x3", Layout, 368],
+  ["Settings", "All about one element", "1x3", HeadingSettings, 400],
+  ["Element", "Press one to add it", "1x2", Elements, 216],
   ["Undo", "One step at a time", { 4: "2x1", 1: "1x1" }, History, 80],
-  ["Bar", "Folds out of the way", "1x2", Bars, 230],
-  ["Field", "Yellow while you type", "1x1", TextField, 80],
-  ["Picture", "Chosen by looking", "1x1", Pictures, 80],
+  ["Switch", "Green means live", "1x2", Publish, 200],
+  ["Image", "Chosen by looking", { 4: "2x1", 1: "1x1" }, Pictures, 74],
 ];
 
 export default function Library() {

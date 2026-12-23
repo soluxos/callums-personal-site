@@ -339,6 +339,11 @@ export default function Builder({ mode }) {
     }
     byKey.current = false;
   };
+  const cancel = () => {
+    act({ do: "cancel" });
+    setPanel("elements");
+    leave();
+  };
 
   const shown = carried?.layout ?? layout;
   const { rows, height } = measure(shown, width);
@@ -457,18 +462,19 @@ export default function Builder({ mode }) {
           </Sidebar>
         </div>
 
-        <div ref={settings} className={styles.settings} inert={panel !== "settings"}>
+        <div
+          ref={settings}
+          className={styles.settings}
+          inert={panel !== "settings"}
+          onKeyDown={({ key }) => key === "Escape" && cancel()}
+        >
           <ElementSettings
             node={node}
             tab={tab}
             onTab={setTab}
             set={update => act({ do: "set", id: selected, update })}
             setColumns={setColumns}
-            onCancel={() => {
-              act({ do: "cancel" });
-              setPanel("elements");
-              leave();
-            }}
+            onCancel={cancel}
             onApply={() => {
               close();
               leave();

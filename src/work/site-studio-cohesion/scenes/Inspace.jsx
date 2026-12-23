@@ -6,7 +6,8 @@ import styles from "./Inspace.module.css";
 import Photo from "./Photo";
 import { inspaceFont } from "./siteFonts";
 
-export const PHOTOS = ["ideas", "desks", "terrace"];
+export const PHOTOS = ["terrace", "square", "tower"];
+export const PHOTO_NAMES = ["Terrace", "Square", "Tower"];
 export const COLOURS = [
   { name: "Ink", value: "#111318" },
   { name: "Sky", value: "#00a5dc" },

@@ -1,13 +1,11 @@
 import Image from "next/image";
 
-const own = name => `/images/work/site-studio-cohesion/${name}.webp`;
 const taken = name => `/images/photos/${name}.webp`;
 
-// Two are from Site Studio's own demo site. The rest are Callum's.
+// One is from Site Studio's own demo site, for the homepage card. The rest are Callum's.
 const SOURCES = {
-  ideas: [own("ideas"), "70% 40%"],
-  blinds: ["/images/about/image-1.jpg", "50% 50%"],
-  desks: [own("desks"), "50% 60%"],
+  desks: ["/images/work/site-studio-cohesion/desks.webp", "50% 60%"],
+  square: [taken("square"), "40% 70%"],
   terrace: [taken("terrace"), "30% 60%"],
   tower: [taken("tower"), "50% 70%"],
   facade: [taken("facade"), "30% 50%"],
@@ -15,6 +13,7 @@ const SOURCES = {
   brick: [taken("brick"), "60% 50%"],
   rhododendron: ["/images/about/image-4.jpg", "50% 45%"],
   lily: [taken("lily"), "50% 50%"],
+  flowers: [taken("flowers"), "50% 50%"],
   azalea: [taken("azalea"), "40% 50%"],
   hollow: [taken("hollow"), "50% 40%"],
   cows: [taken("cows"), "50% 70%"],

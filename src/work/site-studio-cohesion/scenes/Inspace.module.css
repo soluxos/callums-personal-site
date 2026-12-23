@@ -1,10 +1,13 @@
 /*
- * Inspace, the co-working brand in Site Studio's demo site. Drawn in its own
- * pixels (--u), 1100 of them across unless --wide says otherwise. */
+ * Inspace, the co-working brand in Site Studio's demo site. Drawn in its own pixels (--u), 1100 of
+ * them across, or as wide as --sheet says. A narrow page sets --overlap and --last-links too.
+ */
 
 .site {
+  --sheet-width: var(--sheet, calc(1100 * var(--u)));
+
   position: relative;
-  width: calc(var(--wide, 1100) * var(--u));
+  width: var(--sheet-width);
   min-height: 100%;
   background: #ffffff;
   font-family: var(--inspace-font), system-ui, sans-serif;
@@ -17,7 +20,7 @@
 .header {
   display: flex;
   align-items: center;
-  gap: calc((var(--wide, 1100) * 0.4 - 270) * var(--u));
+  gap: max(24 * var(--u), 0.4 * var(--sheet-width) - 270 * var(--u));
   height: calc(84 * var(--u));
   padding: 0 calc(36 * var(--u));
   color: #00a5dc;
@@ -44,6 +47,11 @@
   gap: calc(30 * var(--u));
   font-size: calc(18 * var(--u));
   white-space: nowrap;
+}
+
+/* A narrow page only has room for the first three. */
+.header nav > :nth-child(n + 4) {
+  display: var(--last-links, block);
 }
 
 .body {
@@ -108,7 +116,7 @@
 /* Sits on whatever comes before it, as on the real page. */
 .container[data-style="overlap"] {
   z-index: 1;
-  width: calc(var(--wide, 1100) * 0.636 * var(--u));
+  width: calc(var(--overlap, 0.636) * var(--sheet-width));
   max-width: 100%;
   margin-inline: 0;
   padding: calc(48 * var(--u)) calc(54 * var(--u)) calc(44 * var(--u));
@@ -119,7 +127,7 @@
 }
 
 .leaf[data-type="image"] + .container[data-style="overlap"] {
-  margin-top: calc(var(--wide, 1100) * -0.198 * var(--u));
+  margin-top: calc(-0.198 * var(--sheet-width));
 }
 
 .row {

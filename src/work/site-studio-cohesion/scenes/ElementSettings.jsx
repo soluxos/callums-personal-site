@@ -4,12 +4,11 @@ import { Fragment, useState } from "react";
 import { Bar, Button, Choices, Field, NumberField, Panel, Select, Settings } from "../ui";
 import { ELEMENTS } from "../ui/layout";
 import styles from "./Builder.module.css";
-import { COLOURS, GROUNDS, PHOTOS, STYLES, WIDTHS } from "./Inspace";
+import { COLOURS, GROUNDS, PHOTO_NAMES, PHOTOS, STYLES, WIDTHS } from "./Inspace";
 import Photo from "./Photo";
 
 const ALIGN = ["Left", "Center", "Right"];
 const KINDS = ["Solid", "Outline"];
-const PHOTO_NAMES = ["Lounge", "Desks", "Terrace"];
 
 const pick = (label, options, value, onChange) => (
   <Select

@@ -1,29 +1,26 @@
-import { Tile } from "../ui";
+import { IconButton, Tile } from "../ui";
 import Photo from "./Photo";
-import { prospectFonts } from "./siteFonts";
 import styles from "./prospects.module.css";
+import { prospectFonts } from "./siteFonts";
 
-/** A page's own size, in site pixels (--u). */
-export const PAGE = { width: 600, height: 1000 };
-
-const foot = { is: "foot", h: 104 };
+const foot = { is: "foot", h: 56 };
 
 /*
- * Three invented prospects and the four pages each of them gets. A page is a list of sections that
- * add up to its height, less the 60 its header takes.
+ * Three invented prospects, and the three pages each of them gets. A page is 320 by 540 of its own
+ * pixels: a header of 44, then four sections that fill the rest.
  */
 export const PROSPECTS = [
   {
     brand: "northfold",
     name: "Northfold",
-    nav: ["Projects", "Studio", "Contact"],
+    nav: ["Projects", "Studio"],
     pages: [
       [
-        { is: "cover", h: 440, photo: "tower", title: "Offices, schools and homes" },
-        { is: "words", h: 146, text: "We’re a small practice in Bristol, designing for light." },
+        { is: "cover", h: 240, photo: "tower", title: "Offices, schools and homes" },
+        { is: "words", h: 78, text: "A small practice in Bristol, designing for light." },
         {
           is: "grid",
-          h: 250,
+          h: 122,
           items: [
             ["facade", "Wharf Street"],
             ["city", "Corn Exchange"],
@@ -32,10 +29,10 @@ export const PROSPECTS = [
         foot,
       ],
       [
-        { is: "words", h: 146, title: "Projects" },
+        { is: "words", h: 72, title: "Projects" },
         {
           is: "rows",
-          h: 340,
+          h: 228,
           items: [
             ["Wharf Street", "Offices", "facade"],
             ["Corn Exchange", "Offices", "city"],
@@ -43,25 +40,13 @@ export const PROSPECTS = [
             ["Mill Lane", "Homes", "brick"],
           ],
         },
-        { is: "cover", h: 350, photo: "terrace" },
+        { is: "cover", h: 140, photo: "terrace" },
         foot,
       ],
       [
-        { is: "cover", h: 330, photo: "brick" },
-        { is: "words", h: 256, title: "Studio", text: "Nine of us, in an old printworks." },
-        {
-          is: "grid",
-          h: 250,
-          items: [
-            ["terrace", "Models"],
-            ["facade", "Drawings"],
-          ],
-        },
-        foot,
-      ],
-      [
-        { is: "band", h: 420, title: "Come and see us", text: "14 Wharf Street, Bristol" },
-        { is: "cover", h: 416, photo: "city" },
+        { is: "cover", h: 176, photo: "brick" },
+        { is: "words", h: 124, title: "Studio", text: "Nine of us, in an old printworks." },
+        { is: "band", h: 140, title: "Come and see us", text: "14 Wharf Street, Bristol" },
         foot,
       ],
     ],
@@ -69,27 +54,27 @@ export const PROSPECTS = [
   {
     brand: "nursery",
     name: "Hollow Nursery",
-    nav: ["Plants", "Visit", "Advice"],
+    nav: ["Plants", "Visit"],
     pages: [
       [
-        { is: "cover", h: 400, photo: "rhododendron", title: "Grown here, sold here" },
+        { is: "cover", h: 218, photo: "rhododendron", title: "Grown here, sold here" },
         {
           is: "grid",
-          h: 290,
+          h: 152,
           items: [
             ["lily", "Lilies"],
             ["azalea", "Azaleas"],
             ["hollow", "Climbers"],
           ],
         },
-        { is: "band", h: 146, text: "Open every day but Monday" },
+        { is: "band", h: 70, text: "Open every day but Monday" },
         foot,
       ],
       [
-        { is: "words", h: 176, title: "Plants for shade", text: "Happy under trees and by walls." },
+        { is: "words", h: 100, title: "For the shade", text: "Happy under trees and by walls." },
         {
           is: "grid",
-          h: 330,
+          h: 170,
           items: [
             ["hollow", "Ivy"],
             ["rhododendron", "Rhododendron"],
@@ -97,7 +82,7 @@ export const PROSPECTS = [
         },
         {
           is: "grid",
-          h: 330,
+          h: 170,
           items: [
             ["azalea", "Azalea"],
             ["lily", "Lily"],
@@ -106,23 +91,17 @@ export const PROSPECTS = [
         foot,
       ],
       [
-        { is: "cover", h: 380, photo: "hollow", title: "Visit" },
+        { is: "cover", h: 212, photo: "hollow", title: "Visit" },
         {
           is: "rows",
-          h: 310,
+          h: 158,
           items: [
             ["Tuesday to Friday", "9 to 5"],
             ["Saturday", "9 to 6"],
             ["Sunday", "10 to 4"],
           ],
         },
-        { is: "band", h: 146, text: "Dogs are welcome" },
-        foot,
-      ],
-      [
-        { is: "band", h: 250, title: "Ask us anything" },
-        { is: "words", h: 236, title: "When to prune", text: "After it flowers, and not before." },
-        { is: "cover", h: 350, photo: "azalea" },
+        { is: "band", h: 70, text: "Dogs are welcome" },
         foot,
       ],
     ],
@@ -130,14 +109,14 @@ export const PROSPECTS = [
   {
     brand: "farm",
     name: "Marsh Farm",
-    nav: ["Shop", "Stay", "Walks"],
+    nav: ["Shop", "Stay"],
     pages: [
       [
-        { is: "band", h: 226, title: "Milk, meadows and a place to stay" },
-        { is: "cover", h: 390, photo: "cows" },
+        { is: "band", h: 132, title: "Milk, meadows and a place to stay" },
+        { is: "cover", h: 196, photo: "cows" },
         {
           is: "grid",
-          h: 220,
+          h: 112,
           items: [
             ["field", "Stay"],
             ["lane", "Walk"],
@@ -146,10 +125,10 @@ export const PROSPECTS = [
         foot,
       ],
       [
-        { is: "words", h: 170, title: "The shop", text: "Open until it’s all gone." },
+        { is: "words", h: 104, title: "The shop", text: "Open until it’s all gone." },
         {
           is: "rows",
-          h: 356,
+          h: 192,
           items: [
             ["Whole milk", "£1.80"],
             ["Butter", "£3.20"],
@@ -157,34 +136,20 @@ export const PROSPECTS = [
             ["Yoghurt", "£2.40"],
           ],
         },
-        { is: "cover", h: 310, photo: "sky" },
+        { is: "cover", h: 144, photo: "lane" },
         foot,
       ],
       [
-        { is: "cover", h: 430, photo: "field", title: "Sleep in the field" },
-        { is: "words", h: 176, text: "Three pitches, one hut and a good hot shower." },
+        { is: "cover", h: 232, photo: "field", title: "Sleep in the field" },
+        { is: "words", h: 82, text: "Three pitches, one hut and a good hot shower." },
         {
           is: "grid",
-          h: 230,
+          h: 126,
           items: [
             ["marsh", "Pitches"],
             ["sky", "The hut"],
           ],
         },
-        foot,
-      ],
-      [
-        { is: "cover", h: 360, photo: "marsh", title: "Walks" },
-        {
-          is: "rows",
-          h: 296,
-          items: [
-            ["River loop", "2 miles"],
-            ["Marsh and back", "4 miles"],
-            ["The long way", "7 miles"],
-          ],
-        },
-        { is: "cover", h: 180, photo: "lane" },
         foot,
       ],
     ],
@@ -203,15 +168,15 @@ function Section({ is, title, text, photo, items, name }) {
     case "cover":
       return (
         <>
-          <Photo name={photo} width={620} />
+          <Photo name={photo} width={400} />
           {words}
         </>
       );
     case "grid":
-      return items.map(([name, label]) => (
+      return items.map(([picture, label]) => (
         <figure key={label}>
           <div>
-            <Photo name={name} width={300} />
+            <Photo name={picture} width={200} />
           </div>
           <figcaption>{label}</figcaption>
         </figure>
@@ -221,7 +186,7 @@ function Section({ is, title, text, photo, items, name }) {
         <div key={label} className={styles.line}>
           {picture ? (
             <i>
-              <Photo name={picture} width={90} />
+              <Photo name={picture} width={80} />
             </i>
           ) : null}
           <b>{label}</b>
@@ -229,26 +194,33 @@ function Section({ is, title, text, photo, items, name }) {
         </div>
       ));
     case "foot":
-      return (
-        <>
-          <b>{name}</b>
-          <span>Made in Site Studio</span>
-        </>
-      );
+      return <b>{name}</b>;
     default:
       return words;
   }
 }
 
-/** One page of a prospect's site. `down` is how many of its sections have been put on it. */
-export function ProspectPage({ prospect, page, down }) {
+/**
+ * One page of a prospect's site. `down` is how many of its sections have been put on it, and `live`
+ * is whether that's happening now.
+ */
+export function ProspectPage({ prospect, page, down, live }) {
   const { brand, name, nav, pages } = prospect;
   return (
-    <article className={`${styles.page} ${prospectFonts}`} data-brand={brand}>
-      <header className={styles.header} data-down={down > 0 || undefined}>
+    <article
+      className={`${styles.page} ${prospectFonts}`}
+      data-brand={brand}
+      data-begun={down > 0 || undefined}
+    >
+      <span className={styles.empty}>
+        <IconButton icon="plus" label="Elements" kind="primary" />
+      </span>
+      <header className={styles.header}>
         <b>{name}</b>
-        {nav.map(item => (
-          <span key={item}>{item}</span>
+        {nav.map((item, index) => (
+          <span key={item} data-here={index === page - 1 || undefined}>
+            {item}
+          </span>
         ))}
       </header>
       {pages[page].map((section, index) => (
@@ -257,7 +229,8 @@ export function ProspectPage({ prospect, page, down }) {
           className={styles.section}
           data-is={section.is}
           data-down={index < down || undefined}
-          style={{ "--h": section.h, "--i": index, "--count": section.items?.length }}
+          data-fresh={(live && index < down && index >= down - 2) || undefined}
+          style={{ "--h": section.h, "--count": section.items?.length }}
         >
           <div className={styles.inside}>
             <Section {...section} name={name} />
