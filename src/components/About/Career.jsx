@@ -128,8 +128,7 @@ export default function Career({ now }) {
   const [spans] = useState(() =>
     JOBS.map(({ from }, index) => [from, index ? JOBS[index - 1].from : now])
   );
-  const reading = useTravel({ band, list, spans, now });
-  const [over, setOver] = useState(-1);
+  const { reading, over, point } = useTravel({ band, list, spans, now });
   const lit = over < 0 ? reading : over;
   const [from, to] = lit < 0 ? [0, now] : spans[lit];
 
@@ -167,10 +166,10 @@ export default function Career({ now }) {
                       href={`#${id}`}
                       aria-label={`${role}, ${place}`}
                       aria-current={index === reading || undefined}
-                      onPointerEnter={event => event.pointerType === "mouse" && setOver(index)}
-                      onPointerLeave={() => setOver(-1)}
-                      onFocus={event => event.target.matches(":focus-visible") && setOver(index)}
-                      onBlur={() => setOver(-1)}
+                      onPointerEnter={event => event.pointerType === "mouse" && point(index)}
+                      onPointerLeave={() => point(-1)}
+                      onFocus={event => event.target.matches(":focus-visible") && point(index)}
+                      onBlur={() => point(-1)}
                     />
                   </li>
                 );
@@ -183,7 +182,7 @@ export default function Career({ now }) {
         </div>
         <ol className={styles.years} aria-hidden="true">
           {YEARS.map(year => (
-            <li key={year} style={{ left: `${(Math.max(0, month(year, 1)) / now) * 100}%` }}>
+            <li key={year} style={{ "--when": Math.max(0, month(year, 1)) / now }}>
               {year}
             </li>
           ))}

@@ -10,6 +10,7 @@
   text-decoration-color: rgb(0 0 0 / 0.2);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  white-space: nowrap;
   color: var(--color-ink);
   transition:
     text-decoration-color var(--hover),

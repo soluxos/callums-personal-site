@@ -43,6 +43,25 @@
   height: var(--full);
   margin: 32px calc(-1 * var(--spacing-gutter)) 0;
   background: #ffffff;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+/* What goes under it fades out first, or a line of it is cut in half. */
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  background: linear-gradient(#ffffff, rgb(255 255 255 / 0));
+  opacity: var(--low, 0);
+  pointer-events: none;
+}
+
+.band[data-done] {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .drawing {
@@ -115,7 +134,7 @@
 .design span,
 .engineering span {
   position: absolute;
-  font-size: clamp(15px, min(26cqb, 5.5cqi), 88px);
+  font-size: clamp(15px, min(26cqb, max(5.5cqi, 22px)), 88px);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -124,33 +143,27 @@
 
 /* Where you are ------------------------------------------------------------- */
 
-/* The label moves across the arrow as it goes, so that it's never over either end. */
+/*
+ * It points between the two until the drawing gets short. Then there's only room for it on the years, with
+ * its name over the one it's at. The name moves across the arrow as it goes, so that it's never over
+ * either end.
+ */
 .head {
   --color-card: #ffffff;
+  --large: clamp(15px, min(10cqb, 4.4cqi), 34px);
 
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: calc(50% + var(--low, 0) * (50% - 3px));
   left: min(var(--at, 1) * 100%, 100% - 1.2em);
-  font-size: clamp(15px, min(10cqb, 4.4cqi), 34px);
+  font-size: calc(var(--large) + var(--low, 0) * (13px - var(--large)));
   pointer-events: none;
 }
 
 .head span {
-  top: 1.42em;
+  top: calc((1.42 - var(--low, 0) * 0.4) * 1em);
   right: calc(0.1em - (1 - var(--at, 1)) * 2.3em);
   left: auto;
-  transition: opacity var(--hover);
-}
-
-/*
- * No room for the name as well, once it’s this short on a phone. Written as max-, because the build turns two
- * of the newer kind joined with "and" into something browsers ignore.
- */
-@container (max-width: 600px) and (max-height: 90px) {
-  .head span {
-    opacity: 0;
-  }
 }
 
 .jumps li {
@@ -177,10 +190,21 @@
   color: var(--color-muted);
   font-size: 13px;
   line-height: 26px;
+
+  /* Half the width of a year, and how close is too close, as parts of the whole. */
+  --middle: 0.04;
+  --near: 0.115;
 }
 
+/* Each makes way for the name as it goes by. */
 .years li {
+  --away: calc(var(--when) + var(--middle) - var(--at, 1));
+
   position: absolute;
+  left: calc(var(--when) * 100%);
+  opacity: calc(
+    1 - var(--low, 0) * (1 - clamp(0, (max(var(--away), -1 * var(--away)) - var(--near)) * 60, 1))
+  );
 }
 
 /* Every other one, where there's no room for them all. */
@@ -240,6 +264,11 @@
     --full: 400px;
   }
 
+  .years {
+    --middle: 0.018;
+    --near: 0.05;
+  }
+
   .jobs li {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto 1fr;
@@ -269,6 +298,9 @@
   }
 
   .years {
+    --middle: 0.01;
+    --near: 0.03;
+
     font-size: 14px;
   }
 

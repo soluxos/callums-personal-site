@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const DRAWS = 2000;
 
@@ -9,19 +9,27 @@ const ease = t => 1 - (1 - t) ** 3;
  * Takes the cursor back through the years as the jobs are read. `band` is the part that sticks, and
  * `list` the jobs, newest first, each with its [from, to] in `spans`. Draws it all the first time it's
  * seen. Written straight to the elements: only the job that's being read is state, or -1 before that.
+ * Pointing at a job takes the cursor there, until it's pointed away again or the page moves on.
  *
  *   --hidden  how much of the band has gone under the navigation, in pixels
+ *   --low     the same, from none of it (0) to all that will (1)
  *   --at      where the cursor is, from the first job (0) to now (1)
  *   --drawn   how much of it has been drawn, the same way
  */
 export function useTravel({ band, list, spans, now }) {
   const [current, setCurrent] = useState(-1);
+  const [over, setOver] = useState(-1);
+  const visit = useRef(null);
+  const point = useCallback(index => {
+    setOver(index);
+    visit.current?.(index);
+  }, []);
 
   useEffect(() => {
     const node = band.current;
     const jobs = [...list.current.children];
     const still = matchMedia("(prefers-reduced-motion: reduce)");
-    const state = { at: 1, to: 1, drawing: 0, seen: false };
+    const state = { at: 1, to: 1, read: 1, over: -1, drawing: 0, seen: false };
     let frame = 0;
     let last = 0;
     let size = null;
@@ -56,6 +64,7 @@ export function useTravel({ band, list, spans, now }) {
       const { top, height } = node.getBoundingClientRect();
       const under = clamp(nav - top, 0, height - short);
       node.style.setProperty("--hidden", `${under}px`);
+      node.style.setProperty("--low", (under / (height - short)).toFixed(3));
       if (!state.seen && top < innerHeight * 0.75) {
         state.seen = true;
         if (!still.matches && top > 0) state.drawing = performance.now();
@@ -68,14 +77,31 @@ export function useTravel({ band, list, spans, now }) {
       const index = boxes.findLastIndex(box => box.top <= line);
       setCurrent(index);
       if (index < 0) {
-        state.to = 1;
+        state.read = 1;
       } else {
         const [from, to] = spans[index];
         const read = clamp((line - boxes[index].top) / boxes[index].height, 0, 1);
-        state.to = (to - (to - from) * read) / now;
+        state.read = (to - (to - from) * read) / now;
         state.drawing = 0;
       }
+      // Once the last of them has gone under it, there's nothing left for it to follow.
+      node.toggleAttribute("data-done", boxes.at(-1).bottom < nav + short + 16);
+      aim();
+    };
+    const aim = () => {
+      const [from, to] = spans[state.over] ?? [];
+      state.to = state.over < 0 ? state.read : (from + to) / 2 / now;
       if (state.seen) wake();
+    };
+    const scrolled = () => {
+      // Whatever the pointer was left on isn't what's being read any more.
+      if (state.over >= 0) point(-1);
+      read();
+    };
+    visit.current = index => {
+      state.over = index;
+      if (index >= 0) state.drawing = 0;
+      aim();
     };
     const measure = () => {
       const style = getComputedStyle(node);
@@ -91,14 +117,14 @@ export function useTravel({ band, list, spans, now }) {
       node.style.setProperty("--at", 0);
     } else state.seen = true;
     measure();
-    addEventListener("scroll", read, { passive: true });
+    addEventListener("scroll", scrolled, { passive: true });
     addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener("scroll", read);
+      removeEventListener("scroll", scrolled);
       removeEventListener("resize", measure);
     };
-  }, [band, list, spans, now]);
+  }, [band, list, spans, now, point]);
 
-  return current;
+  return { reading: current, over, point };
 }
