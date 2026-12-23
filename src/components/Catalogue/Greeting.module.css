@@ -23,7 +23,9 @@
 
 .scene {
   --text: 83px;
-  --hello: min(46cqi, (100cqb - var(--text) - 64px) / 3);
+  /* What's left between the name and the text. */
+  --room: 88px;
+  --hello: min(46cqi, (100cqb - var(--text) - var(--room)) / 3);
   --name: min(19.2cqi, 0.434 * var(--hello));
 
   position: absolute;
@@ -120,6 +122,12 @@
 }
 
 /* As large as the titles on the other cards. */
+@media (width < 640px) {
+  .scene {
+    --room: 60px;
+  }
+}
+
 @media (width >= 1600px) {
   .about {
     font-size: 16px;
