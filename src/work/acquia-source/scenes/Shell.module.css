@@ -4,18 +4,18 @@
  *
  * --full  the widest the window gets, as a desktop
  * --wide  how wide it is now
- * --edge  how far in from the full window its left side is, and --right its right
+ * --left  how far in from the full window its left side is, and --right its right
  */
 
 .scene {
-  --scale: clamp(0.86px, 100cqi / 1500, 1.14px);
+  --scale: clamp(0.96px, 100cqi / 1440, 1.14px);
   --head: calc(48 * var(--px));
   --full: calc(100cqi - 2 * max(20px, 3cqi));
   --tablet: min(calc(820 * var(--px)), 78cqi);
   --phone: calc(376 * var(--px));
   --wide: var(--full);
-  --edge: calc((var(--full) - var(--wide)) / 2);
-  --right: var(--edge);
+  --left: calc((var(--full) - var(--wide)) / 2);
+  --right: var(--left);
   --side: calc(240 * var(--px));
   --glide: 0.8s var(--spring-glide);
 
@@ -79,14 +79,14 @@
   overflow: clip;
   border-radius: calc(8 * var(--px));
   background: var(--page);
-  transform: translateX(calc(var(--right) + var(--edge)));
+  transform: translateX(calc(var(--right) + var(--left)));
   transition: transform var(--glide);
 }
 
 .window > div > div {
   position: absolute;
   inset: 0;
-  transform: translateX(calc(-1 * var(--edge)));
+  transform: translateX(calc(-1 * var(--left)));
   transition: transform var(--glide);
 }
 
@@ -124,7 +124,7 @@
   position: absolute;
   top: var(--head);
   bottom: 0;
-  left: calc(var(--edge) + var(--side));
+  left: calc(var(--left) + var(--side));
   width: calc(var(--wide) - var(--side));
   overflow: hidden auto;
   overscroll-behavior: contain;
@@ -188,7 +188,7 @@
 }
 
 .top [data-crumb] {
-  transform: translateX(calc(var(--edge) + var(--side)));
+  transform: translateX(calc(var(--left) + var(--side)));
   transition: transform var(--glide);
 }
 
@@ -202,7 +202,7 @@
 }
 
 .scene[data-device="mobile"] .top [data-crumb] {
-  transform: translateX(calc(var(--edge) + 48 * var(--px)));
+  transform: translateX(calc(var(--left) + 48 * var(--px)));
 }
 
 .scene[data-device="mobile"] .top [data-extra] {
@@ -222,14 +222,14 @@
   z-index: 2;
   position: absolute;
   inset: 0 auto 0 0;
-  transform: translateX(var(--edge));
+  transform: translateX(var(--left));
   transition:
     transform var(--glide),
     visibility 0s;
 }
 
 .scene[data-device="mobile"] .side {
-  transform: translateX(calc(var(--edge) - 250 * var(--px)));
+  transform: translateX(calc(var(--left) - 250 * var(--px)));
   visibility: hidden;
   transition:
     transform var(--glide),
@@ -237,7 +237,7 @@
 }
 
 .scene[data-device="mobile"][data-folded] .side {
-  transform: translateX(calc(var(--edge) - 56 * var(--px)));
+  transform: translateX(calc(var(--left) - 56 * var(--px)));
 }
 
 /* On a phone ----------------------------------------------------------------- */
@@ -247,7 +247,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--phone);
-  transform: translateX(var(--edge));
+  transform: translateX(var(--left));
   visibility: hidden;
   transition:
     transform var(--glide),
@@ -274,7 +274,7 @@
   height: calc(38 * var(--px));
   padding: 0 calc(6 * var(--px));
   border-radius: var(--radius-control);
-  transform: translateX(var(--edge));
+  transform: translateX(var(--left));
   transition:
     transform var(--glide),
     background var(--hover),
@@ -329,7 +329,7 @@
     --tablet: calc(720 * var(--px));
     --phone: calc(100cqi - 32px);
     --fit: calc(100cqi - 60px);
-    --edge: 0px;
+    --left: 0px;
     --right: calc(var(--full) - var(--wide));
   }
 

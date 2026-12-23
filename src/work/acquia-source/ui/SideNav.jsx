@@ -362,7 +362,7 @@ export function SideNav({
             key={item.id}
             aria-hidden="true"
             className={styles.tooltip}
-            data-shown={peek === item.id || undefined}
+            data-shown={(collapsed && peek === item.id) || undefined}
             style={{ "--y": rows[item.id].y }}
           >
             {item.label}

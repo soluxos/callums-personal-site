@@ -460,7 +460,7 @@
 
 .menu > p {
   padding: 0 calc(10 * var(--px)) calc(6 * var(--px));
-  font-size: calc(10.5 * var(--px));
+  font-size: max(var(--least), calc(10.5 * var(--px)));
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--chrome-500);

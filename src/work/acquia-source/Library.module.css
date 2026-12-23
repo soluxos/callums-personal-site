@@ -35,22 +35,8 @@
   padding: 8px 0 0;
 }
 
-.stand:has(
-  > .row,
-  > .levels,
-  > [class*="swatches"],
-  > .icons,
-  > .askBar,
-  > .designer,
-  > [role="radiogroup"]
-) {
+.stand:has(> .levels, > .askBar, > .designer) {
   grid-template-columns: auto;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: calc(10 * var(--px));
 }
 
 .lands {
@@ -76,8 +62,8 @@
 /* Navigation -------------------------------------------------------------- */
 
 .stand:has(> .navigation) {
-  /* As tall as it is with the section it starts on open. */
-  --scale: min(1.1px, (100cqb - 78px) / 704, (100cqi - 2 * var(--spacing-inset)) / 304);
+  /* As tall as it is with the section it starts on open, if that leaves it readable. */
+  --scale: clamp(0.84px, (100cqb - 78px) / 704, 1.1px);
 
   inset: 0;
   display: block;
@@ -190,74 +176,6 @@
   }
 }
 
-/* Icons ------------------------------------------------------------------- */
-
-.icons {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 46px));
-  gap: 2px;
-  color: var(--chrome-600);
-}
-
-.icons > span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 6px;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-
-.icons svg {
-  transition: scale 0.5s var(--spring-snap);
-}
-
-.icons > span:hover {
-  background: #ffffff;
-  color: var(--primary-800);
-}
-
-.icons > span:hover svg {
-  scale: 1.2;
-}
-
-/* Type -------------------------------------------------------------------- */
-
-.type > span {
-  display: block;
-  margin: 0 0 20px -4px;
-  font-size: min(116px, 36cqi);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.8;
-  color: var(--text);
-}
-
-.type p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-  font-size: calc(12.5 * var(--px));
-  color: var(--text-quiet);
-}
-
-.type p > * {
-  font-size: calc(14 * var(--px));
-  color: var(--text);
-}
-
-.type b {
-  font-weight: 600;
-}
-
-.type small {
-  font-size: calc(11.5 * var(--px));
-  font-weight: 500;
-}
-
 /* Metrics and answers ------------------------------------------------------- */
 
 .metrics,
@@ -289,7 +207,7 @@
 }
 
 .answer small {
-  font-size: calc(12.5 * var(--px));
+  font-size: max(var(--least), calc(12.5 * var(--px)));
   color: var(--text-quiet);
 }
 

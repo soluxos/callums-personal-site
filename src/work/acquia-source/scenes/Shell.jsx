@@ -126,14 +126,17 @@ function useArrange(area, layout, place, still) {
   };
 }
 
-/** The page you're on. The one you've left stays just long enough to fade. */
+/**
+ * The page you're on. The one you've left stays just long enough to fade. The first one doesn't
+ * arrive, it's there: nothing moves until the scene plays, so anything hidden would stay hidden.
+ */
 function Pages({ section, page, still, onGo, onMove }) {
   const place = `${section}/${page}`;
-  const [shown, setShown] = useState({ place, section, page, left: null });
+  const [shown, setShown] = useState({ place, section, page, left: null, first: true });
   if (shown.place !== place) {
     setShown({ place, section, page, left: still ? null : { ...shown, left: null } });
   }
-  const { left } = shown;
+  const { left, first } = shown;
 
   // It has to stay where it had been scrolled to, while the new one starts from the top.
   const ghost = useRef(null);
@@ -160,7 +163,12 @@ function Pages({ section, page, still, onGo, onMove }) {
           <Page section={left.section} page={left.page} />
         </div>
       ) : null}
-      <div key={place} ref={current} className={styles.page} data-still={still || undefined}>
+      <div
+        key={place}
+        ref={current}
+        className={styles.page}
+        data-still={still || first || undefined}
+      >
         <Page section={section} page={page} onGo={onGo} onMove={onMove} />
       </div>
     </>

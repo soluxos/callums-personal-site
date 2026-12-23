@@ -34,7 +34,7 @@
 }
 
 .page > header p {
-  font-size: calc(13.5 * var(--px));
+  font-size: max(var(--least), calc(13.5 * var(--px)));
   color: var(--text-quiet);
 }
 

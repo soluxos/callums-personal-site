@@ -7,7 +7,6 @@ import styles from "./ui.module.css";
 
 export { Icon } from "./icons";
 export { Logo } from "./Logo";
-export { PixelImage } from "./PixelImage";
 export { PRODUCTS, ProductMark, ProductNav } from "./ProductFrame";
 export { ORGANISATIONS, SECTIONS, findSection, landing, stack } from "./sections";
 export { MenuSheet, SideNav } from "./SideNav";
