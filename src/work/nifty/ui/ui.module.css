@@ -92,9 +92,6 @@
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  box-shadow:
-    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 30 / 0.08),
-    0 calc(12 * var(--px)) calc(20 * var(--px)) calc(-10 * var(--px)) rgb(0 0 30 / 0.22);
 }
 
 /* Ink all over, with the white laid on top, so the outline and the filled half are one shape. */

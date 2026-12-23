@@ -42,9 +42,7 @@
   --type-detail: calc(11.5 * var(--px));
   --type-tag: calc(10.5 * var(--px));
 
-  --card-lift:
-    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 30 / 0.04),
-    0 calc(8 * var(--px)) calc(20 * var(--px)) calc(-6 * var(--px)) rgb(0 0 30 / 0.1);
+  --card-lift: 0 0 transparent;
 
   font-family: var(--agent-font), system-ui, sans-serif;
   font-size: var(--type-body);
@@ -242,10 +240,7 @@
 
 .message[data-tone="green"] {
   background: linear-gradient(#fbfefc, #ffffff);
-  box-shadow:
-    0 0 0 var(--hairline) var(--green-line),
-    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 60 30 / 0.05),
-    0 calc(12 * var(--px)) calc(28 * var(--px)) calc(-8 * var(--px)) rgb(20 120 70 / 0.18);
+  box-shadow: 0 0 0 var(--hairline) var(--green-line);
 }
 
 .message[data-tone="green"] strong {

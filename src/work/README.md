@@ -28,8 +28,12 @@ What Callum has asked for along the way:
 - The first card is the hello. It follows the same recipe as the rest: the card's grey, Satoshi, the
   site's blue and one very large thing that moves, a designer's cursor with the name on it. The name
   always sits on one line. See `src/components/Catalogue/Intro.jsx`.
-- It has to look absolutely stunning up close. Detail is the point: real icons, real spacing, real
-  shadows, believable content.
+- It has to look absolutely stunning up close. Detail is the point: real icons, real spacing,
+  believable content.
+- Flat. No drop shadows: white on grey is enough, with a hairline where an edge needs one. The only
+  exceptions are photographed objects resting on a surface.
+- Sharp. Photos come from `public/images/about` and `public/images/photos`, never `random`, whose copies
+  are small and blocky. Give each one enough pixels for the size it's shown at on a dense screen.
 - Every animation loops smoothly. No jump, flash or rewind, ever.
 - An own take, never a copy of another site.
 - Corners inside product UI stay tight. Nothing pill-soft unless the product is.

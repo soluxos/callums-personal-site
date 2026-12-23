@@ -88,9 +88,7 @@
   padding: calc(10 * var(--t)) calc(8 * var(--t)) calc(8 * var(--t)) calc(36 * var(--t));
   border-radius: calc(4 * var(--t));
   background: linear-gradient(90deg, #eff6ff calc(28 * var(--t)), #ffffff 0);
-  box-shadow:
-    0 0 0 0.5px #dbe3ee,
-    0 calc(8 * var(--t)) calc(16 * var(--t)) calc(-6 * var(--t)) rgb(15 23 42 / 0.2);
+  box-shadow: 0 0 0 0.5px #dbe3ee;
 }
 
 .thumb[data-kind="home"] > section > i {
@@ -235,9 +233,7 @@
 }
 
 .thumb[data-kind="pricing"] > section > :nth-child(2) {
-  box-shadow:
-    inset 0 0 0 max(0.5px, calc(1 * var(--t))) #2563eb,
-    0 calc(6 * var(--t)) calc(12 * var(--t)) calc(-4 * var(--t)) rgb(37 99 235 / 0.35);
+  box-shadow: inset 0 0 0 max(0.5px, calc(1 * var(--t))) #2563eb;
 }
 
 /* Changelog, careers, legal */

@@ -93,7 +93,6 @@
   bottom: 58px;
   left: calc(50cqi - 120 * var(--px));
   width: calc(240 * var(--px));
-  filter: drop-shadow(0 0 0.5px rgb(16 40 60 / 0.35)) drop-shadow(0 10px 16px rgb(16 40 60 / 0.09));
 }
 
 .navigation[data-collapsed] {

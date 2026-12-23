@@ -165,7 +165,6 @@
   top: calc(-18 * var(--px));
   left: calc(-22 * var(--px));
   width: calc(190 * var(--px));
-  filter: drop-shadow(0 calc(10 * var(--px)) calc(10 * var(--px)) rgb(0 0 20 / 0.28));
 }
 
 /* Medium: the elements dock along the bottom, and settings open over the page ---------------- */
@@ -204,7 +203,6 @@
     padding: 16px 12px;
     overflow: auto hidden;
     background: var(--charcoal);
-    box-shadow: 0 -10px 30px -10px rgb(0 0 20 / 0.3);
     color: #ffffff;
     scrollbar-width: none;
     transition: transform 0.6s var(--spring-glide);

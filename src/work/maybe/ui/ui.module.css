@@ -52,10 +52,7 @@
   padding: var(--pad);
   border-radius: calc(var(--text, 13) * 0.72 * var(--px));
   background: var(--surface);
-  box-shadow:
-    0 0 0 calc(0.5 * var(--px)) rgb(0 0 30 / 0.05),
-    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 30 / 0.04),
-    0 calc(18 * var(--px)) calc(36 * var(--px)) calc(-14 * var(--px)) rgb(0 0 30 / 0.16);
+  box-shadow: 0 0 0 calc(0.5 * var(--px)) rgb(0 0 30 / 0.05);
 }
 
 .card header {

@@ -57,11 +57,6 @@
   --lift: calc(var(--hovered) * 9 + var(--pressed) * 7);
 
   width: min(76cqi, (100cqb - 84px) * 0.629);
-  filter: drop-shadow(
-    0 calc((18 + 6 * var(--hovered) - 14 * var(--pressed)) * 1px)
-      calc((18 + 4 * var(--hovered) - 12 * var(--pressed)) * 1px)
-      rgb(70 40 16 / calc(0.2 + 0.08 * var(--hovered)))
-  );
   scale: var(--size-now);
   transition:
     filter 0.3s var(--ease-out-soft),

@@ -23,7 +23,6 @@
 
 .bag > div {
   width: calc(250 * var(--px));
-  filter: drop-shadow(0 calc(22 * var(--px)) calc(20 * var(--px)) rgb(60 30 10 / 0.26));
   animation: hang 7s ease-in-out infinite alternate;
 }
 

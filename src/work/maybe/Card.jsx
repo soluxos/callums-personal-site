@@ -25,7 +25,7 @@ function Page({ place, drink, ready }) {
       </ProductCard>
       <PostCard
         title="Starting and growing a career in web design"
-        src="/images/random/7.jpg"
+        src="/images/photos/lily.webp"
         focus="50% 50%"
         ready={ready}
       />

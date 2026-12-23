@@ -205,7 +205,6 @@
   border: max(0.5px, calc(1 * var(--u))) solid var(--line);
   border-radius: calc(12 * var(--u));
   background: #ffffff;
-  box-shadow: 0 calc(24 * var(--u)) calc(48 * var(--u)) calc(-24 * var(--u)) rgb(15 23 42 / 0.22);
   font-size: calc(12 * var(--u));
   text-align: left;
 }
@@ -414,5 +413,4 @@
 
 .card[data-plan="Pro"] {
   border-color: var(--brand);
-  box-shadow: 0 calc(16 * var(--u)) calc(32 * var(--u)) calc(-16 * var(--u)) rgb(37 99 235 / 0.35);
 }

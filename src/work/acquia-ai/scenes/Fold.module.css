@@ -138,10 +138,7 @@
   place-items: center;
   border-radius: calc(10 * var(--px)) calc(10 * var(--px)) calc(12 * var(--px)) calc(12 * var(--px));
   background: linear-gradient(#cdeafa, #9dd3f0);
-  box-shadow:
-    inset 0 calc(1.5 * var(--px)) 0 rgb(255 255 255 / 0.75),
-    0 calc(-3 * var(--px)) calc(10 * var(--px)) rgb(3 70 120 / 0.14),
-    0 calc(22 * var(--px)) calc(36 * var(--px)) calc(-16 * var(--px)) rgb(3 70 120 / 0.45);
+  box-shadow: inset 0 calc(1.5 * var(--px)) 0 rgb(255 255 255 / 0.75);
   color: var(--primary);
   transform-origin: 50% 100%;
 }

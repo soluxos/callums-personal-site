@@ -118,7 +118,6 @@ export default function Card({ mode }) {
             "--fit": fit,
           }}
         >
-          <span className={styles.shadow} />
           <div className={styles.turn}>
             <div className={styles.sway}>
               <Book name={name} solid scale="calc(var(--life) * var(--held))" />

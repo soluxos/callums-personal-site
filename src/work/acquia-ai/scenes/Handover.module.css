@@ -207,8 +207,6 @@
  * whatever is showing, so it always looks whole.
  */
 .phil {
-  filter: drop-shadow(0 0 calc(0.6 * var(--px)) rgb(48 150 98 / 0.75))
-    drop-shadow(0 calc(10 * var(--px)) calc(10 * var(--px)) rgb(20 120 70 / 0.12));
 }
 
 .phil > article {

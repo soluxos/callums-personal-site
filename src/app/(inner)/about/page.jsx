@@ -46,18 +46,17 @@ export default function About() {
             fill
             className="object-cover"
             sizes="100vw"
-            quality={90}
           />
         </div>
         {[
-          "/images/random/37.jpg",
+          "/images/photos/field.webp",
           "/images/about/image-2.jpg",
-          "/images/random/38.jpg",
-          "/images/random/11.jpg",
+          "/images/photos/green.webp",
+          "/images/photos/evening.webp",
           "/images/about/image-4.jpg",
-          "/images/random/1.jpg",
-          "/images/random/2.jpg",
-          "/images/random/6.jpg",
+          "/images/photos/facade.webp",
+          "/images/photos/square.webp",
+          "/images/photos/hollow.webp",
         ].map((src, index) => (
           <div
             key={`about-card-${index}`}
@@ -68,8 +67,7 @@ export default function About() {
               alt={`About image ${index + 1}`}
               fill
               className="object-cover"
-              sizes="(max-width: 1024px) 50vw, 25vw"
-              quality={100}
+              sizes="(max-width: 768px) 330px, 720px"
             />
           </div>
         ))}

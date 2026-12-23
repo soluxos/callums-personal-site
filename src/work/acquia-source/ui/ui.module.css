@@ -59,16 +59,9 @@
   --type-detail: calc(12.5 * var(--px));
   --type-tag: calc(11.5 * var(--px));
 
-  --lift-1: 0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(16 40 60 / 0.05);
-  --lift-2:
-    0 0 0 max(0.5px, calc(0.75 * var(--px))) rgb(16 40 60 / 0.12),
-    0 calc(2 * var(--px)) calc(4 * var(--px)) rgb(16 40 60 / 0.04),
-    0 calc(8 * var(--px)) calc(18 * var(--px)) calc(-4 * var(--px)) rgb(16 40 60 / 0.12),
-    0 calc(20 * var(--px)) calc(40 * var(--px)) calc(-12 * var(--px)) rgb(16 40 60 / 0.14);
-  --lift-3:
-    0 0 0 0.5px rgb(16 40 60 / 0.1), 0 calc(2 * var(--px)) calc(4 * var(--px)) rgb(16 40 60 / 0.04),
-    0 calc(14 * var(--px)) calc(28 * var(--px)) calc(-8 * var(--px)) rgb(16 40 60 / 0.1),
-    0 calc(36 * var(--px)) calc(72 * var(--px)) calc(-24 * var(--px)) rgb(16 40 60 / 0.2);
+  --lift-1: 0 0 transparent;
+  --lift-2: 0 0 0 max(0.5px, calc(0.75 * var(--px))) rgb(16 40 60 / 0.12);
+  --lift-3: 0 0 0 0.5px rgb(16 40 60 / 0.12);
 
   font-family: var(--source-font), system-ui, sans-serif;
   font-size: calc(14 * var(--px));
@@ -923,17 +916,13 @@
   display: block;
   border-radius: var(--radius-window);
   background: #ffffff;
-  box-shadow:
-    inset 0 0 0 var(--hairline) var(--chrome-250),
-    0 calc(8 * var(--px)) calc(22 * var(--px)) calc(-8 * var(--px)) rgb(16 40 60 / 0.12);
+  box-shadow: inset 0 0 0 var(--hairline) var(--chrome-250);
   transition: box-shadow 0.25s;
 }
 
 @media (hover: hover) {
   .ask:has(input):hover {
-    box-shadow:
-      inset 0 0 0 var(--hairline) var(--chrome-400),
-      0 calc(8 * var(--px)) calc(22 * var(--px)) calc(-8 * var(--px)) rgb(16 40 60 / 0.16);
+    box-shadow: inset 0 0 0 var(--hairline) var(--chrome-400);
   }
 }
 
@@ -1126,7 +1115,6 @@
   height: calc(32 * var(--px));
   padding: 0 calc(12 * var(--px));
   border-radius: calc(16 * var(--px));
-  filter: drop-shadow(0 calc(5 * var(--px)) calc(6 * var(--px)) rgb(2 50 90 / 0.24));
   font-size: var(--type-detail);
   font-weight: 600;
   white-space: nowrap;
@@ -1308,7 +1296,6 @@
   width: 26px;
   height: 26px;
   margin: -3px 0 0 -6px;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.28));
   transform-origin: 22% 12%;
   transition: transform 0.35s var(--spring-snap);
 }

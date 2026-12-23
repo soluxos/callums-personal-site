@@ -706,7 +706,6 @@
   height: calc(59 * var(--px));
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 calc(4 * var(--px)) rgb(44 16 78 / 0.08);
   font-size: calc(var(--type-lead) * var(--px));
   font-weight: 650;
   letter-spacing: 0;
@@ -742,8 +741,6 @@
   --give: 0.985;
 
   display: block;
-  box-shadow: 0 0 calc((12 + 10 * var(--hovered)) * var(--px))
-    rgb(30 10 0 / calc(0.07 + 0.1 * var(--hovered) - 0.07 * var(--pressed)));
   scale: var(--size-now);
   transition:
     box-shadow var(--hover),
@@ -1018,7 +1015,6 @@
 
 .cursor svg {
   display: block;
-  filter: drop-shadow(0 2px 3px rgb(20 10 0 / 0.35));
   transform-origin: 2px 2px;
   transition: scale 0.2s;
 }

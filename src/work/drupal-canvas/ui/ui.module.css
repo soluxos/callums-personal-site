@@ -64,17 +64,9 @@
   overflow-anchor: none;
 
   /* Built from many soft layers, so the edge is crisp and the falloff is long. */
-  --lift-1:
-    0 0 0 0.5px rgb(0 0 30 / 0.06), 0 calc(1 * var(--px)) calc(1 * var(--px)) rgb(0 0 30 / 0.04),
-    0 calc(3 * var(--px)) calc(6 * var(--px)) rgb(0 0 30 / 0.04);
-  --lift-2:
-    0 0 0 0.5px rgb(0 0 30 / 0.07), 0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 30 / 0.04),
-    0 calc(6 * var(--px)) calc(12 * var(--px)) calc(-2 * var(--px)) rgb(0 0 30 / 0.06),
-    0 calc(18 * var(--px)) calc(36 * var(--px)) calc(-6 * var(--px)) rgb(0 0 30 / 0.12);
-  --lift-3:
-    0 0 0 0.5px rgb(0 0 30 / 0.08), 0 calc(2 * var(--px)) calc(4 * var(--px)) rgb(0 0 30 / 0.04),
-    0 calc(12 * var(--px)) calc(24 * var(--px)) calc(-6 * var(--px)) rgb(0 0 30 / 0.1),
-    0 calc(30 * var(--px)) calc(60 * var(--px)) calc(-20 * var(--px)) rgb(0 0 30 / 0.16);
+  --lift-1: 0 0 0 0.5px rgb(0 0 30 / 0.08);
+  --lift-2: 0 0 0 0.5px rgb(0 0 30 / 0.1);
+  --lift-3: 0 0 0 0.5px rgb(0 0 30 / 0.1);
 
   font-family: var(--canvas-font), system-ui, sans-serif;
   font-weight: 450;
@@ -569,9 +561,7 @@
   height: calc(14 * var(--px));
   border-radius: 50%;
   background: #ffffff;
-  box-shadow:
-    inset 0 0 0 var(--hairline) var(--knob-edge),
-    0 calc(1 * var(--px)) calc(3 * var(--px)) rgb(0 0 30 / 0.14);
+  box-shadow: inset 0 0 0 var(--hairline) var(--knob-edge);
   translate: -50% -50%;
   transition:
     box-shadow var(--hover),
@@ -1089,9 +1079,7 @@
   margin: calc(-4 * var(--px));
   border-radius: calc(1 * var(--px));
   background: #ffffff;
-  box-shadow:
-    0 0 0 calc(1.5 * var(--px)) var(--purple-frame),
-    0 calc(1 * var(--px)) calc(4 * var(--px)) rgb(0 0 0 / 0.3);
+  box-shadow: 0 0 0 calc(1.5 * var(--px)) var(--purple-frame);
   transform: scale(0);
   transition: transform 0.2s;
 }
@@ -1174,7 +1162,6 @@
   width: calc(28 * var(--px));
   height: calc(28 * var(--px));
   margin: calc(-3 * var(--px)) 0 0 calc(-6 * var(--px));
-  filter: drop-shadow(0 calc(2 * var(--px)) calc(3 * var(--px)) rgb(0 0 0 / 0.28));
   transform-origin: 22% 12%;
   transition: transform 0.35s var(--spring-snap);
 }

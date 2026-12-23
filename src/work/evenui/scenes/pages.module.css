@@ -205,5 +205,4 @@
     #fffaf1 61% 90%,
     #eee0c8 91%
   );
-  box-shadow: 0 calc(5 * var(--k)) calc(10 * var(--k)) calc(-2 * var(--k)) rgb(80 48 16 / 0.35);
 }

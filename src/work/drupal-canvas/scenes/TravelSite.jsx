@@ -43,7 +43,7 @@ export function Gallery({ title, items, large }) {
         {items.map(({ name, photo }) => (
           <figure key={photo}>
             <span>
-              <Photo name={photo} width={large ? 220 : 140} />
+              <Photo name={photo} width={large ? 410 : 260} />
             </span>
             <figcaption>{name}</figcaption>
           </figure>

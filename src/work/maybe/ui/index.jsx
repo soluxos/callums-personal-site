@@ -100,7 +100,7 @@ export function HeyYou() {
       <div>
         <p>Hey you.</p>
         <span>
-          <Image src="/images/random/8.JPEG" alt="" fill sizes="420px" />
+          <Image src="/images/about/image-2.jpg" alt="" fill sizes="420px" />
         </span>
       </div>
     </div>
@@ -112,7 +112,7 @@ export function NipAndTuck() {
     <div className={cx(styles.preview, styles.nipAndTuck)}>
       <div>
         <span>
-          <Image src="/images/random/7.jpg" alt="" fill sizes="240px" />
+          <Image src="/images/photos/lily.webp" alt="" fill sizes="240px" />
         </span>
         <div>
           <p>Our prices</p>

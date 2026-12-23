@@ -34,7 +34,7 @@ export default function Card({ mode }) {
         <div className={styles.page}>
           <div className={styles.block} data-block="photo" style={place("photo")}>
             <div>
-              <Photo name="terrace" width={900} />
+              <Photo name="blinds" width={760} />
             </div>
           </div>
           <div className={styles.block} data-block="words" style={place("words")}>

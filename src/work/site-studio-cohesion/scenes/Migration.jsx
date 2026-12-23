@@ -85,7 +85,7 @@ function Site({ site: [name, title, photo], number, skin }) {
             <i />
           </div>
           <div className={styles.picture}>
-            <Photo name={photo} width={150} />
+            <Photo name={photo} width={310} />
           </div>
           <h5 className={styles.title}>{title}</h5>
           <p className={styles.line}>{LINES[number % LINES.length]}</p>

@@ -194,7 +194,6 @@
   top: calc(-18 * var(--px));
   left: calc(-28 * var(--px));
   width: calc(var(--held, 230) * var(--px));
-  filter: drop-shadow(0 calc(10 * var(--px)) calc(10 * var(--px)) rgb(0 0 20 / 0.28));
   opacity: 0;
   transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
   transition:

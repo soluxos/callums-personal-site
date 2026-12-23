@@ -197,17 +197,11 @@
   --ring: var(--e-text);
 
   /* Built from soft layers: a crisp edge and a long falloff. */
-  --lift-0: 0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(9 9 11 / 0.05);
-  --lift-1: 0 0 0 var(--hairline) var(--e-line), var(--lift-0);
-  --lift-2:
-    0 0 0 var(--hairline) var(--e-line),
-    0 calc(2 * var(--px)) calc(4 * var(--px)) rgb(9 9 11 / 0.03),
-    0 calc(8 * var(--px)) calc(16 * var(--px)) calc(-4 * var(--px)) rgb(9 9 11 / 0.07),
-    0 calc(24 * var(--px)) calc(44 * var(--px)) calc(-12 * var(--px)) rgb(9 9 11 / 0.14);
+  --lift-0: 0 0 transparent;
+  --lift-1: 0 0 0 var(--hairline) var(--e-line);
+  --lift-2: 0 0 0 var(--hairline) var(--e-line);
   /* What's solid catches a little light along its top. */
-  --lift-solid:
-    inset 0 calc(1 * var(--px)) 0 rgb(255 255 255 / 0.12),
-    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(9 9 11 / 0.18);
+  --lift-solid: inset 0 calc(1 * var(--px)) 0 rgb(255 255 255 / 0.12);
 
   font-family: "Satoshi", system-ui, sans-serif;
   font-size: var(--type-body);
@@ -1284,9 +1278,7 @@ button.outline:is(:active, [data-pressed]) > i {
   height: calc(20 * var(--px));
   border-radius: var(--radius-round);
   background: var(--colour);
-  box-shadow:
-    0 0 0 calc(2 * var(--px)) #ffffff,
-    0 calc(2 * var(--px)) calc(6 * var(--px)) rgb(0 0 0 / 0.25);
+  box-shadow: 0 0 0 calc(2 * var(--px)) #ffffff;
   font-weight: var(--weight-heading);
   line-height: 1;
   color: var(--on-colour);
@@ -1313,7 +1305,6 @@ button.outline:is(:active, [data-pressed]) > i {
   padding: calc(4 * var(--px)) calc(8 * var(--px));
   border-radius: var(--radius-inner);
   background: #18181b;
-  box-shadow: 0 calc(6 * var(--px)) calc(16 * var(--px)) calc(-4 * var(--px)) rgb(0 0 0 / 0.4);
   font-family: var(--mono);
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -1370,10 +1361,7 @@ button.outline:is(:active, [data-pressed]) > i {
   overflow: clip;
   border-radius: var(--radius-panel);
   background: #ffffff;
-  box-shadow:
-    0 0 0 var(--hairline) rgb(9 9 11 / 0.1),
-    0 calc(2 * var(--px)) calc(5 * var(--px)) rgb(9 9 11 / 0.04),
-    0 calc(18 * var(--px)) calc(36 * var(--px)) calc(-12 * var(--px)) rgb(9 9 11 / 0.14);
+  box-shadow: 0 0 0 var(--hairline) rgb(9 9 11 / 0.1);
 }
 
 .frame > header {
@@ -1462,10 +1450,7 @@ button.outline:is(:active, [data-pressed]) > i {
 
   border-radius: var(--radius-panel);
   background: var(--e-surface);
-  box-shadow:
-    0 0 0 var(--hairline) var(--edge-now),
-    0 calc(2 * var(--px)) calc(6 * var(--px)) calc(-2 * var(--px)) rgb(9 9 11 / 0.08),
-    0 calc(22 * var(--px)) calc(44 * var(--px)) calc(-22 * var(--px)) rgb(9 9 11 / 0.22);
+  box-shadow: 0 0 0 var(--hairline) var(--edge-now);
   transition: box-shadow var(--hover);
 }
 
@@ -1875,7 +1860,6 @@ button.outline:is(:active, [data-pressed]) > i {
   gap: calc(8 * var(--px));
   padding: 0 calc(6 * var(--px)) 0 calc(12 * var(--px));
   background: var(--e-night);
-  box-shadow: 0 calc(12 * var(--px)) calc(28 * var(--px)) calc(-8 * var(--px)) rgb(9 9 11 / 0.45);
   font-weight: var(--weight-strong);
   white-space: nowrap;
   color: var(--e-on-night);
@@ -1983,7 +1967,6 @@ button.outline:is(:active, [data-pressed]) > i {
   width: calc(23 * var(--px));
   height: calc(23 * var(--px));
   margin: calc(-3 * var(--px)) 0 0 calc(-6 * var(--px));
-  filter: drop-shadow(0 calc(2 * var(--px)) calc(3 * var(--px)) rgb(9 9 11 / 0.28));
   transform-origin: 25% 15%;
   transition: scale 0.3s var(--spring-snap);
 }

@@ -247,9 +247,7 @@
   overflow: hidden;
   border-radius: 4px;
   background: #ffffff;
-  box-shadow:
-    0 0 0 2px var(--purple),
-    0 18px 34px -10px rgb(0 0 30 / 0.4);
+  box-shadow: 0 0 0 2px var(--purple);
   rotate: -2.5deg;
   animation: pick-up 0.45s var(--spring-snap);
 }

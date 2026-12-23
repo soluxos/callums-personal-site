@@ -48,12 +48,12 @@
 /* Follows the middle of what can be seen of it. */
 .block[data-block="photo"] > div {
   position: absolute;
-  inset: 0 -18%;
+  inset: 0 -5%;
   transform: translate(
-      calc((var(--l) - var(--r)) * 0.26cqi + var(--pointer-x, 0) * -5 * var(--px)),
-      calc((var(--t) - var(--b)) * 0.2cqb)
+      calc((var(--l) - var(--r)) * 0.12cqi + var(--pointer-x, 0) * -5 * var(--px)),
+      calc((var(--t) - var(--b)) * 0.1cqb)
     )
-    scale(1.12);
+    scale(1.06);
   transition: transform var(--move);
 }
 

@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The only quality there is, so every picture gets it. Left out, Next quietly uses 75.
+  images: { qualities: [90] },
   experimental: {
     // Morphs a homepage card into its case study. Browsers without support just navigate.
     viewTransition: true,
