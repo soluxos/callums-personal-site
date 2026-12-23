@@ -260,8 +260,17 @@ export function Roast({ level, onChange, className }) {
   );
 }
 
-/** Written by hand, as if by whoever tasted it. */
-export const Score = ({ children }) => <span className={styles.score}>{children}</span>;
+/** Written by hand, as if by whoever tasted it. The point sits too far from the number before it. */
+export function Score({ children }) {
+  const [whole, rest] = String(children).split(".");
+  return (
+    <span className={styles.score}>
+      {whole}
+      {rest ? <i>.</i> : null}
+      {rest}
+    </span>
+  );
+}
 
 export const Ribbon = ({ children }) => <span className={styles.ribbon}>{children}</span>;
 

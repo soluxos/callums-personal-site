@@ -10,10 +10,11 @@ import {
   Pair,
   Problem,
   Role,
-  Screens,
+  Shot,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
+import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import Makeover from "./scenes/Makeover";
 import OffTheBag from "./scenes/OffTheBag";
@@ -32,34 +33,6 @@ const FACTS = [
       Still in use years later, at <Away href="https://unionroasted.com">unionroasted.com</Away>
     </>,
   ],
-];
-
-const SIZE = { width: 2400, height: 1735 };
-const SCREENS = [
-  {
-    src: "/images/case-studies/union-roasted/hero.webp",
-    alt: "The Union Roasted home page, with a full-width photo of coffee plants",
-    caption: "The home page.",
-    // Only cropped on a phone, where the headline is too wide to fit.
-    focus: [50, 100],
-    ...SIZE,
-  },
-  {
-    src: "/images/work/union-roasted/screen-coffees.webp",
-    alt: "Related coffees, each with its photo, name, tasting notes, quality score and roast",
-    caption: "Related coffees, at the bottom of a product page.",
-    focus: [18, 18],
-    ...SIZE,
-  },
-  {
-    src: "/images/case-studies/union-roasted/union-blog.webp",
-    alt: "A Union Roasted article about ten years of sourcing wild forest coffee in Ethiopia",
-    caption: "An article about sourcing wild forest coffee in Ethiopia.",
-    focus: [42, 34],
-    // The whole headline.
-    phone: { focus: [50, 100], zoom: 0.5 },
-    ...SIZE,
-  },
 ];
 
 export default function UnionRoasted() {
@@ -94,7 +67,7 @@ export default function UnionRoasted() {
         title="Nothing like a standard theme"
         text={[
           "That gave me a clear reason for the site to look nothing like a standard Shopify theme.",
-          "My wireframes and early designs didn’t survive, so this is an illustration: a made-up theme, turning into the page Union got.",
+          "Here’s a made-up theme, turning into the page Union got.",
         ]}
       >
         <Scene
@@ -134,35 +107,40 @@ export default function UnionRoasted() {
         </Scene>
       </Chapter>
 
+      <Chapter
+        act
+        title="They expected a generic Shopify site"
+        text="They got one that looked like them, and they were very happy with it. This is their home page in 2025. Union have added pages since, but these are still my designs."
+      >
+        <Shot
+          whole
+          phone={{ whole: false, from: [133, 0] }}
+          className={styles.home}
+          src="/images/case-studies/union-roasted/hero.webp"
+          alt="The Union Roasted home page: a full-width photo of coffee plants under the navigation, and new arrivals below it"
+          width={2400}
+          height={1735}
+        />
+      </Chapter>
+
+      <Problem question="I was named Employee of the Month for it, and I’ve still got the trophy">
+        It’s still one of my favourite projects. If I did it again, I’d keep my working files. The
+        wireframes and early designs didn’t survive, so all I can show here is the finished site.
+      </Problem>
+
       <Role
-        owned="The design of every page, from wireframes to high-fidelity, and building the whole site on Shopify. I was the only designer and developer on it."
-        shared="The discovery: the client kick-off and the visit to the roastery, both with the Project Manager."
+        owned="The design of every page, from wireframes to high-fidelity, and building the whole site on Shopify."
+        shared="The client kick-off and the visit to the roastery, both with the Project Manager."
         others="Project management, by the Project Manager."
       />
 
       <Chapter
         act
-        title="The real thing"
-        text="The client was very happy with it. They expected a generic Shopify site and got one that looked like them. This is the live site, captured in 2025. Union have added pages since, but these are still my designs."
-      >
-        <Screens images={SCREENS} />
-      </Chapter>
-
-      <Chapter
         title="The library"
-        text="These are all pieces of the live site. I’ve rebuilt them in code for this page, along with everything above that moves, so have a play."
+        text="Union’s customers choose a coffee by its roast, its notes and how they brew it, so that’s most of what’s here. I’ve rebuilt these pieces of the live site in code, along with everything above that moves."
       >
         <Library />
       </Chapter>
-
-      <Chapter
-        act
-        title="Reflection"
-        text={[
-          "It’s still one of my favourite projects. I was named Employee of the Month for it before I left WeMakeWebsites, and I’ve still got the trophy to prove it.",
-          "If I did it again, I’d keep my working files. The wireframes and early designs didn’t survive, so all I can show here is the finished site.",
-        ]}
-      />
 
       <More slug="union-roasted" />
     </CaseStudy>

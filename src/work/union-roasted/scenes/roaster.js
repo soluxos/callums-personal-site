@@ -5,7 +5,7 @@ const BEANS = 172;
 const ROASTED = 3.2;
 export const FRAMES = 24;
 
-const { atan2, cos, hypot, max, min, PI, sin, sqrt } = Math;
+const { atan2, cos, floor, max, min, PI, sin, sqrt } = Math;
 
 /**
  * Where everything stands, for a scene this size. The stylesheet lays the rest of it out from the same
@@ -24,9 +24,10 @@ export function plan(width, height) {
     bag: { ...mouth, width: bag, base },
     long: radius * (upright ? 0.2 : 0.176),
     gravity: radius * 2.7,
-    // In from the farm, to somewhere inside the drum.
+    // In from the farm, to near the middle of the drum: over its edge, and never through it.
     from: upright ? [-radius * 0.2, height * 0.13] : [-radius * 0.15, y + radius * 0.42],
-    to: upright ? [x - radius * 0.15, y - radius * 0.2] : [x - radius * 0.6, y + radius * 0.46],
+    to: upright ? [x - radius * 0.1, y - radius * 0.1] : [x - radius * 0.3, y + radius * 0.16],
+    flight: upright ? 0.62 : 1.05,
     // Out by the top and over, or straight down out of the bottom.
     door: upright ? PI * 0.42 : PI * 1.47,
     way: upright ? -1 : 1,
@@ -38,6 +39,13 @@ const thrown = ([x, y], [toX, toY], time, gravity) => [
   (toX - x) / time,
   (toY - y) / time - (gravity * time) / 2,
 ];
+
+const away = (bean, { x, y }) => sqrt((bean.x - x) ** 2 + (bean.y - y) ** 2);
+
+/** For looking up what's near what: which bean was put in each cell last, and which was before it. */
+const CELLS = 48;
+const first = new Int16Array(CELLS * CELLS);
+const before = new Int16Array(1024);
 
 /**
  * Beans in a drum, with weight. They pour in green, get carried up the side and fall back over each
@@ -66,7 +74,13 @@ export class Roaster {
       const out = sqrt(this.random()) * (drum.radius - long);
       this.add("in", drum.x + cos(angle) * out, drum.y + sin(angle) * out);
     }
-    for (let at = 0; at < 260; at++) this.step();
+    this.settling = 260;
+  }
+
+  /** They start off floating, so this is for before anyone sees them. Says whether they're down. */
+  settle(steps = this.settling) {
+    for (; steps > 0 && this.settling > 0; steps--, this.settling--) this.step();
+    return !this.settling;
   }
 
   add(state, x, y, more) {
@@ -112,7 +126,8 @@ export class Roaster {
 
   /** Everything at once, for when nothing moves: some on their way in, and some on their way out. */
   compose() {
-    const { drum, from, to, bag, gravity, door, long, upright } = this.place;
+    this.settle();
+    const { drum, from, to, flight, bag, gravity, door, long, upright } = this.place;
     for (const bean of this.beans) {
       const across = (bean.x - drum.x) / drum.radius;
       const down = (bean.y - drum.y) / drum.radius;
@@ -120,7 +135,7 @@ export class Roaster {
     }
     const lip = [drum.x + cos(door) * drum.radius, drum.y + sin(door) * drum.radius];
     for (const [start, end, roast, count, time] of [
-      [from, to, 0, 20, 0.8],
+      [from, to, 0, 20, flight],
       [lip, [bag.x, bag.y + long], ROASTED, upright ? 6 : 26, upright ? 0.3 : 0.7],
     ]) {
       const [vx, vy] = thrown(start, end, time, gravity);
@@ -134,7 +149,9 @@ export class Roaster {
   }
 
   advance(seconds) {
-    this.owed = min(this.owed + seconds, STEP * 7);
+    this.settle();
+    // However slow the frames, it keeps up with the beats, or they would leave before they were done.
+    this.owed = min(this.owed + seconds, STEP * 30);
     while (this.owed >= STEP) {
       this.owed -= STEP;
       this.step();
@@ -143,7 +160,7 @@ export class Roaster {
 
   step() {
     const { beans, place, random } = this;
-    const { drum, long, gravity, from, to, bag, door, way, upright } = place;
+    const { drum, long, gravity, from, to, flight, bag, door, way, upright } = place;
     this.time += STEP;
 
     const hot = this.beat === "roast";
@@ -158,8 +175,8 @@ export class Roaster {
       if (fresh >= BEANS || inside > BEANS * 1.6) this.pouring = false;
       else if (random() < STEP * 100) {
         const start = [from[0], from[1] + (random() - 0.5) * long * 2.4];
-        const end = [to[0] + (random() - 0.5) * long * 3, to[1] + (random() - 0.5) * long * 3];
-        const time = (upright ? 0.62 : 0.78) + random() * 0.08;
+        const end = [to[0] + (random() - 0.5) * long * 2, to[1] + (random() - 0.5) * long * 2];
+        const time = flight + random() * 0.08;
         const [vx, vy] = thrown(start, end, time, gravity);
         this.add("air", ...start, { vx, vy });
       }
@@ -170,12 +187,12 @@ export class Roaster {
       if (bean.leaves < this.time && bean.state === "in") {
         bean.state = "ride";
         bean.turn = atan2(bean.y - drum.y, bean.x - drum.x);
-        bean.out = hypot(bean.x - drum.x, bean.y - drum.y);
+        bean.out = away(bean, drum);
         bean.lane = drum.radius - long * (0.3 + random() * 0.75);
         bean.quick = this.speed * way;
       }
       if (bean.state === "ride") {
-        const before = [bean.x, bean.y];
+        const [wasX, wasY] = [bean.x, bean.y];
         bean.quick += (way * 3.1 - bean.quick) * STEP * 4.2;
         const moved = bean.quick * STEP;
         bean.turn += moved;
@@ -191,8 +208,8 @@ export class Roaster {
           bean.state = "out";
           [bean.vx, bean.vy] = thrown([bean.x, bean.y], end, time, gravity);
         } else {
-          bean.vx = (bean.x - before[0]) / STEP;
-          bean.vy = (bean.y - before[1]) / STEP;
+          bean.vx = (bean.x - wasX) / STEP;
+          bean.vy = (bean.y - wasY) / STEP;
         }
       } else if (bean.state === "in") inside.push(bean);
       else {
@@ -201,8 +218,8 @@ export class Roaster {
         bean.y += bean.vy * STEP;
         bean.angle += bean.spin * STEP;
         bean.frame += bean.roll * STEP;
-        const far = hypot(bean.x - drum.x, bean.y - drum.y);
-        if (bean.state === "air" && far < drum.radius - bean.reach * 2) bean.state = "in";
+        // Over the edge is in: from there the wall holds it, however fast it came.
+        if (bean.state === "air" && away(bean, drum) < drum.radius) bean.state = "in";
       }
       if (hot && bean.state === "in") {
         // It's hottest at the bottom.
@@ -218,24 +235,28 @@ export class Roaster {
     this.tumble(inside);
   }
 
-  /** The ones in the drum, which are the only ones that touch each other. */
+  /**
+   * The ones in the drum, which are the only ones that touch each other. This runs several times
+   * a frame, so it's written out long: no lists or objects made along the way.
+   */
   tumble(inside) {
     const { drum, long, gravity } = this.place;
     const [turn, rim] = [this.speed, drum.radius];
     const paddle = long * 0.34;
     const paddles = Array.from({ length: 8 }, (_, at) => {
       const angle = this.turned + (at * PI) / 4;
-      return [
-        drum.x + cos(angle) * (rim - paddle * 0.7),
-        drum.y + sin(angle) * (rim - paddle * 0.7),
-      ];
+      return {
+        x: drum.x + cos(angle) * (rim - paddle * 0.7),
+        y: drum.y + sin(angle) * (rim - paddle * 0.7),
+      };
     });
 
     for (const bean of inside) {
       bean.vy += gravity * STEP;
       if (this.pointer) {
-        const [awayX, awayY] = [bean.x - this.pointer.x, bean.y - this.pointer.y];
-        const far = hypot(awayX, awayY) || 1;
+        const awayX = bean.x - this.pointer.x;
+        const awayY = bean.y - this.pointer.y;
+        const far = sqrt(awayX * awayX + awayY * awayY) || 1;
         const push = max(0, 1 - far / (long * 2.6)) * gravity * 6 * STEP;
         bean.vx += (awayX / far) * push;
         bean.vy += (awayY / far) * push;
@@ -246,57 +267,68 @@ export class Roaster {
       bean.y += bean.vy * STEP;
     }
 
-    const cell = long * 0.72;
-    const grid = new Map();
-    for (const bean of inside) {
-      bean.column = Math.floor(bean.x / cell);
-      bean.row = Math.floor(bean.y / cell);
-      const key = bean.column * 4096 + bean.row;
-      const there = grid.get(key);
-      if (there) there.push(bean);
-      else grid.set(key, [bean]);
+    const cell = max(long * 0.72, (rim * 2.4) / (CELLS - 2));
+    const left = drum.x - rim * 1.2;
+    const top = drum.y - rim * 1.2;
+    const within = place => min(CELLS - 2, max(1, floor(place / cell) + 1));
+    const count = min(inside.length, before.length);
+    first.fill(-1);
+    for (let at = 0; at < count; at++) {
+      const bean = inside[at];
+      bean.cell = within(bean.y - top) * CELLS + within(bean.x - left);
+      before[at] = first[bean.cell];
+      first[bean.cell] = at;
     }
 
     for (let round = 0; round < 3; round++) {
-      for (const bean of inside) {
-        for (let column = bean.column - 1; column <= bean.column + 1; column++) {
-          for (let row = bean.row - 1; row <= bean.row + 1; row++) {
-            for (const other of grid.get(column * 4096 + row) ?? []) {
-              if (other === bean) continue;
-              const [apartX, apartY] = [bean.x - other.x, bean.y - other.y];
-              const far = hypot(apartX, apartY) || 0.01;
-              const over = bean.reach + other.reach - far;
-              if (over <= 0) continue;
-              const push = (over / far) * 0.36;
-              bean.x += apartX * push;
-              bean.y += apartY * push;
-              other.x -= apartX * push;
-              other.y -= apartY * push;
+      for (let at = 0; at < count; at++) {
+        const bean = inside[at];
+        for (let row = -CELLS; row <= CELLS; row += CELLS) {
+          for (let place = bean.cell + row - 1; place <= bean.cell + row + 1; place++) {
+            for (let next = first[place]; next >= 0; next = before[next]) {
+              if (next === at) continue;
+              const other = inside[next];
+              const apartX = bean.x - other.x;
+              const apartY = bean.y - other.y;
+              const room = bean.reach + other.reach;
+              const square = apartX * apartX + apartY * apartY;
+              if (square >= room * room) continue;
+              const far = sqrt(square) || 0.01;
+              const push = ((room - far) / far) * 0.36;
               // They drag on each other a little, so they move as a crowd.
-              const dragX = (bean.vx - other.vx) * 0.012 * STEP;
-              const dragY = (bean.vy - other.vy) * 0.012 * STEP;
-              bean.x -= dragX;
-              bean.y -= dragY;
-              other.x += dragX;
-              other.y += dragY;
+              const moveX = apartX * push - (bean.vx - other.vx) * 0.012 * STEP;
+              const moveY = apartY * push - (bean.vy - other.vy) * 0.012 * STEP;
+              bean.x += moveX;
+              bean.y += moveY;
+              other.x -= moveX;
+              other.y -= moveY;
             }
           }
         }
-        for (const [x, y] of paddles) {
-          const [apartX, apartY] = [bean.x - x, bean.y - y];
-          const far = hypot(apartX, apartY) || 0.01;
-          const over = bean.reach + paddle - far;
-          if (over <= 0) continue;
-          bean.x += (apartX / far) * over;
-          bean.y += (apartY / far) * over;
-        }
-        const [outX, outY] = [bean.x - drum.x, bean.y - drum.y];
-        const far = hypot(outX, outY);
-        const over = far - (rim - bean.reach);
-        if (over > 0) {
-          bean.x -= (outX / far) * over;
-          bean.y -= (outY / far) * over;
-          bean.held = true;
+        const outX = bean.x - drum.x;
+        const outY = bean.y - drum.y;
+        const out = sqrt(outX * outX + outY * outY);
+        // The paddles are all at the wall.
+        if (out > rim - paddle * 3 - bean.reach) {
+          for (let nth = 0; nth < 8; nth++) {
+            const apartX = bean.x - paddles[nth].x;
+            const apartY = bean.y - paddles[nth].y;
+            const room = bean.reach + paddle;
+            const square = apartX * apartX + apartY * apartY;
+            if (square >= room * room) continue;
+            const far = sqrt(square) || 0.01;
+            bean.x += (apartX / far) * (room - far);
+            bean.y += (apartY / far) * (room - far);
+          }
+          const wideX = bean.x - drum.x;
+          const wideY = bean.y - drum.y;
+          const wide = sqrt(wideX * wideX + wideY * wideY);
+          const over = wide - (rim - bean.reach);
+          if (over > 0) {
+            bean.x -= (wideX / wide) * over;
+            bean.y -= (wideY / wide) * over;
+            bean.held = true;
+          }
         }
       }
     }
@@ -305,20 +337,20 @@ export class Roaster {
     for (const bean of inside) {
       bean.vx = (bean.x - bean.wasX) / STEP;
       bean.vy = (bean.y - bean.wasY) / STEP;
-      const [outX, outY] = [bean.x - drum.x, bean.y - drum.y];
       // How the wall is moving here.
-      const [withX, withY] = [-outY * turn, outX * turn];
+      const withX = -(bean.y - drum.y) * turn;
+      const withY = (bean.x - drum.x) * turn;
       if (bean.held) {
         bean.vx += (withX - bean.vx) * 0.12;
         bean.vy += (withY - bean.vy) * 0.12;
         bean.held = false;
       }
-      const fast = hypot(bean.vx, bean.vy);
+      const fast = sqrt(bean.vx * bean.vx + bean.vy * bean.vy);
       const keep = (fast > most ? most / fast : 1) * 0.9985;
       bean.vx *= keep;
       bean.vy *= keep;
       // Carried round with the drum it keeps still, and falling back over the rest it rolls.
-      const slip = hypot(bean.vx - withX, bean.vy - withY);
+      const slip = sqrt((bean.vx - withX) ** 2 + (bean.vy - withY) ** 2);
       const rolls = max(0, slip - drum.radius * 0.12);
       bean.frame += (rolls * STEP * FRAMES) / (long * 2.6);
       bean.angle += turn * STEP + (bean.spin * rolls * STEP) / (drum.radius * 1.4);

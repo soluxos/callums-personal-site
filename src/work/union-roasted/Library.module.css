@@ -46,26 +46,18 @@
 /* Bag ---------------------------------------------------------------------- */
 
 /*
- * A thing rather than a surface. The label's corner lifts when it's reached for, and further when
+ * A thing rather than a surface. The label's corner turns up when it's reached for, and further when
  * it's pressed, which is where it peels from.
  */
 .bag {
   --fill-hover: transparent;
   --fill-press: transparent;
   --give: 0.975;
-  --lift: calc(var(--hovered) * 9 + var(--pressed) * 7);
+  --lift: calc(var(--hovered) * 0.56 + var(--pressed) * 0.44);
 
   width: min(76cqi, (100cqb - 84px) * 0.629);
   scale: var(--size-now);
-  transition:
-    filter 0.3s var(--ease-out-soft),
-    scale var(--pace);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bag {
-    --lift: 0;
-  }
+  transition: scale var(--pace);
 }
 
 /* Basket ------------------------------------------------------------------- */
@@ -185,18 +177,37 @@
   }
 }
 
-/* Phones: every tile is as tall as what's in it. */
+/* Phones: every tile is as tall as what's in it, with its name underneath. */
 @media (width < 672px) {
   .piece {
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
     height: auto;
+  }
+
+  .piece h3 {
+    position: static;
+    padding: 0 var(--spacing-inset) 14px;
+    white-space: normal;
   }
 
   .stand {
     position: relative;
     inset: auto;
-    margin-bottom: 42px;
-    padding-block: 28px 18px;
+    flex: 1;
+    padding-block: 28px 22px;
+  }
+
+  /* Two to a row, close to true size. Two prices side by side are the widest thing there. */
+  [data-half] .stand {
+    --scale: min(1px, (100cqi - 24px) / 155);
+  }
+
+  [data-half] .piece h3 span {
+    display: block;
+    margin: 2px 0 0;
   }
 
   .bag {
@@ -220,7 +231,9 @@
   .stand:has(> .navigation) {
     --scale: min(1.15px, 100cqi / 300);
 
+    flex: none;
     height: calc(112 * var(--px));
+    margin-bottom: 14px;
     padding: 0;
   }
 }

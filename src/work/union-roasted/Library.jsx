@@ -139,15 +139,18 @@ function Navigation() {
   );
 }
 
-/** Sizes are columns by rows, as on the homepage. They fill four columns, or two, exactly. */
+/**
+ * Sizes are columns by rows, as on the homepage. They fill four columns, or two, exactly. On a phone,
+ * the ones that are `half` sit two to a row.
+ */
 const PIECES = [
   ["Bag", "Press it for the next coffee", { 4: "1x3", 1: "1x2" }, Bags],
   ["Grind style", "By how you brew", { 4: "2x1", 1: "1x1" }, Grinds],
   ["Product card", "Like the label", "1x4", Cards],
   ["Basket", "Add a few and it fills up", "1x2", Basket],
-  ["Roast", "Light to dark, in beans", "1x1", Roasts],
+  ["Roast", "Light to dark, in beans", "1x1", Roasts, "half"],
   ["Notes", "What each one tastes of", "1x1", Tasting],
-  ["Size", "The price is the button", "1x1", Sizes],
+  ["Size", "The price is the button", "1x1", Sizes, "half"],
   ["Navigation", "The basket is a mug", { 4: "2x1", 1: "1x1" }, Navigation],
 ];
 
@@ -155,8 +158,8 @@ export default function Library() {
   const cells = arrange(PIECES.map(([, , size]) => size));
   return (
     <Masonry fit>
-      {PIECES.map(([name, use, , Piece], index) => (
-        <div key={name} {...cells[index]}>
+      {PIECES.map(([name, use, , Piece, half], index) => (
+        <div key={name} {...cells[index]} data-half={half}>
           <article className={styles.piece}>
             <UnionUI className={styles.stand}>
               <Piece />

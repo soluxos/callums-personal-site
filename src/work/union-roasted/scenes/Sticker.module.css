@@ -1,10 +1,46 @@
-/* --lift is how far its corner has been picked up, in degrees. */
+/*
+ * --lift is how far its corner has been turned up, from 0 to 1. The label's cut off along the fold, and
+ * the same amount of its back is laid over it, so both go by the same share of its width.
+ */
 .sticker {
+  --fold: calc(var(--lift, 0) * 30%);
+
   position: absolute;
   inset: 0;
-  transform: perspective(700px) rotate3d(1, -0.55, 0, calc(var(--lift, 0) * 1deg));
+  transform: perspective(700px) rotate3d(1, -0.55, 0, 0deg);
   transform-origin: 0 0;
-  transition: transform 0.35s var(--ease-out-soft);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--fold) * 1.468),
+    calc(100% - var(--fold)) 100%,
+    0 100%
+  );
+  transition: clip-path 0.4s var(--ease-out-soft);
+}
+
+.corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+  aspect-ratio: 1;
+  filter: drop-shadow(-1px -1px 2.5px rgb(50 24 8 / 0.4));
+  scale: var(--lift, 0);
+  transform-origin: 100% 100%;
+  transition: scale 0.4s var(--ease-out-soft);
+}
+
+.corner i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e6e1da 6%, #fffdfa 26%, #d9d2c9 50%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 /* Lifts from the bottom corner and comes away towards you. */

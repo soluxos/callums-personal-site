@@ -1,0 +1,21 @@
+/* The home page, right across the window, as it is when you arrive at the site. */
+.home {
+  --shot-radius: 0px;
+
+  margin-inline: calc(-1 * var(--spacing-gutter));
+}
+
+.home > div::after {
+  content: none;
+}
+
+/* A phone: the headline with the same room either side, which is as large as that can be. */
+@media (width < 672px) {
+  .home > div {
+    aspect-ratio: 844 / 867;
+  }
+
+  .home img {
+    --by: calc(100cqi / 844);
+  }
+}

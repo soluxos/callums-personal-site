@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { memo, useCallback, useRef } from "react";
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
 import { Bag, BagLabel, COFFEES, Photo, UnionUI } from "../ui";
@@ -17,6 +17,26 @@ const STEPS = [
 const LABEL = 2;
 
 const px = value => `${value.toFixed(2)}px`;
+
+/** One in the line of bags. They only change one at a time, so the others are left alone. */
+const InLine = memo(function InLine({ coffee, from, done, filling, pressed }) {
+  return (
+    <div className={styles.bag} style={{ "--from": from }}>
+      <BagShadow />
+      <div data-filling={filling || undefined}>
+        <Bag grind={done ? "wholebean" : undefined} width={330}>
+          <div
+            className={styles.label}
+            data-on={done || undefined}
+            data-pressed={pressed || undefined}
+          >
+            <BagLabel coffee={coffee} />
+          </div>
+        </Bag>
+      </div>
+    </div>
+  );
+});
 
 /**
  * The whole roastery at once. A drum of green beans goes brown over the fire, leaps out into a bag,
@@ -53,47 +73,20 @@ export default function Roastery({ mode }) {
         </div>
 
         <div className={styles.works}>
-          <Drum mode={mode} beat={step} onPlan={place}>
-            <svg viewBox="-120 -120 240 240" className={styles.drum}>
-              <g className={styles.turning}>
-                <circle r="107.500" />
-                <circle r="101.500" />
-                {Array.from({ length: 24 }, (_, at) => (
-                  <circle key={at} r="1.400" transform={`rotate(${at * 15}) translate(104.500)`} />
-                ))}
-                {Array.from({ length: 8 }, (_, at) => (
-                  <path
-                    key={at}
-                    d="M101-3.400H93.500a3.400 3.400 0 0 0 0 6.800H101"
-                    transform={`rotate(${at * 45})`}
-                  />
-                ))}
-              </g>
-            </svg>
-          </Drum>
+          <Drum mode={mode} beat={step} onPlan={place} />
         </div>
 
         <div className={styles.line}>
-          {[bag - 1, bag, bag + 1].map(number => {
-            const coffee = COFFEES[(number + COFFEES.length) % COFFEES.length];
-            const done = number < bag || (number === bag && labelled);
-            return (
-              <div key={number} className={styles.bag} style={{ "--from": number - bag }}>
-                <BagShadow />
-                <div data-filling={(number === bag && step === "pack") || undefined}>
-                  <Bag grind={done ? "wholebean" : undefined} width={330}>
-                    <div
-                      className={styles.label}
-                      data-on={done || undefined}
-                      data-pressed={(number === bag && index >= LABEL) || undefined}
-                    >
-                      <BagLabel coffee={coffee} />
-                    </div>
-                  </Bag>
-                </div>
-              </div>
-            );
-          })}
+          {[bag - 1, bag, bag + 1].map(number => (
+            <InLine
+              key={number}
+              coffee={COFFEES[(number + COFFEES.length) % COFFEES.length]}
+              from={number - bag}
+              done={number < bag || (number === bag && labelled)}
+              filling={number === bag && step === "pack"}
+              pressed={number === bag && index >= LABEL}
+            />
+          ))}
         </div>
       </UnionUI>
     </Stage>

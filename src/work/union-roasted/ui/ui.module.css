@@ -646,6 +646,11 @@
   translate: 0 0.16em;
 }
 
+.score i {
+  margin: 0 -0.02em 0 -0.12em;
+  font-style: normal;
+}
+
 /* Covers the one that's in the photograph. */
 .ribbon {
   position: absolute;

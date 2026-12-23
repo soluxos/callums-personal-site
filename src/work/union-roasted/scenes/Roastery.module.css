@@ -1,12 +1,19 @@
 /*
  * Three rooms side by side. Where the drum and the bag stand comes from plan() in roaster.js, which
- * says so in --drum-x, --drum-y, --drum-r, --base-x, --base-y and --k.
+ * says so in --drum-x, --drum-y, --drum-r, --base-x, --base-y and --k. The same sums are here for the
+ * moment before it has.
  */
 
 .scene {
   --scale: min(100cqi / 1440, 100cqb / 760);
   --farm: 31%;
   --bags: 31%;
+  --drum-x: 50cqi;
+  --drum-y: 58.2cqb;
+  --drum-r: min(18.2cqi, 34.5cqb);
+  --base-x: 84.5cqi;
+  --base-y: 94.5cqb;
+  --k: calc(min(22.2cqi, 42.2cqb) / 492);
 
   position: absolute;
   inset: 0;
@@ -98,19 +105,24 @@
 /* The drum ------------------------------------------------------------------- */
 
 .works,
-.works > canvas {
+.works > :last-child {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+/* The drum and what's in it: where it stands, and how large, comes from Drum.jsx. */
+.works > canvas {
+  position: absolute;
+}
+
 .works > div {
-  --size: calc(var(--drum-r, 34cqb) * 2.4);
+  --size: calc(var(--drum-r) * 2.4);
 
   position: absolute;
-  top: var(--drum-y, 58cqb);
-  left: var(--drum-x, 50cqi);
+  top: var(--drum-y);
+  left: var(--drum-x);
   width: var(--size);
   height: var(--size);
   translate: -50% -50%;
@@ -118,7 +130,7 @@
 
 /* Dark inside, with the fire showing through from underneath. */
 .works > div::before,
-.works > div::after {
+.works > div > i {
   content: "";
   position: absolute;
   inset: 5.5%;
@@ -129,24 +141,12 @@
   background: radial-gradient(circle at 50% 30%, #1d0a04, #34150a 70%);
 }
 
-.works > div::after {
+.works > div > i {
   background:
     radial-gradient(40% 24% at 50% 101%, rgb(255 190 88 / 0.95), transparent),
     radial-gradient(74% 62% at 50% 106%, #ff7a1c, rgb(196 60 10 / 0.75) 48%, transparent);
-  opacity: calc(0.16 + var(--heat, 0) * 0.84);
-}
-
-.drum {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  fill: none;
-  stroke: #ffe9d6;
-  stroke-width: 1.15;
-}
-
-.turning {
-  rotate: var(--turned, 0rad);
+  opacity: 0.16;
+  will-change: opacity;
 }
 
 /* The bags -------------------------------------------------------------------- */
@@ -218,6 +218,12 @@
 @container (aspect-ratio < 1) {
   .scene {
     --scale: min(100cqi / 358, 100cqb / 580);
+    --drum-x: 62cqi;
+    --drum-y: 44.5cqb;
+    --drum-r: min(28cqi, 17cqb);
+    --base-x: 62cqi;
+    --base-y: 103.5cqb;
+    --k: calc(min(43cqi, 26.2cqb) / 492);
   }
 
   .farm {

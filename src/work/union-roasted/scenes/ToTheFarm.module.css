@@ -1,10 +1,14 @@
-/* One page, three stops. --details is how tall the first part is; the other two fill the scene. */
+/*
+ * One page, three stops. --details is how tall the first part is, and the second fills the scene. The
+ * photo of the farm came from the site, and it's only sharp up to about this size (--land).
+ */
 
 .scene {
   --least: 11px;
   --scale: min(100cqi / 696, 100cqb / 900);
   --details: calc(452 * var(--px));
-  --long: calc(var(--details) + 200cqb);
+  --land: min(60cqb, 591px);
+  --long: calc(var(--details) + 100cqb + var(--land));
   --stop: 0px;
 
   position: absolute;
@@ -18,7 +22,7 @@
 }
 
 .scene[data-stop="2"] {
-  --stop: calc(var(--details) + 100cqb);
+  --stop: calc(var(--details) + var(--land));
 }
 
 .scroll {
@@ -33,7 +37,7 @@
   inset: calc(var(--page) * var(--long)) 0 auto;
 }
 
-.page > section {
+.microlot {
   position: relative;
   height: 100cqb;
 }
@@ -106,14 +110,15 @@
 /* The bag it comes in -------------------------------------------------------------- */
 
 .microlot {
-  --k: calc(0.836 * var(--px));
+  --k: calc(0.9 * var(--px));
 
   background: linear-gradient(var(--cream), #f1eee4);
 }
 
+/* On the bottom edge, so it's still there once the farm is. */
 .bag {
   position: absolute;
-  top: calc(100cqb - 208 * var(--px));
+  top: calc(100cqb - 14 * var(--px));
   left: 50%;
 }
 
@@ -126,8 +131,8 @@
 
 .about {
   position: absolute;
+  top: calc(44 * var(--px));
   right: calc(64 * var(--px));
-  bottom: calc(38 * var(--px));
   left: calc(64 * var(--px));
   text-align: center;
 }
@@ -168,7 +173,9 @@
 /* And the farm whose name is on it ---------------------------------------------------- */
 
 .farm {
+  position: relative;
   overflow: clip;
+  height: var(--land);
   background: #17110d;
   color: #ffffff;
 }
@@ -177,8 +184,7 @@
 .photo {
   position: absolute;
   inset: 0;
-  transform: translateY(-30%) scale(1.04);
-  transform-origin: 50% 0;
+  transform: translateY(-22%);
   transition: transform 2s cubic-bezier(0.42, 0.02, 0.14, 1);
 }
 
@@ -186,31 +192,25 @@
   transform: none;
 }
 
-/* Never quite still, for as long as it's looked at. */
-.photo img {
-  scale: 1.07;
-  transform-origin: 50% 26%;
-  transition: scale 8s cubic-bezier(0.2, 0.4, 0.4, 1);
-}
-
-[data-seen] > .photo img {
-  scale: 1;
-}
-
 .farm::before {
   content: "";
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(to top, rgb(18 12 8 / 0.94) 14%, transparent 52%);
+  background: linear-gradient(
+    to top,
+    rgb(18 12 8 / 0.94) 12%,
+    rgb(18 12 8 / 0.7) 32%,
+    transparent 60%
+  );
 }
 
 .story {
   position: absolute;
   z-index: 1;
-  right: calc(48 * var(--px));
-  bottom: calc(48 * var(--px));
-  left: calc(48 * var(--px));
+  right: calc(40 * var(--px));
+  bottom: calc(34 * var(--px));
+  left: calc(40 * var(--px));
 }
 
 .story small {
@@ -223,9 +223,13 @@
 }
 
 .story p {
-  font-size: calc(22 * var(--px));
+  font-size: calc(20 * var(--px));
   line-height: 1.4;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+
+.story span {
+  white-space: nowrap;
 }
 
 /* A phone: the same page, drawn larger for how wide it is ------------------------------- */
@@ -260,12 +264,12 @@
   }
 
   .bag {
-    top: calc(100cqb - 164 * var(--px));
+    top: calc(100cqb - 10 * var(--px));
   }
 
   .about {
+    top: calc(28 * var(--px));
     right: calc(22 * var(--px));
-    bottom: calc(24 * var(--px));
     left: calc(22 * var(--px));
   }
 
