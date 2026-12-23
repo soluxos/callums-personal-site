@@ -29,9 +29,9 @@ const FACTS = [
   ["Team", "Just me"],
   ["When", "Started 5 October 2026 and first released the next day, alongside my job at Acquia"],
   [
-    "Get it",
+    "Download",
     <Away key="download" href={DOWNLOAD}>
-      Download for Mac or Windows
+      For Mac or Windows
     </Away>,
   ],
 ];
