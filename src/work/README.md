@@ -99,10 +99,10 @@ have the same floor plan.
    it. On a phone, small pieces go two to a row: `data-half` on their cells, in pairs.
 10. `Chapter title="Reflection" act`, on finished projects only.
 
+11. `<More slug="…" />`.
+
 Only 1 to 5 and `More` have a fixed place. From there on, the order, the headings and the shapes are
 different on every page: if two could be swapped without anyone noticing, one of them is wrong.
-
-11. `<More slug="…" />`.
 
 ### Layouts
 
