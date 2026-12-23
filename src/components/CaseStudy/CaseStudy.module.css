@@ -429,6 +429,98 @@
   }
 }
 
+/* A real screenshot ----------------------------------------------------------- */
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shot > div {
+  container-type: inline-size;
+  position: relative;
+  flex: 1;
+  overflow: clip;
+  min-height: 0;
+  border-radius: var(--shot-radius, var(--radius-card));
+  background: var(--color-card);
+}
+
+/* An edge, for the ones that are white to theirs. */
+.shot > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(0 0 30 / 0.08);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.shot img {
+  --x: var(--phone-x);
+  --y: var(--phone-y);
+  --by: max(
+    var(--phone-zoom) * 1px,
+    /* As large as it has to be to reach the other side. */ 100cqi / (var(--real) - var(--x))
+  );
+
+  position: absolute;
+  top: calc(var(--y) * var(--by) * -1);
+  left: calc(var(--x) * var(--by) * -1);
+  width: calc(var(--real) * var(--by));
+  max-width: none;
+  height: auto;
+}
+
+.shot > [data-phone-whole] {
+  flex: none;
+  aspect-ratio: var(--ratio);
+
+  img {
+    inset: 0;
+    width: 100%;
+  }
+}
+
+.shot figcaption {
+  max-width: 44em;
+  padding: 12px var(--spacing-inset) 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+/* By the window: each shot is a container itself, so it would only be asking how wide it is. */
+@media (width >= 672px) {
+  .shot img {
+    --x: var(--from-x);
+    --y: var(--from-y);
+    --by: max(var(--zoom) * 1px, 100cqi / (var(--real) - var(--x)));
+  }
+
+  .shot > div[data-phone-whole]:not([data-whole]) {
+    flex: 1;
+    aspect-ratio: auto;
+
+    img {
+      inset: calc(var(--y) * var(--by) * -1) auto auto calc(var(--x) * var(--by) * -1);
+      width: calc(var(--real) * var(--by));
+    }
+  }
+
+  .shot > div[data-whole] {
+    flex: none;
+    aspect-ratio: var(--ratio);
+
+    img {
+      inset: 0;
+      width: 100%;
+    }
+  }
+}
+
 /* Screens ------------------------------------------------------------------- */
 
 .screens {

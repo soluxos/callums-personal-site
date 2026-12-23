@@ -88,14 +88,20 @@ have the same floor plan.
 5. `Problem question="…"`: the question the project answered.
 6. Three to five chapters, each one decision and why. At least one shows what was rejected or replaced, if
    there's real material for it. See the layouts below.
-7. `Role`: three sentences. What I owned, what I shared, what others did.
-8. `Chapter title="The real thing" act` with `Screens`: three real screens at most. The first is shown
-   whole and the rest cropped to a detail at its real size, so choose a `focus` worth looking at. On a
-   phone they are all cropped: give one a `phone` focus and zoom when what matters is too wide to fit.
-9. `Chapter title="The library"`: six to eight pieces, playable. Each could only belong to this
-   product: no Aa, colour, icon or plain button tiles. Its text has the page's one note that things were
-   rebuilt in code for it.
+7. `Role`: three lines. What I owned, what I shared, what others did, in one sentence each and three
+   lines at most on a desktop. Say who did what and stop: the chapters have already told the story.
+8. The real screens, in a form that belongs to this project and no other. Never "one large, two small".
+   Use `Shot`, and put them where they prove something, which needn't be near the end. A crop starts at a
+   panel's own corner, never through a word, and its text is at least 11px on a phone. Nothing is shown
+   larger than the file can carry: a pixel and a half to each of the screen's, at the least.
+9. The library: six to eight pieces, playable. Each could only belong to this product: no Aa, colour,
+   icon or plain button tiles. Somewhere on the page, once, it says that things were rebuilt in code for
+   it. On a phone, small pieces go two to a row: `data-half` on their cells, in pairs.
 10. `Chapter title="Reflection" act`, on finished projects only.
+
+Only 1 to 5 and `More` have a fixed place. From there on, the order, the headings and the shapes are
+different on every page: if two could be swapped without anyone noticing, one of them is wrong.
+
 11. `<More slug="…" />`.
 
 ### Layouts
@@ -128,7 +134,7 @@ Under 1112px wide they all stack, and on a phone a scene is about 358 × 520.
 
 ## Shared pieces (don't edit these while making a case study)
 
-- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
+- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Shot, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
 Screens, Arrives, Away`. `More` is in a file of its own, `@/components/CaseStudy/More`.
 - `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape="hero"`
   for the first; the layout sizes the rest. `label` describes what happens and makes it a picture; leave

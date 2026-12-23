@@ -139,6 +139,62 @@ export function Arrives({ slug, children }) {
 }
 
 /**
+ * A real screenshot, or part of one. What's round it decides how large it is, through `className`.
+ *
+ * width, height  the file's own, in pixels, with `density` of them to one of the screen's
+ * from           the point that goes in the top left corner, in the screenshot's own (screen) pixels:
+ *                always the corner of something, so that nothing's cut off on that side
+ * zoom           1 is the size it really is. It never shows less than the space it has to fill
+ * whole          all of it, as wide as there's room for, instead
+ * phone          a `from`, `zoom` or `whole` of its own
+ */
+export function Shot({
+  src,
+  alt,
+  width,
+  height,
+  density = 2,
+  from = [0, 0],
+  zoom = 1,
+  whole,
+  phone,
+  caption,
+  className = "",
+  children,
+}) {
+  const real = width / density;
+  const small = { from, zoom, whole, ...phone };
+  return (
+    <figure className={`${styles.shot} ${className}`}>
+      <div
+        data-whole={whole || undefined}
+        data-phone-whole={small.whole || undefined}
+        style={{
+          "--real": real,
+          "--ratio": `${width} / ${height}`,
+          "--from-x": from[0],
+          "--from-y": from[1],
+          "--zoom": zoom,
+          "--phone-x": small.from[0],
+          "--phone-y": small.from[1],
+          "--phone-zoom": small.zoom,
+        }}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes={whole ? "100vw" : `max(${Math.round(real * zoom)}px, 100vw)`}
+        />
+        {children}
+      </div>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+/**
  * Real screenshots, three at most. The first is shown whole. The rest are cropped to a detail at the
  * size it really is, and on a phone they all are. `focus` is the part to show, as [across, down] in
  * percent. `width` and `height` are the file's own, at two pixels to one. `phone` takes a `focus` of its

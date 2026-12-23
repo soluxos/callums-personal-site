@@ -11,7 +11,8 @@ export { arrange } from "./arrange";
  *   const cells = arrange(items.map(item => item.size));
  *   <Masonry>{items.map((item, i) => <div key={item.id} {...cells[i]} />)}</Masonry>
  *
- * With `fit`, a phone ignores the heights: each card is as tall as what's in it.
+ * With `fit`, a phone ignores the heights: each card is as tall as what's in it. Those with `data-half`
+ * sit two to a row there, so give it to them in pairs.
  */
 export function Masonry({ columns = 4, fit, children }) {
   return (

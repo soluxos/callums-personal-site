@@ -74,7 +74,17 @@
 /* By the window, not the container, so that the cards themselves can ask the same question. */
 @media (width < 672px) {
   .grid[data-fit] {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    grid-auto-flow: dense;
+
+    > .item {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+
+    > .item[data-half] {
+      grid-column: span 1;
+    }
   }
 }
