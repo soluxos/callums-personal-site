@@ -12,7 +12,7 @@ const STEPS = [
   ["lift", 1200],
   ["drop", 820],
   ["press", 220],
-  ["published", 2300],
+  ["published", 1700],
 ];
 
 /*

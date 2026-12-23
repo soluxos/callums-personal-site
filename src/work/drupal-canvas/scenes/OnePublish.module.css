@@ -12,6 +12,9 @@
   --home: 0px;
   --slot: calc(var(--home) + 146 * var(--px));
 
+  /* How much larger "Published" is than the toolbar it was in. */
+  --said: 2.2;
+
   /* Closing: slow to start, quick, then exactly there. */
   --fold: cubic-bezier(0.72, 0, 0.16, 1);
 
@@ -187,7 +190,7 @@
 /* Back again, out of sight behind "Published", ready to spread. */
 .scene[data-step="published"] .wrong {
   opacity: 1;
-  transition: opacity 0s 1.2s;
+  transition: opacity 0s 1s;
 }
 
 /* The one ------------------------------------------------------------------- */
@@ -244,15 +247,24 @@
   }
 }
 
+/* What it was all for, so it's as large as the band will take. */
 .scene:is([data-step="published"], [data-step="wall"]) .bar {
   translate: -50% -50%;
-  transition: translate 0.8s var(--spring-snap);
+  scale: var(--said);
+  transition:
+    translate 0.7s var(--spring-snap),
+    scale 0.8s var(--spring-snap);
+}
+
+/* Its corners stay the size they were. */
+.scene:is([data-step="published"], [data-step="wall"]) .bar > div {
+  border-radius: calc(var(--radius-panel) / var(--said));
 }
 
 /* The last to go, once everything has come out from behind it. */
 .scene[data-step="wall"] .bar {
   opacity: 0;
-  scale: 0.92;
+  scale: calc(var(--said) * 0.94);
   transition:
     opacity 0.18s 0.62s,
     scale 0.2s 0.6s ease-in;
@@ -276,6 +288,7 @@
 @container (aspect-ratio < 1) {
   .scene {
     --scale: calc(104cqi / 144);
+    --said: 1.12;
     --across: 52cqi;
     --rows: 7;
     --home: calc(50cqi - 157 * var(--px));
