@@ -8,7 +8,8 @@
   --heading: 34;
   /* Tiles sit this far in, which puts what's in them on the same line as the text and the title. */
   --edge: calc(8 * var(--px));
-  --tile: calc(100cqb - 62px - var(--edge));
+  /* The title gets as much room above it as there is below. */
+  --tile: calc(100cqb - 80px - var(--edge));
   --first: calc(202 * var(--px));
   --second: calc(var(--first) + var(--tile) + 12 * var(--px));
   --third: calc(var(--second) + var(--tile) + 12 * var(--px));

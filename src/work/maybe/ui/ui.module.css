@@ -140,27 +140,27 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
-  gap: calc(20 * var(--px));
+  gap: calc(26 * var(--px));
   overflow: clip;
   background: #060606;
   color: #ffffff;
 }
 
 .agency p {
-  font-size: calc(22 * var(--px));
+  font-size: calc(25 * var(--px));
   font-weight: 600;
   letter-spacing: -0.04em;
   text-align: center;
 }
 
 .agency > div > div {
-  --poster: calc(124 * var(--px));
+  --poster: calc(196 * var(--px));
   --gap: calc(8 * var(--px));
 
   display: flex;
   gap: var(--gap);
   width: max-content;
-  animation: go-by 14s linear infinite;
+  animation: go-by 22s linear infinite;
 }
 
 @keyframes go-by {
@@ -171,15 +171,15 @@
 
 .agency > div > div > div {
   width: var(--poster);
-  height: calc(92 * var(--px));
+  height: calc(250 * var(--px));
   overflow: clip;
   border-radius: calc(4 * var(--px));
 }
 
 .posterFloat {
-  padding: calc(9 * var(--px));
+  padding: calc(14 * var(--px));
   background: #0a62e6;
-  font-size: calc(14.5 * var(--px));
+  font-size: calc(23.5 * var(--px));
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.02;
@@ -189,10 +189,10 @@
 .posterDate {
   display: flex;
   align-items: end;
-  padding: calc(9 * var(--px));
+  padding: calc(14 * var(--px));
   background: #ffffff;
   color: #060606;
-  font-size: calc(27 * var(--px));
+  font-size: calc(44 * var(--px));
   letter-spacing: -0.06em;
   line-height: 0.92;
 }

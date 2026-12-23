@@ -7,6 +7,9 @@ const ICE = [
   [138, 164, 58, 8, -2.3],
   [194, 168, 50, -22, -0.6],
   [96, 184, 50, 24, -1.7],
+  [152, 226, 60, -9, -0.4],
+  [106, 252, 54, 12, -2.6],
+  [190, 258, 52, 20, -1.3],
 ];
 const DROPS = [
   [-26, -22, 3.4],
@@ -16,16 +19,17 @@ const DROPS = [
 ];
 
 /**
- * Something cold being poured over ice. `state` is "empty", "pouring" or "full". Each one on a page needs
- * an `id` of its own.
+ * Something cold being poured over ice. The whole width of the glass always fits: the space it's in
+ * decides how much wall there is around it, and how far down it goes. `state` is "empty", "pouring" or
+ * "full". Each one on a page needs an `id` of its own.
  */
 export default function Drink({ state, id = "drink" }) {
   const url = name => `url(#${id}-${name})`;
 
   return (
     <svg
-      viewBox="0 0 292 236"
-      preserveAspectRatio="xMidYMid slice"
+      viewBox="50 26 192 210"
+      preserveAspectRatio="xMidYMid meet"
       className={styles.drink}
       data-state={state}
       aria-hidden="true"
@@ -63,24 +67,24 @@ export default function Drink({ state, id = "drink" }) {
           <stop offset="1" stopColor="#fff" stopOpacity=".42" />
         </linearGradient>
         <clipPath id={`${id}-inside`}>
-          <path d="M70 0h152v76l-9 170H79L70 76Z" />
+          <path d="M70 0h152v76l-18 344H88L70 76Z" />
         </clipPath>
       </defs>
 
-      <rect width="292" height="236" fill={url("wall")} />
+      <rect x="-300" y="-300" width="900" height="900" fill={url("wall")} />
       <ellipse cx="146" cy="72" rx="79" ry="11" fill="#fff" opacity=".16" />
 
       {/* Behind the drink, so it always ends wherever the drink has got to. */}
       <g className={styles.pour}>
         <path
           pathLength="1"
-          d="M158-12C149 40 156 120 151 250"
+          d="M160-160C150 20 156 180 151 420"
           stroke={url("stream")}
           strokeWidth="12"
         />
         <path
           pathLength="1"
-          d="M156-12C147 40 154 120 149 250"
+          d="M158-160C148 20 154 180 149 420"
           stroke="#ffc9b3"
           strokeWidth="2.6"
         />
@@ -142,9 +146,9 @@ export default function Drink({ state, id = "drink" }) {
         ))}
       </g>
 
-      <path d="M67 72 77 246h138l10-174" fill={url("glass")} />
+      <path d="M67 72 86 420h120l19-348" fill={url("glass")} />
       <path
-        d="M67 72 77 246M225 72l-10 174"
+        d="M67 72 86 420M225 72 206 420"
         fill="none"
         stroke="#fff"
         strokeWidth="2.200"
