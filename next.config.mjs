@@ -9,6 +9,7 @@ const nextConfig = {
   // Addresses that have been shared before.
   redirects: async () => [
     { source: "/case-studies", destination: "/", permanent: false },
+    { source: "/contact", destination: "/about", permanent: false },
     {
       source: "/case-studies/acquia-unification",
       destination: "/case-studies/acquia-source",
