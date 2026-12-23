@@ -1,5 +1,183 @@
-/* A number and a word. On a phone the two together are smaller than a number would be alone. */
+/* A phrase and a noun, on two lines. */
 .figure {
-  font-size: min(1em, 23.5cqi);
-  white-space: nowrap;
+  display: block;
+  font-size: clamp(46px, 14.2cqi, 0.72em);
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+/* The same no, twice --------------------------------------------------------- */
+
+.refusals {
+  display: grid;
+  gap: 48px var(--half);
+  padding-top: 40px;
+}
+
+.refusals > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 20px;
+}
+
+.refusals blockquote {
+  padding: 0 var(--spacing-inset);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.refusals h3 {
+  padding: 0 var(--spacing-inset) 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* On a phone they run off the side of the screen: there's more of each than there's room for. */
+.shot {
+  --shot-radius: var(--radius-card) 0 0 var(--radius-card);
+
+  height: 250px;
+  margin-right: calc(-1 * var(--spacing-gutter));
+}
+
+.refusals > :last-child > .shot {
+  height: 188px;
+}
+
+@media (width >= 672px) {
+  .shot,
+  .refusals > :last-child > .shot {
+    --shot-radius: var(--radius-card);
+
+    height: 290px;
+    margin-right: 0;
+  }
+}
+
+/* My role, as permissions ------------------------------------------------------ */
+
+.record {
+  display: grid;
+  padding: 0 var(--spacing-inset);
+}
+
+.record > div {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 18px 0 20px;
+  border-top: 1px solid rgb(12 24 48 / 0.1);
+}
+
+.record i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #c2ced6;
+}
+
+.record i[data-has] {
+  background: #036bb5;
+  box-shadow: none;
+}
+
+.record i[data-has="some"] {
+  background: #d3ecf8;
+  color: #036bb5;
+}
+
+.record svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.record i[data-has="some"] svg {
+  stroke: currentcolor;
+}
+
+.record h3 {
+  font-size: 17px;
+  letter-spacing: -0.014em;
+  line-height: 1.47;
+}
+
+.record p {
+  grid-column: 2;
+  max-width: 40em;
+  font-size: 17px;
+  letter-spacing: -0.014em;
+  line-height: 1.47;
+  text-wrap: pretty;
+  color: var(--body);
+}
+
+@container (width >= 640px) {
+  .refusals blockquote {
+    font-size: 24px;
+  }
+
+  .record > div {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(0, 3fr);
+    column-gap: 12px;
+  }
+
+  .record p {
+    grid-column: 3;
+  }
+}
+
+@container (width >= 1080px) {
+  .figure {
+    font-size: 0.66em;
+  }
+
+  .refusals {
+    grid-column: 1 / -1;
+    padding-top: 72px;
+  }
+
+  .refusals > div {
+    gap: 28px;
+  }
+
+  .refusals blockquote {
+    max-width: 21em;
+    font-size: 32px;
+    line-height: 1.12;
+  }
+
+  .record {
+    grid-row: 1;
+    grid-column: 2 / span 3;
+  }
+
+  /* Each sentence starts with the page's third column. */
+  .record > div {
+    grid-template-columns: 20px minmax(0, 1fr) calc((200% - var(--wide)) / 3);
+    column-gap: 12px;
+  }
+
+  .record > div:first-child {
+    padding-top: 4px;
+    border-top: 0;
+  }
+}
+
+/* Next to each other once there's room for a whole message in each. */
+@container (width >= 1200px) {
+  .refusals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

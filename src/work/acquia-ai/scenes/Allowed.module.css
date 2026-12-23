@@ -2,15 +2,15 @@
  * A wall of 79 boxes, as large as they'll go. Nineteen get ticked, and the count is written in the
  * space the last row leaves. Then two requests, each meeting the one box it comes down to.
  *
- * Wide, the wall is eleven across. Upright it's eight, with the count underneath.
+ * Wide, the wall is thirteen across. Upright it's eight, with the count underneath.
  */
 
 .scene {
   --u: min(100cqi / 696, 100cqb / 520);
-  --across: 11;
+  --across: 13;
   --edge: calc(28 * var(--u));
   --cell: calc((100cqi - 2 * var(--edge)) / var(--across));
-  --row: calc((100cqb - 2 * var(--edge)) / 8);
+  --row: calc((100cqb - 2 * var(--edge)) / 7);
   --box: calc(42 * var(--u));
   --scale: calc(var(--box) / 16);
   --beat: 0.105s;
@@ -78,7 +78,7 @@
   --type: calc(50 * var(--u));
 
   display: flex;
-  grid-column: 3 / -1;
+  grid-column: 2 / -1;
   align-items: center;
   justify-content: flex-start;
   gap: 0.24em;
@@ -131,12 +131,12 @@
   grid-template-columns: var(--box) auto;
   grid-template-rows: var(--box);
   align-items: center;
-  column-gap: calc(16 * var(--u));
-  padding: var(--pad) calc(var(--pad) + 5 * var(--u)) var(--pad) var(--pad);
+  column-gap: calc(13 * var(--u));
+  padding: var(--pad) calc(var(--pad) + 3 * var(--u)) var(--pad) var(--pad);
   border-radius: var(--radius-window);
   background: var(--surface);
   color: var(--text-strong);
-  font-size: calc(19.5 * var(--u));
+  font-size: calc(17.4 * var(--u));
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -169,7 +169,7 @@
 .plate > :last-child {
   position: absolute;
   bottom: calc(100% - var(--pad) - var(--box) - 6 * var(--u));
-  left: calc(var(--pad) + var(--box) + 16 * var(--u));
+  left: calc(var(--pad) + var(--box) + 13 * var(--u));
   opacity: 0;
   transform: scale(0.6);
   transform-origin: 0 50%;
@@ -215,7 +215,7 @@
 
   position: absolute;
   right: var(--edge);
-  bottom: calc(100% - var(--edge) - 5.5 * var(--row) + 58 * var(--u));
+  bottom: calc(100% - var(--edge) - 4.5 * var(--row) + 56 * var(--u));
   display: grid;
   color: var(--text-strong);
 }

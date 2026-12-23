@@ -8,10 +8,8 @@ import {
   Facts,
   Opening,
   Outcome,
-  Pair,
   Problem,
-  Role,
-  Screens,
+  Shot,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -21,7 +19,6 @@ import Allowed from "./scenes/Allowed";
 import Chat from "./scenes/Chat";
 import Gate from "./scenes/Gate";
 import Handover from "./scenes/Handover";
-import Layers from "./scenes/Layers";
 import OneAgent from "./scenes/OneAgent";
 import Transcript from "./scenes/Transcript";
 
@@ -37,34 +34,76 @@ const FACTS = [
   ],
 ];
 
-const screen = (name, alt, caption, size) => ({
-  src: `/images/case-studies/acquia-ai/${name}.webp`,
-  alt,
-  caption,
-  width: 2400,
-  height: 1500,
-  ...size,
-});
-const SCREENS = [
-  screen(
-    "source-dashboard",
-    "The Source dashboard with the Ask Acquia AI composer, a project picker and suggested prompts",
-    "The composer on the Source dashboard. It knows which project you’re working in and suggests things to ask.",
-    { focus: [41, 12], phone: { focus: [66, 12], zoom: 0.6 } }
-  ),
-  screen(
-    "first-version-decline",
-    "A chat in the first version of Acquia AI, where the marketing teammate declines a request to audit Acquia Cloud and suggests another teammate might be able to",
-    "The first version. Asked for something she can’t do, the marketing teammate says so and suggests who might.",
-    { height: 1267, focus: [45, 90], phone: { focus: [49, 90], zoom: 0.7 } }
-  ),
-  screen(
-    "chat-declined",
-    "Acquia AI declining to publish Signal UK because the project lacks publish permission, and naming a project that has it",
-    "That idea carried straight into Source. Asked from the wrong project, the agent declines and says which one can.",
-    { focus: [47, 32], phone: { focus: [59, 26], zoom: 0.62 } }
-  ),
+const PICTURES = "/images/case-studies/acquia-ai";
+
+// The same moment in both versions: asked for something it can't do, and what it says to do instead.
+const REFUSALS = [
+  {
+    version: "The first version",
+    said: "Perhaps another teammate has access to Acquia Cloud.",
+    shot: {
+      src: `${PICTURES}/first-version-decline.webp`,
+      alt: "The first version. Asked to check Acquia Cloud applications, Annie, the marketing specialist, says she has no access to them, and suggests another teammate or being given access.",
+      width: 1440,
+      height: 760,
+      density: 1,
+      from: [395, 448],
+      zoom: 0.93,
+      phone: { zoom: 0.8 },
+    },
+  },
+  {
+    version: "Inside Source",
+    said: "Grant it on the project’s Agent access page, or use a project that has it, like Signal BAU.",
+    shot: {
+      src: `${PICTURES}/chat-declined.webp`,
+      alt: "Inside Source. Asked to publish Signal UK, the agent declines because Signal Relaunch has no permission to, and says where to grant it and which project already has it.",
+      width: 2400,
+      height: 1500,
+      from: [388, 341],
+      zoom: 1.3,
+      phone: { zoom: 1 },
+    },
+  },
 ];
+
+const ROLE = [
+  [
+    "I owned",
+    "all",
+    "The first version’s design system, redesign and design QA; inside Source, the experience for projects, permissions, context, approvals and oversight, and building the AI area of the prototype; and leading the two designers under me.",
+  ],
+  [
+    "I shared",
+    "some",
+    "User testing run by UX researchers, product requirements on both versions, and the rules for what agents can access, settled with product and engineering leads.",
+  ],
+  [
+    "Others did",
+    undefined,
+    "Engineers built the original prototype and shipped the first version, the Acquia AI team chose the project model, and colleagues built parts of the chat and September’s agent access changes on top of my designs.",
+  ],
+];
+const MARKS = { all: "M4 8.5 7 11.5 12.5 5", some: "M4 8H12" };
+
+/** Who did what, as the product would put it: all of it, some of it, or none. */
+const Record = () => (
+  <div className={styles.record}>
+    {ROLE.map(([label, has, line]) => (
+      <div key={label}>
+        <i data-has={has} aria-hidden="true">
+          {has ? (
+            <svg viewBox="0 0 16 16">
+              <path d={MARKS[has]} />
+            </svg>
+          ) : null}
+        </i>
+        <h3>{label}</h3>
+        <p>{line}</p>
+      </div>
+    ))}
+  </div>
+);
 
 export default function AcquiaAI() {
   return (
@@ -78,9 +117,9 @@ export default function AcquiaAI() {
       </Arrives>
       <Facts items={FACTS} />
 
-      <Outcome figure={<span className={styles.figure}>4 months</span>}>
-        from joining to a shipped MVP, in December 2025. As of October 2026, Acquia AI is out to a
-        few hundred customers, with both versions live.
+      <Outcome figure={<span className={styles.figure}>A few hundred customers</span>}>
+        have Acquia AI as of October 2026, with both versions live. The first shipped as an MVP in
+        December 2025, four months after I joined.
       </Outcome>
 
       <Problem question="What can an AI agent do across a company’s sites, and how does a person stay in charge of it?">
@@ -107,12 +146,34 @@ export default function AcquiaAI() {
         title="People wanted one agent"
         text={[
           "In testing, run by UX researchers, people didn’t like handing work to a team of AI agents. They wanted one that would get their tasks done.",
-          "Inside Source, the Acquia AI team made each project the agent: it holds the permissions, and anyone added to it can ask. I worked through the alternatives and designed the experience.",
+          "Inside Source, the Acquia AI team made each project the agent. It holds the permissions and the context, and anyone added to it can ask. I worked through the alternatives and designed the experience.",
         ]}
       >
-        <Scene label="A team of AI teammates disappears into one project’s chat box, which gets the job done.">
+        <Scene label="A team of AI teammates to choose from. A line comes down past them, and behind it one project’s chat box gets the same job done.">
           {OneAgent}
         </Scene>
+      </Chapter>
+
+      <Chapter
+        layout="side"
+        flip
+        title="Agents only do what they’re allowed to"
+        text="A project’s permissions are separate from the person asking. Cloud Platform has 79, and the agent role starts with 19. If one’s missing, the agent declines, says why, and points to where it could be granted. That idea came straight from the first version."
+      >
+        <Scene label="Nineteen of 79 boxes are ticked. Clearing the caches on staging is one of them, so it’s done. Clearing them on production isn’t, so the agent declines.">
+          {Allowed}
+        </Scene>
+        <div className={styles.refusals}>
+          {REFUSALS.map(({ version, said, shot }) => (
+            <div key={version}>
+              <div>
+                <h3>{version}</h3>
+                <blockquote>“{said}”</blockquote>
+              </div>
+              <Shot className={styles.shot} {...shot} />
+            </div>
+          ))}
+        </div>
       </Chapter>
 
       <Chapter
@@ -120,29 +181,10 @@ export default function AcquiaAI() {
         title="Destructive actions always ask"
         text="Nothing is published, deployed or deleted until you approve it. Which actions stop was my design. A colleague built the confirmation."
       >
-        <Scene label="Everyday requests cross a line and come out done. One to publish a page is held there until it’s approved, and one to delete a site is held until it’s cancelled.">
+        <Scene label="Small edits cross a line one after another and come out done. Then a request to delete a site runs into it. Everything turns red, and it’s held there until someone cancels it.">
           {Gate}
         </Scene>
       </Chapter>
-
-      <Pair>
-        <Chapter
-          title="Agents only do what they’re allowed to"
-          text="A project’s permissions are separate from the person asking. If it can’t do something it declines, says why, and points to where that could be granted. Cloud Platform has 79 permissions, and the agent role starts with 19."
-        >
-          <Scene label="Nineteen of 79 boxes are ticked. Clearing the caches on staging is one of them, so it’s done. Clearing them on production isn’t, so the agent declines.">
-            {Allowed}
-          </Scene>
-        </Chapter>
-        <Chapter
-          title="Projects hold the context"
-          text="Context comes in four layers: the whole organisation, groups of shared material such as brand guidelines, the project, and whatever you attach to the message. Each answer lists the sources it used."
-        >
-          <Scene label="A question goes through four layers of context. One source lights up in each, and all four are listed on the answer.">
-            {Layers}
-          </Scene>
-        </Chapter>
-      </Pair>
 
       <Chapter
         layout="tall"
@@ -155,19 +197,13 @@ export default function AcquiaAI() {
         </Scene>
       </Chapter>
 
-      <Role
-        owned="The first version’s design system, a full redesign of its developer-built prototype, and design QA until the MVP shipped. Inside Source, the experience for projects, permissions, context, approvals and admin oversight, and building the AI area of the prototype. I lead the two designers who work under me."
-        shared="User testing on the first version, run by UX researchers, and product requirements on both. The rules for what agents can access were settled in a review with product and engineering leads."
-        others="The first version’s engineers built the original prototype and shipped the product. The Acquia AI team chose the project model. Colleagues built parts of the chat, and the agent access changes from the September review, on top of my designs."
-      />
-
-      <Chapter title="The real thing" act>
-        <Screens images={SCREENS} />
+      <Chapter layout="side" title="My role" act>
+        <Record />
       </Chapter>
 
       <Chapter
         title="The library"
-        text="Pieces of both versions, rebuilt in code for this page along with everything above that moves, so have a play. I designed the first version’s whole system. Inside Source, a colleague built the usage meter."
+        text="Two versions of one product, next to each other. I designed the first one’s whole system. Inside Source, a colleague built the usage meter. Like everything above that moves, they’re rebuilt in code for this page."
       >
         <Library />
       </Chapter>

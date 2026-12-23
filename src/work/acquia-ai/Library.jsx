@@ -148,24 +148,24 @@ function Handing() {
   );
 }
 
-/** Sizes are columns by rows, as on the homepage. Nearly all of these can be used. */
+/** Sizes are columns by rows, as on the homepage. `true` for two to a row on a phone. */
 const PIECES = [
   ["Permissions", "What it can do", "1x2", Permissions],
   ["Teammate", "In the first version", "1x2", Person],
   ["Project", "The one you’re asking", "1x2", Projects],
   ["Handing over", "In the first version", "1x1", Handing],
-  ["Working", "While the agent’s busy", "1x1", Working],
-  ["Sources", "What an answer used", { 4: "2x1", 1: "1x1" }, Sources],
   ["Status", "How an action went", "1x1", Statuses],
-  ["Usage", "Turns amber, then red", "1x1", Meter],
+  ["Sources", "What an answer used", { 4: "2x1", 1: "1x1" }, Sources],
+  ["Working", "While the agent’s busy", "1x1", Working, true],
+  ["Usage", "Turns amber, then red", "1x1", Meter, true],
 ];
 
 export default function Library() {
   const cells = arrange(PIECES.map(([, , size]) => size));
   return (
     <Masonry fit>
-      {PIECES.map(([name, use, , Piece], index) => (
-        <div key={name} {...cells[index]}>
+      {PIECES.map(([name, use, , Piece, half], index) => (
+        <div key={name} {...cells[index]} data-half={half}>
           <article className={styles.piece}>
             <AcquiaUI className={styles.stand}>
               <Piece />

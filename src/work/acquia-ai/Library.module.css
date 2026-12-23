@@ -148,6 +148,11 @@
     --scale: 1.06px;
   }
 
+  /* Two to a row, there's only room for its name. */
+  [data-half] > .piece h3 span {
+    display: none;
+  }
+
   .permissions,
   .person.person > * {
     height: auto;

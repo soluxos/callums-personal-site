@@ -452,11 +452,12 @@
 .thought > span {
   position: relative;
   white-space: nowrap;
-  transition: opacity 0.35s;
+  transition: opacity 0.3s 0.12s;
 }
 
 .thought > span:first-child {
   position: absolute;
+  transition: opacity 0.1s;
 }
 
 .thought:not([data-active]) > span:first-child,
@@ -529,12 +530,18 @@
   gap: calc(8 * var(--px));
   height: calc(var(--row) * var(--px));
   border-top: var(--hairline) solid var(--line);
+  background: #fefffe;
   color: var(--text-strong);
   font-size: var(--type-detail);
   transform: translateY(calc(var(--place) * var(--row) * var(--px)));
   transition:
-    transform 0.8s var(--spring-snap),
+    transform 0.8s var(--spring-glide),
     opacity 0.35s;
+}
+
+/* Solid, and the worst on top: on their way to their places they pass over each other. */
+.ranking[data-state="ranked"] li {
+  z-index: calc(var(--rows) - var(--place));
 }
 
 .ranking[data-state="hidden"] li {
