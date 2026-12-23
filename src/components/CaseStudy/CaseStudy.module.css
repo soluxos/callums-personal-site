@@ -369,9 +369,14 @@
     }
   }
 
+  /* The heading starts level with the scene, and the words end level with it. */
   .chapter[data-layout="tall"] {
     > .row {
+      position: static;
       grid-column: 1 / span 2;
+      align-self: stretch;
+      align-content: space-between;
+      padding-block: 4px 8px;
     }
 
     > .scene {
