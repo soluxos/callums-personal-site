@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 import { fontVariables } from "./fonts";
 import styles from "./ui.module.css";
 
@@ -54,22 +54,12 @@ export function FloatingNav({ links, current, className }) {
 /**
  * A project, as large as the space allows. `src` is a public photo and `focus` the part to keep in
  * view; the photo is a little taller than its frame, so `shift` can move it as the page does.
- * It loads after everything else, but doesn't wait to scroll into view, as the page can jump to it.
  */
 export function Project({ title, src, focus, sizes, className }) {
   return (
     <figure className={cx(styles.project, className)}>
       <div>
-        <Image
-          src={src}
-          alt=""
-          fill
-          sizes={sizes}
-          loading="eager"
-          fetchPriority="low"
-          draggable={false}
-          style={{ objectPosition: focus }}
-        />
+        <ScenePhoto src={src} fill sizes={sizes} style={{ objectPosition: focus }} />
       </div>
       <figcaption>{title}</figcaption>
     </figure>

@@ -80,7 +80,7 @@ export default function WriteCode({ mode }) {
             data-size={has(7)}
           >
             <div className={styles.photo}>
-              <Photo name="boat" width={420} loading="eager" />
+              <Photo name="boat" width={420} />
             </div>
             <div className={styles.words}>
               <h4>

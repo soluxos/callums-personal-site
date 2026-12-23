@@ -12,7 +12,7 @@ const STEPS = [
   ["pour", 3200],
 ];
 
-function Page({ place, drink, ready }) {
+function Page({ place, drink }) {
   return (
     <div className={styles.page} style={{ "--place": place }}>
       <NavBar links={["Home", "About", "Blog", "Contact"]} current="Home" />
@@ -27,7 +27,6 @@ function Page({ place, drink, ready }) {
         title="Starting and growing a career in web design"
         src="/images/photos/lily.webp"
         focus="50% 50%"
-        ready={ready}
       />
     </div>
   );
@@ -50,7 +49,6 @@ export default function Card({ mode }) {
             <Page
               key={place}
               place={place}
-              ready={mode === "rest" || mode === "play"}
               drink={place === lap ? "full" : step === "pour" && index === 3 ? "pouring" : "empty"}
             />
           ))}

@@ -6,7 +6,6 @@ import {
   CaseStudy,
   Chapter,
   Facts,
-  More,
   Opening,
   Outcome,
   Pair,
@@ -14,6 +13,7 @@ import {
   Role,
   Screens,
 } from "@/components/CaseStudy/CaseStudy";
+import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
 import styles from "./CaseStudy.module.css";
 import Library from "./Library";

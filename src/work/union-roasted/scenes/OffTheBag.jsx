@@ -57,7 +57,7 @@ export default function OffTheBag({ mode }) {
             >
               <div className={styles.paper} />
               <div className={styles.photo}>
-                <Photo name={coffee.id} width={330} position="50% 0" loading="eager" />
+                <Photo name={coffee.id} width={330} position="50% 0" />
                 <Ribbon>Limited parcel</Ribbon>
                 <Price>{coffee.price}</Price>
               </div>

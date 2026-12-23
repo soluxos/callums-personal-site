@@ -140,11 +140,12 @@ function followPointer(node) {
  *
  * With `autoplay` it also plays whenever it is centred, whatever the screen. With `turns` it takes
  * turns at playing with everything else on screen that does. `onLap` goes in LapContext, so that its
- * loop can say when a turn is over.
+ * loop can say when a turn is over. `near` is for LoadContext, so its pictures know when to load.
  */
 export function useStage({ autoplay = false, turns = false } = {}) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
+  const [near, setNear] = useState(false);
   const [engaged, setEngaged] = useState(false);
   const [isCentred, setIsCentred] = useState(false);
   const [isItsTurn, setIsItsTurn] = useState(false);
@@ -156,6 +157,20 @@ export function useStage({ autoplay = false, turns = false } = {}) {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
       threshold: 0.2,
     });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // A screen away in either direction: time enough to load its pictures.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" }
+    );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
@@ -204,6 +219,7 @@ export function useStage({ autoplay = false, turns = false } = {}) {
   return {
     ref,
     mode,
+    near,
     onLap,
     handlers: {
       onPointerEnter: onPointer,

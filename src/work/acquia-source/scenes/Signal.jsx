@@ -1,5 +1,5 @@
 import { Archivo } from "next/font/google";
-import Image from "next/image";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 import styles from "./Signal.module.css";
 
 /*
@@ -82,13 +82,10 @@ export const SITES = {
 /** One of the pictures. Fills its (positioned) parent; `width` is roughly how wide it's shown. */
 export function Space({ name, width = 320, position = "50% 50%", zoom = 1, flip }) {
   return (
-    <Image
+    <ScenePhoto
       src={`/images/work/acquia-source/${name}.webp`}
-      alt=""
       fill
       sizes={`${Math.round(width * zoom)}px`}
-      draggable={false}
-      loading="eager"
       style={{
         objectFit: "cover",
         objectPosition: position,

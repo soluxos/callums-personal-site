@@ -129,7 +129,7 @@ Under 1112px wide they all stack, and on a phone a scene is about 358 × 520.
 ## Shared pieces (don't edit these while making a case study)
 
 - `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
-Screens, Arrives, More, Away`.
+Screens, Arrives, Away`. `More` is in a file of its own, `@/components/CaseStudy/More`.
 - `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape="hero"`
   for the first; the layout sizes the rest. `label` describes what happens and makes it a picture; leave
   it out only when visitors can use what's inside. `phone` is its height on a phone, if the usual is wrong.
@@ -137,6 +137,8 @@ Screens, Arrives, More, Away`.
 - `@/components/Stage/Stage`: wrap every scene in it. It's a size container, so use `cqi` / `cqb`.
 - `@/components/Stage/useSequence`: `useSequence`, `useLoop`, `useTyping`. Timelines as named beats.
 - `@/components/Stage/picture`: `picture`, for a control that has nowhere to go.
+- `@/components/Stage/ScenePhoto`: every photo in a scene. It loads when the scene is nearly on screen, so
+  pictures never hold up the scripts. Only the one a hero opens on takes `priority`.
 - `@/components/Masonry/Masonry`: `arrange` + `Masonry fit`, for the library.
 - Easings: `--spring-snap`, `--spring-glide`, `--ease-out-soft`. Timings for states: `--hover`,
   `--down`, `--up`.

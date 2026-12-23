@@ -5,13 +5,13 @@ import {
   CaseStudy,
   Chapter,
   Facts,
-  More,
   Opening,
   Outcome,
   Problem,
   Role,
   Screens,
 } from "@/components/CaseStudy/CaseStudy";
+import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
 import Library from "./Library";
 import Builder from "./scenes/Builder";

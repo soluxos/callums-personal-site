@@ -58,7 +58,7 @@ export default function Kitchen({
           <div className={styles.marble} />
           <div className={styles.shade} />
           <div className={styles.succulent}>
-            <Photo name="succulent" width={240} loading="eager" />
+            <Photo name="succulent" width={240} />
           </div>
           <div className={styles.cups}>
             <div className={styles.steam}>
@@ -66,7 +66,7 @@ export default function Kitchen({
               <i />
               <i />
             </div>
-            <Photo name="cups" width={240} loading="eager" />
+            <Photo name="cups" width={240} />
           </div>
           {children}
         </div>

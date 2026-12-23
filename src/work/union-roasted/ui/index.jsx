@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { picture } from "@/components/Stage/picture";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 import { fontVariables } from "./fonts";
 import { BeanIcon, BREWS, Icon } from "./icons";
 import { Logo, Mark } from "./Logo";
@@ -22,12 +22,10 @@ export function UnionUI({ className, ...props }) {
 /** The brand's own photographs and cut-outs. `width` is how wide it's shown, in CSS pixels. */
 export function Photo({ name, width = 400, fit = "cover", position, ...props }) {
   return (
-    <Image
+    <ScenePhoto
       src={`${IMAGES}/${name}.webp`}
-      alt=""
       fill
       sizes={`${width}px`}
-      draggable={false}
       style={{ objectFit: fit, objectPosition: position }}
       {...props}
     />

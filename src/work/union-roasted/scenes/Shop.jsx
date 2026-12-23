@@ -169,7 +169,7 @@ export default function Shop({ mode, taken }) {
             <div className={styles.piles}>
               {BREWS.map(name => (
                 <div key={name} data-shown={name === grind || undefined}>
-                  <Photo name={`pile-${name}`} width={240} loading="eager" />
+                  <Photo name={`pile-${name}`} width={240} />
                 </div>
               ))}
             </div>

@@ -34,7 +34,7 @@ export default function Catalogue() {
             data-arriving={arriving}
             style={{ "--turn": Math.min(index + 1, 6) }}
           >
-            <WorkCard slug={slug} title={title} meta={meta} href={href} Card={Card} />
+            <WorkCard {...{ slug, title, meta, href, Card }} first={!index} />
           </div>
         </div>
       ))}

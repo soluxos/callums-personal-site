@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadContext, whenToLoad } from "@/components/Stage/ScenePhoto";
 import { LapContext } from "@/components/Stage/turns";
 import { useStage } from "@/components/Stage/useStage";
 import styles from "./CaseStudy.module.css";
@@ -14,27 +15,29 @@ import styles from "./CaseStudy.module.css";
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
 export default function Scene({ shape, phone, label, children: Animation, ...props }) {
-  const { ref, mode, onLap, handlers } = useStage({ autoplay: true });
+  const { ref, mode, near, onLap, handlers } = useStage({ autoplay: true });
   return (
-    <LapContext value={onLap}>
-      <div
-        ref={ref}
-        {...handlers}
-        {...props}
-        className={styles.scene}
-        data-shape={shape}
-        style={phone ? { "--phone": `${phone}px` } : undefined}
-        role={label ? "img" : undefined}
-        aria-label={label}
-      >
-        {label ? (
-          <div inert className={styles.picture}>
+    <LoadContext value={whenToLoad(near, shape === "hero")}>
+      <LapContext value={onLap}>
+        <div
+          ref={ref}
+          {...handlers}
+          {...props}
+          className={styles.scene}
+          data-shape={shape}
+          style={phone ? { "--phone": `${phone}px` } : undefined}
+          role={label ? "img" : undefined}
+          aria-label={label}
+        >
+          {label ? (
+            <div inert className={styles.picture}>
+              <Animation mode={mode} />
+            </div>
+          ) : (
             <Animation mode={mode} />
-          </div>
-        ) : (
-          <Animation mode={mode} />
-        )}
-      </div>
-    </LapContext>
+          )}
+        </div>
+      </LapContext>
+    </LoadContext>
   );
 }

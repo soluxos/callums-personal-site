@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 
 const taken = name => `/images/photos/${name}.webp`;
 
@@ -27,13 +27,10 @@ const SOURCES = {
 export default function Photo({ name, width = 80, position }) {
   const [src, focus] = SOURCES[name];
   return (
-    <Image
+    <ScenePhoto
       src={src}
-      alt=""
       fill
       sizes={`${width}px`}
-      draggable={false}
-      loading="eager"
       style={{ objectFit: "cover", objectPosition: position ?? focus }}
     />
   );

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 import { Logo } from "./Logo";
 import styles from "./Bag.module.css";
 
@@ -182,15 +182,7 @@ export function BagLabel({ coffee, ...props }) {
 export function Bag({ coffee, grind, width = 340, className = "", children, ...props }) {
   return (
     <div className={`${styles.bag} ${className}`} {...props}>
-      <Image
-        src={`${IMAGES}/bag.webp`}
-        alt=""
-        width={984}
-        height={1564}
-        sizes={`${width}px`}
-        loading="eager"
-        draggable={false}
-      />
+      <ScenePhoto src={`${IMAGES}/bag.webp`} width={984} height={1564} sizes={`${width}px`} />
       <Logo className={styles.logo} />
       <Print grind={grind} />
       <div className={styles.sticker}>{children ?? <BagLabel coffee={coffee} />}</div>

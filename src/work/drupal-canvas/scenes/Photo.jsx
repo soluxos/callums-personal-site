@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 
 // Callum's own travel photos. The copies in /images/random are small and blocky, so not those.
 const SOURCES = {
@@ -14,15 +14,11 @@ const SOURCES = {
 export default function Photo({ name, width = 80, priority, ...props }) {
   const { src, position } = SOURCES[name];
   return (
-    <Image
+    <ScenePhoto
       src={src}
-      alt=""
       fill
       sizes={`${width}px`}
-      draggable={false}
-      // Thumbnails are tiny; lazy loading would only make them pop in.
-      loading={priority || width <= 80 ? "eager" : undefined}
-      fetchPriority={priority ? "high" : undefined}
+      priority={priority}
       style={{ objectFit: "cover", objectPosition: position }}
       {...props}
     />

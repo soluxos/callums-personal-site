@@ -163,7 +163,7 @@
 
 /* Scenes -------------------------------------------------------------------- */
 
-/* Phones first. Never taller than what's left of the screen under the navigation. */
+/* Phones first. Never taller than what's left of the screen under the navigation, on any screen. */
 .scene {
   --most: calc(var(--screen) - 16px);
 
@@ -408,19 +408,19 @@
   }
 
   .chapter > .scene {
-    height: clamp(480px, 45cqi, 720px);
+    height: clamp(480px, min(45cqi, var(--most)), 720px);
   }
 
   .pair .scene {
-    height: clamp(440px, 37cqi, 620px);
+    height: clamp(440px, min(37cqi, var(--most)), 620px);
   }
 
   .chapter[data-layout="tall"] > .scene {
-    height: clamp(640px, 64cqi, 1040px);
+    height: clamp(560px, min(64cqi, var(--most)), 1040px);
   }
 
   .chapter[data-layout="statement"] > .scene {
-    height: clamp(560px, 54cqi, 920px);
+    height: clamp(520px, min(54cqi, var(--most)), 920px);
   }
 }
 

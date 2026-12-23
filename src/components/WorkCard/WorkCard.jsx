@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { LoadContext, whenToLoad } from "@/components/Stage/ScenePhoto";
 import { LapContext } from "@/components/Stage/turns";
 import { useStage } from "@/components/Stage/useStage";
 import styles from "./WorkCard.module.css";
@@ -10,10 +11,12 @@ import styles from "./WorkCard.module.css";
  * A grey card. The link covers the whole card and the animation behind it is inert, so real UI
  * components can be used on the stage without nesting buttons in a link.
  *
+ * `first` is for the card the page opens on: its picture loads before anything else.
+ *
  * A scene that has gone dark to its edges says so with `data-dark`, and the label turns white.
  */
-export default function WorkCard({ slug, title, meta, href, Card }) {
-  const { ref, mode, handlers, onLap } = useStage({ turns: true });
+export default function WorkCard({ slug, title, meta, href, Card, first }) {
+  const { ref, mode, near, handlers, onLap } = useStage({ turns: true });
   const external = href.startsWith("http");
 
   return (
@@ -34,9 +37,9 @@ export default function WorkCard({ slug, title, meta, href, Card }) {
       <p className={styles.meta}>{meta.join("\u2002·\u2002")}</p>
       <ViewTransition name={`stage-${slug}`} share="stage" default="none">
         <div inert className={styles.stage}>
-          <LapContext.Provider value={onLap}>
-            {Card ? <Card mode={mode} /> : null}
-          </LapContext.Provider>
+          <LoadContext value={whenToLoad(near, first)}>
+            <LapContext value={onLap}>{Card ? <Card mode={mode} /> : null}</LapContext>
+          </LoadContext>
         </div>
       </ViewTransition>
     </article>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ScenePhoto from "@/components/Stage/ScenePhoto";
 import { fontVariables } from "./fonts";
 import styles from "./ui.module.css";
 
@@ -44,20 +44,12 @@ export function ProductCard({ name, price, children }) {
   );
 }
 
-/** Something to read: its photo is the whole card, and loads as soon as it's `ready` to be seen. */
-export function PostCard({ title, src, focus, ready }) {
+/** Something to read: its photo is the whole card. */
+export function PostCard({ title, src, focus }) {
   return (
     <article className={styles.post}>
       <div>
-        <Image
-          src={src}
-          alt=""
-          fill
-          sizes="420px"
-          loading={ready ? "eager" : "lazy"}
-          draggable={false}
-          style={{ objectPosition: focus }}
-        />
+        <ScenePhoto src={src} fill sizes="420px" style={{ objectPosition: focus }} />
       </div>
       <span className={styles.pill}>Blog post</span>
       <p>{title}</p>
@@ -100,7 +92,7 @@ export function HeyYou() {
       <div>
         <p>Hey you.</p>
         <span>
-          <Image src="/images/about/image-2.jpg" alt="" fill sizes="420px" />
+          <ScenePhoto src="/images/about/image-2.jpg" fill sizes="420px" />
         </span>
       </div>
     </div>
@@ -112,7 +104,7 @@ export function NipAndTuck() {
     <div className={cx(styles.preview, styles.nipAndTuck)}>
       <div>
         <span>
-          <Image src="/images/photos/lily.webp" alt="" fill sizes="240px" />
+          <ScenePhoto src="/images/photos/lily.webp" fill sizes="240px" />
         </span>
         <div>
           <p>Our prices</p>
