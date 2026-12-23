@@ -38,22 +38,24 @@ export default function Card({ mode }) {
     <Stage mode={mode}>
       <SourceUI className={styles.scene} data-step={step}>
         <div className={styles.panel} />
-        <ul className={styles.list} style={{ "--now": now }}>
-          {Array.from({ length: ROWS + 2 }, (_, place) => now + 1 - place).map(at => {
-            const { label, icon, from } = itemAt(at);
-            const state = at > now ? "waiting" : at < now || landed ? "in" : "arriving";
-            return (
-              <li key={at} style={{ "--at": at }}>
-                <span className={styles.item} data-from={from} data-state={state}>
-                  <Icon name={icon} size={36} />
-                  {label}
-                </span>
-              </li>
-            );
-          })}
-          <i className={styles.current} style={{ "--at": landed ? now : now - 1 }} />
-          <i className={styles.space} style={{ "--at": now }} />
-        </ul>
+        <div className={styles.rows}>
+          <ul className={styles.list} style={{ "--now": now }}>
+            {Array.from({ length: ROWS + 2 }, (_, place) => now + 1 - place).map(at => {
+              const { label, icon, from } = itemAt(at);
+              const state = at > now ? "waiting" : at < now || landed ? "in" : "arriving";
+              return (
+                <li key={at} style={{ "--at": at }}>
+                  <span className={styles.item} data-from={from} data-state={state}>
+                    <Icon name={icon} size={36} />
+                    {label}
+                  </span>
+                </li>
+              );
+            })}
+            <i className={styles.current} style={{ "--at": landed ? now : now - 1 }} />
+            <i className={styles.space} style={{ "--at": now }} />
+          </ul>
+        </div>
       </SourceUI>
     </Stage>
   );

@@ -27,22 +27,24 @@ const TASKS = [
 ];
 const taskOn = at => TASKS[((at % TASKS.length) + TASKS.length) % TASKS.length];
 
-// A loop starts on one decision and ends on the next.
-const STEPS = [
+// One decision and then the other, so that it always comes to rest on the first.
+const DECISION = [
   ["press", 180],
   ["working", ANSWERING.working],
-  ["result", 1700],
-  ["type", 1450],
-  ["sent", 380],
-  ["choose", 1500],
+  ["result", 1250],
+  ["type", 1150],
+  ["sent", 260],
+  ["choose", 900],
 ];
+const STEPS = [...DECISION, ...DECISION];
 const TYPE = 3;
 
 /** A conversation, very large. Someone asks, and nothing happens until a person has said so. */
 export default function Card({ mode }) {
   const { step, index, lap } = useLoop(STEPS, { mode, rest: "choose" });
-  const now = lap + (index >= TYPE ? 1 : 0);
-  const typed = useTyping(taskOn(now).ask, { typing: step === "type", speed: 42 });
+  const decisions = Math.floor((index + DECISION.length - TYPE) / DECISION.length);
+  const now = lap * TASKS.length + (index < 0 ? 0 : decisions);
+  const typed = useTyping(taskOn(now).ask, { typing: step === "type", speed: 36 });
 
   return (
     <Stage mode={mode}>

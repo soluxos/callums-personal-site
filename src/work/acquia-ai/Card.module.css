@@ -83,7 +83,7 @@
 .choices[data-hidden],
 .result[data-hidden] {
   opacity: 0;
-  transform: translateY(calc(70 * var(--unit)));
+  transform: translateY(24px);
 }
 
 .choices > button {

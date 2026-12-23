@@ -8,8 +8,20 @@ import { useEffect, useRef } from "react";
  *   writes  the steps in which it's at the end of `words` instead
  *   clicks  the steps that start with a click
  *   leaves  the step in which it goes home
+ *   wanted  whether someone is pointing at the card, and so waiting for it
  */
 let host = null;
+let guest = null;
+
+/** The cursor's side of it: `come` sets it off, and returns whether it's coming. */
+export function beGuest(come) {
+  guest = come;
+  return () => {
+    if (guest === come) guest = null;
+  };
+}
+
+export const invite = () => Boolean(guest?.());
 
 export const findHost = () => host;
 
@@ -40,6 +52,9 @@ export function useHost(offer) {
       },
       get resting() {
         return live.current.resting;
+      },
+      get wanted() {
+        return live.current.wanted;
       },
       start: () => live.current.start(),
       during,

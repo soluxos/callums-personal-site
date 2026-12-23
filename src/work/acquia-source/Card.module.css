@@ -4,11 +4,10 @@
  */
 .scene {
   --scale: min(100cqi / 696, 100cqb / 696);
-  --panel: 508;
-  --left: 52;
+  --panel: 606;
   --row: 88;
   /* How far to the side something waits before it goes in. */
-  --aside: 116;
+  --aside: 58;
   --gap: 6;
   --inset: 10;
   /* The room the card's title needs. */
@@ -24,7 +23,7 @@
 .list {
   position: absolute;
   bottom: var(--foot);
-  left: calc(var(--left) * var(--px));
+  left: var(--spacing-inset);
   width: calc(var(--panel) * var(--px));
 }
 
@@ -94,14 +93,14 @@
     --back: #5b35b5;
     --ink: #ffffff;
     --mark: #cdb8ff;
-    --corner: 44;
+    --corner: 12;
   }
 
   &[data-from="dam"] {
     --back: #f26b21;
     --ink: #ffffff;
     --mark: #ffd9c2;
-    --corner: 20;
+    --corner: 8;
   }
 
   &[data-from="hosting"] {
@@ -115,7 +114,7 @@
     --back: #0a6b62;
     --ink: #ffffff;
     --mark: #ffd166;
-    --corner: 10;
+    --corner: 4;
   }
 }
 
@@ -150,21 +149,34 @@
 .space {
   border: max(1px, calc(1.5 * var(--px))) dashed var(--chrome-250);
   border-radius: calc(6 * var(--px));
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+/* Only once the panel has made room for it. */
+.scene[data-step="next"] .space {
+  opacity: 1;
+  transition: opacity 0.35s 0.68s;
+}
+
+/* Rows go out of sight at the top, rather than being cut through. */
+.rows {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 calc(104 * var(--px)));
 }
 
 /* Upright, on a phone or at the end of a case study. */
 @container (aspect-ratio < 0.85) {
   .scene {
-    --scale: calc(100cqi / 600);
-    --left: 28;
-    --aside: 64;
+    --scale: calc(100cqi / 660);
   }
 }
 
-/* Across, on a tablet: fewer rows, in the middle. */
+/* Across, on a tablet: fewer rows. */
 @container (aspect-ratio > 1.15) {
   .scene {
-    --scale: min(100cqi / 860, 100cqb / 572);
-    --left: 134;
+    --scale: min(100cqi / 760, 100cqb / 520);
+    --panel: 664;
   }
 }

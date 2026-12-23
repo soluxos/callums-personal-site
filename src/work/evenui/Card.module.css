@@ -281,8 +281,11 @@
   }
 
   > b {
+    opacity: 0;
     scale: 0;
-    transition: scale 0.2s ease-in;
+    transition:
+      scale 0.2s ease-in,
+      opacity 0.06s 0.08s;
   }
 
   p {

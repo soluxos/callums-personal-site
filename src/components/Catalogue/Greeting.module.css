@@ -17,6 +17,10 @@
   overflow: visible;
 }
 
+.card[data-out] .scene {
+  z-index: 1;
+}
+
 .scene {
   --text: 83px;
   --hello: min(46cqi, (100cqb - var(--text) - 64px) / 3);
@@ -112,6 +116,17 @@
 @container (width < 336px) {
   .scene {
     --text: 121px;
+  }
+}
+
+/* As large as the titles on the other cards. */
+@media (width >= 1600px) {
+  .about {
+    font-size: 16px;
+  }
+
+  .scene {
+    --text: 92px;
   }
 }
 

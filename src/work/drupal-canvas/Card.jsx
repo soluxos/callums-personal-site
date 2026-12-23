@@ -1,7 +1,7 @@
 "use client";
 
 import Stage from "@/components/Stage/Stage";
-import { useHost } from "@/components/Stage/host";
+import { invite, useHost } from "@/components/Stage/host";
 import { useLoop, useTyping } from "@/components/Stage/useSequence";
 import styles from "./Card.module.css";
 import Photo from "./scenes/Photo";
@@ -15,34 +15,43 @@ const PAGES = [
 const pageOn = at => PAGES[((at % PAGES.length) + PAGES.length) % PAGES.length];
 
 const STEPS = [
-  ["grab", 260],
-  ["open", 1150],
-  ["swap", 1050],
-  ["select", 260],
-  ["type", 850],
-  ["look", 850],
-  ["close", 1100],
-  ["selected", 700],
+  ["grab", 160],
+  ["open", 800],
+  ["swap", 560],
+  ["select", 220],
+  ["type", 740],
+  ["look", 1100],
+  ["close", 1050],
+  ["selected", 600],
 ];
-// What the cursor in the intro card does in each, when it comes to do this itself.
+// What the cursor in the intro card does in each, when it comes to do this itself. It's gone by the
+// time the page closes, so that the greeting isn't left without it for long.
 const VISIT = {
-  drags: ["grab", "open", "close"],
+  drags: ["grab", "open"],
   writes: ["swap", "select", "type"],
-  clicks: ["swap", "select"],
-  leaves: "selected",
+  clicks: ["select"],
+  leaves: "look",
 };
+const OUTLINED = ["selected", "grab", "open", "close"];
 const AT = Object.fromEntries(STEPS.map(([name], index) => [name, index]));
 
 /**
  * One component, selected in the editor. A corner of it is dragged out until it's the whole page, it
- * changes, and it's dragged back. On a big enough screen, the cursor in the intro card comes and does it.
+ * changes, and it goes back. If it's in view, the cursor in the intro card comes and does it, whether
+ * it's that card's turn or someone is pointing at this one.
  */
 export default function Card({ mode }) {
-  const { step, index, lap, start } = useLoop(STEPS, { mode, rest: "selected" });
+  const { step, index, lap, start } = useLoop(STEPS, { mode, rest: "selected", invite });
   const at = lap + (index >= AT.swap ? 1 : 0);
   const open = index >= AT.open && index < AT.close;
 
-  const { corner, words } = useHost({ ...VISIT, step, start, resting: index < 0 });
+  const { corner, words } = useHost({
+    ...VISIT,
+    step,
+    start,
+    resting: index < 0,
+    wanted: mode === "play",
+  });
 
   const typing = step === "type";
   const typed = useTyping(pageOn(at).ending, { typing, speed: 62 });
@@ -74,10 +83,7 @@ export default function Card({ mode }) {
           {typing ? <i /> : null}
         </p>
         <div ref={corner} className={styles.outline}>
-          <SelectionOutline
-            label="Hero"
-            visible={step === "selected" || VISIT.drags.includes(step)}
-          />
+          <SelectionOutline label="Hero" visible={OUTLINED.includes(step)} />
         </div>
       </CanvasUI>
     </Stage>

@@ -2,7 +2,7 @@ import { createContext } from "react";
 
 /**
  * On the homepage, cards perform one at a time, in reading order, so there's always something going on
- * and never two things at once. A turn is one whole loop, however long that takes. It all waits while
+ * and never two things at once. After scrolling somewhere new, the largest one in view goes first. A turn is one whole loop, however long that takes. It all waits while
  * someone is busy with a card of their own.
  */
 const FIRST = 2000;
@@ -41,7 +41,11 @@ function next() {
   stop();
   const waiting = inOrder();
   if (busy || !waiting.length) return wait(600);
-  const node = waiting[(waiting.indexOf(last) + 1) % waiting.length];
+  const area = node => node.offsetWidth * node.offsetHeight;
+  const node =
+    last && !waiting.includes(last)
+      ? waiting.reduce((largest, node) => (area(node) > area(largest) ? node : largest))
+      : waiting[(waiting.indexOf(last) + 1) % waiting.length];
   last = node;
   if (node === quiet) {
     quiet = null;

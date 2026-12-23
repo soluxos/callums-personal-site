@@ -25,9 +25,9 @@ export function useSequence(steps, options) {
  * The same, for scenes that move on to something new each time round: `lap` counts the loops that
  * have finished. Keep adding to angles and positions with it, and nothing ever has to rewind.
  * `index` is the current step's place in the timeline, or -1 at rest. `start` sets off a single loop,
- * whatever the mode.
+ * whatever the mode. `invite` returns whether someone is coming to call `start`, so it needn't itself.
  */
-export function useLoop(steps, { mode, rest }) {
+export function useLoop(steps, { mode, rest, invite }) {
   const [{ index, lap }, setPlace] = useState({ index: -1, lap: 0 });
   const running = index >= 0;
   const moving = mode === "play" || mode === "rest";
@@ -40,19 +40,27 @@ export function useLoop(steps, { mode, rest }) {
 
   useEffect(() => {
     if (running || mode !== "play") return;
-    const timer = setTimeout(() => setPlace(place => ({ ...place, index: 0 })), INTENT);
+    let timer = 0;
+    const begin = () => {
+      // Asks again, in case they change their mind.
+      if (invite?.()) timer = setTimeout(begin, 400);
+      else setPlace(place => ({ ...place, index: 0 }));
+    };
+    timer = setTimeout(begin, INTENT);
     return () => clearTimeout(timer);
-  }, [running, mode]);
+  }, [running, mode, invite]);
 
   useEffect(() => {
     if (!running || !moving) return;
     const timer = setTimeout(() => {
       if (index < steps.length - 1) return setPlace({ index: index + 1, lap });
       const over = onLap?.();
-      setPlace({ index: wanted.current && !over ? 0 : -1, lap: lap + 1 });
+      // Anyone who might come gets asked first, once this has come to rest.
+      const again = wanted.current && !over && !invite;
+      setPlace({ index: again ? 0 : -1, lap: lap + 1 });
     }, steps[index][1]);
     return () => clearTimeout(timer);
-  }, [running, moving, index, lap, steps, onLap]);
+  }, [running, moving, index, lap, steps, onLap, invite]);
 
   const start = useCallback(
     () => setPlace(place => (place.index < 0 ? { ...place, index: 0 } : place)),

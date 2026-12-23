@@ -15,13 +15,13 @@
 
   position: absolute;
   inset: 0;
-  transition: --canvas-open 1s cubic-bezier(0.65, 0, 0.15, 1);
+  transition: --canvas-open 0.95s cubic-bezier(0.65, 0, 0.15, 1);
 }
 
 .scene[data-open] {
   --canvas-open: 1;
 
-  transition-duration: 1.1s;
+  transition-duration: 0.75s;
 }
 
 .window {
@@ -39,7 +39,7 @@
 
 /* The next one opens over the last, from the corner that has just been let go of. */
 .photo[data-new] {
-  animation: arrive 1.15s cubic-bezier(0.5, 0, 0.1, 1) backwards;
+  animation: arrive 0.95s cubic-bezier(0.5, 0, 0.1, 1) backwards;
 }
 
 @keyframes arrive {

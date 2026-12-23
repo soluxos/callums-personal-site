@@ -1,11 +1,16 @@
 import { useEffect, useRef } from "react";
-import { findHost } from "@/components/Stage/host";
+import { beGuest, findHost } from "@/components/Stage/host";
 import { sitOut } from "@/components/Stage/turns";
 
 const LAP = 4000;
 // How long it takes to get anywhere: across to the other card or back, and about on it.
-const FLIGHT = { corner: 900, home: 900, words: 640, again: 640 };
+const FLIGHT = { corner: 560, home: 620, words: 420 };
+// How large it is once it gets there, and while it goes round the letters.
 const AWAY = 0.44;
+const ROAMING = 0.7;
+// How far inside the other card it lets go of what it's dragging, and how long it stays home after.
+const SHORT = 58;
+const HOME = 1600;
 const REGULAR = 500;
 const HEAVIEST = 900;
 
@@ -113,6 +118,7 @@ export function useCursor(ref, { mode, route, onLap }) {
     const press = still();
     const state = { mode: "rest", pointer: null, reading: false, caught: false, down: false };
     let visit = null;
+    let back = -Infinity;
     let ripple = null;
     let lap = 0;
     let size = null;
@@ -125,12 +131,15 @@ export function useCursor(ref, { mode, route, onLap }) {
       // It gets smaller as it leaves, to the size of a cursor someone is working with.
       const beyond = Math.max(-x, x - size.width, -y, y - size.height) / (0.6 * size.width);
       const out = ease(clamp(beyond, 0, 1));
-      const scale = mix(1, AWAY, out);
+      // And a little smaller about the letters, so that they can still be read.
+      const roam = ease(clamp(Math.hypot(tip.x.at, tip.y.at) / (0.8 * size.em), 0, 1));
+      const scale = mix(mix(1, ROAMING, roam), AWAY, out);
       card.toggleAttribute("data-out", out > 0 || Boolean(visit));
       cursor.style.transform = `translate(${tip.x.at}px, ${tip.y.at}px) scale(${scale * (1 - press.at)})`;
       const { from, to, x: offset, width, drop } = size.label;
       const left = x + offset * scale;
-      const end = mix(to, size.page - width * scale, out);
+      const room = visit?.target === "home" ? size.page : (visit?.room ?? size.page);
+      const end = mix(to, Math.min(size.page, room) - width * scale, out);
       const shift = (clamp(left, Math.min(from, end), end) - left) / scale;
       const under = drop * ease(clamp(-shift / drop, 0, 1));
       name.style.transform = `translate(${shift + swing.at}px, ${under}px) rotate(${swing.at * 0.16}deg)`;
@@ -149,7 +158,15 @@ export function useCursor(ref, { mode, route, onLap }) {
     /** Where something on the other card is, from home. */
     const placeOf = {
       home: () => ({ x: 0, y: 0 }),
-      corner: () => offset(findHost().corner, ({ right, bottom }) => [right, bottom]),
+      // It stays on the card, and lets the last of the page open without it.
+      corner: () => {
+        const edge = findHost().card.getBoundingClientRect();
+        visit.room = edge.right - card.getBoundingClientRect().left - 16;
+        return offset(findHost().corner, ({ right, bottom }) => [
+          Math.min(right, edge.right - SHORT),
+          Math.min(bottom, edge.bottom - SHORT),
+        ]);
+      },
       // Just past the last of them, where someone typing would leave it.
       words: () =>
         offset(findHost().words, ({ right, bottom, height }) => [right + 6, bottom - 0.3 * height]),
@@ -170,15 +187,27 @@ export function useCursor(ref, { mode, route, onLap }) {
       return top > 0 && box.bottom < innerHeight - 24 && deepest < innerHeight + 160;
     };
 
-    const setOff = (target, time) => {
-      const takes = FLIGHT[target === "corner" && visit ? "again" : target];
-      visit = { ...visit, target, takes, since: time, from: { x: tip.x.at, y: tip.y.at } };
+    const setOff = (target, time, more) => {
+      const from = { x: tip.x.at, y: tip.y.at };
+      visit = { ...visit, ...more, target, takes: FLIGHT[target], since: time, from };
+    };
+
+    /** Someone is pointing at the other card. Returns whether it's going to come. */
+    const come = () => {
+      const now = performance.now();
+      if (!size || state.pointer || state.mode === "still" || state.mode === "paused") return false;
+      if (visit || now - back < HOME) return true;
+      if (!canVisit()) return false;
+      setOff("corner", now, { invited: true });
+      wake();
+      return true;
     };
 
     /** Moves the visit on, and returns where that puts the cursor. */
     const follow = time => {
       const host = findHost();
-      if (!host?.corner && visit.target !== "home") setOff("home", time);
+      const changed = visit.invited && !visit.started && !host?.wanted;
+      if ((!host?.corner || changed) && visit.target !== "home") setOff("home", time);
       const there = time - visit.since > visit.takes && visit.gap < 3;
 
       if (visit.target !== "home") {
@@ -186,7 +215,7 @@ export function useCursor(ref, { mode, route, onLap }) {
           // A moment to be seen to take hold of it.
           state.down = true;
           visit.holding ??= time;
-          if (time - visit.holding > 140) {
+          if (time - visit.holding > 90) {
             host.start();
             sitOut(host.card);
             visit.started = true;
@@ -200,6 +229,7 @@ export function useCursor(ref, { mode, route, onLap }) {
         }
       } else if (there) {
         visit = null;
+        back = time;
         onLap();
         return placeOf.home();
       }
@@ -243,6 +273,7 @@ export function useCursor(ref, { mode, route, onLap }) {
       const to = visit ? follow(time) : aim();
       const held = visit?.target === "corner" && visit.started && findHost()?.during("drags");
       const glued = state.caught || held;
+      const stiffness = state.pointer ? [420, 38] : visit ? [520, 44] : [150, 22];
       // However long the last frame took, the springs only ever take small, stable steps.
       for (let left = passed / 1000; left > 0; left -= 1 / 120) {
         const dt = Math.min(left, 1 / 120);
@@ -252,8 +283,7 @@ export function useCursor(ref, { mode, route, onLap }) {
               ((to[axis] - tip[axis].at) / (passed / 1000) - tip[axis].speed) * 0.5;
           }
         } else {
-          spring(tip.x, to.x, dt, state.pointer ? 420 : 150, state.pointer ? 38 : 22);
-          spring(tip.y, to.y, dt, state.pointer ? 420 : 150, state.pointer ? 38 : 22);
+          for (const axis of ["x", "y"]) spring(tip[axis], to[axis], dt, ...stiffness);
         }
         spring(swing, clamp(tip.x.speed * -0.028, -26, 26), dt, 190, 15);
         spring(press, state.down ? 0.1 : 0, dt, 620, 26);
@@ -338,14 +368,18 @@ export function useCursor(ref, { mode, route, onLap }) {
         if (mode === "play" && !visit && !state.pointer && size && canVisit()) {
           setOff("corner", performance.now());
         }
-        if (mode !== "play" && visit && visit.target !== "home") {
+        // It finishes what it has started, unless there's nobody to see it.
+        const busy = visit && (visit.started || findHost()?.wanted);
+        if (visit && visit.target !== "home" && mode !== "play" && !(mode === "rest" && busy)) {
           state.down = false;
           setOff("home", performance.now());
         }
         wake();
       },
     };
+    const leave = beGuest(come);
     return () => {
+      leave();
       live.current = null;
       observer.disconnect();
       cancelAnimationFrame(frame);

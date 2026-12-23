@@ -182,3 +182,14 @@
     animation: none !important;
   }
 }
+
+/* Cards get larger on a wide screen, and so do their labels. */
+@media (width >= 1600px) {
+  .title {
+    font-size: 16px;
+  }
+
+  .meta {
+    font-size: 13px;
+  }
+}

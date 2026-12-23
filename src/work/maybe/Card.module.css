@@ -1,21 +1,18 @@
 /*
  * The page is 340 wide, a phone's width, and set out by hand from the top so the scroll knows where
- * everything is.
+ * everything is. Each tile is as tall as the card has room for, so there's one to look at at a time.
  */
 
 .scene {
   --scale: calc(100cqi / 340);
   --heading: 34;
   /* Tiles sit this far in, which puts what's in them on the same line as the text and the title. */
-  --edge: 8;
-  --product: 376;
-  --post: 372;
-  --first: 202;
-  --second: calc(var(--first) + var(--product) + 12);
-  --third: calc(var(--second) + var(--product) + 12);
-  --page-length: calc(var(--third) + var(--post) + 34);
-  /* The title sits on what's left at the bottom. */
-  --view: calc(100cqb - 64px);
+  --edge: calc(8 * var(--px));
+  --tile: calc(100cqb - 62px - var(--edge));
+  --first: calc(202 * var(--px));
+  --second: calc(var(--first) + var(--tile) + 12 * var(--px));
+  --third: calc(var(--second) + var(--tile) + 12 * var(--px));
+  --page-length: calc(var(--third) + var(--tile) + 34 * var(--px));
   --scroll: 1.15s cubic-bezier(0.62, 0, 0.18, 1);
 
   position: absolute;
@@ -23,38 +20,38 @@
   overflow: clip;
 }
 
+/* Under the tile it has stopped at there's only the title. */
 .scene::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 128px;
-  background: linear-gradient(transparent, var(--page) 52%);
+  inset: calc(var(--edge) + var(--tile)) 0 0;
+  background: linear-gradient(transparent, var(--page) 10px);
 }
 
 .strip {
   position: absolute;
   inset: 0;
-  transform: translateY(calc(var(--lap) * var(--page-length) * -1 * var(--px) + var(--at, 0px)));
+  transform: translateY(calc(var(--lap) * var(--page-length) * -1 + var(--at, 0px)));
   transition: transform var(--scroll);
   will-change: transform;
 }
 
-/* The first tile, with the start of the next. */
+/* Each stop is one whole tile. */
 [data-step="pour"] .strip {
-  --at: calc((var(--edge) - var(--first)) * var(--px));
+  --at: calc(var(--edge) - var(--first));
 }
 
 [data-step="agency"] .strip {
-  --at: calc(var(--view) / 2 - (var(--second) + var(--product) / 2) * var(--px));
+  --at: calc(var(--edge) - var(--second));
 }
 
 [data-step="post"] .strip {
-  --at: calc(var(--view) / 2 - (var(--third) + var(--post) / 2) * var(--px));
+  --at: calc(var(--edge) - var(--third));
 }
 
 .page {
   position: absolute;
-  inset: calc(var(--place) * var(--page-length) * var(--px)) calc(var(--edge) * var(--px)) auto;
+  inset: calc(var(--place) * var(--page-length)) var(--edge) auto;
 }
 
 .page > * {
@@ -74,20 +71,19 @@
 }
 
 .page > article {
-  height: calc(var(--product) * var(--px));
+  height: var(--tile);
 }
 
 .page > p + article {
-  top: calc(var(--first) * var(--px));
+  top: var(--first);
 }
 
 .page > article + article {
-  top: calc(var(--second) * var(--px));
+  top: var(--second);
 }
 
 .page > article:last-child {
-  top: calc(var(--third) * var(--px));
-  height: calc(var(--post) * var(--px));
+  top: var(--third);
 }
 
 /* The picture takes whatever its card has left. */
