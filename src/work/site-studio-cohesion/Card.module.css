@@ -1,3 +1,14 @@
+/* Where the line is, from the left edge (0) to the right (1). */
+@property --studio-line {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+/*
+ * Set out by hand on a page 712 wide, so that the blocks and the finished page have everything in the
+ * same place, and the words carry on across the line.
+ */
 .scene {
   --scale: min(100cqi / 712, 100cqb / 348);
 
@@ -5,163 +16,251 @@
   inset: 0;
 }
 
-/* On the same edges as the card's title. */
 .page {
+  --studio-line: 0.5;
+
   position: absolute;
-  inset: var(--spacing-inset) var(--spacing-inset) 72px;
-  container-type: size;
+  inset: 0 0 68px;
+  overflow: clip;
+  transition: --studio-line 1.5s cubic-bezier(0.65, 0, 0.12, 1);
 }
 
-/*
- * Every block is as large as the page, and trimmed to its place on it. Moving one only moves where
- * it's trimmed, so nothing is ever stretched.
- */
-.block,
-.frame {
-  /* Half the gap between blocks. The outside edges give up nothing. */
-  --half: calc(4 * var(--px));
-  --move: 0.95s cubic-bezier(0.6, 0, 0.12, 1);
-  --top: calc(var(--t) * 1% + min(var(--t), 1) * var(--half));
-  --right: calc(var(--r) * 1% + min(var(--r), 1) * var(--half));
-  --bottom: calc(var(--b) * 1% + min(var(--b), 1) * var(--half));
-  --left: calc(var(--l) * 1% + min(var(--l), 1) * var(--half));
+[data-step="page"] .page {
+  --studio-line: 0;
+}
 
+[data-step="blocks"] .page {
+  --studio-line: 1;
+}
+
+.blocks,
+.site,
+.photo {
   position: absolute;
+  inset: 0;
+}
+
+/* The words, the same on both ------------------------------------------------ */
+
+.heading,
+.paragraph,
+.button {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.heading {
+  top: calc(74 * var(--px));
+  left: calc(94 * var(--px));
+  font-family: var(--inspace-font), system-ui, sans-serif;
+  font-size: calc(92 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: calc(104 * var(--px));
+}
+
+.heading br {
+  display: none;
+}
+
+.paragraph,
+.button {
+  top: calc(194 * var(--px));
+  height: calc(56 * var(--px));
+  font-family: var(--inspace-font), system-ui, sans-serif;
+  font-size: calc(23 * var(--px));
+  letter-spacing: -0.02em;
+  line-height: calc(56 * var(--px));
+}
+
+.paragraph {
+  left: calc(94 * var(--px));
+}
+
+.button {
+  right: calc(28 * var(--px));
+  width: calc(190 * var(--px));
+  font-weight: 500;
+  text-align: center;
+}
+
+/* As blocks ------------------------------------------------------------------ */
+
+.blocks {
+  background: #ffffff;
+  color: var(--text);
+}
+
+.container,
+.block {
+  position: absolute;
+  border: max(1px, calc(1.25 * var(--px))) solid var(--line);
+}
+
+.container {
+  inset: calc(14 * var(--px)) calc(14 * var(--px)) calc(14 * var(--px));
+  padding-left: calc(58 * var(--px));
+  font-size: calc(18 * var(--px));
+  font-weight: 500;
+  line-height: calc(44 * var(--px));
+}
+
+.container > :first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(44 * var(--px));
+  height: calc(44 * var(--px));
+}
+
+.container > svg {
+  position: absolute;
+  top: calc(22 * var(--px));
+  right: calc(16 * var(--px));
+  width: calc(22 * var(--px));
+  height: auto;
+  translate: 0 -50%;
+  color: var(--blue);
 }
 
 .block {
-  inset: 0;
-  clip-path: inset(var(--top) var(--right) var(--bottom) var(--left) round calc(7 * var(--px)));
-  /* It turns about the middle of what can be seen of it. */
-  transform-origin: calc(50% + (var(--l) - var(--r)) * 0.5%)
-    calc(50% + (var(--t) - var(--b)) * 0.5%);
-  transition:
-    clip-path var(--move),
-    transform-origin var(--move),
-    transform 0.5s var(--spring-snap);
+  display: flex;
+  left: calc(28 * var(--px));
 }
 
-/* Whatever was in the way waits for it to be let go, and then moves over. */
-[data-step="drop"] .block:not([data-picked]) {
-  --move: 0.9s cubic-bezier(0.5, 0, 0.12, 1);
+.block > :first-child {
+  width: calc(48 * var(--px));
 }
 
-.block[data-picked] {
-  z-index: 1;
+.block svg {
+  width: calc(60 * var(--px));
+  height: calc(48 * var(--px));
 }
 
-.block[data-block="words"] {
-  background: #ffd426;
-  color: #111318;
+.block[data-is="heading"] {
+  top: calc(70 * var(--px));
+  right: calc(28 * var(--px));
+  height: calc(112 * var(--px));
 }
 
-.block[data-block="button"] {
-  background: #00a5dc;
+.block[data-is="paragraph"] {
+  top: calc(194 * var(--px));
+  right: calc(230 * var(--px));
+  height: calc(56 * var(--px));
+}
+
+.block[data-is="button"] {
+  top: calc(194 * var(--px));
+  right: calc(28 * var(--px));
+  left: auto;
+  width: calc(190 * var(--px));
+  height: calc(56 * var(--px));
+}
+
+.blocks .button {
+  padding-left: calc(40 * var(--px));
+}
+
+/* As the page they make ------------------------------------------------------ */
+
+.site {
+  overflow: clip;
+  clip-path: inset(0 0 0 calc(var(--studio-line) * 100%));
+  background: #14202b;
   color: #ffffff;
 }
 
-/* Follows the middle of what can be seen of it. */
-.block[data-block="photo"] > div {
-  position: absolute;
-  inset: 0 -5%;
-  transform: translate(
-      calc((var(--l) - var(--r)) * 0.12cqi + var(--pointer-x, 0) * -5 * var(--px)),
-      calc((var(--t) - var(--b)) * 0.1cqb)
-    )
-    scale(1.06);
-  transition: transform var(--move);
-}
-
-.block p {
-  position: absolute;
-  bottom: calc(18 * var(--px));
-  left: calc(22 * var(--px));
-  font-family: var(--inspace-font), system-ui, sans-serif;
-  font-size: calc(58 * var(--px));
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
-  white-space: nowrap;
-  transform: translate(
-    calc(var(--l) * 1cqi + min(var(--l), 1) * var(--half)),
-    calc(var(--b) * -1cqb - min(var(--b), 1) * var(--half))
-  );
-  transition: transform var(--move);
-}
-
-.block[data-block="button"] p {
-  font-size: calc(40 * var(--px));
-}
-
-/* Picked up ---------------------------------------------------------------- */
-
-.page[data-moving] :is(.block[data-picked], .frame) {
-  transform: rotate(-2.4deg);
-}
-
-.frame {
-  z-index: 2;
-  inset: var(--top) var(--right) var(--bottom) var(--left);
-  border: calc(3 * var(--px)) solid var(--blue);
-  border-radius: calc(7 * var(--px));
-  transition:
-    inset var(--move),
-    transform 0.5s var(--spring-snap),
-    opacity 0.25s;
-}
-
-/* It has landed, and nothing is held until the next one is. */
-[data-step="drop"] .frame {
+.photo {
   opacity: 0;
-  transition:
-    inset var(--move),
-    transform 0.5s var(--spring-snap),
-    opacity 0.3s 0.45s;
+  transition: opacity 0.45s;
 }
 
-[data-step="hold"] .frame {
-  transition: opacity 0.25s;
+.photo[data-on] {
+  z-index: 0;
+  opacity: 1;
 }
 
-/* What it's held by. */
-.frame span {
+.photo::after {
+  content: "";
   position: absolute;
-  top: calc(-3 * var(--px));
-  left: calc(-3 * var(--px));
-  display: grid;
-  place-items: center;
-  width: calc(34 * var(--px));
-  height: calc(34 * var(--px));
-  border-radius: calc(7 * var(--px)) 0 calc(7 * var(--px)) 0;
-  background: var(--blue);
-  color: #ffffff;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(6 12 20 / 0.56), rgb(6 12 20 / 0.3));
 }
 
-/* Where it's going. */
+.site .button {
+  border-radius: calc(4 * var(--px));
+  background: var(--accent);
+  color: var(--on-accent);
+  transition:
+    background-color 0.45s,
+    color 0.45s;
+}
+
+/* The line between them ------------------------------------------------------ */
+
 .line {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(-12px + var(--at) * (1% + 0.2px));
-  width: 4px;
-  border-radius: 2px;
+  left: calc(var(--studio-line) * 100%);
+  width: calc(4 * var(--px));
+  margin-left: calc(-2 * var(--px));
   background: var(--blue);
-  opacity: 0;
-  scale: 1 0;
-  transition:
-    scale 0.3s,
-    opacity 0.2s 0.1s;
 }
 
-.line[data-shown] {
-  opacity: 1;
-  scale: 1;
-  transition: scale 0.5s 0.3s var(--spring-snap);
+.line span {
+  position: absolute;
+  top: calc(14 * var(--px));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--px));
+  height: calc(36 * var(--px));
+  border-radius: calc(4 * var(--px));
+  background: var(--blue);
+  color: #ffffff;
+  translate: -50% 0;
 }
 
-/* Square, on a phone: the words still fit their narrowest block. */
+/* It's yours. The pointer is already eased, so this only has to catch up with where it was. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  article:hover .page {
+    --studio-line: clamp(0, 0.5 + var(--pointer-x, 0) * 0.54, 1);
+
+    transition: --studio-line 0.18s linear;
+  }
+}
+
+/* Square, on a phone: the heading takes two lines, and there's no room for the paragraph. */
 @container (aspect-ratio < 1.4) {
   .scene {
-    --scale: min(100cqi / 580, 100cqb / 420);
+    --scale: min(100cqi / 440, (100cqb - 68px) / 340);
+  }
+
+  .heading {
+    top: calc(74 * var(--px));
+    font-size: calc(80 * var(--px));
+    line-height: calc(78 * var(--px));
+  }
+
+  .heading br {
+    display: inline;
+  }
+
+  .paragraph,
+  .block[data-is="paragraph"] {
+    display: none;
+  }
+
+  .block[data-is="heading"] {
+    height: calc(170 * var(--px));
+  }
+
+  .button,
+  .block[data-is="button"] {
+    top: calc(254 * var(--px));
+    right: auto;
+    left: calc(28 * var(--px));
+    width: calc(210 * var(--px));
   }
 }
