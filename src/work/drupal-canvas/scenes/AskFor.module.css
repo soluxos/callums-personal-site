@@ -1,7 +1,8 @@
 /* A page as wide as the scene, with the prompt over the foot of it. */
 .scene {
   --scale: min(1.25px, 100cqi / 560);
-  --page-px: calc((100cqi - 96px) / 456);
+  /* Short and wide, there's less of it, so that what's asked for still fits. */
+  --page-px: min((100cqi - 96px) / 456, 100cqb / 520);
 
   position: absolute;
   inset: 0;
@@ -10,7 +11,7 @@
 .page {
   position: absolute;
   top: 48px;
-  left: 48px;
+  left: calc(50% - 228 * var(--page-px));
   width: calc(456 * var(--page-px));
   /* Runs off the bottom, whatever is on it. */
   min-height: 100cqb;
@@ -111,7 +112,7 @@
 
 .day > div:nth-child(2) > span {
   font-family: var(--canvas-font), sans-serif;
-  font-size: calc(9.5 * var(--px));
+  font-size: max(10px, 9.5 * var(--px));
   color: #b9653c;
 }
 
@@ -145,10 +146,19 @@
 
 .prompt {
   position: absolute;
+  z-index: 3;
   bottom: 48px;
   left: 50%;
   width: min(430 * var(--px), 100% - 32px);
   translate: calc(-50% - var(--pointer-x, 0) * 8px) calc(var(--pointer-y, 0) * -6px);
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--spring-glide);
+}
+
+.prompt[data-away] {
+  opacity: 0;
+  transform: translateY(calc(28 * var(--px)));
 }
 
 @container (width < 640px) {
@@ -159,7 +169,6 @@
 
   .page {
     top: 12px;
-    left: 12px;
   }
 
   /* Smaller labels, clear of the headings. */

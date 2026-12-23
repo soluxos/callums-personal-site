@@ -16,6 +16,17 @@
   color: #b9653c;
 }
 
+/* On a phone its links would be too small to read, so there's only the name. */
+@container (width < 640px) {
+  .header > span:not(.logo) {
+    display: none;
+  }
+
+  .logo {
+    font-size: max(15px, 15 * var(--px));
+  }
+}
+
 /* Hero -------------------------------------------------------------------- */
 
 .hero {

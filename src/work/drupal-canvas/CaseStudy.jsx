@@ -9,15 +9,16 @@ import {
   Opening,
   Problem,
   Role,
-  Screens,
+  Shot,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
+import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import AskFor from "./scenes/AskFor";
 import Editor from "./scenes/Editor";
 import Flow from "./scenes/Flow";
-import Sorting from "./scenes/Sorting";
+import OnePublish from "./scenes/OnePublish";
 import Usage from "./scenes/Usage";
 import WriteCode from "./scenes/WriteCode";
 
@@ -28,32 +29,7 @@ const FACTS = [
   ["Released", "1.0 on 4 December 2025"],
 ];
 
-const screen = (name, alt, caption, size = { width: 2880, height: 2080 }) => ({
-  src: `/images/case-studies/drupal-canvas/${name}`,
-  alt,
-  caption,
-  ...size,
-});
-const SCREENS = [
-  screen(
-    "drupal-canvas-hero.webp",
-    "Drupal Canvas editing a travel site’s home page, with the templates panel on the left, the page in the middle and page settings on the right",
-    "The page editor. The shell stays as small as it can, and only grows when a task needs more.",
-    { width: 2400, height: 1733, focus: [100, 0] }
-  ),
-  screen(
-    "cms-content.png",
-    "The Canvas content list, with an article open for editing in a side panel",
-    "The content list. Every panel behaves the same way, so you never lose your place.",
-    { width: 2880, height: 2080, focus: [100, 4] }
-  ),
-  screen(
-    "code-editor.png",
-    "The Canvas code editor, writing a code component with a live preview and its props alongside",
-    "The code editor. I designed all three of these, and the Canvas engineers built them.",
-    { width: 2880, height: 2080, focus: [28, 0], phone: { focus: [42, 0], zoom: 0.66 } }
-  ),
-];
+const FOLDER = "/images/case-studies/drupal-canvas";
 
 export default function DrupalCanvas() {
   return (
@@ -81,7 +57,7 @@ export default function DrupalCanvas() {
         <Scene phone={420}>{Usage}</Scene>
       </Chapter>
 
-      <Problem question="How do you make building and editing pages in Drupal approachable, without losing the power and flexibility its users rely on?">
+      <Problem question="How do you make Drupal easier to build with, without losing its power?">
         Drupal is one of the most powerful content management systems around, and it has a long
         reputation for being hard to use. Canvas was meant to fix that.
       </Problem>
@@ -91,19 +67,58 @@ export default function DrupalCanvas() {
         title="First I pulled the design work into one system"
         text="Nobody had yet. I audited what we had, consolidated it, and took out every option we weren’t going to use, so a designer couldn’t make an incorrect UI any more."
       >
-        <Scene label="Scattered, outdated design files sort themselves into atoms, molecules and organisms.">
-          {Sorting}
+        <Scene label="A wall of Publish buttons, no two the same. They become one, which drops into the Canvas toolbar and gets pressed.">
+          {OnePublish}
         </Scene>
+        <div className={styles.files}>
+          <Shot
+            className={`${styles.file} ${styles.field}`}
+            src={`${FOLDER}/case-study-components.png`}
+            alt="The Canvas file upload field in two states: empty, and with two images added"
+            width={1340}
+            height={1178}
+            caption="One of the redesigned fields: file upload, empty and with files added."
+          />
+          <Shot
+            className={styles.file}
+            src={`${FOLDER}/case-study-documented.png`}
+            alt="Pages from the design system for form fields, including plain text, formatted text and number, each showing every state"
+            width={2720}
+            height={1178}
+            density={1.5}
+            from={[0, 128]}
+            caption="Form fields, each documented with its states and a line on when to use it."
+          />
+        </div>
       </Chapter>
 
       <Chapter
+        title="Every piece has a rule"
+        text="I started from Radix’s own design file, because that’s what the codebase uses, and wrote rules for how to use each piece. I’ve rebuilt these in code for this page, like everything else here that moves."
+      >
+        <Library />
+      </Chapter>
+
+      <Chapter
+        act
         layout="tall"
         title="Complex flows, made simple"
-        text="Every feature started as a detailed user flow. Canvas workflows can get complicated, and the flows let engineers see how I’d turned them into something simple before anyone built anything."
+        text="Every feature started as a detailed user flow, so engineers could see how I’d turned something complicated into something simple before anyone built it."
       >
         <Scene label="A tangled flow chart becomes four steps: open templates, add one, choose its content type, design it.">
           {Flow}
         </Scene>
+        <Shot
+          className={styles.editor}
+          src={`${FOLDER}/drupal-canvas-hero.png`}
+          alt="Drupal Canvas editing a travel site’s home page, with the templates panel on the left, the page in the middle and page settings on the right"
+          width={2880}
+          height={2080}
+          from={[0, 86]}
+          zoom={0.75}
+          phone={{ zoom: 1 }}
+          caption="The page editor, with templates open. The shell stays as small as it can, and only grows when a task needs more. I designed it, and the Canvas engineers built it."
+        />
       </Chapter>
 
       <Chapter
@@ -117,6 +132,17 @@ export default function DrupalCanvas() {
         >
           {WriteCode}
         </Scene>
+        <Shot
+          className={styles.code}
+          src={`${FOLDER}/code-editor.png`}
+          alt="The Canvas code editor, with a list of components, the code for one of them, and its preview and props alongside"
+          width={2880}
+          height={2080}
+          from={[40, 126]}
+          zoom={0.85}
+          phone={{ from: [340, 166], zoom: 1 }}
+          caption="The code editor itself, which I also designed."
+        />
       </Chapter>
 
       <Chapter
@@ -131,28 +157,16 @@ export default function DrupalCanvas() {
       </Chapter>
 
       <Role
-        owned="The whole design system, built on Radix to match the codebase, and a ground-up redesign of the entire UI. I designed the flows for every feature, reviewed what engineering built, and led the three junior designers who joined under me."
-        shared="Interaction details, worked out with the engineers building them, and requirements, often worked out with product before there was anything to design."
-        others="Engineering chose the tech, then built and shipped Canvas. Earlier designers created the first UI, and the junior designers designed individual features, such as asymmetric translations."
+        owned="The design system, the redesign of the entire UI and the flows for every feature, and I led the three junior designers."
+        shared="Interaction details, with the engineers building them, and requirements, with product."
+        others="Engineers built it, earlier designers made the first UI, and the junior designers took on individual features."
       />
 
-      <Chapter title="The real thing" act>
-        <Screens images={SCREENS} />
-      </Chapter>
-
       <Chapter
-        title="The library"
-        text="Every component has rules for how to use it, so every part of Canvas feels like the same product. I’ve rebuilt these in code for this page, along with everything above that moves, so have a play."
-      >
-        <Library />
-      </Chapter>
-
-      <Chapter
-        act
         title="Reflection"
         text={[
           "Canvas is where I went from the engineer on the team to its design lead, and it started with a job nobody had got round to: pulling the design work into a system. I’d do that part the same way again.",
-          "I’ve taken the same idea further on Acquia Source. Instead of a design file that mirrors the code, the prototype’s pages are being rebuilt on Acquia’s own design system, so engineering can take the code straight from them.",
+          "I’ve taken the same idea further on Acquia Source, where the prototype’s pages are being rebuilt on Acquia’s own design system, so engineering can take the code straight from them.",
         ]}
       />
 

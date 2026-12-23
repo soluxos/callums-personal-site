@@ -59,12 +59,12 @@
   padding: calc(14 * var(--px)) calc(6 * var(--px)) 0;
 }
 
-/* Everything selected, about to go. */
+/* What's in the rules selected, about to go. The rules stay. */
 .code > div > div > span:not(:first-child) {
   transition: background-color 0.2s;
 }
 
-.code[data-selected] > div > div > span:not(:first-child) {
+.code[data-selected] > div > div:has([data-kind="name"]) > span:not(:first-child) {
   background: rgb(0 144 255 / 0.22);
 }
 

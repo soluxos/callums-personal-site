@@ -1,28 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ColourSwatches from "@/components/CaseStudy/Swatches";
 import { arrange, Masonry } from "@/components/Masonry/Masonry";
-import { picture } from "@/components/Stage/picture";
 import styles from "./Library.module.css";
 import Photo from "./scenes/Photo";
 import { HERO_PHOTOS, MINIATURES } from "./scenes/TravelSite";
 import {
-  Button,
   CanvasUI,
-  CodeBlock,
   Field,
-  Icon,
-  IconButton,
   PaletteTile,
   Panel,
   Property,
-  Segmented,
   Selectable,
   Slider,
   StatusBadge,
   Swatches,
-  Tabs,
   Toolbar,
   TreeItem,
 } from "./ui";
@@ -115,7 +107,7 @@ function Amount() {
 }
 
 function TextField() {
-  const [value, setValue] = useState("Stay for the sunset");
+  const [value, setValue] = useState("Stay a while");
   return <Field label="Heading" value={value} onChange={setValue} autoComplete="off" />;
 }
 
@@ -174,24 +166,27 @@ function Selection() {
   );
 }
 
-/** Sizes are columns by rows, as on the homepage. Every one of these can be used. */
+/**
+ * Sizes are columns by rows, as on the homepage. Every one of these can be used. The last four are small
+ * enough to go two to a row on a phone.
+ */
 const PIECES = [
   ["Layers", "Everything on the page, in order", "1x2", Layers],
   ["Toolbar", "Always above the page", { 4: "2x1", 1: "1x1" }, LiveToolbar],
   ["Components", "Drawn, so you can pick by looking", "1x2", Tiles],
   ["Selection", "Purple means component", "1x2", Selection],
-  ["Field", "Changes the page as you type", "1x1", TextField],
-  ["Status", "How far a page has got", "1x1", Statuses],
-  ["Photo picker", "Photos, never file names", "1x1", PhotoPicker],
-  ["Slider", "For amounts judged by eye", "1x1", Amount],
+  ["Field", "Changes the page as you type", "1x1", TextField, true],
+  ["Photo picker", "Photos, never file names", "1x1", PhotoPicker, true],
+  ["Status", "How far a page has got", "1x1", Statuses, true],
+  ["Slider", "For amounts judged by eye", "1x1", Amount, true],
 ];
 
 export default function Library() {
   const cells = arrange(PIECES.map(([, , size]) => size));
   return (
     <Masonry fit>
-      {PIECES.map(([name, use, , Piece], index) => (
-        <div key={name} {...cells[index]}>
+      {PIECES.map(([name, use, , Piece, half], index) => (
+        <div key={name} {...cells[index]} data-half={half}>
           <article className={styles.piece}>
             <CanvasUI className={styles.stand}>
               <Piece />

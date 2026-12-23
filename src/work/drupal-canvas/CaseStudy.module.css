@@ -1,0 +1,74 @@
+/*
+ * The real screens. Each sits directly under the scene it bears out, a card's width apart from it.
+ * All of them start at the corner of something.
+ */
+.files,
+.editor,
+.code {
+  margin-top: -8px;
+}
+
+.files {
+  display: grid;
+  gap: 32px var(--half);
+}
+
+.file > div {
+  flex: none;
+  height: 400px;
+}
+
+/* It's in the middle of its picture, so that's what stays in view. */
+.file.field img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* On a phone, the left-hand panel at the size it really is. */
+.editor > div {
+  flex: none;
+  height: 424px;
+}
+
+.code > div {
+  flex: none;
+  height: 420px;
+}
+
+@container (width >= 640px) {
+  .files {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .file > div {
+    height: 480px;
+  }
+
+  .editor > div {
+    height: 560px;
+  }
+
+  .code > div {
+    height: 460px;
+  }
+}
+
+/* Wide enough for all of it. Both stop between two rows. */
+@container (width >= 1080px) {
+  .editor,
+  .code {
+    grid-column: 1 / -1;
+  }
+
+  .editor > div {
+    height: auto;
+    aspect-ratio: 1440 / 708;
+  }
+
+  .code > div {
+    height: auto;
+    aspect-ratio: 1400 / 512;
+  }
+}

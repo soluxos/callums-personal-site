@@ -91,7 +91,8 @@ export default function AskFor({ mode }) {
             {COMPONENTS["Logo band"].draw(COMPONENTS["Logo band"].starts)}
           </div>
         </div>
-        <div className={styles.prompt}>
+        {/* Once it's been answered, it's out of the way until the next one. */}
+        <div className={styles.prompt} data-away={(ready && open) || undefined}>
           <PromptBar
             placeholder="How can I help you today?"
             value={asked}

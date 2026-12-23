@@ -196,6 +196,12 @@
   margin: 0 calc(-6 * var(--px));
 }
 
+@media (pointer: coarse) {
+  .layers > button {
+    min-height: 40px;
+  }
+}
+
 .fields {
   display: grid;
   gap: calc(13 * var(--px));

@@ -456,8 +456,9 @@ function tokenise(line, language) {
 }
 
 /**
- * Highlighted code. `draft` is { from, count, text }: the lines being written, where they go, and
- * how much of them has been typed so far. Lines still to come take up no room.
+ * Highlighted code. `draft` is { from, count, text, at }: the lines being written, where they go, how
+ * much of them has been typed so far, and which one the caret is on if it isn't the last. Lines still
+ * to come take up no room.
  */
 export function CodeBlock({ code, language = "jsx", draft, typing }) {
   const lines = code.split("\n");
@@ -484,7 +485,9 @@ export function CodeBlock({ code, language = "jsx", draft, typing }) {
                 </span>
               );
             })}
-            {typing && place === written.length - 1 ? <i className={styles.caret} /> : null}
+            {typing && place === (draft.at ?? written.length - 1) ? (
+              <i className={styles.caret} />
+            ) : null}
           </div>
         );
       })}

@@ -266,6 +266,18 @@ export default function Editor({ mode }) {
     return () => clearTimeout(timer);
   }, [live]);
 
+  // The way out of anything that covers what you were doing.
+  useEffect(() => {
+    if (!preview) return;
+    const leave = event => {
+      if (event.key !== "Escape") return;
+      setPreview(false);
+      setNews("Preview closed");
+    };
+    window.addEventListener("keydown", leave);
+    return () => window.removeEventListener("keydown", leave);
+  }, [preview]);
+
   /** The place in the page a point on screen would drop into, or null when it isn't over it. */
   const placeAt = (x, y) => {
     const box = page.current.getBoundingClientRect();
