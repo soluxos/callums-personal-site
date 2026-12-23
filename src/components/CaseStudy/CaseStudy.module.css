@@ -161,43 +161,6 @@
   border-radius: 0;
 }
 
-/* Results. ------------------------------------------------------------------- */
-
-.points li,
-.figures > div {
-  padding: 12px 0 16px;
-  border-top: 1px solid rgb(0 0 0 / 0.1);
-}
-
-.points li {
-  font-size: 16px;
-  line-height: 1.45;
-  text-wrap: pretty;
-  color: var(--body);
-}
-
-.figures > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.figures dd {
-  font-size: clamp(44px, 5cqi, 80px);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-
-.figures dt {
-  font-size: 16px;
-  line-height: 1.45;
-  text-wrap: pretty;
-  color: var(--color-muted);
-}
-
 /* Scenes -------------------------------------------------------------------- */
 
 /* Phones first. Never taller than what's left of the screen under the navigation. */

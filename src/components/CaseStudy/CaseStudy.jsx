@@ -132,31 +132,6 @@ export function Role({ owned, shared, others }) {
   );
 }
 
-/** Short lines with a rule above each, across the page's columns. */
-export function Points({ items }) {
-  return (
-    <ul className={`${styles.row} ${styles.points}`}>
-      {items.map((item, index) => (
-        <li key={index}>{item}</li>
-      ))}
-    </ul>
-  );
-}
-
-/** Results you can count. `items` are [figure, what it counts] pairs, up to four. */
-export function Figures({ items }) {
-  return (
-    <dl className={`${styles.row} ${styles.figures}`}>
-      {items.map(([figure, label]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{figure}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 /** Marks the stage a homepage card turns into. */
 export function Arrives({ slug, children }) {
   return (
