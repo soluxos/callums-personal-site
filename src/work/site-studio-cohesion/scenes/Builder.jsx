@@ -424,6 +424,8 @@ export default function Builder({ mode }) {
         ref={stage}
         data-panel={panel ?? "none"}
         data-carrying={carried ? true : undefined}
+        // From anywhere in here, so it works from the row that opened them too. A menu closes itself.
+        onKeyDown={({ key }) => key === "Escape" && panel === "settings" && !menu && cancel()}
         {...demo.handlers}
       >
         <div className={styles.pageWindow}>
@@ -462,12 +464,7 @@ export default function Builder({ mode }) {
           </Sidebar>
         </div>
 
-        <div
-          ref={settings}
-          className={styles.settings}
-          inert={panel !== "settings"}
-          onKeyDown={({ key }) => key === "Escape" && cancel()}
-        >
+        <div ref={settings} className={styles.settings} inert={panel !== "settings"}>
           <ElementSettings
             node={node}
             tab={tab}

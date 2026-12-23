@@ -234,11 +234,20 @@
   }
 }
 
-/* Phones: every tile is as tall as what's in it. */
+/* Phones: every tile is as tall as what's in it, with its name underneath. */
 @media (width < 672px) {
   .piece {
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
     height: auto;
+  }
+
+  .piece h3 {
+    position: static;
+    padding: 0 var(--spacing-inset) 14px;
+    white-space: normal;
   }
 
   /* Pieces that fold keep the height they start at, so nothing under them moves. */
@@ -248,7 +257,7 @@
     position: relative;
     inset: auto;
     min-height: calc(var(--least) * var(--px) + 46px);
-    margin-bottom: 42px;
+    flex: 1;
     padding-block: 28px 18px;
   }
 
@@ -301,5 +310,44 @@
   .settings > h4 {
     padding-block: calc(8 * var(--px));
     font-size: calc(22 * var(--px));
+  }
+
+  /* Two to a row, at true size: whatever was side by side goes over more than one line. */
+  [data-half] .stand {
+    --scale: 1px;
+  }
+
+  [data-half] .piece h3 span {
+    display: block;
+    margin: 2px 0 0;
+  }
+
+  .history .row {
+    flex-wrap: wrap;
+    gap: 12px 6px;
+  }
+
+  .history .row > :first-child {
+    width: 106px;
+  }
+
+  .history > :last-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 106px;
+    margin-inline: auto;
+  }
+
+  .history > :last-child > span {
+    width: 23.5px;
+    height: 22px;
+  }
+
+  .pictures [role="radiogroup"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pictures [role="radiogroup"] > * {
+    height: 32px;
   }
 }

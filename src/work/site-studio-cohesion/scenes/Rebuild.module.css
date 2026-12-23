@@ -1,13 +1,14 @@
 /*
- * A strip of screens with no end. A screen is 1408 across, and fits exactly where there's room. Where
- * there isn't, the view moves along with whichever part is being replaced.
+ * A strip of screens with no end, each as wide as the scene. The panel is drawn as tall as it gets, and
+ * the bottom of it is kept back until it opens. Lines.js leaves room for it, and for the count.
  */
 
 .scene {
-  --scale: max(1px, 100cqi / 1408);
-  --long: 1408;
-  --stride: 1388;
-  --focus: var(--middle);
+  --scale: min(1.6px, 100cqi / 1008, 100cqb / 452);
+  --short: calc(309 * var(--px));
+  --tall: calc(414 * var(--px));
+  --wide: calc((var(--canvas) + 28) * var(--px));
+  --middle: 50%;
 
   position: absolute;
   inset: 0;
@@ -17,241 +18,110 @@
 .strip {
   position: absolute;
   inset: 0;
-  transform: translateX(
-    calc(
-      var(--now) * -1 * var(--stride) * var(--px) -
-        clamp(0px, var(--focus) * var(--px) - 50cqi, var(--long) * var(--px) - 100cqi)
-    )
-  );
-  transition: transform 1.15s cubic-bezier(0.65, 0, 0.1, 1);
+  transform: translateX(calc(var(--now) * -100%));
+  transition: transform 1.25s cubic-bezier(0.65, 0, 0.1, 1);
 }
 
 .screen {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--n) * var(--stride) * var(--px));
-  display: flex;
-  gap: calc(16 * var(--px));
-  padding: 0 calc(20 * var(--px));
+  left: calc(var(--n) * 100%);
+  width: 100%;
 }
 
-.part {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: calc(48 * var(--px)) minmax(0, 1fr);
-  align-items: center;
-  width: calc(var(--size) * var(--px));
-  padding-bottom: calc(20 * var(--px));
-  font-size: calc(14 * var(--px));
-  white-space: nowrap;
-}
-
-/* AngularJS, then React ---------------------------------------------------- */
-
-.name {
-  display: grid;
-  overflow: clip;
-  font-size: calc(15 * var(--px));
-  font-weight: 500;
-  line-height: calc(24 * var(--px));
-}
-
-.name > span {
-  grid-area: 1 / 1;
-  transition:
-    transform 0.7s var(--spring-glide) 0.4s,
-    opacity 0.3s 0.4s;
-}
-
-.name > :first-child {
-  color: var(--text-quiet);
-}
-
-.name > :last-child {
-  opacity: 0;
-  transform: translateY(100%);
-}
-
-.part[data-gone] .name > :first-child {
-  opacity: 0;
-  transform: translateY(-100%);
-}
-
-.part[data-gone] .name > :last-child {
-  opacity: 1;
-  transform: none;
-}
-
-.panel {
-  position: relative;
-  grid-column: 1 / -1;
-  align-self: stretch;
-  overflow: clip;
-  background: #ffffff;
-  white-space: normal;
-}
-
-.panel > :first-child {
+.code {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  isolation: isolate;
 }
 
-/* Until its code starts to go there's nothing under it, or it would show between the lines. */
-.part:not([data-gone]) .panel {
+/* Dark from the start, for as long as it takes to write. */
+.code:not([data-written]) {
   background: #1b1d23;
 }
 
-.part:not([data-gone]) .panel > :first-child {
-  visibility: hidden;
-}
-
-/* Tests -------------------------------------------------------------------- */
-
-.test {
-  display: flex;
-  align-items: center;
-  gap: calc(8 * var(--px));
-  color: var(--text-quiet);
-  transition: color 0.3s;
-}
-
-.test i {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: calc(18 * var(--px));
-  height: calc(18 * var(--px));
-  color: #ffffff;
-}
-
-.test i::before,
-.test i::after {
-  content: "";
+.place {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
+  top: calc(var(--middle) - var(--short) / 2);
+  left: calc(50% - var(--wide) / 2);
+  width: var(--wide);
+  height: var(--short);
 }
 
-.test i::before {
-  border: calc(2 * var(--px)) solid #c3c5cb;
+/* How many are left ---------------------------------------------------------- */
+
+.count {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 24px 28px 22px;
+  background: var(--color-card);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--text-quiet);
 }
 
-.test i::after {
-  background: var(--green);
-  scale: 0;
-  transition: scale 0.5s var(--spring-snap);
-}
-
-.test svg {
-  z-index: 1;
-  scale: 0;
-  transition: scale 0.5s var(--spring-snap) 0.08s;
-}
-
-.part[data-gone]:not([data-passed]) .test i::before {
-  border-top-color: var(--blue);
-  animation: spin 0.7s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-.part[data-passed] .test {
+.count b {
+  display: block;
+  min-width: 3.72em;
+  margin-left: -0.03em;
+  font-size: 56px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   color: var(--text);
 }
 
-.part[data-passed] .test i::after,
-.part[data-passed] .test svg {
-  scale: 1;
+/* What's left ----------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  top: calc(var(--middle) - var(--tall) / 2);
+  left: calc(50% - var(--wide) / 2);
+  width: var(--wide);
+  height: var(--tall);
+  padding: 0 calc(14 * var(--px));
+  background: #ffffff;
+  clip-path: inset(0 0 calc(var(--tall) - var(--short)));
+  transform: translateY(calc((var(--tall) - var(--short)) / 2));
+  transition:
+    clip-path 0.7s var(--spring-glide),
+    transform 0.7s var(--spring-glide);
 }
 
-/* Parts put together only for this ------------------------------------------ */
-
-.canvas {
-  padding: 0 calc(12 * var(--px));
+.panel[data-open] {
+  clip-path: inset(0);
+  transform: none;
 }
 
-.canvas > :first-child {
+.tools {
   display: flex;
   gap: calc(5 * var(--px));
-  padding: calc(12 * var(--px)) 0 calc(10 * var(--px));
+  padding: calc(14 * var(--px)) 0 calc(12 * var(--px));
 }
 
-.editor {
-  padding: calc(12 * var(--px));
-  background: var(--charcoal);
-  color: #ffffff;
-}
+.canvas {
+  --carry: transform 0.8s cubic-bezier(0.5, 0, 0.12, 1);
 
-.builder {
-  --u: calc(748 / 1100 * var(--px));
-}
-
-.publish {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  grid-template-rows: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: calc(16 * var(--px));
-  padding: calc(16 * var(--px));
-}
-
-.publish > :first-child {
   position: relative;
-  grid-column: 1 / -1;
-  align-self: stretch;
 }
 
-.publish h4 {
-  font-size: calc(24 * var(--px));
-  font-weight: 500;
-}
-
-/* Upright: every part is the same width, and has the view to itself. */
-@container (max-aspect-ratio: 1) {
+/* Less room: the count along the top, and the panel under it. */
+@container (width < 1000px) {
   .scene {
-    --scale: calc(100cqi / 352);
-    --long: 1032;
-    --stride: 1020;
-    --focus: calc(176 + var(--part) * 340);
-    /* Long enough for the view to get there first. */
-    --pause: 320ms;
+    --scale: min(1.2px, 100cqi / 388, (100cqb - 132px) / 414);
+    --middle: calc(50% + 46px);
   }
 
-  .strip {
-    transition-duration: 0.8s;
+  .count {
+    padding: 18px 20px 14px;
+    font-size: 15px;
   }
 
-  .screen {
-    gap: calc(12 * var(--px));
-    padding: 0 calc(12 * var(--px));
-  }
-
-  .part {
-    width: calc(328 * var(--px));
-    padding-bottom: calc(12 * var(--px));
-  }
-
-  .builder {
-    --sheet: calc(328 * var(--px));
-    --overlap: 0.86;
-    --last-links: none;
-    --u: max(328 / 560 * var(--px), 0.56px);
-  }
-
-  .publish {
-    grid-template-columns: 1fr auto;
-  }
-
-  .publish h4 {
-    grid-column: 1 / -1;
-    font-size: calc(21 * var(--px));
+  .count b {
+    font-size: 44px;
   }
 }

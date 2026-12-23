@@ -1494,23 +1494,29 @@
     inset: min(0px, (100% - 44px) / 2) 0;
   }
 
-  :is(.tabs > *, .screen, .bar > :first-child, .controls > *)::before {
+  :is(.tabs > *, .screen, .bar > :first-child, .face)::before {
     content: "";
     position: absolute;
     inset: -4px 0;
   }
 
-  /* The ends of a row reach further out. */
+  /* A row's own controls are close together, so each one reaches outwards. */
   .controls > * {
     position: relative;
   }
 
-  .controls > :first-child::before {
-    left: -8px;
+  .controls > *::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
   }
 
-  .controls > :last-child::before {
-    right: -4px;
+  .controls > :first-child:not(:last-child)::before {
+    inset-inline: -16px 0;
+  }
+
+  .controls > :last-child:not(:first-child)::before {
+    inset-inline: 0 -16px;
   }
 
   .group > :first-child::before {

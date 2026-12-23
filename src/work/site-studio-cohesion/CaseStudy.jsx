@@ -9,11 +9,13 @@ import {
   Outcome,
   Problem,
   Role,
-  Screens,
+  Shot,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
+import styles from "./CaseStudy.module.css";
 import Library from "./Library";
+import Years from "./Years";
 import Builder from "./scenes/Builder";
 import Migration from "./scenes/Migration";
 import OneDay from "./scenes/OneDay";
@@ -30,36 +32,13 @@ const FACTS = [
   ],
 ];
 
-// These are pictures of a whole window, one pixel to one, and the shared part expects two.
-const screen = (name, { focus, phone }, alt, caption) => ({
-  src: `/images/case-studies/site-studio-cohesion/${name}`,
-  alt,
-  caption,
-  width: 1728 * 2,
-  height: 918 * 2,
-  focus,
-  phone: { focus: phone },
-});
-const SCREENS = [
-  screen(
-    "hero-4.webp",
-    { phone: [91, 0] },
-    "A demo site for a co-working brand, with Site Studio’s editing panel open on its hero component",
-    "Editing a page, after the React rebuild. The product’s original designer designed these screens, and the other front-end engineer and I built them."
-  ),
-  screen(
-    "hero-1.png",
-    { focus: [34, 92], phone: [32, 92] },
-    "Site Studio’s component builder, editing the layout canvas of a hero component",
-    "Building a component on the layout canvas."
-  ),
-  screen(
-    "hero-2.png",
-    { focus: [60, 0], phone: [49, 0] },
-    "Settings for a container inside the hero component, with layout styles applied",
-    "A container’s settings, open over the layout canvas."
-  ),
-];
+/** Site Studio's layout canvas, as it is in the product. Both parts of it come from one picture. */
+const REAL = {
+  src: "/images/case-studies/site-studio-cohesion/hero-1.png",
+  width: 1728,
+  height: 918,
+  density: 1,
+};
 
 export default function SiteStudio() {
   return (
@@ -81,7 +60,7 @@ export default function SiteStudio() {
       <Chapter
         layout="statement"
         title="The weekend that won Bayer"
-        text="On a Friday evening we heard that Bayer was close to buying, and that we had until Monday morning to show them the value. Our Product Design Director and I spent the weekend designing and building a prototype in Site Studio with their brand, and we landed the deal. The brand here is invented."
+        text="A director at Acquia had brought us Bayer as a lead. On a Friday evening we heard they were close to buying, and that we had until Monday morning to show them the value. Our Product Design Director and I spent the weekend designing and building a prototype in Site Studio with their brand, and we landed the deal."
       >
         <Scene label="One web page and one headline, cut into the days of a weekend: boxes on Friday evening, plain text on Saturday, the customer’s brand on Sunday, and a finished page on Monday morning.">
           {Weekend}
@@ -91,7 +70,7 @@ export default function SiteStudio() {
       <Chapter
         layout="tall"
         title="Then over 1,000 websites"
-        text="Bayer had over 1,000 websites to move onto Site Studio over the following year, and we helped them do that too. The ones here are invented."
+        text="Bayer had over 1,000 websites to move onto Site Studio over the following year, and we helped them do that too."
       >
         <Scene label="An old website turns into boxes, then into a rebuilt site. The view pulls back until there are hundreds, all changing the same way.">
           {Migration}
@@ -107,7 +86,7 @@ export default function SiteStudio() {
       <Chapter
         layout="side"
         title="A whole site in a day"
-        text="To show prospects how fast Site Studio could be, I built entire websites for them in a single day. We recorded those sessions and sent them over afterwards. The three sites here are invented."
+        text="To show prospects how fast Site Studio could be, I built entire websites for them in a single day. We recorded those sessions and sent them over afterwards."
       >
         <Scene label="A website goes up section by section as the hours of a day pass, then the next day another begins.">
           {OneDay}
@@ -117,41 +96,54 @@ export default function SiteStudio() {
       <Chapter
         act
         title="Rebuilding it in React"
-        text={[
-          "After Acquia bought us I moved into engineering, as a Senior Software Engineer. Two of us replaced more than 100,000 lines of AngularJS, redesigned the architecture as we went, and built the visual page builder at the centre of it from scratch. The old code here is a stand-in.",
-          "Over those years Site Studio grew to more than 1,000 customers and $45m in attached revenue, from hosting deals that included it.",
-        ]}
+        text="After Acquia bought us I moved into engineering, as a Senior Software Engineer. Two of us replaced more than 100,000 lines of AngularJS, redesigned the architecture as we went, and built the visual page builder at the centre of it from scratch."
       >
         <Scene
-          phone={480}
-          label="The AngularJS code for each part of Site Studio is deleted to show the working React part in its place, and its Cypress test passes."
+          phone={560}
+          label="100,000 lines of code, too small to read, with one white panel in the middle. The lines are deleted until there are none, and the panel that’s left opens and gets to work."
         >
           {Rebuild}
         </Scene>
       </Chapter>
 
-      <Role
-        owned={[
-          "As Senior Frontend Designer: a series of tutorial videos, webinars for hundreds of people, training for customers’ teams, and demo sites, some built in a single day.",
-          "As Senior Software Engineer: the React component library the whole app used, and a Cypress test suite covering all of it. New features usually started with me in Figma.",
-        ]}
-        shared={[
-          "The weekend prototype that won Bayer, with our Product Design Director, demos at prospects’ offices, with our Head of Marketing, and helping Bayer move their sites over.",
-          "The React rebuild and the visual page builder, with one other front-end engineer.",
-        ]}
-        others="The product’s original designer designed its interface. A Senior Director of Solutions Architecture at Acquia brought us the lead for Bayer, and our directors handled the commercial deal and the acquisition."
-      />
-
-      <Chapter title="The real thing" act>
-        <Screens images={SCREENS} />
+      <Chapter
+        title="The real layout canvas"
+        text="The product’s original designer designed it, and the other front-end engineer and I built it. This is a picture of it. Everything that moves on this page is redrawn in code, and the brands in it are invented."
+      >
+        <div className={styles.product}>
+          <Shot
+            {...REAL}
+            alt="Site Studio’s sidebar, listing the elements a page can be built from"
+            from={[0, 80]}
+          />
+          <Shot
+            {...REAL}
+            alt="The layout canvas of a hero component: containers inside containers, with one of them selected"
+            from={[368, 365]}
+          />
+        </div>
       </Chapter>
 
       <Chapter
-        title="The library"
-        text="Site Studio’s original designer designed these pieces, and I built the React component library the whole app used. I’ve rebuilt some of them in code for this page, along with everything above that moves, so have a play."
+        title="One library for the whole app"
+        text="I built the React component library the whole app used, from the original designer’s designs. These are seven of its pieces, and every one of them works."
       >
         <Library />
       </Chapter>
+
+      <Chapter
+        act
+        title="Six years, two jobs, one product"
+        text="The first job was teaching people to build with Site Studio. The second was building Site Studio."
+      >
+        <Years />
+      </Chapter>
+
+      <Role
+        owned="The tutorials, webinars and demo sites, then the React component library and the app’s Cypress tests."
+        shared="The Bayer weekend, with our Product Design Director, and the React rebuild, with one other engineer."
+        others="The original designer designed the interface, and our directors handled the deal and the acquisition."
+      />
 
       <Chapter
         act

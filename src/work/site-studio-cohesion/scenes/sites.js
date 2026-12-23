@@ -131,6 +131,13 @@ export const TYPES = {
 /** How round a rebuilt site's corners are. */
 const LEAF = 42;
 
+/** The nth site that's looked at. They go through every look in turn. */
+export const siteOf = n => {
+  const index = n % SITES.length;
+  const [name, title, photo] = SITES[index];
+  return { key: index, name, title, photo, look: n % LOOKS.length, tone: (3 * n) % TONES.length };
+};
+
 /* Drawing ------------------------------------------------------------------ */
 
 function leaf(ctx, [x, y, w, h], round) {
@@ -139,29 +146,39 @@ function leaf(ctx, [x, y, w, h], round) {
 }
 
 function cover(ctx, image, [x, y, w, h]) {
-  if (!image?.naturalWidth) return;
-  const by = Math.max(w / image.naturalWidth, h / image.naturalHeight);
+  if (!image) return;
+  const by = Math.max(w / image.width, h / image.height);
   const [wide, tall] = [w / by, h / by];
-  const across = (image.naturalWidth - wide) / 2;
-  const down = (image.naturalHeight - tall) / 2;
+  const across = (image.width - wide) / 2;
+  const down = (image.height - tall) / 2;
   ctx.drawImage(image, across, down, wide, tall, x, y, w, h);
+}
+
+/** Where text breaks. Measuring it is slow, and it's always the same, so it's only done once. */
+const broken = new Map();
+function lines(ctx, text, width) {
+  const key = `${ctx.font}/${width}/${text}`;
+  if (broken.has(key)) return broken.get(key);
+  const all = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const longer = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(longer).width > width) {
+      all.push(line);
+      line = word;
+    } else line = longer;
+  }
+  all.push(line);
+  broken.set(key, all);
+  return all;
 }
 
 /** Text in as many lines as it takes, as long as they fit. */
 function write(ctx, text, [x, y, w, h], size, leading) {
-  let line = "";
-  let top = y;
-  for (const word of [...text.split(" "), null]) {
-    const longer = word === null ? null : line ? `${line} ${word}` : word;
-    if (longer !== null && ctx.measureText(longer).width <= w) {
-      line = longer;
-      continue;
-    }
-    ctx.fillText(line, x, top + size * 0.86);
-    line = word;
-    top += size * leading;
-    if (top + size > y + h + 1) return;
-  }
+  lines(ctx, text, w).forEach((line, index) => {
+    const top = y + index * size * leading;
+    if (!index || top + size <= y + h + 1) ctx.fillText(line, x, top + size * 0.86);
+  });
 }
 
 function drawOld(ctx, { look, name, title, image }, fine) {
@@ -254,7 +271,10 @@ const DRAW = { old: drawOld, boxes: drawBoxes, new: drawNew };
 
 /**
  * Something that can draw any of the sites, at any size. Small ones come from ready-made pictures,
- * so that hundreds of them cost next to nothing.
+ * so that hundreds of them cost next to nothing. `images` are bitmaps, by name.
+ *
+ * `all` makes every one of those pictures before it's needed. It calls `pause` after each few, and
+ * stops if that comes back with nothing.
  */
 export function painter({ images, face, density }) {
   const ready = new Map();
@@ -287,7 +307,7 @@ export function painter({ images, face, density }) {
     return canvas;
   };
 
-  return (ctx, site, skin, x, y, width) => {
+  const draw = (ctx, site, skin, x, y, width) => {
     const height = (width * SITE.height) / SITE.width;
     if (width <= 96) {
       const size = width > 48 ? 96 : width > 24 ? 48 : 24;
@@ -300,4 +320,14 @@ export function painter({ images, face, density }) {
     paint(ctx, site, skin, width > 200);
     ctx.restore();
   };
+
+  const all = async pause => {
+    for (let nth = 0; nth < SITES.length; nth++) {
+      for (const skin of ["old", "new", "boxes"]) picture(siteOf(nth), skin, 24);
+      if (nth % 2 && !(await pause())) return false;
+    }
+    return true;
+  };
+
+  return { draw, all };
 }

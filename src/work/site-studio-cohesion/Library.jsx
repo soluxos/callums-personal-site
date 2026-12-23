@@ -359,25 +359,25 @@ function Pictures() {
 }
 
 /**
- * Sizes are columns by rows, as on the homepage, and the last number is how tall a piece is in
- * design pixels, so it can shrink to fit. Every one of these can be used.
+ * Sizes are columns by rows, as on the homepage, and the number is how tall a piece is in design
+ * pixels, so it can shrink to fit. On a phone, the ones that are `half` sit two to a row.
  */
 const PIECES = [
   ["Style editor", "A size for every screen", { 4: "2x3", 1: "1x4" }, StyleEditor, 400],
   ["Layout canvas", "Boxes inside boxes", "1x3", Layout, 368],
   ["Settings", "All about one element", "1x3", HeadingSettings, 400],
   ["Element", "Press one to add it", "1x2", Elements, 216],
-  ["Undo", "One step at a time", { 4: "2x1", 1: "1x1" }, History, 80],
+  ["Undo", "One step at a time", { 4: "2x1", 1: "1x1" }, History, 80, "half"],
   ["Switch", "Green means live", "1x2", Publish, 200],
-  ["Image", "Chosen by looking", { 4: "2x1", 1: "1x1" }, Pictures, 74],
+  ["Image", "Chosen by looking", { 4: "2x1", 1: "1x1" }, Pictures, 74, "half"],
 ];
 
 export default function Library() {
   const cells = arrange(PIECES.map(([, , size]) => size));
   return (
     <Masonry fit>
-      {PIECES.map(([name, use, , Piece, tall], index) => (
-        <div key={name} {...cells[index]}>
+      {PIECES.map(([name, use, , Piece, tall, half], index) => (
+        <div key={name} {...cells[index]} data-half={half}>
           <article className={styles.piece}>
             <StudioUI className={styles.stand} style={{ "--tall": tall }}>
               <Piece />

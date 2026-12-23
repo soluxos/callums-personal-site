@@ -670,7 +670,7 @@ const RowControl = ({ icon, onClick, ...props }) =>
       <Icon name={icon} />
     </button>
   ) : (
-    <span className={control}>
+    <span className={control} data-hover={props["data-hover"]} data-pressed={props["data-pressed"]}>
       <Icon name={icon} />
     </span>
   );
@@ -700,6 +700,7 @@ function useLanding(tree, rows, lifted, still) {
  * on       { select, toggle, key, grab, menu } makes it work; without it, it's a picture of itself.
  *          Leave out grab or menu, and rows can't be carried or have no menu.
  * menu     the id of the row whose menu is open.
+ * reached  the id of a row whose arrows a demo's cursor is on, which are `pressed` when it clicks.
  * children go underneath, and move as the layout grows.
  */
 export function LayoutCanvas({
@@ -709,6 +710,8 @@ export function LayoutCanvas({
   lifted,
   on,
   menu,
+  reached,
+  pressed,
   still,
   label = "Layout",
   children,
@@ -799,6 +802,8 @@ export function LayoutCanvas({
                   icon={node.closed ? "expand" : "collapse"}
                   tabIndex={-1}
                   aria-label={`${node.closed ? "Open" : "Close"} ${name}`}
+                  data-hover={id === reached || undefined}
+                  data-pressed={(pressed && id === reached) || undefined}
                   onClick={on ? () => on.toggle(id) : undefined}
                 />
               ) : null}

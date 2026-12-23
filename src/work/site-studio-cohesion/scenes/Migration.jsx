@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
 import { StudioUI, Tile } from "../ui";
@@ -8,7 +8,19 @@ import { ELEMENTS } from "../ui/layout";
 import styles from "./Migration.module.css";
 import Photo from "./Photo";
 import { wrenfieldFont } from "./siteFonts";
-import { CELL, LINKS, LOOKS, painter, PHOTOS, SITE, SITES, TONES, TYPES, WORDS } from "./sites";
+import {
+  CELL,
+  LINKS,
+  LOOKS,
+  painter,
+  PHOTOS,
+  SITE,
+  siteOf,
+  SITES,
+  TONES,
+  TYPES,
+  WORDS,
+} from "./sites";
 
 const STEPS = [
   ["old", 1300],
@@ -28,13 +40,6 @@ const between = (from, to, at) => from + (to - from) * at;
 const clamp = value => Math.min(1, Math.max(0, value));
 const ease = at => (at < 0.5 ? 4 * at ** 3 : 1 - (2 - 2 * at) ** 3 / 2);
 
-/** The nth site that's looked at. They go through every look in turn. */
-const chosen = n => {
-  const index = n % SITES.length;
-  const [name, title, photo] = SITES[index];
-  return { key: index, name, title, photo, look: n % LOOKS.length, tone: (3 * n) % TONES.length };
-};
-
 /** A number from 0 to 1 that's always the same for the same place. */
 const chance = (column, row) => {
   const number = Math.sin(column * 12.9898 + row * 78.233) * 43758.5453;
@@ -44,12 +49,22 @@ const chance = (column, row) => {
 /** The wall has no edges. This is whatever stands in one place on it. */
 const siteAt = (column, row) => {
   const nth = column / NEXT[0];
-  if (Number.isInteger(nth) && nth >= 0 && row === nth * NEXT[1]) return chosen(nth);
-  return chosen(Math.floor(chance(column, row) * SITES.length));
+  if (Number.isInteger(nth) && nth >= 0 && row === nth * NEXT[1]) return siteOf(nth);
+  return siteOf(Math.floor(chance(column, row) * SITES.length));
 };
 
 /** How far a change has spread, `ms` after the view starts to pull back. */
 const spread = ms => REACH * clamp((ms - 350) / 3700) ** 1.35;
+
+/** What the small ones are drawn from. It never changes, so it's only rendered the once. */
+const Photos = memo(() =>
+  PHOTOS.map(name => (
+    <div key={name}>
+      <Photo name={name} width={310} />
+    </div>
+  ))
+);
+Photos.displayName = "Photos";
 
 /** The site in front, and the only one that's real. `skin` is "old", "boxes" or "new". */
 function Front({ site, skin }) {
@@ -100,7 +115,9 @@ function Front({ site, skin }) {
           </div>
           <div className={styles.box}>
             <Tile type={TYPES[part]} />
-            {w > 90 ? <span>{ELEMENTS[TYPES[part]].name}</span> : null}
+            {w > 46 + ELEMENTS[TYPES[part]].name.length * 5.2 ? (
+              <span>{ELEMENTS[TYPES[part]].name}</span>
+            ) : null}
           </div>
           <div className={styles.new} data-part={part}>
             {says[part]}
@@ -138,32 +155,38 @@ export default function Migration({ mode }) {
     return () => observer.disconnect();
   }, []);
 
-  // Ready-made pictures of the small ones, made again as photos and the typeface arrive.
+  // Ready-made pictures of the small ones, made a few at a time once the photos and typeface are here.
+  const density = size?.density;
   useEffect(() => {
-    if (!size) return;
-    let timer = 0;
-    const again = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => setLoaded(count => count + 1), 60);
+    if (!density) return;
+    let going = true;
+    const face = getComputedStyle(photos.current).fontFamily;
+    const swap = next => {
+      paint.current = next;
+      setLoaded(count => count + 1);
     };
-    const images = [...photos.current.querySelectorAll("img")];
-    for (const image of images) image.addEventListener("load", again);
-    const { fontFamily } = getComputedStyle(photos.current);
-    document.fonts.load(`600 20px ${fontFamily}`).then(again);
-    return () => {
-      clearTimeout(timer);
-      for (const image of images) image.removeEventListener("load", again);
+    const load = image =>
+      new Promise(done => {
+        if (image.naturalWidth) return done();
+        image.addEventListener("load", done, { once: true });
+        image.addEventListener("error", done, { once: true });
+      })
+        .then(() => createImageBitmap(image))
+        .catch(() => null);
+    const pause = () => new Promise(done => requestAnimationFrame(() => done(going)));
+    const prepare = async () => {
+      const found = [...photos.current.querySelectorAll("img")].map(load);
+      await document.fonts.load(`600 20px ${face}`);
+      const bitmaps = await Promise.all(found);
+      if (!going) return;
+      const images = Object.fromEntries(PHOTOS.map((name, index) => [name, bitmaps[index]]));
+      const next = painter({ images, face, density });
+      if (await next.all(pause)) swap(next);
     };
-  }, [size]);
-  useEffect(() => {
-    if (!size) return;
-    const images = [...photos.current.querySelectorAll("img")];
-    paint.current = painter({
-      images: Object.fromEntries(images.map((image, index) => [PHOTOS[index], image])),
-      face: getComputedStyle(photos.current).fontFamily,
-      density: size.density,
-    });
-  }, [size, loaded]);
+    if (!paint.current) swap(painter({ images: {}, face, density }));
+    prepare();
+    return () => (going = false);
+  }, [density]);
 
   useEffect(() => {
     if (!size || !paint.current) return;
@@ -230,7 +253,7 @@ export default function Migration({ mode }) {
           const middleOne = !column && !row && step !== "old" && step !== "boxes";
           const done = middleOne || before || distance < core;
           const skin = next ? "old" : done ? "new" : distance < edge ? "boxes" : "old";
-          paint.current(
+          paint.current.draw(
             ctx,
             site,
             skin,
@@ -265,14 +288,10 @@ export default function Migration({ mode }) {
       <StudioUI className={`${styles.scene} ${wrenfieldFont}`}>
         <canvas ref={canvas} className={styles.wall} />
         <div ref={front} className={styles.front}>
-          <Front key={now} site={chosen(now)} skin={skin} />
+          <Front key={now} site={siteOf(now)} skin={skin} />
         </div>
         <div ref={photos} className={styles.photos}>
-          {PHOTOS.map(name => (
-            <div key={name}>
-              <Photo name={name} width={310} />
-            </div>
-          ))}
+          <Photos />
         </div>
       </StudioUI>
     </Stage>
