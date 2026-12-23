@@ -47,7 +47,7 @@
   font-size: var(--type-body);
 }
 
-.stand:has(.scan, .issues, section, .meters) {
+.stand:has(.scan, .undo, section, .meters) {
   grid-template-columns: minmax(0, calc(300 * var(--px)));
 }
 
@@ -62,40 +62,11 @@
   --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 276, (100cqb - 76px) / 244);
 }
 
-.stand:has(.issues) {
-  --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 288);
-}
-
-.stand > :is(.scan, .issues, section, .meters) {
+.stand > :is(.scan, .undo, section, .meters) {
   width: 100%;
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: calc(8 * var(--px));
-}
-
-.size {
-  min-width: calc(76 * var(--px));
-  margin-left: calc(4 * var(--px));
-  font-variant-numeric: tabular-nums;
-  color: var(--e-text-2);
-}
-
 /* Scores and severity ---------------------------------------------------------------------- */
-
-.score {
-  display: grid;
-  justify-items: center;
-  gap: calc(12 * var(--px));
-}
-
-.score > b {
-  margin-bottom: calc(4 * var(--px));
-  font-size: var(--type-title);
-  font-weight: var(--weight-heading);
-}
 
 .levels {
   display: flex;
@@ -104,218 +75,88 @@
 
 .meters {
   display: grid;
-  justify-items: stretch;
 }
 
-.meters > :last-child {
-  justify-self: center;
-  margin-top: calc(12 * var(--px));
+.meters > :first-child {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  margin-bottom: calc(14 * var(--px));
+}
+
+.meters > :first-child > b {
+  flex: 1;
+  font-size: var(--type-title);
+  font-weight: var(--weight-heading);
 }
 
 /* The count of issues behind each isn't known here, so there's no column for it. */
-.meters > :not(:last-child) {
+.meters > :not(:first-child) {
   grid-template-columns: auto minmax(0, 1fr) calc(112 * var(--px)) calc(28 * var(--px));
 }
 
-.meters > :not(:last-child) > :last-child {
+.meters > :not(:first-child) > :last-child {
   display: none;
 }
 
 /* Finding and fixing ------------------------------------------------------------------------ */
 
-.sidebar {
-  display: grid;
-  gap: calc(4 * var(--px));
-  width: calc(226 * var(--px));
-  transition: transform 0.7s var(--spring-glide);
-}
-
-/* Keeps what's left of it in the middle. */
-.sidebar[data-folded] {
-  transform: translateX(calc(95 * var(--px)));
-}
-
-.sidebar > hr {
-  height: calc(8 * var(--px));
-  border: 0;
-}
-
-/* Holds its height, so searching doesn't move what's left. */
-.issues {
-  display: grid;
-  align-content: start;
-  gap: calc(2 * var(--px));
-  height: calc(222 * var(--px));
-}
-
-.issues > label {
-  margin-bottom: calc(8 * var(--px));
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: calc(6 * var(--px));
-  width: calc(212 * var(--px));
-}
-
 .pointing {
   position: relative;
   display: grid;
-  grid-template-columns: auto auto;
-  justify-content: center;
-  gap: calc(20 * var(--px)) calc(10 * var(--px));
+  grid-template-columns: auto 1fr;
+  gap: calc(16 * var(--px)) calc(12 * var(--px));
   width: calc(276 * var(--px));
-  padding: calc(32 * var(--px)) calc(12 * var(--px)) calc(56 * var(--px));
+  padding: 0 calc(16 * var(--px)) calc(52 * var(--px));
   border-radius: var(--radius-panel);
   background: #ffffff;
   box-shadow: var(--lift-1);
   font-family: var(--evenui-font-page), system-ui, sans-serif;
-  color: #0f172a;
+  color: #1f2b26;
+}
+
+.pointing > div {
+  position: relative;
+  grid-column: 1 / -1;
+  overflow: clip;
+  height: calc(112 * var(--px));
+  margin: 0 calc(-16 * var(--px));
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
 }
 
 .pointing > h4 {
   grid-column: 1 / -1;
-  font-size: calc(27 * var(--px));
-  font-weight: 750;
-  letter-spacing: -0.045em;
+  font-size: calc(23 * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.05em;
   line-height: 1.12;
-  text-align: center;
+  white-space: nowrap;
 }
 
 .pointing > span {
   position: relative;
-  padding: calc(8 * var(--px)) calc(16 * var(--px));
-  border-radius: calc(8 * var(--px));
-  background: #2463eb;
+  display: grid;
+  place-items: center;
+  height: calc(37 * var(--px));
+  padding: 0 calc(15 * var(--px));
+  border-radius: calc(5 * var(--px));
+  background: #1f4a3a;
+  font-size: calc(13 * var(--px));
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: #ffffff;
 }
 
 .pointing > span + span {
+  justify-self: start;
   border-radius: calc(7 * var(--px));
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-  color: #0f172a;
-}
-
-/* Colour, type and icons ---------------------------------------------------------------------- */
-
-.icons {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 48px));
-  color: var(--e-text-2);
-}
-
-.icons > span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  transition: color var(--hover);
-}
-
-/* Only to look at, so no fill. */
-@media (hover: hover) {
-  .icons > span:hover {
-    color: var(--e-text);
-  }
-}
-
-@container (width > 560px) {
-  .icons {
-    grid-template-columns: repeat(10, minmax(0, 48px));
-  }
-}
-
-.marks {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  width: min(100cqi - 2 * var(--spacing-inset), 560px);
-}
-
-.marks > button {
-  --ink: var(--e-text-3);
-  --ink-hover: var(--e-text);
-  --give: 0.98;
-
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: min(88px, 100cqb - 76px);
-  border-radius: var(--radius-control);
-}
-
-.marks > button > span {
-  position: absolute;
-  top: 8px;
-  left: 10px;
-  font-size: var(--type-mini);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
-@container (width < 480px) {
-  .marks > button > span {
-    display: none;
-  }
-
-  .marks {
-    gap: 4px;
-  }
-
-  .marks > button {
-    height: 56px;
-  }
-
-  .marks > button > svg {
-    width: 24px;
-    height: 24px;
-  }
-}
-
-.type {
-  display: grid;
-  width: calc(270 * var(--px));
-}
-
-.type > span {
-  margin-bottom: calc(16 * var(--px));
-  font-size: calc(92 * var(--px));
-  font-weight: var(--weight-strong);
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-
-.type > p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: calc(8 * var(--px)) 0;
-  border-top: var(--hairline) solid var(--e-line-2);
-  color: var(--e-text-3);
-}
-
-.type > p > * {
-  color: var(--e-text);
-}
-
-.type b {
-  font-size: var(--type-heading);
-  font-weight: var(--weight-heading);
-}
-
-.type code {
-  font-family: var(--mono);
-  letter-spacing: -0.02em;
+  background: #e6ede8;
+  color: #1f4a3a;
 }
 
 /* Sites and messages --------------------------------------------------------------------------- */
 
 .page {
-  --thumb-w: calc(224 * var(--px));
-
   display: grid;
   justify-items: center;
   gap: calc(12 * var(--px));
@@ -338,20 +179,35 @@
 
 .undo {
   display: grid;
-  place-items: center;
-}
-
-.undo > * {
-  grid-area: 1 / 1;
+  gap: calc(18 * var(--px));
 }
 
 .undo > :first-child {
+  background: var(--e-surface);
+  transition: opacity 0.3s;
+}
+
+/* Left where it was, in case. */
+.undo[data-marked] > :first-child {
+  opacity: 0.4;
+}
+
+.undo > :last-child {
+  display: grid;
+  place-items: center;
+}
+
+.undo > :last-child > * {
+  grid-area: 1 / 1;
+}
+
+.undo > :last-child > :first-child {
   transition:
     opacity 0.2s,
     scale 0.5s var(--spring-snap);
 }
 
-.undo[data-marked] > :first-child {
+.undo[data-marked] > :last-child > :first-child {
   opacity: 0;
   scale: 0.9;
 }
@@ -409,11 +265,6 @@
     --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 276);
   }
 
-  /* Room for a finger between the rows. */
-  .filters {
-    row-gap: 8px;
-  }
-
   .pointing button::after {
     content: "";
     position: absolute;
@@ -424,10 +275,6 @@
 /* The smallest phones. Type stops shrinking before the rest does, so it needs the space around it. */
 @media (width < 672px) {
   @container (max-width: 340px) {
-    .stand:has(.size) {
-      --px: 1px;
-    }
-
     .stand > section:only-child {
       width: calc(100% + 12px);
       padding: 12px;
@@ -435,10 +282,6 @@
 
     .stand > section:only-child > pre {
       padding-inline: 8px;
-    }
-
-    .issues {
-      height: 236px;
     }
 
     .levels {

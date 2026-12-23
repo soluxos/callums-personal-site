@@ -646,7 +646,7 @@ export function ScanBox({
 /** What a scan does, in order: its name while it waits, and what it says while it runs. */
 export const STAGES = [
   ["Start browser", "Starting browser"],
-  ["Load the page", "Loading halcyon.app"],
+  ["Load the page", "Loading the page"],
   ["Wait for content and lazy loading", "Waiting for the page to settle"],
   ["Read every element’s computed styles", "Reading computed styles"],
   ["Hover, focus and press every control", "Reading how controls look hovered"],
@@ -655,8 +655,8 @@ export const STAGES = [
   ["Capture the page", "Capturing full-page screenshot"],
 ];
 
-/** `at` is the stage running now; past the end, everything is done. */
-export function Stages({ at }) {
+/** `at` is the stage running now; past the end, everything is done. `page` is the address it loads. */
+export function Stages({ at, page }) {
   return (
     <ol className={styles.stages}>
       {STAGES.map(([label, message], index) => (
@@ -664,7 +664,7 @@ export function Stages({ at }) {
           <i>
             <Icon name="check" size={10} />
           </i>
-          {index === at ? message : label}
+          {index !== at ? label : index === 1 && page ? `Loading ${page}` : message}
         </li>
       ))}
     </ol>

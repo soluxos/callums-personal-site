@@ -5,191 +5,174 @@ import {
   Away,
   CaseStudy,
   Chapter,
+  Facts,
   More,
   Opening,
-  Points,
+  Outcome,
+  Pair,
+  Problem,
   Role,
   Screens,
 } from "@/components/CaseStudy/CaseStudy";
 import Scene from "@/components/CaseStudy/Scene";
 import Library from "./Library";
-import AgentLoop from "./scenes/AgentLoop";
-import OneRow from "./scenes/OneRow";
+import Agent from "./scenes/Agent";
+import Devices from "./scenes/Devices";
+import Fix from "./scenes/Fix";
+import Icons from "./scenes/Icons";
 import OwnRules from "./scenes/OwnRules";
-import RealTool from "./scenes/RealTool";
 import Report from "./scenes/Report";
-import WholeSite from "./scenes/WholeSite";
+import Sidebar from "./scenes/Sidebar";
 
 const DOWNLOAD = "https://github.com/soluxos/evenui-releases/releases/latest";
 
 const FACTS = [
   ["Role", "Solo: product, design, build and launch"],
   ["Team", "Just me"],
-  ["When", "Started 5 Oct 2026, first release 6 Oct, alongside my job at Acquia"],
-  ["Outcome", "Launched for Mac and Windows. No downloads or sales as of 7 Oct 2026"],
+  ["When", "October 2026, alongside my job at Acquia"],
+  [
+    "Get it",
+    <Away key="download" href={DOWNLOAD}>
+      Download for Mac or Windows
+    </Away>,
+  ],
 ];
 
-const OWNED = [
-  "The idea: a tool that checks any page, live or local, for one-off spacing, type, colours, radii and borders, and points to each one",
-  "Everything it does: page scans, whole-site audits, design systems, comparisons, CI checks and support for AI agents",
-  "The design, from the navigation, report and sitemap canvas to the scan box, both themes, motion and the icon",
-  "How the scanner decides what’s inconsistent, including working out each page’s own spacing system",
-  "Free and Pro, the pricing, the store, and releases for Mac and Windows with updates from inside the app",
-  "Testing on real sites and products, and fixing what that turned up",
-];
-
-const RESULTS = [
-  <>
-    The latest release is 1.2.3, from 7 October 2026. You can{" "}
-    <Away href={DOWNLOAD}>download it from GitHub</Away>.
-  </>,
-  "Neither version is code-signed yet, so macOS and Windows both warn you the first time you open it.",
-  "Pro is $49.99, once, for up to three computers. Whole-site audits and shareable HTML reports are Pro, and everything else is free.",
-  "It works as a desktop app, a command line tool, and an MCP server with 14 tools for AI agents.",
-];
-
-const screen = (name, alt, caption) => ({
-  src: `/images/case-studies/evenui/${name}.webp`,
-  alt,
-  caption,
-  width: 2400,
-  height: 1500,
-});
 const SCREENS = [
-  screen(
-    "report",
-    "A page report for Halcyon’s home page, with the issue list on the left, a button outlined on the page in the middle and the suggested fix on the right",
-    "A page report with one issue selected. The fix names the token to use and gives the CSS to paste."
-  ),
   {
-    src: "/images/work/evenui/top-bar.webp",
-    alt: "An early build with a top bar, violet buttons and a getting-started checklist",
-    caption: "An early build with a top bar and violet buttons. It looked like a website.",
-    width: 2000,
-    height: 1250,
+    src: "/images/case-studies/evenui/report.webp",
+    alt: "A page report for Halcyon’s home page, with the issue list on the left, a button outlined on the page in the middle and the suggested fix on the right",
+    caption:
+      "A page report with one issue selected. The fix names the token to use and gives the CSS to paste.",
+    width: 2400,
+    height: 1500,
   },
-  screen(
-    "scans",
-    "The home screen in version 1.0.2, with a black New scan button, the scan box and a grid of recent scans",
-    "Version 1.0.2: monochrome, set in Satoshi, with every scan shown as a preview."
-  ),
-  screen(
-    "site-map",
-    "A site audit of Halcyon, with an average score of 94 across 18 pages laid out as a sitemap",
-    "A whole-site audit on its sitemap, with a score on every page."
-  ),
-  screen(
-    "report-dark",
-    "The same page report in dark mode",
-    "The report in dark mode, where the black buttons turn white."
-  ),
-  screen(
-    "claude-code",
-    "The Claude Code page, with the MCP server ready, Claude Code connected and example prompts",
-    "One button connects Claude Code, and another adds EvenUI to a prototype’s repo."
-  ),
-  screen(
-    "compare",
-    "A comparison of Halcyon’s pricing page, with a score of 86 before and 100 after",
-    "Before and after on the pricing page. Agents run the same comparison to check their fixes."
-  ),
+  {
+    src: "/images/case-studies/evenui/site-map.webp",
+    alt: "A site audit of Halcyon laid out as a sitemap, with a score on every page",
+    caption: "A whole-site audit. Every page it finds goes on a sitemap with its score.",
+    width: 2400,
+    height: 1500,
+    focus: [14, 24],
+  },
+  {
+    src: "/images/case-studies/evenui/compare.webp",
+    alt: "Two scans of Halcyon’s pricing page compared: 86 before, 100 after, up 14 points with 17 issues fixed",
+    caption: "Two scans of the same page, before and after its issues were fixed.",
+    width: 2400,
+    height: 1500,
+    focus: [28, 15],
+  },
 ];
 
 export default function EvenUI() {
   return (
     <CaseStudy>
-      <Opening title="EvenUI" facts={FACTS} link={{ href: DOWNLOAD, label: "Download EvenUI" }}>
+      <Opening title="EvenUI">
         A desktop app that checks any web page for inconsistent UI and points to the fix. I came up
         with it, designed and built it, and launched it for Mac and Windows.
       </Opening>
       <Arrives slug="evenui">
         <Scene shape="hero">{Report}</Scene>
       </Arrives>
+      <Facts items={FACTS} />
+
+      <Outcome figure="1 day">
+        I started EvenUI on 5 October 2026 and put out the first release the next day. It works as a
+        desktop app, a command line tool, and an MCP server with 14 tools for AI agents.
+      </Outcome>
+
+      <Problem question="How do you check a page for inconsistent UI the way a picky designer would?">
+        Most inconsistent UI is small: a 22px gap where everything else uses 24, or a blue one shade
+        off the brand blue. Finding it by hand means inspecting elements one at a time, and AI
+        agents build pages faster than anyone can check them.
+      </Problem>
 
       <Chapter
-        title="The problem"
-        lead="How do you check a page for inconsistent UI the way a picky designer would?"
-        text="Most inconsistent UI is small: a 22px gap where everything else uses 24, or a blue one shade off the brand blue. Finding it by hand means inspecting elements one at a time, and AI agents build pages faster than anyone can check them."
-      />
-
-      <Role
-        summary="EvenUI is my own product, a side project alongside my job at Acquia. I came up with it, designed it and built it with Claude Code, then launched it with Free and Pro plans and a store."
-        owned={OWNED}
-      />
-
-      <Chapter
+        layout="statement"
         title="Judging a page by its own rules"
-        text="The first version judged spacing against fixed grids of 4, 5 and 8px. That falls apart for a team on a 6px grid: values get flagged all over the page, and people learn to ignore a tool that cries wolf. So EvenUI now works out each page’s own system before judging anything."
+        text="The first version used fixed grids of 4, 5 and 8px, so a team on a 6px grid got values flagged all over the page. People learn to ignore a tool that cries wolf. Now it works out each page’s own system first."
       >
-        <Scene label="Three pages are measured one after another. EvenUI finds a 4px grid on one and a different system on the next, then flags only the values that break it.">
+        <Scene label="Every gap on a page is measured and lined up. Fixed grids of 4, 5 and 8px flag most of them. The page’s own 6px grid flags one.">
           {OwnRules}
         </Scene>
       </Chapter>
 
       <Chapter
-        title="Making it look like a real tool"
-        text="The first desktop build had a top bar, like a website. I moved the navigation into a sidebar, which folds into a rail of icons when you open a report. I kept the interface monochrome too, so colour only ever means severity or a score."
+        layout="side"
+        title="Making the fix impossible to miss"
+        text="Early on, everything about an issue sat in one long panel, and the fix was easy to miss. I split it into parts that each do one job. The fix is in large type now, with CSS to paste and the line it came from."
       >
         <Scene
-          phone={620}
-          label="A violet app with a top bar turns monochrome. Its navigation moves into a sidebar, then folds to a rail of icons as a report opens."
+          phone={600}
+          label="An element is outlined on a page. The first version’s long panel scrolls past, then the fix comes out of it and grows to fill the space: 15px becomes 16px."
         >
-          {RealTool}
+          {Fix}
         </Scene>
       </Chapter>
 
       <Chapter
+        layout="tall"
         title="Scan once, switch devices"
-        text="The scan box used to put everything up front, over three rows. The device was the wrong thing to ask for first, because it’s something you change once you’ve seen the result. Now the box is the address with one quiet row underneath, and the device switch lives on the result."
+        text="The scan box used to ask which device before anything else. That was the wrong thing to ask first, because it’s something you change once you’ve seen the result. So the switch lives on the result now, and a size you’ve already scanned swaps in straight away."
       >
-        <Scene label="A scan box with three rows folds down to an address and one row, and its device switch moves onto the page below, where it changes the page’s size.">
-          {OneRow}
+        <Scene label="One page stays where it is while its device is switched. It narrows from desktop to tablet to mobile, and different issues are outlined at each size.">
+          {Devices}
         </Scene>
       </Chapter>
 
       <Chapter
-        title="From one page to a whole site"
-        text="A page scan can’t tell you whether a site holds together. A site audit scans every page it finds, up to 200, and lays them out on a canvas that pans and zooms like Figma. Zoomed out, the cards tint by score, so the whole site reads as a heat map."
-      >
-        <Scene
-          phone={560}
-          label="A site’s pages are found and scored one by one, then the view zooms out until every page is a colour and a score."
-        >
-          {WholeSite}
-        </Scene>
-      </Chapter>
-
-      <Chapter
+        layout="side"
+        flip
         title="Checking what AI agents build"
-        text="Agents like Claude Code can check their own work with EvenUI, through an MCP server with 14 tools. They can fetch a design system before they start, scan what they’ve built, read each issue, and compare before and after to show a fix worked."
+        text="I wanted agents like Claude Code to check their own work while they build prototypes. They can scan a page, read each issue, fix it, then compare before and after to show that it worked."
       >
         <Scene
-          phone={580}
-          label="Claude Code builds a pricing page, scans it with EvenUI and scores 86. It fixes what was found, scans again and scores 100."
+          phone={600}
+          label="Claude Code scans a checkout page it has built and scores 86. It fixes the four issues EvenUI found, scans again and scores 100."
         >
-          {AgentLoop}
+          {Agent}
         </Scene>
       </Chapter>
 
-      <Chapter
-        title="The library"
-        text="These are the pieces EvenUI is made from. I’ve rebuilt them in code for this page, so have a play. The first one turns them all dark."
-      >
-        <Library />
-      </Chapter>
+      <Pair>
+        <Chapter
+          title="It looked like a website"
+          text="An early build had a bar across the top and violet buttons. I moved the navigation into a sidebar that folds to a rail when you open a report, so the page gets the room. Then the violet went, so colour only ever means severity or a score."
+        >
+          <Scene label="An early build with a top bar. Its links move into a sidebar and its violet buttons turn black. Opening a report folds the sidebar to a rail.">
+            {Sidebar}
+          </Scene>
+        </Chapter>
+        <Chapter
+          title="Six icons, one kept"
+          text="The first ones were violet with a glowing orange dot. I wanted something modern, minimal and in a single colour, so there were six more, each tried small and beside the name. Number 6, a frame around a single element, became the icon."
+        >
+          <Scene label="Six black icons. The sixth grows, and is shown smaller, on its own and beside the EvenUI name.">
+            {Icons}
+          </Scene>
+        </Chapter>
+      </Pair>
+
+      <Role
+        owned="The idea, the product, the design, and how the scanner decides what’s inconsistent. Then Free and Pro, the pricing, the store, and releases for Mac and Windows."
+        shared="The code. I built EvenUI with Claude Code, then tested it on real sites and products and fixed what that turned up."
+        others="Lemon Squeezy, the store it’s sold through, handles checkout and issues the licence keys."
+      />
 
       <Chapter
         title="The real thing"
-        text="Everything above is a small version made for this page. This is the app itself, from version 1.0.2 unless the caption says otherwise. It was called UIScanner at first, so some screens show the old name. Halcyon is a demo site I made for the screenshots."
+        text="This is version 1.0.2, checking Halcyon, a demo site I made for the screenshots."
+        act
       >
         <Screens images={SCREENS} />
       </Chapter>
 
       <Chapter
-        title="Results"
-        text="EvenUI is out for Mac and Windows. The first release came out on 6 October 2026, and as of 7 October there are no downloads or sales to report yet."
+        title="The library"
+        text="These are the pieces EvenUI is made from. I’ve rebuilt them in code for this page, along with everything above that moves and the pages being checked. Have a play: Theme turns them all dark."
       >
-        <Points items={RESULTS} />
+        <Library />
       </Chapter>
 
       <More slug="evenui" />

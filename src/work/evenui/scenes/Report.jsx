@@ -304,6 +304,7 @@ export default function Report({ mode }) {
   return (
     <Stage mode={mode}>
       <EvenUI
+        data-legible=""
         ref={stage}
         className={styles.scene}
         data-busy={busy || undefined}

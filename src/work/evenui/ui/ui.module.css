@@ -217,6 +217,14 @@
     --e-high-tint, --e-low-text, --e-low-tint, --e-fix, --e-fix-line, --e-token;
 }
 
+/* In a scene that's drawn smaller than life, its smallest type stops shrinking. */
+.root[data-legible] {
+  --type-mini: max(11px, 11 * var(--px));
+  --type-detail: max(11px, 12 * var(--px));
+  --type-body: max(11px, 13 * var(--px));
+  --type-row: max(11px, 14 * var(--px));
+}
+
 .root[data-theme="dark"] {
   --e-chrome: #08080a;
   --e-canvas: #08080a;
