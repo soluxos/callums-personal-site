@@ -3,14 +3,17 @@
 .scene {
   --title: 60px;
   --scale: min(100cqi / 340, (100cqb - var(--title)) / 280);
-  --row: 58;
-  --gap: 12;
-  --top: 26;
+  --row: 68;
+  --gap: 14;
+  --top: 32;
 
   position: absolute;
   inset: 0 0 var(--title);
   display: grid;
   place-content: center;
+  overflow: clip;
+  /* Things come and go from behind the title, not over it. */
+  mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
 }
 
 .page {
@@ -28,7 +31,7 @@
 .item {
   position: absolute;
   inset: calc((var(--top) + var(--place) * (var(--row) + var(--gap))) * var(--px))
-    calc(54 * var(--px)) auto;
+    calc(30 * var(--px)) auto;
   height: calc(var(--row) * var(--px));
   animation: arrive 0.85s calc(var(--place) * 60ms) var(--spring-glide) backwards;
 }
@@ -62,7 +65,7 @@
   align-items: center;
   height: 100%;
   border-radius: calc(10 * var(--px));
-  font-size: calc(17 * var(--px));
+  font-size: calc(20 * var(--px));
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -76,7 +79,7 @@
 .plan,
 .setting {
   justify-content: space-between;
-  padding: 0 calc(18 * var(--px));
+  padding: 0 calc(22 * var(--px));
   background: #ffffff;
   box-shadow: 0 0 0 var(--hairline) rgb(9 9 11 / 0.07);
   color: #0f172a;
@@ -88,14 +91,14 @@
 }
 
 .setting {
-  padding-right: calc(14 * var(--px));
+  padding-right: calc(18 * var(--px));
 }
 
 .setting i {
-  width: calc(52 * var(--px));
-  height: calc(30 * var(--px));
-  padding: calc(3 * var(--px));
-  border-radius: calc(15 * var(--px));
+  width: calc(62 * var(--px));
+  height: calc(36 * var(--px));
+  padding: calc(4 * var(--px));
+  border-radius: calc(18 * var(--px));
   background: #22c55e;
   transition: background-color 0.4s;
 }
@@ -103,35 +106,43 @@
 .setting i::before {
   content: "";
   display: block;
-  width: calc(24 * var(--px));
-  height: calc(24 * var(--px));
+  width: calc(28 * var(--px));
+  height: calc(28 * var(--px));
   margin-left: auto;
   border-radius: 50%;
   background: #ffffff;
 }
 
-/* The odd one out is always the last, until it's fixed. */
-.item:nth-child(3) .button {
-  border-radius: calc(29 * var(--px));
+/* The odd one out is always the second, until it's fixed. */
+.item:nth-child(2) .button {
+  border-radius: calc(34 * var(--px));
   transition: border-radius 0.6s var(--spring-snap);
 }
 
-.item:nth-child(3) .plan {
-  transform: translateY(calc(26 * var(--px)));
-  transition: transform 0.6s var(--spring-snap);
+.item:nth-child(2) .plan > * {
+  scale: 1.4;
+  transition: scale 0.6s var(--spring-snap);
 }
 
-.item:nth-child(3) .setting i {
+.plan > span {
+  transform-origin: 0 50%;
+}
+
+.plan > b {
+  transform-origin: 100% 50%;
+}
+
+.item:nth-child(2) .setting i {
   background: #14b8a6;
 }
 
-.set:is([data-state="fix"], [data-state="gone"]) .item:nth-child(3) {
+.set:is([data-state="fix"], [data-state="gone"]) .item:nth-child(2) {
   .button {
     border-radius: calc(10 * var(--px));
   }
 
-  .plan {
-    transform: none;
+  .plan > * {
+    scale: 1;
   }
 
   .setting i {
@@ -143,12 +154,12 @@
 
 .finding {
   --colour: var(--e-high);
-  --x: 54;
-  --y: 166;
-  --w: 232;
-  --h: 58;
+  --x: 30;
+  --y: 114;
+  --w: 280;
+  --h: 68;
   --around: 5;
-  --corner: 34;
+  --corner: 15;
 
   position: absolute;
   z-index: 1;
@@ -159,19 +170,16 @@
   font-family: "Satoshi", system-ui, sans-serif;
 }
 
-.set[data-kind="plans"] .finding {
-  --y: 154;
-  --h: 38;
-  --around: 0;
-  --corner: 4;
+.set[data-kind="buttons"] .finding {
+  --corner: 39;
 }
 
 .set[data-kind="switches"] .finding {
-  --x: 220;
-  --y: 180;
-  --w: 52;
-  --h: 30;
-  --corner: 20;
+  --x: 230;
+  --y: 130;
+  --w: 62;
+  --h: 36;
+  --corner: 23;
 }
 
 /* The outline: closes in on the element, then stays exactly on it. */
@@ -189,39 +197,23 @@
     opacity 0.2s;
 }
 
-/* A gap has nothing in it to outline, so it's filled. */
-.set[data-kind="plans"] .finding::before {
-  border-width: calc(1.5 * var(--px)) 0;
-  border-radius: 0;
-  background: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--colour), transparent 62%) 0 calc(1.5 * var(--px)),
-    color-mix(in srgb, var(--colour), transparent 88%) 0 calc(7 * var(--px))
-  );
-}
-
 .finding > b {
   position: absolute;
   top: calc(-13 * var(--px));
   left: calc(-13 * var(--px));
   display: grid;
   place-items: center;
-  width: calc(29 * var(--px));
-  height: calc(29 * var(--px));
+  width: calc(32 * var(--px));
+  height: calc(32 * var(--px));
   border: calc(2.5 * var(--px)) solid #ffffff;
   border-radius: 50%;
   background: var(--colour);
   color: #ffffff;
-  font-size: calc(14 * var(--px));
+  font-size: calc(15 * var(--px));
   font-weight: 700;
   transition:
     scale 0.45s 0.12s var(--spring-snap),
     background-color 0.25s;
-}
-
-.set[data-kind="plans"] .finding > b {
-  top: calc(4.5 * var(--px));
-  left: calc(-15 * var(--px));
 }
 
 .finding > b > * {
@@ -236,40 +228,30 @@
 
 .finding p {
   position: absolute;
-  top: calc(100% + 9 * var(--px));
-  right: 0;
+  top: calc(100% + 10 * var(--px));
+  right: 50%;
   display: flex;
   align-items: center;
-  gap: calc(7 * var(--px));
-  height: calc(34 * var(--px));
-  padding: 0 calc(13 * var(--px));
+  gap: calc(8 * var(--px));
+  height: calc(38 * var(--px));
+  padding: 0 calc(15 * var(--px));
   border-radius: calc(8 * var(--px));
   background: #18181b;
   color: #a1a1aa;
   font-family: var(--mono);
-  font-size: calc(13 * var(--px));
+  font-size: calc(15 * var(--px));
   letter-spacing: -0.02em;
   white-space: nowrap;
+  translate: 50% 0;
   transition:
     opacity 0.2s,
     transform 0.5s var(--spring-snap);
 }
 
-.set[data-kind="buttons"] .finding p {
-  right: 50%;
-  translate: 50% 0;
-}
-
-.set[data-kind="plans"] .finding p {
-  top: 50%;
-  right: 50%;
-  height: calc(30 * var(--px));
-  translate: 50% -50%;
-}
-
 .set[data-kind="switches"] .finding p {
-  top: calc(100% + 18 * var(--px));
-  right: calc(-9 * var(--px));
+  top: calc(100% + 21 * var(--px));
+  right: calc(-13 * var(--px));
+  translate: none;
 }
 
 .finding :is(s, em) {
@@ -331,20 +313,6 @@
   --corner: 15;
 }
 
-.set[data-kind="plans"]:is([data-state="fix"], [data-state="gone"]) .finding {
-  height: calc(12 * var(--px));
-  transition: height 0.6s var(--spring-snap);
-
-  > b {
-    top: calc(-8.5 * var(--px));
-  }
-
-  p {
-    opacity: 0;
-    transition-duration: 0.15s;
-  }
-}
-
 /* Passes down the page before anything's said about it. */
 .scan {
   position: absolute;
@@ -373,7 +341,7 @@
   }
 }
 
-/* A phone's card is all but square, so what's said about the last one needs more air under it. */
+/* A phone's card is all but square, so what's said about it needs more air underneath. */
 @media (width < 640px) {
   .scene {
     --title: 76px;

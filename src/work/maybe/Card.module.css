@@ -6,6 +6,8 @@
 .scene {
   --scale: calc(100cqi / 340);
   --heading: 34;
+  /* Tiles sit this far in, which puts what's in them on the same line as the text and the title. */
+  --edge: 8;
   --product: 376;
   --post: 372;
   --first: 202;
@@ -37,6 +39,11 @@
   will-change: transform;
 }
 
+/* The first tile, with the start of the next. */
+[data-step="pour"] .strip {
+  --at: calc((var(--edge) - var(--first)) * var(--px));
+}
+
 [data-step="agency"] .strip {
   --at: calc(var(--view) / 2 - (var(--second) + var(--product) / 2) * var(--px));
 }
@@ -47,7 +54,7 @@
 
 .page {
   position: absolute;
-  inset: calc(var(--place) * var(--page-length) * var(--px)) calc(12 * var(--px)) auto;
+  inset: calc(var(--place) * var(--page-length) * var(--px)) calc(var(--edge) * var(--px)) auto;
 }
 
 .page > * {
@@ -57,13 +64,13 @@
 
 .page > nav {
   top: calc(20 * var(--px));
-  right: calc(8 * var(--px));
-  left: calc(8 * var(--px));
+  right: calc(12 * var(--px));
+  left: calc(12 * var(--px));
 }
 
 .page > p {
   top: calc(60 * var(--px));
-  left: calc(7 * var(--px));
+  left: calc(11 * var(--px));
 }
 
 .page > article {

@@ -1,5 +1,6 @@
 .scene {
-  --scale: min(100cqi / 340, 100cqb / 340);
+  /* Its lowest shapes stay clear of the title, however small the card gets. */
+  --scale: min(100cqi / 340, (100cqb - 60px) / 280);
 
   position: absolute;
   top: 0;
@@ -37,7 +38,11 @@
   top: calc(var(--y) * var(--px));
   left: calc(var(--x) * var(--px));
   translate: -50% -50%;
-  animation: out-of-the-button 0.95s calc(var(--order) * 28ms) var(--spring-snap) backwards;
+  --wait: calc(var(--order) * 28ms);
+
+  animation:
+    out-of-the-button 0.95s var(--wait) var(--spring-snap) backwards,
+    open-up 0.85s var(--wait) var(--spring-snap) backwards;
 }
 
 /* Always slightly on the move, each at its own pace. */
@@ -50,7 +55,15 @@
 @keyframes out-of-the-button {
   from {
     transform: translate(calc(var(--from-x) * -1 * var(--px)), calc(var(--from-y) * -1 * var(--px)))
-      rotate(-140deg) scale(0);
+      rotate(-140deg);
+  }
+}
+
+/* Only a dot until it's past the words. */
+@keyframes open-up {
+  from,
+  24% {
+    scale: 0.07;
   }
 }
 

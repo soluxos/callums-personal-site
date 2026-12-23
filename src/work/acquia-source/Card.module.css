@@ -1,149 +1,170 @@
+/*
+ * The navigation, at about three times its real size, running off the top of the card. Rows
+ * are counted from the bottom one, which is where everything arrives.
+ */
 .scene {
-  --scale: min(100cqi / 712, 100cqb / 348);
-  --big: 264;
-  --small: 172;
-  --gap: 158;
-  --mark: 54;
-  /* The widest part of a drop, where its mark goes, as a share of its height. */
-  --belly: 0.616;
-  /* Every drop's belly sits on this line, so they run together along it. */
-  --level: 182;
+  --scale: min(100cqi / 696, 100cqb / 696);
+  --panel: 508;
+  --left: 52;
+  --row: 88;
+  /* How far to the side something waits before it goes in. */
+  --aside: 116;
+  --gap: 6;
+  --inset: 10;
+  /* The room the card's title needs. */
+  --foot: 84px;
+  --move: 1s cubic-bezier(0.6, 0, 0.12, 1);
 
   position: absolute;
   inset: 0;
+  overflow: clip;
 }
 
-.filter {
+.panel,
+.list {
   position: absolute;
-  width: 0;
-  height: 0;
+  bottom: var(--foot);
+  left: calc(var(--left) * var(--px));
+  width: calc(var(--panel) * var(--px));
 }
 
-.liquid {
+.panel {
+  top: calc(-20 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--chrome-150);
+}
+
+.list {
+  bottom: calc(var(--foot) + var(--inset) * var(--px));
+  transform: translateY(calc(var(--now) * (var(--row) + var(--gap)) * -1 * var(--px)));
+  transition: transform var(--move);
+}
+
+.list > * {
   position: absolute;
-  inset: 0;
-  filter: url("#source-liquid");
+  right: calc(var(--inset) * var(--px));
+  bottom: 0;
+  left: calc(var(--inset) * var(--px));
+  height: calc(var(--row) * var(--px));
+  transform: translateY(calc(var(--at) * (var(--row) + var(--gap)) * var(--px)));
 }
 
-.drop,
-.source,
-.flower,
-.product {
-  --h: calc(var(--small) * var(--px));
-
-  position: absolute;
-  top: calc(var(--level) * var(--px) - var(--belly) * var(--h));
-  left: calc(50% - var(--h) * 24 / 62);
-  width: calc(var(--h) * 24 / 31);
-  height: var(--h);
-  transform-origin: 50% calc(var(--belly) * 100%);
+.list > li {
+  z-index: 1;
 }
 
-.source,
-.flower {
-  --h: calc(var(--big) * var(--px));
-}
+/* A row once it's in. */
+.item {
+  --back: rgb(255 255 255 / 0);
+  --ink: var(--chrome-800);
+  --mark: var(--chrome-500);
+  --corner: 6;
 
-.scene svg:not(.filter) {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: calc(26 * var(--px));
   width: 100%;
   height: 100%;
-  overflow: visible;
-}
-
-/* Pulled apart quickly, like something under tension. Coming back, they fall into each other. */
-.drop,
-.product {
+  padding: 0 calc(26 * var(--px));
+  border-radius: calc(var(--corner) * var(--px));
+  background: var(--back);
+  color: var(--ink);
+  font-size: calc(37 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
   transition:
-    transform 1.05s cubic-bezier(0.7, 0, 0.18, 1),
-    opacity 0.25s;
+    transform 0.95s var(--spring-snap),
+    background-color 0.5s 0.28s,
+    color 0.5s 0.28s,
+    border-radius 0.6s 0.2s;
 }
 
-.source {
-  transition: transform 0.9s 0.35s var(--spring-snap);
+.item svg {
+  flex: none;
+  color: var(--mark);
+  transition: color 0.5s 0.28s;
 }
 
-[data-step="apart"] .source {
-  transform: scale(0);
-  transition: transform 0.75s cubic-bezier(0.6, 0, 0.3, 1);
+/* What it looked like where it came from. */
+.item:not([data-state="in"]) {
+  &[data-from="building"] {
+    --back: #5b35b5;
+    --ink: #ffffff;
+    --mark: #cdb8ff;
+    --corner: 44;
+  }
+
+  &[data-from="dam"] {
+    --back: #f26b21;
+    --ink: #ffffff;
+    --mark: #ffd9c2;
+    --corner: 20;
+  }
+
+  &[data-from="hosting"] {
+    --back: #1b2430;
+    --ink: #ffffff;
+    --mark: #46d39a;
+    --corner: 0;
+  }
+
+  &[data-from="governance"] {
+    --back: #0a6b62;
+    --ink: #ffffff;
+    --mark: #ffd166;
+    --corner: 10;
+  }
 }
 
-[data-step="apart"] :is(.drop, .product) {
-  transform: translateX(calc(var(--place) * var(--gap) * var(--px)));
-  transition:
-    transform 1.25s var(--spring-snap),
-    opacity 0.35s 0.35s;
+.item[data-state="arriving"] {
+  transform: translate(calc(var(--aside) * var(--px)), calc(-26 * var(--px))) rotate(-4deg);
+  transition: transform 1.2s var(--spring-glide);
 }
 
-.product {
-  opacity: 0;
-  color: #ffffff;
+.item[data-state="waiting"] {
+  transform: translate(100cqi, calc(-60 * var(--px))) rotate(9deg);
+  transition: none;
 }
 
-[data-step="apart"] .product {
-  opacity: 1;
+/* The row that's selected, and the one that's still to be filled. */
+.current {
+  border-radius: calc(6 * var(--px));
+  background: var(--chrome-nav);
+  transition: transform 0.7s var(--spring-glide);
 }
 
-.scene .product svg {
+.current::before {
+  content: "";
   position: absolute;
-  top: calc(var(--belly) * 100% - var(--mark) / 2 * var(--px));
-  left: calc(50% - var(--mark) / 2 * var(--px));
-  width: calc(var(--mark) * var(--px));
-  height: calc(var(--mark) * var(--px));
+  top: calc(28 * var(--px));
+  left: 0;
+  width: calc(5 * var(--px));
+  height: calc(32 * var(--px));
+  border-radius: calc(2.5 * var(--px));
+  background: var(--nav-accent);
 }
 
-.flower {
-  transition:
-    transform 0.95s 0.42s var(--spring-snap),
-    opacity 0.2s 0.42s;
+.space {
+  border: max(1px, calc(1.5 * var(--px))) dashed var(--chrome-250);
+  border-radius: calc(6 * var(--px));
 }
 
-[data-step="apart"] .flower {
-  opacity: 0;
-  transform: scale(0.3) rotate(-90deg);
-  transition:
-    transform 0.4s ease-in,
-    opacity 0.25s;
-}
-
-/* Always turning. Its petals are a sixth of a turn apart, so that is all one loop has to be. */
-.flower svg {
-  transform-origin: 50% calc(var(--belly) * 100%);
-  animation: turn 6s linear infinite;
-}
-
-[data-mode="paused"] .flower svg,
-[data-mode="still"] .flower svg {
-  animation-play-state: paused;
-}
-
-@keyframes turn {
-  to {
-    rotate: 60deg;
-  }
-}
-
-/* Square, on a phone. */
-@container (aspect-ratio < 1.4) {
-  .scene {
-    --scale: min(100cqi / 420, 100cqb / 420);
-    --big: 296;
-    --small: 142;
-    --gap: 152;
-    --mark: 44;
-    --level: 212;
-  }
-  [data-step="apart"] :is(.drop, .product) {
-    transform: translate(
-      calc(var(--column) * var(--gap) * var(--px)),
-      calc(var(--row) * var(--gap) * var(--px))
-    );
-  }
-}
-
-/* Upright, at the end of a case study: in the middle of the space above the title. */
+/* Upright, on a phone or at the end of a case study. */
 @container (aspect-ratio < 0.85) {
   .scene {
-    --level: 314;
+    --scale: calc(100cqi / 600);
+    --left: 28;
+    --aside: 64;
+  }
+}
+
+/* Across, on a tablet: fewer rows, in the middle. */
+@container (aspect-ratio > 1.15) {
+  .scene {
+    --scale: min(100cqi / 860, 100cqb / 572);
+    --left: 134;
   }
 }

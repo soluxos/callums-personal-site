@@ -5,12 +5,12 @@ import { useLoop } from "@/components/Stage/useSequence";
 import styles from "./Card.module.css";
 import { EvenUI, Icon } from "./ui";
 
-// Three of the same thing, and one that isn't quite. `was` and `now` are what EvenUI says about it.
+// Two of the same thing, except that they aren't quite. `was` and `now` are what EvenUI says about it.
 const BUTTONS = {
   kind: "buttons",
-  items: ["Start free", "Book a demo", "See pricing"],
+  items: ["Start free", "Book a demo"],
   what: "radius",
-  was: "29px",
+  was: "34px",
   now: "10px",
 };
 const PLANS = {
@@ -18,15 +18,14 @@ const PLANS = {
   items: [
     ["Starter", "$0"],
     ["Team", "$12"],
-    ["Business", "$24"],
   ],
-  what: "gap",
-  was: "38px",
-  now: "12px",
+  what: "size",
+  was: "28px",
+  now: "20px",
 };
 const SWITCHES = {
   kind: "switches",
-  items: ["Email", "Mentions", "Weekly digest"],
+  items: ["Mentions", "Weekly digest"],
   what: "colour",
   was: "#14b8a6",
   now: "#22c55e",
@@ -45,7 +44,7 @@ function Item({ kind, item }) {
   if (kind === "plans") {
     return (
       <span className={styles.plan}>
-        {item[0]}
+        <span>{item[0]}</span>
         <b>{item[1]}</b>
       </span>
     );
@@ -64,7 +63,7 @@ function Finding({ what, was, now, fixed }) {
     <div className={styles.finding}>
       <b>
         <span>1</span>
-        <Icon name="check" size={15} />
+        <Icon name="check" size={16} />
       </b>
       <p>
         {what}
@@ -72,7 +71,7 @@ function Finding({ what, was, now, fixed }) {
           {swatch(was)}
           {was}
         </s>
-        <Icon name="arrow" size={13} />
+        <Icon name="arrow" size={14} />
         <em>
           {swatch(now)}
           {now}

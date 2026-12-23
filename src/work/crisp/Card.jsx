@@ -8,9 +8,9 @@ import { CrispUI, FloatingNav, Greeting, Project } from "./ui";
 const LINKS = ["Home", "About", "Projects", "Blog", "Contact"];
 
 const STEPS = [
-  ["shop", 3300],
-  ["pair", 3300],
-  ["home", 2900],
+  ["home", 2700],
+  ["shop", 3000],
+  ["pair", 3000],
 ];
 
 function Page({ place, ready }) {
@@ -51,13 +51,13 @@ function Page({ place, ready }) {
 }
 
 /**
- * The template's home page: a hello, then the work, edge to edge. Pages follow on from each other, so
- * scrolling past the end is the start again.
+ * The template's home page: a hello, then the work, edge to edge. It waits on the work. Pages follow on
+ * from each other, so scrolling past the end is the start again.
  */
 export default function Card({ mode }) {
-  const { step, index, lap } = useLoop(STEPS, { mode, rest: "home" });
-  // The hello a lap ends on is the top of the next page, before that lap has been counted.
-  const top = lap + (index === STEPS.length - 1 ? 1 : 0);
+  const { step, index, lap } = useLoop(STEPS, { mode, rest: "pair" });
+  // A lap ends where the last one did, a page further on.
+  const top = lap + (index >= 0 ? 1 : 0);
 
   return (
     <Stage mode={mode}>

@@ -5,7 +5,7 @@
   --type: 78;
   --choices: 204;
   --result: 372;
-  --task: 560;
+  --task: 660;
   /* Where the task in hand sits on the card, and how far it moves up to make room for the answer. */
   --start: 176;
   --shift: 176;
@@ -47,8 +47,8 @@
   transition: color 0.5s;
 }
 
-/* Said, and waiting on an answer: the answer matters more. */
-.ask:not([data-asking]) {
+/* Decided: what came of it matters more. */
+.ask[data-answered] {
   color: #a9b4bd;
 }
 
@@ -115,7 +115,7 @@
     --type: 70;
     --choices: 240;
     --result: 400;
-    --task: 580;
+    --task: 700;
     --start: 200;
     --shift: 190;
   }
@@ -130,5 +130,43 @@
 
   .result {
     font-size: calc(50 * var(--px));
+  }
+}
+
+/* Across: all of it fits, so the question only takes one line and nothing has to move out of the way. */
+@container (aspect-ratio > 1.4) {
+  .scene {
+    --unit: min(100cqi / 696, 100cqb / 340);
+    --type: 57;
+    --choices: 84;
+    --result: 176;
+    --task: 420;
+    --start: 58;
+    --shift: 42;
+
+    mask-image: linear-gradient(transparent, #000 6%, #000 74%, transparent calc(100% - 52px));
+  }
+
+  /* On the same edge as the title. */
+  .roll {
+    inset: 0 var(--spacing-inset);
+  }
+
+  .ask {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .choices {
+    --times: 2;
+  }
+
+  .result {
+    font-size: calc(48 * var(--px));
+  }
+
+  .result svg {
+    width: calc(46 * var(--px));
+    height: calc(46 * var(--px));
   }
 }

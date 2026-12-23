@@ -1,55 +1,59 @@
 "use client";
 
 import Stage from "@/components/Stage/Stage";
-import { useSequence } from "@/components/Stage/useSequence";
+import { useLoop } from "@/components/Stage/useSequence";
 import styles from "./Card.module.css";
-import { PRODUCTS, ProductMark, SourceUI } from "./ui";
-import { Drop, Flower } from "./ui/Logo";
+import { Icon, SourceUI } from "./ui";
+
+// Everything here had a home in some other product, and looked like it did.
+const ITEMS = [
+  { label: "Sites", icon: "sites", from: "building" },
+  { label: "Digital assets", icon: "assets", from: "dam" },
+  { label: "Codebases", icon: "codebases", from: "hosting" },
+  { label: "Insights and actions", icon: "insights", from: "governance" },
+  { label: "Users and teams", icon: "users", from: "building" },
+  { label: "Workflow", icon: "branch", from: "dam" },
+  { label: "Security and CDN", icon: "cloud", from: "hosting" },
+  { label: "Compliance", icon: "governance", from: "governance" },
+];
+const itemAt = at => ITEMS[((at % ITEMS.length) + ITEMS.length) % ITEMS.length];
 
 const STEPS = [
-  ["apart", 2300],
-  ["together", 2600],
+  ["land", 1000],
+  ["next", 1300],
 ];
+const ROWS = 8;
 
-// Where a drop goes when they come apart: in a row, or two by two where there's no room for one.
-const spread = index => ({
-  "--place": index - 1.5,
-  "--column": (index % 2) - 0.5,
-  "--row": Math.floor(index / 2) - 0.5,
-});
-
-/** One product that used to be several: four drops of the same thing, running together. */
+/**
+ * One navigation, made out of four. Each thing arrives dressed as the product it came from, and by the
+ * time it's in the list it looks like everything else there. The list only ever moves up.
+ */
 export default function Card({ mode }) {
-  const step = useSequence(STEPS, { mode, rest: "together" });
+  const { step, index, lap } = useLoop(STEPS, { mode, rest: "next" });
+  const landed = index === 0;
+  // The one on its way in, or that has just landed.
+  const now = lap + (index === 1 ? 1 : 0);
 
   return (
     <Stage mode={mode}>
       <SourceUI className={styles.scene} data-step={step}>
-        <svg className={styles.filter} aria-hidden="true">
-          {/* Blurred until they touch, then sharpened again: whatever is close becomes one shape. */}
-          <filter id="source-liquid" colorInterpolationFilters="sRGB">
-            <feGaussianBlur stdDeviation="11" />
-            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" />
-          </filter>
-        </svg>
-        <div className={styles.liquid}>
-          {Object.keys(PRODUCTS).map((product, index) => (
-            <span key={product} className={styles.drop} style={spread(index)}>
-              <Drop />
-            </span>
-          ))}
-          <span className={styles.source}>
-            <Drop />
-          </span>
-        </div>
-        {Object.keys(PRODUCTS).map((product, index) => (
-          <span key={product} className={styles.product} style={spread(index)}>
-            <ProductMark product={product} />
-          </span>
-        ))}
-        <span className={styles.flower}>
-          <Flower />
-        </span>
+        <div className={styles.panel} />
+        <ul className={styles.list} style={{ "--now": now }}>
+          {Array.from({ length: ROWS + 2 }, (_, place) => now + 1 - place).map(at => {
+            const { label, icon, from } = itemAt(at);
+            const state = at > now ? "waiting" : at < now || landed ? "in" : "arriving";
+            return (
+              <li key={at} style={{ "--at": at }}>
+                <span className={styles.item} data-from={from} data-state={state}>
+                  <Icon name={icon} size={36} />
+                  {label}
+                </span>
+              </li>
+            );
+          })}
+          <i className={styles.current} style={{ "--at": landed ? now : now - 1 }} />
+          <i className={styles.space} style={{ "--at": now }} />
+        </ul>
       </SourceUI>
     </Stage>
   );

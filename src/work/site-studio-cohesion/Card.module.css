@@ -5,9 +5,10 @@
   inset: 0;
 }
 
+/* On the same edges as the card's title. */
 .page {
   position: absolute;
-  inset: calc(var(--spacing-inset) * 0.8) calc(var(--spacing-inset) * 0.8) 68px;
+  inset: var(--spacing-inset) var(--spacing-inset) 72px;
   container-type: size;
 }
 
@@ -15,32 +16,46 @@
  * Every block is as large as the page, and trimmed to its place on it. Moving one only moves where
  * it's trimmed, so nothing is ever stretched.
  */
-.block {
+.block,
+.frame {
   /* Half the gap between blocks. The outside edges give up nothing. */
   --half: calc(4 * var(--px));
-  --move: 1.15s cubic-bezier(0.66, 0, 0.12, 1);
+  --move: 0.95s cubic-bezier(0.6, 0, 0.12, 1);
+  --top: calc(var(--t) * 1% + min(var(--t), 1) * var(--half));
+  --right: calc(var(--r) * 1% + min(var(--r), 1) * var(--half));
+  --bottom: calc(var(--b) * 1% + min(var(--b), 1) * var(--half));
+  --left: calc(var(--l) * 1% + min(var(--l), 1) * var(--half));
 
   position: absolute;
+}
+
+.block {
   inset: 0;
-  clip-path: inset(
-    calc(var(--t) * 1% + min(var(--t), 1) * var(--half))
-      calc(var(--r) * 1% + min(var(--r), 1) * var(--half))
-      calc(var(--b) * 1% + min(var(--b), 1) * var(--half))
-      calc(var(--l) * 1% + min(var(--l), 1) * var(--half)) round calc(7 * var(--px))
-  );
-  transition: clip-path var(--move);
+  clip-path: inset(var(--top) var(--right) var(--bottom) var(--left) round calc(7 * var(--px)));
+  /* It turns about the middle of what can be seen of it. */
+  transform-origin: calc(50% + (var(--l) - var(--r)) * 0.5%)
+    calc(50% + (var(--t) - var(--b)) * 0.5%);
+  transition:
+    clip-path var(--move),
+    transform-origin var(--move),
+    transform 0.5s var(--spring-snap);
+}
+
+/* Whatever was in the way waits for it to be let go, and then moves over. */
+[data-step="drop"] .block:not([data-picked]) {
+  --move: 0.9s cubic-bezier(0.5, 0, 0.12, 1);
+}
+
+.block[data-picked] {
+  z-index: 1;
 }
 
 .block[data-block="words"] {
-  --move: 1.15s 0.06s cubic-bezier(0.66, 0, 0.12, 1);
-
   background: #ffd426;
   color: #111318;
 }
 
 .block[data-block="button"] {
-  --move: 1.15s 0.12s cubic-bezier(0.66, 0, 0.12, 1);
-
   background: #00a5dc;
   color: #ffffff;
 }
@@ -76,6 +91,72 @@
 
 .block[data-block="button"] p {
   font-size: calc(40 * var(--px));
+}
+
+/* Picked up ---------------------------------------------------------------- */
+
+.page[data-moving] :is(.block[data-picked], .frame) {
+  transform: rotate(-2.4deg);
+}
+
+.frame {
+  z-index: 2;
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  border: calc(3 * var(--px)) solid var(--blue);
+  border-radius: calc(7 * var(--px));
+  transition:
+    inset var(--move),
+    transform 0.5s var(--spring-snap),
+    opacity 0.25s;
+}
+
+/* It has landed, and nothing is held until the next one is. */
+[data-step="drop"] .frame {
+  opacity: 0;
+  transition:
+    inset var(--move),
+    transform 0.5s var(--spring-snap),
+    opacity 0.3s 0.45s;
+}
+
+[data-step="hold"] .frame {
+  transition: opacity 0.25s;
+}
+
+/* What it's held by. */
+.frame span {
+  position: absolute;
+  top: calc(-3 * var(--px));
+  left: calc(-3 * var(--px));
+  display: grid;
+  place-items: center;
+  width: calc(34 * var(--px));
+  height: calc(34 * var(--px));
+  border-radius: calc(7 * var(--px)) 0 calc(7 * var(--px)) 0;
+  background: var(--blue);
+  color: #ffffff;
+}
+
+/* Where it's going. */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-12px + var(--at) * (1% + 0.2px));
+  width: 4px;
+  border-radius: 2px;
+  background: var(--blue);
+  opacity: 0;
+  scale: 1 0;
+  transition:
+    scale 0.3s,
+    opacity 0.2s 0.1s;
+}
+
+.line[data-shown] {
+  opacity: 1;
+  scale: 1;
+  transition: scale 0.5s 0.3s var(--spring-snap);
 }
 
 /* Square, on a phone: the words still fit their narrowest block. */

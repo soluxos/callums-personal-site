@@ -35,7 +35,7 @@ function Page({ place, drink, ready }) {
 
 /**
  * The template's home page on a card shaped like the phone you'd read it on. It scrolls down past its
- * own end, where the next one starts, and a drink gets poured.
+ * own end, where the next one starts, and a drink gets poured. That's where it waits, on the work.
  */
 export default function Card({ mode }) {
   const { step, index, lap } = useLoop(STEPS, { mode, rest: "pour" });

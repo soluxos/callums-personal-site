@@ -61,7 +61,7 @@ export default function Card({ mode }) {
                 style={{ "--at": at }}
                 data-past={past || undefined}
               >
-                <p className={styles.ask} data-asking={asking || undefined}>
+                <p className={styles.ask} data-answered={decided || undefined}>
                   {!past && step === "type" ? typed : ask}
                   {!past && step === "type" ? <i /> : null}
                 </p>
