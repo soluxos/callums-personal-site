@@ -60,6 +60,11 @@ about a second, and want to look at each one for longer.
   five beats, that ends where it began.
 - Cards take turns playing, in reading order, so something is always happening and hardly ever two
   things at once. `useStage({ turns: true })` does this. A visitor's own hover comes first.
+- It waits on its best frame, which is what people see most of the time. If a loop goes through several
+  things, end it back on the one that says what the project is.
+- The cursor in the first card can come and work on another card (`Stage/host.js`). It's away for about
+  four seconds, stays on the card it's visiting, and comes when someone points at that card.
+- After a jump to another part of the page, the largest card in view plays first.
 - Draw it in design pixels from the card's own size: `--scale: min(100cqi / W, 100cqb / H)`. Cards are
   reused under "More work" in other shapes, so check it wide (3 × 3) and upright (1 × 3) as well.
 - Keep the title clear: about 60 pixels at the bottom. Things that pass behind it fade out first.

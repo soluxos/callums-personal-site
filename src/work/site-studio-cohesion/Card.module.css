@@ -10,7 +10,7 @@
  * same place, and the words carry on across the line.
  */
 .scene {
-  --scale: min(100cqi / 712, 100cqb / 348);
+  --scale: min(100cqi / 712, (100cqb - 68px) / 278);
 
   position: absolute;
   inset: 0;
