@@ -5,7 +5,7 @@
  * something smaller, set --scale on the root.
  */
 
-.root {
+:where(.root) {
   --px: var(--scale, 1px);
 
   /* Chrome, the blue-grey everything is built on. */
@@ -74,7 +74,7 @@
 }
 
 @media (width < 672px) {
-  .root {
+  :where(.root) {
     --least: 10px;
   }
 }

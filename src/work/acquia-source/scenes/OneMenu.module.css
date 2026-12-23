@@ -386,7 +386,7 @@
 /* The one -------------------------------------------------------------------- */
 
 .source {
-  --px: var(--n);
+  --scale: var(--n);
 
   position: absolute;
   z-index: 2;
@@ -455,7 +455,7 @@
 
 /* Behind the others, against the menu, and it goes where the menu goes. */
 .product {
-  --px: var(--n);
+  --scale: var(--n);
   --fit: calc((100% - 40 * var(--n)) / 3);
 
   position: absolute;

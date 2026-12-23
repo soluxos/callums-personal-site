@@ -260,7 +260,7 @@
 }
 
 /* The mark never leaves. On a phone it's the menu button. */
-.menuButton {
+.menuButton.menuButton {
   --ink: var(--chrome-600);
   --ink-hover: var(--chrome-900);
 

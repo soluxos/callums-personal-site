@@ -145,7 +145,7 @@ export default function OneMenu({ mode }) {
         data-step={step}
         data-doors={{ shut: "shut", four: "shut", leave: "gone", go: "gone" }[step] ?? "open"}
       >
-        <div className={styles.product}>
+        <SourceUI className={styles.product}>
           <TopBar
             className={styles.top}
             section={findSection(open.section).label}
@@ -167,15 +167,15 @@ export default function OneMenu({ mode }) {
               </div>
             ))}
           </div>
-        </div>
+        </SourceUI>
 
         {MENUS.map(({ product }, column) => (
           <div key={product} className={styles.plate} {...sideOf(product, column)} />
         ))}
 
-        <div className={styles.source} data-in={arrived.join(" ")}>
+        <SourceUI className={styles.source} data-in={arrived.join(" ")}>
           <SideNav section={section} page={page} />
-        </div>
+        </SourceUI>
 
         {MENUS.map(({ product, name, items }, column) => (
           <div key={product} className={styles.items} {...sideOf(product, column)}>
