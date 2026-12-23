@@ -265,10 +265,32 @@
     --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 276);
   }
 
-  .pointing button::after {
-    content: "";
-    position: absolute;
-    inset: -4px 0;
+  /* Two to a row, so each is as tall as the one next to it and drawn to half the width. */
+  [data-half] > .piece {
+    display: grid;
+    grid-template-rows: 1fr;
+    height: 100%;
+  }
+
+  [data-half] .stand {
+    --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 152);
+  }
+
+  [data-half] .stand:has(.levels) {
+    grid-template-columns: minmax(0, calc(152 * var(--px)));
+  }
+
+  [data-half] .levels {
+    display: grid;
+    width: 100%;
+  }
+
+  [data-half] .levels > button > b {
+    margin-left: auto;
+  }
+
+  [data-half] > .piece > h3 > span {
+    display: none;
   }
 }
 
@@ -282,18 +304,6 @@
 
     .stand > section:only-child > pre {
       padding-inline: 8px;
-    }
-
-    .levels {
-      gap: 4px;
-    }
-
-    .levels > button {
-      padding-inline: 7px;
-    }
-
-    .levels > button > b {
-      margin-left: 2px;
     }
 
     .scan > :last-child {

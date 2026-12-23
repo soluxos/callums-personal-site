@@ -7,14 +7,12 @@ import {
   Chapter,
   Facts,
   Opening,
-  Outcome,
-  Pair,
   Problem,
   Role,
-  Screens,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
+import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import Agent from "./scenes/Agent";
 import Devices from "./scenes/Devices";
@@ -22,49 +20,20 @@ import Fix from "./scenes/Fix";
 import Icons from "./scenes/Icons";
 import OwnRules from "./scenes/OwnRules";
 import Report from "./scenes/Report";
-import Sidebar from "./scenes/Sidebar";
+import Themes from "./Themes";
 
 const DOWNLOAD = "https://github.com/soluxos/evenui-releases/releases/latest";
 
 const FACTS = [
   ["Role", "Solo: product, design, build and launch"],
   ["Team", "Just me"],
-  ["When", "October 2026, alongside my job at Acquia"],
+  ["When", "Started 5 October 2026 and first released the next day, alongside my job at Acquia"],
   [
     "Get it",
     <Away key="download" href={DOWNLOAD}>
       Download for Mac or Windows
     </Away>,
   ],
-];
-
-const SCREENS = [
-  {
-    src: "/images/case-studies/evenui/report.webp",
-    alt: "A page report for Halcyon’s home page, with the issue list on the left, a button outlined on the page in the middle and the suggested fix on the right",
-    caption:
-      "A page report with one issue selected. The fix names the token to use and gives the CSS to paste.",
-    width: 2400,
-    height: 1500,
-  },
-  {
-    src: "/images/case-studies/evenui/site-map.webp",
-    alt: "A site audit of Halcyon laid out as a sitemap, with a score on every page",
-    caption: "A whole-site audit. Every page it finds goes on a sitemap with its score.",
-    width: 2400,
-    height: 1500,
-    focus: [14, 24],
-    phone: { focus: [9, 24] },
-  },
-  {
-    src: "/images/case-studies/evenui/compare.webp",
-    alt: "Two scans of Halcyon’s pricing page compared: 86 before, 100 after, up 14 points with 17 issues fixed",
-    caption: "Two scans of the same page, before and after its issues were fixed.",
-    width: 2400,
-    height: 1500,
-    focus: [28, 15],
-    phone: { focus: [25.5, 15] },
-  },
 ];
 
 export default function EvenUI() {
@@ -78,11 +47,6 @@ export default function EvenUI() {
         <Scene shape="hero">{Report}</Scene>
       </Arrives>
       <Facts items={FACTS} />
-
-      <Outcome figure="1 day">
-        I started EvenUI on 5 October 2026 and put out the first release the next day. It works as a
-        desktop app, a command line tool, and an MCP server with 14 tools for AI agents.
-      </Outcome>
 
       <Problem question="How do you check a page for inconsistent UI the way a picky designer would?">
         Most inconsistent UI is small: a 22px gap where everything else uses 24, or a blue one shade
@@ -103,7 +67,7 @@ export default function EvenUI() {
       <Chapter
         layout="side"
         title="Making the fix impossible to miss"
-        text="Early on, everything about an issue sat in one long panel, and the fix was easy to miss. I split it into parts that each do one job. The fix is in large type now, with CSS to paste and the line it came from."
+        text="Early on, everything about an issue sat in one long panel, and the fix was easy to miss. Now it’s in large type, with CSS to paste and the line it came from."
       >
         <Scene
           phone={600}
@@ -116,7 +80,7 @@ export default function EvenUI() {
       <Chapter
         layout="tall"
         title="Scan once, switch devices"
-        text="The scan box used to ask which device before anything else. That was the wrong thing to ask first, because it’s something you change once you’ve seen the result. So the switch lives on the result now, and a size you’ve already scanned swaps in straight away."
+        text="The scan box used to ask which device first, but that’s something you change once you’ve seen the result. So the switch lives on the result now, and a size you’ve already scanned swaps in straight away."
       >
         <Scene label="One page stays where it is while its device is switched. It narrows from desktop to tablet to mobile, and different issues are outlined at each size.">
           {Devices}
@@ -127,7 +91,7 @@ export default function EvenUI() {
         layout="side"
         flip
         title="Checking what AI agents build"
-        text="I wanted agents like Claude Code to check their own work while they build prototypes. They can scan a page, read each issue, fix it, then compare before and after to show that it worked."
+        text="I wanted agents like Claude Code to check their own work while they build prototypes. So as well as a desktop app, EvenUI is a command line tool and an MCP server with 14 tools. An agent can scan a page, fix what’s wrong, then compare before and after."
       >
         <Scene
           phone={600}
@@ -137,45 +101,38 @@ export default function EvenUI() {
         </Scene>
       </Chapter>
 
-      <Pair>
-        <Chapter
-          title="It looked like a website"
-          text="An early build had a bar across the top and violet buttons. I moved the navigation into a sidebar that folds to a rail when you open a report, so the page gets the room. Then the violet went, so colour only ever means severity or a score."
-        >
-          <Scene label="An early build with a top bar. Its links move into a sidebar and its violet buttons turn black. Opening a report folds the sidebar to a rail.">
-            {Sidebar}
-          </Scene>
-        </Chapter>
-        <Chapter
-          title="Six icons, one kept"
-          text="The first ones were violet with a glowing orange dot. I wanted something modern, minimal and in a single colour, so there were six more, each tried small and beside the name. Number 6, a frame around a single element, became the icon."
-        >
-          <Scene label="Six black icons. The sixth grows, and is shown smaller, on its own and beside the EvenUI name.">
-            {Icons}
-          </Scene>
-        </Chapter>
-      </Pair>
-
-      <Role
-        owned="The idea, the product, the design, and how the scanner decides what’s inconsistent. Then Free and Pro, the pricing, the store, and releases for Mac and Windows."
-        shared="The code. I built EvenUI with Claude Code, then tested it on real sites and products and fixed what that turned up."
-        others="Lemon Squeezy, the store it’s sold through, handles checkout and issues the licence keys."
-      />
-
       <Chapter
-        title="The real thing"
-        text="This is version 1.0.2, checking Halcyon, a demo site I made for the screenshots."
+        title="Black and white, so colour means something"
+        text="Buttons are black in light mode and white in dark, which leaves colour for severity and scores. This is a real report, from version 1.0.2 on a demo site I made. Drag the line to turn it dark."
         act
       >
-        <Screens images={SCREENS} />
+        <Themes />
       </Chapter>
 
       <Chapter
         title="The library"
-        text="These are the pieces EvenUI is made from. I’ve rebuilt them in code for this page, along with everything above that moves and the pages being checked. Have a play: Theme turns them all dark."
+        text="I’ve rebuilt EvenUI’s pieces in code for this page, along with its scenes and the sites they check. Have a play: Theme turns every one of them dark."
       >
         <Library />
       </Chapter>
+
+      <Chapter
+        title="Six icons, one kept"
+        text="The first ones were violet with a glowing orange dot. I wanted something minimal in a single colour, so there were six more, and a frame around a single element became the icon."
+        act
+      >
+        <div className={styles.band}>
+          <Scene label="Six black icons in a row. The sixth grows, and is shown smaller, on its own and beside the EvenUI name.">
+            {Icons}
+          </Scene>
+        </div>
+      </Chapter>
+
+      <Role
+        owned="The idea, the design and how it decides what’s inconsistent, then the pricing, the store and releases."
+        shared="The code: I built it with Claude Code, then tested it on real sites and fixed what that turned up."
+        others="Lemon Squeezy, the store it’s sold through, handles checkout and issues the licence keys."
+      />
 
       <More slug="evenui" />
     </CaseStudy>

@@ -36,11 +36,11 @@ const PLACES = { desktop: 0, tablet: 2, mobile: 3 };
 /* Each word's width, and where it goes when the heading takes one line, two and three, in ems. */
 const WIDTHS = { Milk: 1.843, from: 2.117, the: 1.412, field: 1.895, next: 1.91, door: 2.108 };
 const SPACE = 0.23;
-const WORDS = Object.keys(WIDTHS).map(word => ({ word, at: [] }));
+const PLACED = Object.keys(WIDTHS).map(word => ({ word, at: [] }));
 for (const breaks of [[6], [3, 3], [2, 2, 2]]) {
   let next = 0;
   breaks.forEach((count, line) => {
-    const words = WORDS.slice(next, (next += count));
+    const words = PLACED.slice(next, (next += count));
     const whole = words.reduce((sum, { word }) => sum + WIDTHS[word] + SPACE, -SPACE);
     let x = -whole / 2;
     for (const { word, at } of words) {
@@ -49,6 +49,30 @@ for (const breaks of [[6], [3, 3], [2, 2, 2]]) {
     }
   });
 }
+
+/*
+ * A word that changes line fades out of one and into the other, so nothing slides over anything else.
+ * There's one of it for each line it's ever on. While it can't be seen, it waits where it's needed next:
+ * --x4 is that for a phone, where the widest page has two lines as well.
+ */
+const WORDS = PLACED.flatMap(({ word, at }) =>
+  [...new Set(at.map(([, line]) => line))].map(line => {
+    const next = places => places.map(place => at[place]).find(place => place[1] === line)?.[0];
+    const [first, second, third] = [next([0, 1, 2]), next([1, 2, 0]), next([2, 0, 1])];
+    return {
+      word,
+      line,
+      style: {
+        "--line": line,
+        "--x1": `${first}em`,
+        "--x2": `${second}em`,
+        "--x3": `${third}em`,
+        "--x4": `${next([2, 1]) ?? third}em`,
+        ...Object.fromEntries(at.map((place, index) => [`--on${index + 1}`, +(place[1] === line)])),
+      },
+    };
+  })
+);
 
 const WALKS = [
   ["The bottom field", "field"],
@@ -101,7 +125,7 @@ export default function Devices({ mode }) {
               <i />
               <i />
             </span>
-            <span>
+            <span className={styles.address}>
               <Icon name="globe" size={13} />
               localhost:4321
             </span>
@@ -133,16 +157,8 @@ export default function Devices({ mode }) {
               <Photo name="cows" width={920} />
             </div>
             <h3>
-              {WORDS.map(({ word, at }) => (
-                <span
-                  key={word}
-                  style={Object.fromEntries(
-                    at.flatMap(([x, line], index) => [
-                      [`--x${index + 1}`, `${x}em`],
-                      [`--line${index + 1}`, line],
-                    ])
-                  )}
-                >
+              {WORDS.map(({ word, line, style }) => (
+                <span key={word + line} style={style}>
                   {word}
                 </span>
               ))}
@@ -150,6 +166,7 @@ export default function Devices({ mode }) {
             </h3>
             <div className={styles.note}>
               <span>Bottled at six.</span>
+              <span>On your step by eight.</span>
               <span>On your step by eight.</span>
               {mark("note", "middle")}
             </div>

@@ -19,6 +19,8 @@ const STEPS = [
 ];
 // The fixed grids the first version had. Anything after them is judged by the page's own rule.
 const FIXED = { four: 4, five: 5, eight: 8 };
+// On a phone, how much of the page there's room for, in its own pixels.
+const SHOWN = 134;
 const LINES = Array.from({ length: 13 }, (_, index) => index);
 const ROWS = Array.from({ length: 8 }, (_, index) => index);
 
@@ -132,6 +134,7 @@ export default function OwnRules({ mode }) {
             <div
               key={row}
               className={styles.row}
+              data-below={y + (down ? value : 0) > SHOWN || undefined}
               style={{ "--row": row, "--value": value, "--page-ink": page.ink }}
             >
               <div className={styles.across} style={{ "--x": x }}>

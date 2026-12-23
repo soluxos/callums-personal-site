@@ -385,6 +385,16 @@
     transform: translateY(calc((62 - var(--odd)) * var(--k)));
   }
 
+  /* Some of what it measures is further down than that, so it can't be seen until it's a bar. */
+  .row {
+    transition: opacity 0.35s calc(0.15s + var(--lag));
+  }
+
+  .scene:is([data-step="place"], [data-step="measure"]) .row[data-below] {
+    opacity: 0;
+    transition: none;
+  }
+
   .verdict {
     top: calc(14 * var(--px));
     right: calc(14 * var(--px));

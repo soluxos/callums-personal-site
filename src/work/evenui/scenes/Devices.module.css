@@ -112,10 +112,17 @@
   color: var(--e-text-3);
 }
 
-.frame > header > :nth-child(2) {
+.address {
   display: flex;
   align-items: center;
   gap: calc(5 * var(--px));
+  transition: opacity 0.3s 0.3s;
+}
+
+/* That narrow, there's no room for both what it is and how large it is. */
+.scene[data-size="mobile"] .address {
+  opacity: 0;
+  transition: opacity 0.15s;
 }
 
 .frame > header i {
@@ -213,23 +220,27 @@
   line-height: 1;
 }
 
+/* Gone before the page has narrowed, and there once it has. */
 .page > h3 > span {
   --x: var(--x1);
-  --line: var(--line1);
+  --on: var(--on1);
 
   position: absolute;
+  opacity: var(--on);
   transform: translate(var(--x), calc(var(--line) * 1em));
-  transition: transform var(--move);
+  transition:
+    opacity calc(0.12s + var(--on) * 0.16s) calc(var(--on) * 0.52s),
+    transform calc(var(--on) * 0.75s) cubic-bezier(0.5, 0, 0.1, 1) calc((1 - var(--on)) * 0.2s);
 }
 
 .scene[data-size="tablet"] h3 > span {
   --x: var(--x2);
-  --line: var(--line2);
+  --on: var(--on2);
 }
 
 .scene[data-size="mobile"] h3 > span {
   --x: var(--x3);
-  --line: var(--line3);
+  --on: var(--on3);
 }
 
 .page > h3 > div {
@@ -270,8 +281,13 @@
 
 /* Side by side they're 15.8em with the space between. On two lines each is centred. */
 .note > span {
+  --on: 1;
+
   position: absolute;
-  transition: transform var(--move);
+  opacity: var(--on);
+  transition:
+    opacity calc(0.12s + var(--on) * 0.16s) calc(var(--on) * 0.52s),
+    transform calc(var(--on) * 0.75s) cubic-bezier(0.5, 0, 0.1, 1) calc((1 - var(--on)) * 0.2s);
 }
 
 .note > :nth-child(1) {
@@ -279,9 +295,17 @@
   transform: translateX(-7.9em);
 }
 
+/* The second is there twice, once for each line it can be on. */
 .note > :nth-child(2) {
   width: 9.66em;
   transform: translateX(-1.76em);
+}
+
+.note > :nth-child(3) {
+  --on: 0;
+
+  width: 9.66em;
+  transform: translate(-4.83em, calc(26 * var(--px)));
 }
 
 .scene[data-size="mobile"] .note > :nth-child(1) {
@@ -289,16 +313,20 @@
 }
 
 .scene[data-size="mobile"] .note > :nth-child(2) {
-  transform: translate(-4.83em, calc(26 * var(--px)));
+  --on: 0;
 }
 
-.note > :nth-child(3) {
+.scene[data-size="mobile"] .note > :nth-child(3) {
+  --on: 1;
+}
+
+.note > :nth-child(4) {
   inset: calc(-2 * var(--px)) calc(-157 * var(--px)) auto;
   height: calc((var(--note-lines) * 26 + 4) * var(--px));
   transition: none;
 }
 
-.scene[data-size="mobile"] .note > :nth-child(3) {
+.scene[data-size="mobile"] .note > :nth-child(4) {
   inset-inline: calc(-99 * var(--px));
 }
 
@@ -332,6 +360,11 @@
 .walks figcaption {
   padding-top: calc(8 * var(--px));
   font-weight: 600;
+}
+
+/* What was wrong at the last size goes at once, before anything it was round has moved. */
+.page [data-level]:not([data-state]) > * {
+  transition: none;
 }
 
 /* One after another. */
@@ -376,7 +409,11 @@
 
   .scene[data-size="desktop"] h3 > span {
     --x: var(--x2);
-    --line: var(--line2);
+    --on: var(--on2);
+  }
+
+  .scene[data-size="mobile"] h3 > span {
+    --x: var(--x4);
   }
 
   .page > nav p {

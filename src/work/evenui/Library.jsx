@@ -256,12 +256,12 @@ function Pointing() {
   );
 }
 
-/** Sizes are columns by rows, as on the homepage. */
+/** Sizes are columns by rows, as on the homepage. `half` ones sit next to each other on a phone. */
 const PIECES = [
   ["Scan box", "Press Scan and watch", { 4: "2x2", 1: "1x3" }, Scan],
-  ["Theme", "For every piece here", "1x1", Theme],
+  ["Theme", "For every piece here", "1x1@3", Theme, "half"],
+  ["Severity", "How much it matters", "1x1@3", Levels, "half"],
   ["Fix", "Points to it, never edits", "1x2", Fix],
-  ["Severity", "How much it matters", "1x1", Levels],
   ["Outline", "The exact element", "1x2", Pointing],
   ["Page", "From far away, a score", "1x2", Page],
   ["Category", "Where the points went", "1x2", Meters],
@@ -278,8 +278,8 @@ export default function Library() {
   const cells = arrange(PIECES.map(([, , size]) => size));
   return (
     <Masonry fit>
-      {PIECES.map(([name, use, , Piece], index) => (
-        <div key={name} {...cells[index]}>
+      {PIECES.map(([name, use, , Piece, half], index) => (
+        <div key={name} {...cells[index]} data-half={half && ""}>
           <EvenUI theme={theme} className={styles.piece} data-turning={turning || undefined}>
             <div className={styles.stand}>
               <Piece {...(Piece === Theme ? { theme, setTheme: turn } : null)} />

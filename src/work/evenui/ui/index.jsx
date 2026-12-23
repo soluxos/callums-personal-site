@@ -671,30 +671,6 @@ export function Stages({ at, page }) {
   );
 }
 
-/* Navigation ------------------------------------------------------------------ */
-
-/** A row in the sidebar. A button when given `onClick`. `count` can be a number or "on". */
-export function NavItem({ icon, label, count, active, folded, solid, className, ...props }) {
-  const Row = props.onClick ? "button" : "div";
-  return (
-    <Row
-      type={props.onClick ? "button" : undefined}
-      className={cx(styles.control, styles.inset, styles.navItem, className)}
-      title={props.onClick && folded ? label : undefined}
-      aria-label={props.onClick ? label : undefined}
-      aria-current={props.onClick && active ? "page" : undefined}
-      data-active={flag(active)}
-      data-folded={flag(folded)}
-      data-solid={flag(solid)}
-      {...props}
-    >
-      <Icon name={icon} size={16} />
-      <span>{label}</span>
-      {count === "on" ? <i /> : count === undefined ? null : <small>{count}</small>}
-    </Row>
-  );
-}
-
 /* Sites ----------------------------------------------------------------------- */
 
 /**

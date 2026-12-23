@@ -1297,6 +1297,7 @@ button.outline:is(:active, [data-pressed]) > i {
     scale 0.15s;
 }
 
+/* It can end up over something else that's outlined, which has to stay within reach. */
 .outline > span {
   position: absolute;
   top: calc(100% + 8 * var(--px));
@@ -1306,6 +1307,7 @@ button.outline:is(:active, [data-pressed]) > i {
   transition:
     opacity 0.15s,
     transform 0.15s;
+  pointer-events: none;
 }
 
 .outline > span > span {
@@ -1577,102 +1579,6 @@ button.outline:is(:active, [data-pressed]) > i {
   color: #ffffff;
 }
 
-/* Navigation ----------------------------------------------------------------------- */
-
-.navItem {
-  --ink: var(--e-text-2);
-  --ink-hover: var(--e-text);
-  --give: 1;
-
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(12 * var(--px));
-  width: 100%;
-  height: var(--control-row);
-  padding: 0 calc(12 * var(--px)) 0 calc(10 * var(--px));
-  border-radius: var(--radius-control);
-  font-size: var(--type-row);
-  font-weight: var(--weight-strong);
-  text-align: left;
-  white-space: nowrap;
-  clip-path: inset(0 0 round var(--radius-control));
-  transition:
-    background var(--hover),
-    color var(--hover),
-    clip-path 0.7s var(--spring-glide);
-}
-
-.navItem:is(:active, [data-pressed]) {
-  transition:
-    background var(--down),
-    color var(--down),
-    clip-path 0.7s var(--spring-glide);
-}
-
-/* Folds to a square around its icon. */
-.navItem[data-folded] {
-  clip-path: inset(0 calc(100% - var(--control-row)) 0 0 round var(--radius-control));
-}
-
-/* Its ring has to fold with it. */
-.root .navItem[data-folded]:focus-visible {
-  outline: none;
-}
-
-.navItem[data-folded]:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--control-row);
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 2px var(--ring);
-}
-
-.navItem > span {
-  flex: 1;
-  transition:
-    opacity 0.25s,
-    transform 0.6s var(--spring-glide);
-}
-
-.navItem > small {
-  font-size: var(--type-body);
-  font-variant-numeric: tabular-nums;
-  color: var(--e-text-3);
-  transition: opacity 0.2s;
-}
-
-.navItem[data-active] > small {
-  color: var(--e-text-2);
-}
-
-.navItem > i {
-  width: calc(8 * var(--px));
-  height: calc(8 * var(--px));
-  border-radius: 50%;
-  background: var(--e-good);
-  box-shadow: 0 0 0 calc(3 * var(--px)) color-mix(in srgb, var(--e-good), transparent 78%);
-  transition: opacity 0.2s;
-}
-
-.navItem[data-solid] {
-  --fill: var(--e-accent);
-  --fill-hover: color-mix(in srgb, var(--e-accent), var(--e-on-accent) 14%);
-  --fill-press: color-mix(in srgb, var(--e-accent), var(--e-on-accent) 26%);
-  --ink: var(--e-on-accent);
-  --ink-hover: var(--e-on-accent);
-  --shade: var(--lift-solid);
-}
-
-.navItem[data-folded] > :is(span, small, i) {
-  opacity: 0;
-}
-
-.navItem[data-folded] > span {
-  transform: translateX(calc(-8 * var(--px)));
-}
-
 /* Sites --------------------------------------------------------------------------------- */
 
 .pageCard {
@@ -1941,6 +1847,13 @@ button.outline:is(:active, [data-pressed]) > i {
   .option > input {
     top: min(0px, (100% - 40px) / 2);
     height: max(100%, 40px);
+  }
+
+  /* An element on a page is often smaller than a finger. Its edges stay exactly where they are. */
+  button.outline::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, (100% - 40px) / 2);
   }
 }
 

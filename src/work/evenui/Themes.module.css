@@ -1,0 +1,197 @@
+/*
+ * One report in both themes, edge to edge. The two pictures sit exactly on top of each other and the
+ * dark one is cut off at the line. --light is how much of it is light, in percent.
+ *
+ * --from-x, --from-y and --across are the part of the picture to show, in its own pixels at two to
+ * one: the inspector on a phone, the page and the inspector on a tablet, then all of it.
+ */
+.report {
+  --full: calc(100cqi + 2 * var(--spacing-gutter));
+  --from-x: 874;
+  --from-y: 43.5;
+  --across: 326;
+  --by: calc(var(--full) / var(--across));
+  /* Where the grip sits: on a part of the picture with nothing on it, when the line's in the middle. */
+  --grip-y: 214;
+  --glide: 0.7s var(--spring-glide);
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: min(calc(392 * var(--by)), 600px);
+  margin-inline: calc(-1 * var(--spacing-gutter));
+  user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  /* The app's own background, for when there's more room than picture. */
+  background: #f5f5f5;
+}
+
+.side[data-dark] {
+  background: #060508;
+  clip-path: inset(0 0 0 calc(var(--light) * 1%));
+  transition: clip-path var(--glide);
+}
+
+.side > img {
+  position: absolute;
+  top: calc(var(--from-y) * var(--by) * -1);
+  left: calc(var(--from-x) * var(--by) * -1);
+  width: calc(1200 * var(--by));
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+/* An edge, where the light side is as white as the page. */
+.report::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 1px 0 rgb(0 0 30 / 0.08),
+    inset 0 -1px 0 rgb(0 0 30 / 0.08);
+  pointer-events: none;
+}
+
+/* The line and the grip are dark with a light edge, so they show up on either side. ------------ */
+
+.line,
+.along {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform var(--glide);
+}
+
+.line {
+  z-index: 1;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--e-night);
+  box-shadow: 0 0 0 1px #ffffff;
+  transform: translateX(calc(var(--light) / 100 * var(--full)));
+}
+
+/* At the very ends the line leaves, and the grip waits just inside. */
+.along {
+  z-index: 2;
+  top: calc((var(--grip-y) - var(--from-y)) * var(--by));
+  transform: translateX(
+    clamp(52px, calc(var(--light) / 100 * var(--full)), calc(var(--full) - 52px))
+  );
+}
+
+.grip {
+  display: flex;
+  width: 80px;
+  height: 40px;
+  margin: -20px 0 0 -40px;
+  border-radius: 8px;
+  background: var(--e-night);
+  box-shadow: 0 0 0 1px #ffffff;
+  color: var(--e-on-night);
+  cursor: grab;
+  transition: scale var(--up);
+}
+
+/* A finger gets more than it can see. */
+.grip::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.grip > span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: 8px 0 0 8px;
+  transition: background var(--hover);
+}
+
+.grip > span + span {
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.16);
+}
+
+@media (hover: hover) {
+  .grip > span:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+}
+
+.report .grip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 1px #ffffff,
+    0 0 0 6px var(--e-night);
+}
+
+.report[data-held],
+.report[data-held] .grip {
+  cursor: grabbing;
+}
+
+.report[data-held] .grip {
+  scale: 0.95;
+  transition: scale var(--down);
+}
+
+.grip > span:active {
+  background: rgb(255 255 255 / 0.24);
+}
+
+/* While it's being dragged it's exactly where the pointer is. */
+.report[data-held="drag"] :is(.side, .line, .along) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side[data-dark],
+  .line,
+  .along,
+  .grip {
+    transition: none;
+  }
+
+  .report[data-held] .grip {
+    scale: none;
+  }
+}
+
+@container (width >= 640px) {
+  .report {
+    --from-x: 317;
+    --across: 883;
+    --grip-y: 511;
+
+    height: clamp(480px, 64cqi, 620px);
+  }
+}
+
+/* All of it, as large as its file can carry: a pixel and a half to each of the screen's. */
+@container (width >= 1080px) {
+  .report {
+    --from-x: 0;
+    --from-y: 0;
+    --across: 1200;
+    --by: min(calc(var(--full) / 1200), 1.3334px);
+
+    height: min(calc(750 * var(--by)), max(var(--screen) - 16px, 560px));
+  }
+
+  .side > img {
+    left: calc(50% - 600 * var(--by));
+  }
+}

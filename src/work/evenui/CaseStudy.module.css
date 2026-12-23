@@ -1,0 +1,10 @@
+/* Wide and low, for things in a row. On a phone, where they're in rows of two, it's as tall as those. */
+.band > div {
+  height: calc(100cqi * 640 / 440);
+}
+
+@container (width >= 480px) {
+  .band > div {
+    height: calc(100cqi * 524 / 1536);
+  }
+}
