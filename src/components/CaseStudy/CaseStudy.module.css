@@ -62,6 +62,11 @@
   max-width: 34em;
 }
 
+/* Only there once there's a scene beside it to follow. */
+.follows {
+  display: contents;
+}
+
 .away {
   /* Room for a finger. It's in a line of text, so this moves nothing. */
   padding-block: 11px;
@@ -342,11 +347,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
     > .row {
-      position: sticky;
-      top: calc(var(--spacing-nav) + 24px);
       grid-template-columns: 1fr;
       grid-area: 1 / 1;
-      align-self: start;
 
       > * {
         grid-column: auto;
@@ -368,12 +370,19 @@
     }
   }
 
+  /* It's the row that ends with the scene, so the words can't go on over what's under it. */
+  .follows {
+    position: sticky;
+    top: calc(var(--spacing-nav) + 24px);
+    display: grid;
+    gap: 16px;
+    align-self: start;
+  }
+
   /* The heading starts level with the scene, and the words end level with it. */
   .chapter[data-layout="tall"] {
     > .row {
-      position: static;
       grid-column: 1 / span 2;
-      align-self: stretch;
       align-content: space-between;
       padding-block: 4px 8px;
     }

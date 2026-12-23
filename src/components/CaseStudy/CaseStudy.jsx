@@ -84,6 +84,12 @@ export function Problem({ question, children }) {
  * act     starts a new part of the page, with more room above it
  */
 export function Chapter({ title, text, layout = "plain", flip, act, children }) {
+  const words = (
+    <>
+      <h2>{title}</h2>
+      {text ? <Paragraphs>{text}</Paragraphs> : null}
+    </>
+  );
   return (
     <section
       className={styles.chapter}
@@ -92,8 +98,7 @@ export function Chapter({ title, text, layout = "plain", flip, act, children }) 
       data-act={act ? "" : undefined}
     >
       <div className={styles.row}>
-        <h2>{title}</h2>
-        {text ? <Paragraphs>{text}</Paragraphs> : null}
+        {layout === "side" ? <div className={styles.follows}>{words}</div> : words}
       </div>
       {children}
     </section>
