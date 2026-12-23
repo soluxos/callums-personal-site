@@ -104,7 +104,7 @@ function Recipe() {
         Good with salted almonds
       </At>
       <At x={20} y={357} w={240} h={160} className={styles.glass}>
-        <Photo name="drinks" width={360} />
+        <Photo name="drinks" width={480} />
       </At>
     </div>
   );

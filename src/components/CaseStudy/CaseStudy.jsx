@@ -169,6 +169,7 @@ export function Shot({
 }) {
   const real = width / density;
   const small = { from, zoom, whole, ...phone };
+  const wide = shown => (shown.whole ? "100vw" : `max(${Math.round(real * shown.zoom)}px, 100vw)`);
   return (
     <figure className={`${styles.shot} ${className}`}>
       <div
@@ -190,7 +191,7 @@ export function Shot({
           alt={alt}
           width={width}
           height={height}
-          sizes={whole ? "100vw" : `max(${Math.round(real * zoom)}px, 100vw)`}
+          sizes={`(width < 672px) ${wide(small)}, ${wide({ zoom, whole })}`}
         />
         {children}
       </div>
