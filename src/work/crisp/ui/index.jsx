@@ -54,9 +54,9 @@ export function FloatingNav({ links, current, className }) {
 /**
  * A project, as large as the space allows. `src` is a public photo and `focus` the part to keep in
  * view; the photo is a little taller than its frame, so `shift` can move it as the page does.
- * Once it might scroll into view it's `ready`, and loads without waiting to.
+ * It loads after everything else, but doesn't wait to scroll into view, as the page can jump to it.
  */
-export function Project({ title, src, focus, sizes, className, ready }) {
+export function Project({ title, src, focus, sizes, className }) {
   return (
     <figure className={cx(styles.project, className)}>
       <div>
@@ -65,7 +65,8 @@ export function Project({ title, src, focus, sizes, className, ready }) {
           alt=""
           fill
           sizes={sizes}
-          loading={ready ? "eager" : "lazy"}
+          loading="eager"
+          fetchPriority="low"
           draggable={false}
           style={{ objectPosition: focus }}
         />

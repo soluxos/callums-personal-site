@@ -13,7 +13,7 @@ const STEPS = [
   ["pair", 3000],
 ];
 
-function Page({ place, ready }) {
+function Page({ place }) {
   return (
     <div className={styles.page} style={{ "--place": place }}>
       <div className={styles.hello}>
@@ -27,7 +27,6 @@ function Page({ place, ready }) {
         title="The bookshop"
         src="/images/work/crisp/the-bookshop.webp"
         focus="50% 40%"
-        ready={ready}
         sizes="(min-width: 1112px) 75vw, (min-width: 640px) 110vw, 210vw"
       />
       <div className={styles.pair}>
@@ -35,14 +34,12 @@ function Page({ place, ready }) {
           title="Plant life"
           src="/images/about/image-4.jpg"
           focus="52% 50%"
-          ready={ready}
           sizes="(min-width: 1112px) 40vw, (min-width: 640px) 60vw, 110vw"
         />
         <Project
           title="House cat"
           src="/images/about/image-5.jpg"
           focus="58% 50%"
-          ready={ready}
           sizes="(min-width: 1112px) 40vw, (min-width: 640px) 60vw, 110vw"
         />
       </div>
@@ -64,7 +61,7 @@ export default function Card({ mode }) {
       <CrispUI className={styles.scene} data-step={step} data-dark>
         <div className={styles.strip} style={{ "--lap": top }}>
           {[lap, lap + 1].map(place => (
-            <Page key={place} place={place} ready={mode === "rest" || mode === "play"} />
+            <Page key={place} place={place} />
           ))}
         </div>
         <FloatingNav

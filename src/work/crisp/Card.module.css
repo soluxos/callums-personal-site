@@ -36,8 +36,8 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 190px;
-  background: linear-gradient(transparent, rgb(8 7 7 / 0.5) 45%, rgb(8 7 7 / 0.88));
+  height: 210px;
+  background: linear-gradient(transparent, rgb(8 7 7 / 0.62) 45%, rgb(8 7 7 / 0.94));
 }
 
 .page {
@@ -64,7 +64,7 @@
   justify-content: end;
   gap: calc(var(--greeting) * 0.2 * var(--px));
   height: var(--hello);
-  padding: 0 calc(20 * var(--px)) calc(26 * var(--px));
+  padding: 0 var(--spacing-inset) calc(26 * var(--px));
 }
 
 /* The H starts on the same line as the title below it. */
@@ -109,6 +109,10 @@
 
 [data-step="pair"] .shop > div {
   --shift: 7;
+}
+
+.scene .page figcaption {
+  left: var(--spacing-inset);
 }
 
 /* The names of what's still to come don't cross the card's own title. */

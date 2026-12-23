@@ -1,17 +1,20 @@
 .ending {
   container-type: inline-size;
-  padding: 72px var(--spacing-gutter) 40px;
 }
 
 .ending > div {
+  /* The room an address has. It's one long word, so it's sized to fit. */
+  --room: calc(100cqi - 2 * var(--edge));
+  --edge: calc(var(--spacing-gutter) + var(--spacing-inset));
+
   display: grid;
-  gap: 12px var(--spacing-gutter);
-  padding: 0 var(--spacing-inset);
+  gap: 12px calc(2 * var(--edge) - var(--spacing-gutter));
+  padding: 72px var(--edge) 40px;
 }
 
 .ending h2,
 .ending p {
-  font-size: clamp(20px, 6.1cqi, 28px);
+  font-size: min(28px, var(--room) / 14.3);
   font-weight: 500;
   letter-spacing: -0.032em;
   line-height: 1.15;
@@ -59,8 +62,10 @@
 }
 
 /* On the grid's columns, as in the navigation. */
-@container (width >= 672px) {
+@container (width >= 704px) {
   .ending > div {
+    --room: calc(50cqi - 2 * var(--edge));
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -70,14 +75,10 @@
 }
 
 @container (width >= 1112px) {
-  .ending {
-    padding: 112px var(--spacing-gutter) 64px;
-  }
-
   .ending > div {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: baseline;
-    gap: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
+    padding-block: 112px 64px;
   }
 
   .ending p {

@@ -97,8 +97,9 @@
 }
 
 /*
- * Card to case study: the grey stage grows into the hero, and the scene that was on it is gone before the
- * next is there, so they're never seen through each other. The rest of the page waits for it.
+ * Card to case study: the grey stage grows into the hero. What was on it dissolves off the top of what's
+ * next, which is solid from the start, so the two are never seen through each other for long. As it
+ * travels it uncovers the words above it.
  */
 ::view-transition-group(*) {
   animation-duration: 0.5s;
@@ -109,16 +110,9 @@
   animation-duration: 0.12s;
 }
 
-::view-transition-new(root) {
-  animation-duration: 0.25s;
-  animation-delay: 0.14s;
-}
-
 ::view-transition-image-pair(.stage) {
   overflow: clip;
   border-radius: var(--radius-card);
-  background: var(--color-card);
-  isolation: auto;
 }
 
 /* Each keeps its shape, and is trimmed to the stage as it grows. */
@@ -127,16 +121,31 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mix-blend-mode: normal;
 }
 
 ::view-transition-old(.stage) {
-  animation-duration: 0.12s;
+  z-index: 1;
+  animation: leave 0.14s linear both;
 }
 
 ::view-transition-new(.stage) {
-  animation-duration: 0.3s;
-  animation-delay: 0.1s;
+  animation: none;
+}
+
+::view-transition-new(.stage):only-child {
+  animation: arrive 0.3s 0.12s linear both;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
