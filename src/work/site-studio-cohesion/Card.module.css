@@ -17,7 +17,7 @@
 }
 
 .page {
-  --studio-line: 0.5;
+  --studio-line: var(--rest, 0.5);
 
   position: absolute;
   inset: 0 0 68px;
@@ -86,8 +86,8 @@
 
 /* As blocks ------------------------------------------------------------------ */
 
+/* White blocks on the card's own grey, so the card keeps its edges. */
 .blocks {
-  background: #ffffff;
   color: var(--text);
 }
 
@@ -95,6 +95,7 @@
 .block {
   position: absolute;
   border: max(1px, calc(1.25 * var(--px))) solid var(--line);
+  background: #ffffff;
 }
 
 .container {
@@ -259,8 +260,12 @@
   .button,
   .block[data-is="button"] {
     top: calc(254 * var(--px));
-    right: auto;
+    right: calc(28 * var(--px));
     left: calc(28 * var(--px));
-    width: calc(210 * var(--px));
+    width: auto;
+  }
+
+  .blocks .button {
+    padding-left: 0;
   }
 }

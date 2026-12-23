@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
 import styles from "./Card.module.css";
@@ -28,6 +29,41 @@ const Words = () => (
 );
 
 /**
+ * Rests the line on a letter: the "o" nearest the middle of the page, so that one letter is half built
+ * and half finished. Where that is depends on the size of the card and which font has loaded.
+ */
+function useRest() {
+  const page = useRef(null);
+  useEffect(() => {
+    const node = page.current;
+    const letters = document.createTreeWalker(node.querySelector("p"), NodeFilter.SHOW_TEXT);
+    const places = [];
+    while (letters.nextNode()) {
+      const text = letters.currentNode;
+      [...text.data].forEach((letter, at) => letter === "o" && places.push([text, at]));
+    }
+    const measure = () => {
+      const { left, width } = node.getBoundingClientRect();
+      if (!width) return;
+      const range = document.createRange();
+      const middles = places.map(([text, at]) => {
+        range.setStart(text, at);
+        range.setEnd(text, at + 1);
+        const letter = range.getBoundingClientRect();
+        return (letter.left + letter.width / 2 - left) / width;
+      });
+      const nearest = middles.reduce((a, b) => (Math.abs(b - 0.5) < Math.abs(a - 0.5) ? b : a));
+      node.style.setProperty("--rest", nearest.toFixed(4));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    document.fonts.ready.then(measure);
+    return () => observer.disconnect();
+  }, []);
+  return page;
+}
+
+/**
  * One page with a line across it: the blocks it's made of on one side, and what they make on the
  * other. Each time it's nothing but blocks, it comes back as another site. Pointing at the card moves
  * the line.
@@ -36,11 +72,12 @@ export default function Card({ mode }) {
   const { step, index, lap } = useLoop(STEPS, { mode, rest: "half" });
   const site = (lap + (index === 2 ? 1 : 0)) % SITES.length;
   const [, colour, ink] = SITES[site];
+  const page = useRest();
 
   return (
     <Stage mode={mode}>
       <StudioUI className={`${styles.scene} ${inspaceFont}`} data-step={step}>
-        <div className={styles.page}>
+        <div ref={page} className={styles.page}>
           <div className={styles.blocks}>
             <div className={styles.container}>
               <Tile type="container" />
