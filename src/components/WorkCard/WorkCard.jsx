@@ -32,7 +32,7 @@ export default function WorkCard({ slug, title, meta, href, Card }) {
         </Link>
       </h2>
       <p className={styles.meta}>{meta.join("\u2002·\u2002")}</p>
-      <ViewTransition name={`stage-${slug}`} share="auto" default="none">
+      <ViewTransition name={`stage-${slug}`} share="stage" default="none">
         <div inert className={styles.stage}>
           <LapContext.Provider value={onLap}>
             {Card ? <Card mode={mode} /> : null}

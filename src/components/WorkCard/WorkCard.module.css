@@ -27,6 +27,10 @@
   position: absolute;
   z-index: -1;
   inset: 0;
+  /* Its own, though it's the card's: this is the part that grows into a case study. */
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--card-surface);
   user-select: none;
 }
 

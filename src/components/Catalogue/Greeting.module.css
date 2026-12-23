@@ -132,3 +132,21 @@
     gap: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
   }
 }
+
+/* The whole page: one line of letters, as large as it goes, and the cursor just off the end of it. */
+.card[data-shape="page"] {
+  .scene {
+    --hello: min(50cqi, 64cqb);
+    --name: min(17cqi, 0.21 * var(--hello));
+  }
+
+  .cursor {
+    top: calc(var(--spacing-inset) + 0.9 * var(--hello));
+    left: min(0.86 * var(--hello), 100cqi - var(--spacing-inset) - 4.7 * var(--name));
+  }
+
+  .about {
+    display: block;
+    font-size: 16px;
+  }
+}

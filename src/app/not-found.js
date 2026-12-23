@@ -1,27 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
+import Greeting from "@/components/Catalogue/Greeting";
+import { describe } from "@/lib/metadata";
+import styles from "./not-found.module.css";
 
+export const metadata = describe({ title: "Page not found" });
+
+const LINES = ["404"];
+const ROUTE = [
+  [2, 0.1, 0.34],
+  [1, 0.05, 0.05],
+  [0, 0, 0.3],
+];
+
+/** The homepage's first card, with nowhere to go. */
 export default function NotFound() {
   return (
-    <div className="bg-[#0A0D08] flex flex-col items-center justify-center min-h-screen w-full">
-      {/* 404 Section */}
-      <section className="flex w-full h-screen relative flex-col items-center justify-center">
-        <div className="flex flex-col items-center text-center max-w-[750px] px-10 md:px-15 lg:px-20">
-          {/* 404 Number */}
-          <div className="mb-8">
-            <h1 className="text-[#FF2B00] text-8xl md:text-9xl lg:text-[12rem] font-bold leading-none">
-              404
-            </h1>
-          </div>
-
-          {/* Error Message */}
-          <div className="mb-8">
-            <p className="text-[#626262] text-[12px] mb-4 uppercase">
-              Oops, looks like you&apos;re lost
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+    <main className={styles.page}>
+      <Greeting lines={LINES} route={ROUTE} name="Callum" shape="page">
+        <h1>I haven&rsquo;t made this page.</h1>
+        <p>
+          <Link href="/" className={styles.back}>
+            See the ones I have
+          </Link>
+        </p>
+      </Greeting>
+    </main>
   );
 }

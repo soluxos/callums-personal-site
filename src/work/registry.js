@@ -89,3 +89,6 @@ export const registry = [
     Card: dynamic(() => import("./site-studio-cohesion/Card")),
   },
 ];
+
+/** The ones with a page of their own here. */
+export const studies = registry.filter(({ href }) => href.startsWith("/case-studies/"));

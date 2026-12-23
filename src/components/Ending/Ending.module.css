@@ -1,0 +1,98 @@
+.ending {
+  container-type: inline-size;
+  padding: 72px var(--spacing-gutter) 40px;
+}
+
+.ending > div {
+  display: grid;
+  gap: 12px var(--spacing-gutter);
+  padding: 0 var(--spacing-inset);
+}
+
+.ending h2,
+.ending p {
+  font-size: clamp(20px, 6.1cqi, 28px);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+}
+
+.ending h2 {
+  color: var(--color-muted);
+}
+
+.ending ul {
+  display: flex;
+  gap: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+.ending a {
+  padding: 10px 0;
+  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition:
+    opacity var(--hover),
+    background-size 0.45s var(--ease-out-soft);
+}
+
+.ending a span {
+  display: inline-block;
+  color: var(--color-muted);
+  transition: translate 0.4s var(--spring-glide);
+}
+
+@media (hover: hover) {
+  .ending a:hover {
+    background-size: 100% 1px;
+  }
+
+  .ending a:hover span {
+    translate: 1.5px -1.5px;
+  }
+}
+
+.ending a:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+/* On the grid's columns, as in the navigation. */
+@container (width >= 672px) {
+  .ending > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ending ul {
+    grid-column: 2;
+  }
+}
+
+@container (width >= 1112px) {
+  .ending {
+    padding: 112px var(--spacing-gutter) 64px;
+  }
+
+  .ending > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: baseline;
+    gap: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
+  }
+
+  .ending p {
+    grid-column: span 2;
+  }
+
+  .ending ul {
+    grid-column: 4;
+    justify-content: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ending a,
+  .ending a span {
+    transition: none;
+  }
+}

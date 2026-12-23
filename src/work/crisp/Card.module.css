@@ -51,6 +51,11 @@
   right: calc(20 * var(--px));
 }
 
+/* It says where you are once you're there. */
+.scene .nav > span {
+  transition-delay: 0.55s;
+}
+
 /* Hello ------------------------------------------------------------------- */
 
 .hello {
@@ -104,6 +109,16 @@
 
 [data-step="pair"] .shop > div {
   --shift: 7;
+}
+
+/* The names of what's still to come don't cross the card's own title. */
+.pair figcaption {
+  transition: opacity 0.4s;
+}
+
+[data-step="shop"] .pair figcaption,
+[data-step="home"] .shop figcaption {
+  opacity: 0;
 }
 
 /* A tablet, across both columns. */

@@ -250,6 +250,39 @@
     background-position: 0 calc(100% - 6px);
   }
 
+  .menu .studies {
+    align-self: stretch;
+    margin: 20px 0 auto;
+    padding-top: 14px;
+    border-top: 1px solid rgb(0 0 0 / 0.1);
+    font-size: 20px;
+    letter-spacing: -0.024em;
+  }
+
+  .menu .studies a {
+    display: block;
+    padding: 10px 0;
+    color: var(--color-subtle);
+    transition:
+      color var(--hover),
+      opacity var(--hover);
+  }
+
+  .menu .studies a[aria-current] {
+    color: var(--color-ink);
+  }
+
+  @media (hover: hover) {
+    .menu .studies a:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  .menu .studies a:active {
+    opacity: 0.55;
+    transition-duration: 0.06s;
+  }
+
   .menu .elsewhere {
     margin: 0 -13px;
   }

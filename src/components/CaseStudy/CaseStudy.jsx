@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 import { arrange, Masonry } from "@/components/Masonry/Masonry";
 import WorkCard from "@/components/WorkCard/WorkCard";
-import { registry } from "@/work/registry";
+import { studies } from "@/work/registry";
 import styles from "./CaseStudy.module.css";
 
 /** The page. Text is set on the same columns as the navigation and the homepage's cards. */
@@ -119,7 +119,7 @@ export function Figures({ items }) {
 /** Marks the stage a homepage card turns into. */
 export function Arrives({ slug, children }) {
   return (
-    <ViewTransition name={`stage-${slug}`} share="auto" default="none">
+    <ViewTransition name={`stage-${slug}`} share="stage" default="none">
       {children}
     </ViewTransition>
   );
@@ -155,7 +155,6 @@ const WIDE = { 4: "3x3", 2: "1x3", 1: "1x3" };
 
 /** The next two case studies on the homepage after `slug`, on their own cards. */
 export function More({ slug }) {
-  const studies = registry.filter(({ href }) => href.startsWith("/case-studies/"));
   const from = studies.findIndex(study => study.slug === slug);
   const next = [1, 2].map(step => studies[(from + step) % studies.length]);
   const cells = arrange([WIDE, TALL]);

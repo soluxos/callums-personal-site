@@ -62,8 +62,16 @@ export default function Card({ mode }) {
                 data-past={past || undefined}
               >
                 <p className={styles.ask} data-answered={decided || undefined}>
-                  {!past && step === "type" ? typed : ask}
-                  {!past && step === "type" ? <i /> : null}
+                  {!past && step === "type" ? (
+                    // All of it is laid out from the start, so that lines never break again.
+                    <>
+                      {typed}
+                      <i />
+                      <span>{ask.slice(typed.length)}</span>
+                    </>
+                  ) : (
+                    ask
+                  )}
                 </p>
                 <AcquiaUI className={styles.choices} data-hidden={asking || undefined}>
                   {choices.map(([choice, variant], place) => {

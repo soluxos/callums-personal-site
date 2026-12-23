@@ -52,11 +52,16 @@
   color: #a9b4bd;
 }
 
+.ask span {
+  visibility: hidden;
+}
+
+/* Takes no room, so the words after it stay where they're going to be. */
 .ask i {
   display: inline-block;
   width: calc(4 * var(--px));
   height: 0.86em;
-  margin-left: 0.05em;
+  margin: 0 calc(-4 * var(--px) - 0.03em) 0 0.03em;
   background: var(--primary);
   vertical-align: -0.1em;
 }

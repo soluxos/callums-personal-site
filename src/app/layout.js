@@ -1,43 +1,32 @@
 import Script from "next/script";
+import { preload } from "react-dom";
+import Ending from "@/components/Ending/Ending";
 import Nav from "@/components/Nav/Nav";
 import NoInputZoom from "@/components/NoInputZoom/NoInputZoom";
+import { describe, SITE } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata = {
-  title: "Callum Harrod - Personal Site",
-  description: "My little nook on the internet. I also make things.",
-  openGraph: {
-    title: "Callum Harrod - Personal Site",
-    description: "My little nook on the internet. I also make things.",
-    url: "https://callumharrod.com",
-    type: "website",
-    images: [
-      {
-        url: "https://callumharrod.com/images/social-thumb.png",
-        width: 1200,
-        height: 630,
-        alt: "Callum Harrod - Personal Site",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Callum Harrod - Personal Site",
-    description: "My little nook on the internet. I also make things.",
-    images: ["https://callumharrod.com/images/social-thumb.png"],
-  },
-  icons: {
-    icon: "/favicon.svg",
-  },
+  metadataBase: new URL(SITE.url),
+  ...describe({}),
 };
 
 export default function RootLayout({ children }) {
+  // Asked for straight away, rather than once the styles have been read, so the first thing anyone
+  // sees is already in the right letters.
+  preload("/fonts/Satoshi-Variable.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
   return (
     <html lang="en">
       <body>
         <NoInputZoom />
         <Nav />
         {children}
+        <Ending />
         <Script src="https://scripts.simpleanalyticscdn.com/latest.js" />
       </body>
     </html>

@@ -41,7 +41,7 @@ function along(points, t) {
 }
 
 /** Where everything is while the cursor is at home. All of it is from the card's top left. */
-function measure({ scene, cursor, name, about, letters }) {
+function measure({ scene, cursor, name, about, letters }, route) {
   for (const { style } of letters) style.fontWeight = style.width = "";
   const widths = letters.map(letter => letter.getBoundingClientRect().width);
   letters.forEach((letter, index) => (letter.style.width = `${widths[index]}px`));
@@ -72,13 +72,12 @@ function measure({ scene, cursor, name, about, letters }) {
       drop,
     },
     lowest: about.offsetTop - 16 - name.offsetTop - drop - name.offsetHeight,
-    // Along the bottom of one word, back through the other, and home.
     route: [
       home,
-      { x: middles[4].x + 0.1 * em, y: middles[4].y + 0.5 * em },
-      { x: middles[6].x + 0.1 * em, y: middles[6].y + 0.16 * em },
-      { x: middles[2].x + 0.2 * em, y: middles[2].y + 0.12 * em },
-      { x: middles[0].x, y: middles[0].y + 0.1 * em },
+      ...route.map(([letter, x, y]) => ({
+        x: middles[letter].x + x * em,
+        y: middles[letter].y + y * em,
+      })),
     ],
   };
 }
@@ -88,8 +87,11 @@ function measure({ scene, cursor, name, about, letters }) {
  * "play" it visits another card, or goes round the letters if it can't, and then calls `onLap`. It's
  * yours while you point at it, and otherwise waits at home. Written straight to the elements, so
  * nothing renders.
+ *
+ * `route` is the way round the letters: [which letter, how far from its middle, in ems]. Define it
+ * outside the component.
  */
-export function useCursor(ref, mode, onLap) {
+export function useCursor(ref, { mode, route, onLap }) {
   const live = useRef(null);
 
   useEffect(() => {
@@ -323,7 +325,7 @@ export function useCursor(ref, mode, onLap) {
     for (const [type, listener] of Object.entries(events)) card.addEventListener(type, listener);
 
     const resize = () => {
-      size = card.offsetWidth ? measure(parts) : null;
+      size = card.offsetWidth ? measure(parts, route) : null;
       if (size) draw();
     };
     const observer = new ResizeObserver(resize);
@@ -352,7 +354,7 @@ export function useCursor(ref, mode, onLap) {
         card.removeEventListener(type, listener);
       }
     };
-  }, [ref, onLap]);
+  }, [ref, route, onLap]);
 
   useEffect(() => live.current.go(mode), [mode]);
 }

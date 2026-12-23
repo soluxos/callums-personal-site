@@ -1,5 +1,12 @@
 import Image from "next/image";
 import Experience from "@/components/Experience/Experience";
+import { describe } from "@/lib/metadata";
+
+export const metadata = describe({
+  title: "About",
+  description:
+    "How I got into design and engineering, where I’ve worked, and what I do outside of it.",
+});
 
 export default function About() {
   return (

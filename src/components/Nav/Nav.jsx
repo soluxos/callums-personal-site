@@ -4,6 +4,7 @@ import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { studies } from "@/work/registry";
 import styles from "./Nav.module.css";
 
 // To add a page to the navigation, add it here. `also` lists other paths that count as part of it.
@@ -24,7 +25,8 @@ const ELSEWHERE = [
 const isCurrent = ({ href, also = [] }, pathname) =>
   pathname === href || also.some(path => pathname === path || pathname.startsWith(`${path}/`));
 
-function Links({ pathname, onFollow }) {
+/** `all` lists every case study too: on a phone there's a whole screen for it. */
+function Links({ pathname, onFollow, all }) {
   return (
     <div className={styles.links}>
       <ul className={styles.pages}>
@@ -40,6 +42,21 @@ function Links({ pathname, onFollow }) {
           </li>
         ))}
       </ul>
+      {all ? (
+        <ul className={styles.studies} aria-label="Case studies">
+          {studies.map(({ slug, title, href }) => (
+            <li key={slug}>
+              <Link
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                onClick={onFollow}
+              >
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <ul className={styles.elsewhere}>
         {ELSEWHERE.map(({ label, href, Icon }) => (
           <li key={href}>
@@ -104,7 +121,7 @@ export default function Nav() {
         </div>
         <div id="menu" className={styles.menu} inert={!open}>
           <div>
-            <Links pathname={pathname} onFollow={() => setOpenOn(null)} />
+            <Links all pathname={pathname} onFollow={() => setOpenOn(null)} />
           </div>
         </div>
       </nav>
