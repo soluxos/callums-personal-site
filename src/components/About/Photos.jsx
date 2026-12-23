@@ -16,11 +16,11 @@ const STRIP = [
     1.2,
     "46% 50%",
   ],
-  ["photos/cows.webp", "Three curious cows in a field", 1.5, "50% 50%"],
   [
     ["about/image-12.jpg", "A boat moored on a cobbled quay in Stockholm", 1.3, "60% 50%"],
     ["about/image-11.jpg", "A glass full of mint, by a lake", 1.3, "70% 50%"],
   ],
+  ["photos/cows.webp", "Three curious cows in a field", 1.5, "50% 50%"],
   ["photos/lane.webp", "A path through long grass", 1.5, "50% 50%"],
   ["photos/tower.webp", "Looking up at a glass tower", 1.35, "50% 50%"],
   [
