@@ -163,7 +163,7 @@
   .scene .page figcaption {
     --title: 28;
 
-    top: calc(62 * var(--px));
+    top: calc(76 * var(--px));
   }
 
   .scene .pair figure + figure figcaption {

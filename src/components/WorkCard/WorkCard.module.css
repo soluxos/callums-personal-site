@@ -186,10 +186,10 @@
 /* Cards get larger on a wide screen, and so do their labels. */
 @media (width >= 1600px) {
   .title {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .meta {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
