@@ -159,17 +159,29 @@
   transition: opacity 0.35s 0.68s;
 }
 
-/* Rows go out of sight at the top, rather than being cut through. */
+/*
+ * Rows go out of sight at the top, rather than being cut through. `--over` is what's left up there once
+ * as many whole rows as there's room for have been counted, and nothing shows in it.
+ */
 .rows {
+  --pitch: calc((var(--row) + var(--gap)) * var(--px));
+  --over: mod(100cqb - var(--foot) - var(--inset) * var(--px), var(--pitch));
+
   position: absolute;
   inset: 0;
   mask-image: linear-gradient(transparent, #000 calc(104 * var(--px)));
+  mask-image: linear-gradient(transparent var(--over), #000 calc(var(--over) + var(--pitch)));
 }
 
-/* Upright, on a phone or at the end of a case study. */
+/*
+ * Upright, on a phone or at the end of a case study. Large enough that there's only room for seven, or
+ * the one on its way in would already be in the list.
+ */
 @container (aspect-ratio < 0.85) {
   .scene {
-    --scale: calc(100cqi / 660);
+    --scale: calc(100cqi / 600);
+    --panel: 536;
+    --aside: 34;
   }
 }
 
