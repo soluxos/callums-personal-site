@@ -31,6 +31,14 @@ const FACTS = [
 
 const FOLDER = "/images/case-studies/drupal-canvas";
 
+// Six pages in a row. The first three are shown above the other three.
+const PAGES = {
+  src: `${FOLDER}/case-study-documented.png`,
+  width: 2720,
+  height: 1178,
+  density: 1.5,
+};
+
 export default function DrupalCanvas() {
   return (
     <CaseStudy>
@@ -50,7 +58,7 @@ export default function DrupalCanvas() {
             That’s{" "}
             <Away href="https://www.drupal.org/project/usage/canvas">drupal.org’s count</Away> for
             the week of 20 September 2026. It hasn’t dropped below 7,000 in any week since mid-June.
-            The gap is a week it never counted.
+            The gap is a week with no figure.
           </>
         }
       >
@@ -79,16 +87,20 @@ export default function DrupalCanvas() {
             height={1178}
             caption="One of the redesigned fields: file upload, empty and with files added."
           />
-          <Shot
-            className={styles.file}
-            src={`${FOLDER}/case-study-documented.png`}
-            alt="Pages from the design system for form fields, including plain text, formatted text and number, each showing every state"
-            width={2720}
-            height={1178}
-            density={1.5}
-            from={[0, 128]}
-            caption="Form fields, each documented with its states and a line on when to use it."
-          />
+          <div className={styles.pages}>
+            <Shot
+              {...PAGES}
+              alt="Three pages of the design system: field widget variable, plain text and long plain text"
+              from={[0, 190]}
+            />
+            <Shot
+              {...PAGES}
+              alt="Three more: formatted text, long formatted text and number"
+              from={[893.5, 190]}
+              phone={{ from: [905, 190] }}
+              caption="Pages from the design system. Every field has its states, and a line on when to use it."
+            />
+          </div>
         </div>
       </Chapter>
 
