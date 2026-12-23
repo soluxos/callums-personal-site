@@ -9,6 +9,7 @@ import {
 import { picture } from "@/components/Stage/picture";
 import { fontVariables } from "./fonts";
 import styles from "./first.module.css";
+import { TOOLS } from "./tools";
 
 const cx = (...names) => names.filter(Boolean).join(" ");
 
@@ -17,21 +18,8 @@ export function FirstUI({ className, ...props }) {
   return <div className={cx(styles.root, fontVariables, className)} {...props} />;
 }
 
-export function Logo({ wordmark = true }) {
-  return (
-    <span className={styles.logo}>
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <rect width="36" height="36" rx="8" fill="#3e63dd" />
-        <circle cx="20" cy="18" r="14" fill="#fff" />
-        <circle cx="24" cy="18" r="9" fill="#3e63dd" />
-      </svg>
-      {wordmark ? <span>Prospero</span> : null}
-    </span>
-  );
-}
-
 // Everyone's portrait, side by side in one image.
-const PEOPLE = ["ada", "leo", "zora", "sam", "ben", "iris", "raj", "phil", "prospero"];
+const PEOPLE = ["ada", "leo", "zora", "sam", "ben", "iris", "raj", "phil", "annie"];
 export const TEAMMATES = PEOPLE.slice(0, 7);
 export const EVERYONE = PEOPLE.slice(0, 8);
 
@@ -46,49 +34,79 @@ export function Avatar({ name, size = 32, className }) {
         backgroundPosition: index < 0 ? undefined : `${(index / (PEOPLE.length - 1)) * 100}% 0`,
       }}
       data-initial={index < 0 || undefined}
+      data-tone={name === "annie" ? "pink" : undefined}
     >
       {index < 0 ? name[0].toUpperCase() : null}
     </span>
   );
 }
 
-/**
- * Someone on the home screen, ready to be given a job, which they answer to when they're `pressable`.
- * Without a `name` it's only the outline.
- */
-export function Teammate({ avatar, name, role, tools = 3, pressable, className, ...props }) {
-  const Card = pressable ? "button" : "div";
+/** The two teammates on the home screen, in the product's own words. */
+export const FAVOURITES = [
+  {
+    avatar: "annie",
+    name: "Annie",
+    role: "Marketing specialist",
+    tone: "pink",
+    more: 4,
+    about: "Great at creating marketing materials for a wide variety of social platforms.",
+  },
+  {
+    avatar: "phil",
+    name: "Phil",
+    role: "Full stack engineer",
+    tone: "green",
+    more: 25,
+    about: "Brilliant at creating code, working with Github, and anything engineering related.",
+  },
+];
+
+/** Someone on the home screen, ready to be given a job: who they are, what they can use, what for. */
+export function Teammate({ teammate, className, ...props }) {
+  const { avatar, name, role, tone, more, about } = teammate;
+  const Card = props.onClick ? "button" : "div";
   return (
     <Card
-      type={pressable ? "button" : undefined}
+      type={props.onClick ? "button" : undefined}
       className={cx(styles.control, styles.teammate, className)}
+      data-tone={tone}
       {...props}
     >
-      <Avatar name={avatar} size={52} />
-      {name ? <strong>{name}</strong> : <i style={{ "--width": 0.5 }} />}
-      {role ? <span>{role}</span> : <i data-faint style={{ "--width": 0.74 }} />}
-      <span className={styles.tools}>
-        {Array.from({ length: tools }, (_, index) => (
-          <b key={index} />
-        ))}
+      <span className={styles.who}>
+        <Avatar name={avatar} size={40} />
+        <span>
+          <span>{name}</span>
+          <strong>{role}</strong>
+        </span>
       </span>
+      <span className={styles.tools}>
+        {TOOLS.map((Tool, index) => (
+          <span key={index}>
+            <Tool />
+          </span>
+        ))}
+        <span>+{more}</span>
+      </span>
+      <span className={styles.about}>{about}</span>
     </Card>
   );
 }
 
-/** One turn in a conversation. `tone` boxes it in an agent's colour. */
+/** One turn in a conversation. `tone` boxes it in an agent's colour. The app itself has no name. */
 export function Message({ avatar, name, role, time, tone, className, children, ...props }) {
   return (
     <article className={cx(styles.message, className)} data-tone={tone} {...props}>
-      <Avatar name={avatar} />
+      {avatar ? <Avatar name={avatar} /> : null}
       <div className={styles.body}>
-        <header>
-          <strong>
-            {name}
-            {role ? ` • ${role}` : null}
-          </strong>
-          <time>{time}</time>
-        </header>
+        {name ? (
+          <header>
+            <strong>
+              {name}
+              {role ? ` • ${role}` : null}
+            </strong>
+            <time>{time}</time>
+          </header>
+        ) : null}
         {children}
       </div>
     </article>

@@ -9,7 +9,6 @@ import {
   Done,
   EVERYONE,
   FirstUI,
-  Logo,
   Message,
   Ranking,
   Stream,
@@ -18,13 +17,15 @@ import {
 import styles from "./Handover.module.css";
 
 const REQUEST = "Rank my apps by outdated modules and email me weekly.";
-const PHIL = { avatar: "phil", name: "Phil", role: "Full-stack engineer" };
+const PHIL = { avatar: "phil", name: "Phil", role: "Full stack engineer" };
 
-// In the order they were found. `rank` is where each belongs once sorted.
+// In the order they were found. `rank` is where each belongs once sorted. A phone shows the first three.
 const APPS = [
-  { label: "Careers", severity: "low", amount: 0.22, rank: 2 },
+  { label: "Careers", severity: "low", amount: 0.3, rank: 2 },
   { label: "Help centre", severity: "high", amount: 0.58, rank: 1 },
   { label: "Storefront", severity: "critical", amount: 0.92, rank: 0 },
+  { label: "Events", severity: "low", amount: 0.12, rank: 4 },
+  { label: "Newsroom", severity: "low", amount: 0.21, rank: 3 },
 ];
 
 // The same eight people over and over, so a whole number of turns looks like no turn at all.
@@ -32,62 +33,84 @@ const TURNS = 3;
 const WHEEL = Array.from({ length: (TURNS + 1) * EVERYONE.length + 5 }, (_, index) => index);
 const CHOSEN = (TURNS + 1) * EVERYONE.length - 1;
 
-// Each beat of the story and how long it holds, in ms.
+const TYPING = 24;
 const STEPS = [
-  ["clear", 900],
-  ["type", 38 * REQUEST.length + 450],
-  ["press", 220],
-  ["send", 750],
+  ["clear", 620],
+  ["type", TYPING * REQUEST.length + 350],
+  ["press", 200],
+  ["send", 420],
   ["pick", 1850],
-  ["choose", 1150],
-  ["takeOver", 900],
-  ["reply", 1000],
-  ["scan", 1150],
-  ["rank", 1300],
+  ["choose", 850],
+  ["takeOver", 750],
+  ["reply", 900],
+  ["scan", 1100],
+  ["rank", 1200],
   ["email", 3200],
 ];
 const ORDER = STEPS.map(([name]) => name);
 
-/** The first version: Prospero reads a request, then finds the teammate with the right tools. */
+/** The first version: it reads a request, then finds the teammate with the right tools. */
 export default function Handover({ mode }) {
   const step = useSequence(STEPS, { mode, rest: "email" });
   const at = ORDER.indexOf(step);
   const since = name => at >= ORDER.indexOf(name);
-  // What a message says stays put until the message itself has gone.
+  // What was said stays put until whoever said it has gone.
   const said = name => step === "clear" || since(name);
   const reported = name => !since("choose") || since(name);
 
   const asking = !since("send");
   const typing = step === "type";
-  const typed = useTyping(REQUEST, { typing, done: step === "press", speed: 38 });
+  const typed = useTyping(REQUEST, { typing, done: step === "press", speed: TYPING });
 
   const shown = on => ({ "data-shown": on || undefined });
 
   return (
     <Stage mode={mode} data-step={step}>
       <FirstUI className={styles.scene} data-asking={asking || undefined}>
-        <div className={styles.logo}>
-          <Logo />
-        </div>
-
-        <div className={styles.thread}>
+        <div className={styles.frame}>
           <div className={styles.request} {...shown(since("send"))}>
             <Message avatar="callum" name="Callum Harrod" time="13:24">
               <p>{REQUEST}</p>
             </Message>
           </div>
 
-          <div className={styles.prospero} {...shown(since("pick"))}>
-            <Message avatar="prospero" name="Prospero" time="13:25" tone="plain">
-              <p className={styles.handover}>
+          <div className={styles.finds} {...shown(since("pick"))}>
+            <Message tone="plain">
+              <p>
                 <AgentChip {...PHIL} picking={step === "pick"} open={said("choose")} />
                 <span {...shown(said("choose"))}>can do this.</span>
               </p>
             </Message>
           </div>
 
-          <div className={styles.phil} {...shown(since("takeOver"))}>
-            <i className={styles.light} />
+          <Composer
+            className={styles.composer}
+            placeholder={asking ? "What can I help with?" : "What else can I help with?"}
+            value={asking ? typed : ""}
+            typing={typing}
+            pressed={step === "press"}
+          />
+
+          <div
+            className={styles.wheel}
+            data-chosen={!since("pick") || since("choose") || undefined}
+            style={{ "--chosen": CHOSEN, "--run": TURNS * EVERYONE.length }}
+          >
+            <ol>
+              {WHEEL.map(index => (
+                <li key={index} data-chosen={index === CHOSEN || undefined}>
+                  <Avatar name={EVERYONE[index % EVERYONE.length]} size={44} />
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* There's always a report up: the last one, until there's somebody new to write one. */}
+          <div
+            className={styles.phil}
+            data-last={!since("pick") || undefined}
+            {...shown(since("takeOver"))}
+          >
             <Message {...PHIL} time="13:26" tone="green">
               <Thought active={step === "takeOver"}>Thought for 0.4 seconds</Thought>
               <Stream
@@ -104,24 +127,6 @@ export default function Handover({ mode }) {
             </Message>
           </div>
         </div>
-
-        <div className={styles.wheel} data-chosen={!since("pick") || since("choose") || undefined}>
-          <ol style={{ "--chosen": CHOSEN, "--run": TURNS * EVERYONE.length }}>
-            {WHEEL.map(index => (
-              <li key={index} data-chosen={index === CHOSEN || undefined}>
-                <Avatar name={EVERYONE[index % EVERYONE.length]} size={52} />
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <Composer
-          className={styles.composer}
-          placeholder={asking ? "What can I help with?" : "What else can I help with?"}
-          value={asking ? typed : ""}
-          typing={typing}
-          pressed={step === "press"}
-        />
       </FirstUI>
     </Stage>
   );

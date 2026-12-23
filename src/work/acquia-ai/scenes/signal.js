@@ -6,25 +6,21 @@
 export const PROJECTS = [
   {
     name: "Signal Relaunch",
-    about: "Signal UK homepage relaunch: new brand, new campaign.",
     counts: ["35 chats", "3 context groups"],
     members: ["Wendy Cho", "Dana Okoro", "Priya Nair"],
   },
   {
     name: "Signal BAU",
-    about: "Business-as-usual maintenance and publishing for Signal UK.",
     counts: ["31 chats", "2 context groups"],
     members: ["Dana Okoro", "Wendy Cho"],
   },
   {
     name: "Signal DAM Ops",
-    about: "Digital asset management for Signal’s shared brand library.",
     counts: ["33 chats", "1 context group"],
     members: ["Dana Okoro", "Victor Lindqvist", "Wendy Cho"],
   },
   {
     name: "Signal Platform",
-    about: "Signal UK site operations and the publications codebase.",
     counts: ["38 chats", "1 context group"],
     members: ["Priya Nair", "Wendy Cho", "Dana Okoro", "Adrian Kohl"],
     more: 1,
@@ -219,10 +215,10 @@ export const HISTORY = [
   ["Wendy Cho", "delete", "Signal UK", "Signal Platform", "5h ago"],
   ["Wendy Cho", "edit", "Brand Assets", "Signal DAM Ops", "7h ago"],
   ["Victor Lindqvist", "agent declined", "Brand Assets", "Signal DAM Ops", "12h ago"],
-  ["Dana Okoro", "publish", "Signal UK Staging", "Signal Platform", "1d ago"],
+  ["Dana Okoro", "publish", "Signal UK", "Signal Platform", "1d ago"],
   ["Wendy Cho", "agent declined", "Signal UK", "Signal Relaunch", "1d ago"],
   ["Wendy Cho", "edit", "Signal UK", "Signal Platform", "2d ago"],
   ["Wendy Cho", "edit", "Signal UK", "Signal BAU", "3d ago"],
   ["Victor Lindqvist", "edit", "Brand Assets", "Signal DAM Ops", "4d ago"],
-  ["Wendy Cho", "publish", "Signal UK Staging", "Signal Platform", "5d ago"],
+  ["Wendy Cho", "publish", "Signal UK", "Signal Platform", "5d ago"],
 ].map(([person, action, target, project, time]) => ({ person, action, target, project, time }));

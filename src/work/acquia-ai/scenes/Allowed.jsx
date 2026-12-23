@@ -2,116 +2,105 @@
 
 import Stage from "@/components/Stage/Stage";
 import { useSequence } from "@/components/Stage/useSequence";
-import { AcquiaUI, ActionCard, Bubble, Icon, Permission, Processing } from "../ui";
+import { AcquiaUI, Bubble, Permission, StatusTag } from "../ui";
 import styles from "./Allowed.module.css";
 import { PERMISSIONS } from "./permissions";
+import Turns from "./Turns";
 
 const STEPS = [
-  ["reset", 1000],
-  ["count", 2300],
-  ["allowed", 1000],
-  ["allowedDone", 1900],
-  ["refused", 1000],
-  ["refusedDone", 3600],
+  ["clear", 700],
+  ["count", 2500],
+  ["counted", 1100],
+  ["first", 1000],
+  ["firstDone", 1500],
+  ["second", 1100],
+  ["secondDone", 2800],
+  ["settle", 900],
 ];
-const ORDER = STEPS.map(([name]) => name);
 
-const ROWS = 20;
-const GIVEN = PERMISSIONS.filter(([, given]) => given).length;
+// How long after the first of them each one's ticked, in reading order. The count keeps pace.
+const GIVEN = PERMISSIONS.filter(([, given]) => given);
+const turnOf = label => GIVEN.findIndex(([name]) => name === label);
 
-// Each request, the permission it comes down to, and how it goes.
+// The same request for two places, whose permissions sit side by side: one's ticked, one isn't.
 const REQUESTS = [
   {
-    at: "allowed",
-    needs: "Clear caches for non-production environments",
+    at: "first",
     said: "Clear the caches on staging.",
-    card: { verb: "edit", target: "Signal UK Staging", status: "executed" },
-    text: "Updated Signal UK Staging. Its caches are clear.",
+    needs: "Clear caches for non-production environments",
+    status: "executed",
   },
   {
-    at: "refused",
-    needs: "Deploy code, files, or databases to the production environment",
-    said: "Deploy the new release to Signal UK.",
-    card: { verb: "deploy", target: "Signal UK", status: "declined" },
-    text: "Signal Platform doesn’t have deploy permission for Signal UK. Grant it on the project’s Agent access page.",
+    at: "second",
+    said: "Clear the caches on production.",
+    needs: "Clear caches for the production environment",
+    status: "declined",
   },
 ];
 
-/** Every permission Cloud has, the few the agent role starts with, and two requests meeting them. */
-export default function Allowed({ mode }) {
-  const step = useSequence(STEPS, { mode, rest: "refusedDone" });
-  const at = ORDER.indexOf(step);
-  const since = name => at >= ORDER.indexOf(name);
-  const ticked = step !== "reset";
-  const checking = REQUESTS.find(({ at: name }) => step === name || step === `${name}Done`);
+/** All 79 things Cloud lets someone do, and the 19 an agent starts with. */
+function Scene({ mode }) {
+  const step = useSequence(STEPS, { mode, rest: "settle" });
+  const ticked = step !== "clear";
+  const checking = REQUESTS.find(({ at }) => step.startsWith(at));
+  const answered = step.endsWith("Done");
 
   return (
     <Stage mode={mode} data-step={step}>
-      <AcquiaUI className={styles.scene}>
+      <AcquiaUI className={styles.scene} style={{ "--given": GIVEN.length }}>
         <ol className={styles.wall} data-checking={checking ? true : undefined}>
-          {PERMISSIONS.map(([label, given], index) => {
-            const column = Math.floor(index / ROWS);
-            const request = REQUESTS.find(({ needs }) => needs === label);
-            const shown = request && request === checking;
-            return (
-              <li
-                key={label}
-                data-shown={shown || undefined}
-                data-late={column > 1 || undefined}
-                style={{ "--column": column, "--row": index % ROWS, "--place": index % 10 }}
-              >
-                <Permission checked={Boolean(given && ticked)}>{label}</Permission>
-                {request ? (
-                  <div className={styles.plate} data-given={given || undefined}>
-                    <Permission checked={given} locked={!given}>
-                      {label}
-                    </Permission>
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
+          {PERMISSIONS.map(([label, given]) => (
+            <li key={label} style={given ? { "--turn": turnOf(label) } : undefined}>
+              <Permission checked={Boolean(given && ticked)} />
+              {REQUESTS.filter(({ needs }) => needs === label).map(({ at, status }) => {
+                const open = checking?.at === at;
+                const refused = open && answered && status === "declined";
+                return (
+                  <AcquiaUI
+                    key={at}
+                    className={styles.plate}
+                    data-open={open || undefined}
+                    data-answered={(open && answered) || undefined}
+                    data-refused={refused || undefined}
+                  >
+                    <AcquiaUI>
+                      <Permission checked={given} locked={refused} />
+                    </AcquiaUI>
+                    <p>{label}</p>
+                    <StatusTag status={status} />
+                  </AcquiaUI>
+                );
+              })}
+            </li>
+          ))}
+          <li className={styles.count} data-counted={ticked || undefined}>
+            <span>
+              <span>
+                {Array.from({ length: GIVEN.length + 1 }, (_, number) => (
+                  <b key={number}>{number}</b>
+                ))}
+              </span>
+            </span>
+            of {PERMISSIONS.length} permissions
+          </li>
         </ol>
 
-        <div className={styles.side}>
-          <header>
-            <Icon name="shield" size={18} />
-            <b>Agent permissions</b>
-            <span className={styles.count} data-counted={ticked || undefined}>
-              <span>
-                <span>
-                  {Array.from({ length: GIVEN + 1 }, (_, number) => (
-                    <i key={number}>{number}</i>
-                  ))}
-                </span>
-              </span>
-              of {PERMISSIONS.length} selected
-            </span>
-          </header>
-
-          {REQUESTS.map(({ at: name, said, card, text }) => {
-            const [asked, answered] = [since(name), since(`${name}Done`)];
-            return (
-              <div
-                key={name}
-                className={styles.exchange}
-                data-asked={asked || undefined}
-                data-answered={answered || undefined}
-                data-past={(asked && name === "allowed" && since("refused")) || undefined}
-              >
-                <Bubble>{said}</Bubble>
-                <div>
-                  <Processing />
-                  <div>
-                    <ActionCard {...card} project="Signal Platform" />
-                    <p>{text}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <AcquiaUI className={styles.asked}>
+          {REQUESTS.map(({ at, said }) => (
+            <Bubble key={at} data-shown={checking?.at === at || undefined}>
+              {said}
+            </Bubble>
+          ))}
+        </AcquiaUI>
       </AcquiaUI>
     </Stage>
+  );
+}
+
+export default function Allowed({ mode }) {
+  return (
+    <Turns place={0} mode={mode}>
+      {mode => <Scene mode={mode} />}
+    </Turns>
   );
 }

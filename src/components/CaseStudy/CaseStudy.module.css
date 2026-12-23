@@ -162,10 +162,6 @@
   border-radius: 0;
 }
 
-.pair > .chapter + .chapter {
-  padding-top: 72px;
-}
-
 /* Results. ------------------------------------------------------------------- */
 
 .points li,

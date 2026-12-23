@@ -27,13 +27,12 @@ function Log({ entries, clock }) {
         <small>Org-wide AI activity.</small>
       </header>
       <ol>
-        {entries.map((entry, index) => (
-          <li
-            key={entry.id}
-            style={{ "--place": index }}
-            data-new={entry.at === undefined ? undefined : true}
-          >
-            <ActivityRow entry={{ ...entry, time: entry.time ?? ago(entry.at, clock) }} compact />
+        {entries.map(({ id, at, target, time = ago(at, clock), ...entry }, index) => (
+          <li key={id} style={{ "--place": index }} data-new={at === undefined ? undefined : true}>
+            {/* What wasn't done to something goes without its name, so the line fits. */}
+            <ActivityRow
+              entry={{ ...entry, time, target: entry.action === "agent declined" ? null : target }}
+            />
           </li>
         ))}
       </ol>

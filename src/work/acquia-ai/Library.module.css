@@ -22,11 +22,11 @@
   color: var(--color-muted);
 }
 
-/* `--zoom` is for the pieces that are small enough to be seen larger. */
+/* As large as there's room for. Small pieces go up further, by `--most`. */
 .stand {
   --room: calc(100cqi - 2 * var(--spacing-inset));
-  --zoom: 1;
-  --scale: calc(var(--zoom) * min(1.1px, var(--room) / 296));
+  --most: 1.12px;
+  --scale: clamp(0.94px, var(--room) / 270, var(--most));
 
   position: absolute;
   inset: 0 0 42px;
@@ -40,50 +40,9 @@
   max-width: var(--room);
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: calc(8 * var(--px));
-}
-
-/* Confirmation -------------------------------------------------------------- */
-
-.confirmation {
-  display: grid;
-  width: min(var(--room), 440px);
-}
-
-.confirmation > * {
-  grid-area: 1 / 1;
-  align-self: center;
-}
-
-.confirmation > section {
-  z-index: 1;
-  clip-path: inset(-60px);
-  transition: clip-path 0.6s var(--ease-out-soft);
-}
-
-@container (max-width: 400px) {
-  .stand:has(> .confirmation) {
-    --zoom: 0.9;
-  }
-}
-
-/* Folds up to show what came of it, and back down to ask again. */
-.confirmation[data-answered] > section {
-  clip-path: inset(0 0 100% 0 round 8px);
-  transition: clip-path 0.5s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
-/* Status and usage ---------------------------------------------------------- */
-
-.stand:has(> :is(.status, .usage)) {
-  --zoom: 1.35;
-}
-
-.stand:has(> .working) {
-  --zoom: 1.5;
+.stand:has(> :is(.status, .usage, .working)) {
+  --most: 1.7px;
+  --scale: clamp(1.3px, var(--room) / 170, var(--most));
 }
 
 /* Permissions --------------------------------------------------------------- */
@@ -91,20 +50,19 @@
 .permissions {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: calc(11 * var(--px));
-  width: calc(100cqi - 2 * var(--spacing-inset));
-  padding: calc(15 * var(--px));
+  align-content: space-between;
+  gap: calc(6 * var(--px));
+  width: var(--room);
+  height: min(calc(100cqb - 42px - 2 * var(--spacing-inset)), 250 * var(--px));
+  padding: calc(14 * var(--px)) calc(15 * var(--px));
   border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow:
-    0 0 0 var(--hairline) var(--line),
-    var(--lift-1);
+  box-shadow: 0 0 0 var(--hairline) var(--line);
 }
 
 .permissions > p {
   display: flex;
   justify-content: space-between;
-  margin-bottom: calc(2 * var(--px));
   color: var(--text-strong);
   white-space: nowrap;
 }
@@ -114,141 +72,55 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Asking -------------------------------------------------------------------- */
-
-.stand > form {
-  width: min(var(--room), 520px);
-}
-
-.stand:has(> .projects) {
-  --zoom: 0.88;
-}
+/* Projects ------------------------------------------------------------------- */
 
 .projects {
   display: grid;
-  gap: calc(12 * var(--px));
+  gap: calc(10 * var(--px));
   width: var(--room);
 }
 
-/* The menu opens upwards, so the button moves down to make room. */
-.picker {
-  transition: transform 0.7s var(--spring-glide);
+.projects > label {
+  gap: calc(7 * var(--px));
+  padding-block: calc(11 * var(--px)) calc(12 * var(--px));
 }
 
-.picker[data-open] {
-  transform: translateY(calc(78 * var(--px)));
+.projects > label::before {
+  top: calc(14 * var(--px));
+}
+
+/* There's no room for the people in the smallest tiles. */
+@container (max-height: 290px) {
+  .projects > label > span:last-child {
+    display: none;
+  }
+}
+
+/* Sources --------------------------------------------------------------------- */
+
+.stand:has(> .sources) {
+  --most: 1.24px;
+  --scale: clamp(0.88px, var(--room) / 562, var(--most));
 }
 
 .sources {
-  width: var(--room);
+  width: fit-content;
 }
 
-/* Activity ------------------------------------------------------------------ */
-
-.log {
-  --row: calc(58 * var(--px));
-
-  position: relative;
-  width: min(var(--room), 540px);
-  height: var(--row);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  box-shadow:
-    0 0 0 var(--hairline) var(--line),
-    var(--lift-1);
-}
-
-.log > div {
-  position: absolute;
-  inset: 0;
-  padding: 0 calc(15 * var(--px));
-  border-radius: inherit;
-  background: var(--surface);
-  box-shadow:
-    0 0 0 var(--hairline) var(--line),
-    var(--lift-1);
-  transition: transform 0.7s var(--spring-glide);
-}
-
-.log[data-looked] > :first-child {
-  transform: translateY(-50%);
-}
-
-.log[data-looked] > :last-child {
-  transform: translateY(50%);
-}
-
-/* Icons --------------------------------------------------------------------- */
-
-.icons {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 46px));
-  gap: 2px;
-  width: var(--room);
-  justify-content: center;
-  color: var(--text);
-}
-
-.icons > span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: var(--radius-card);
-  transition:
-    background var(--hover),
-    color var(--hover);
-}
-
-.icons svg {
-  transition: scale 0.5s var(--spring-snap);
-}
-
-.icons > span:hover {
-  background: #ffffff;
-  color: var(--primary);
-}
-
-.icons > span:hover svg {
-  scale: 1.25;
-}
-
-/* Type ---------------------------------------------------------------------- */
-
-.type {
-  width: min(var(--room), 300px);
-}
-
-.type > span {
-  display: block;
-  margin: 0 0 20px -4px;
-  color: var(--text-strong);
-  font-size: min(116px, 34cqi);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.8;
-}
-
-.type p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 7px 0;
-  border-top: 1px solid var(--line-strong);
-  color: var(--text-quiet);
-}
-
-.type p > * {
-  color: var(--text-strong);
-}
-
-/* First version ------------------------------------------------------------- */
+/* First version ---------------------------------------------------------------- */
 
 .person {
-  --scale: min(1.3px, var(--room) / 230);
+  --scale: clamp(1.05px, var(--room) / 212, 1.4px);
+}
+
+.person.person > * {
+  width: var(--room);
+  height: min(calc(100cqb - 42px - 2 * var(--spacing-inset)), 233 * var(--px));
+  padding-block: calc(16 * var(--px));
 }
 
 .handing {
-  --scale: min(1.25px, var(--room) / 220);
+  --scale: clamp(1.05px, var(--room) / 190, 1.5px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -272,18 +144,17 @@
     padding-block: 28px 18px;
   }
 
-  /* Room for its menu, and for the row that opens into two. */
-  .stand:has(> .picker) {
-    align-content: end;
-    padding-top: calc(28px + 4 * max(36px, 34 * var(--px)) + 22 * var(--px));
+  .stand:has(> .sources) {
+    --scale: 1.06px;
   }
 
-  .picker[data-open] {
-    transform: none;
+  .permissions,
+  .person.person > * {
+    height: auto;
   }
 
-  .stand:has(> .log) {
-    padding-block: 46px 36px;
+  .person.person > * {
+    gap: calc(14 * var(--px));
   }
 }
 

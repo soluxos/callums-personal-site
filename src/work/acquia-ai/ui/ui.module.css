@@ -378,7 +378,7 @@
   border-radius: 50%;
   background: var(--colour);
   color: #ffffff;
-  font-size: calc(var(--size) * 0.46 * var(--px));
+  font-size: calc(var(--size) * 0.5 * var(--px));
   font-weight: 600;
   line-height: 1;
 }
@@ -386,7 +386,8 @@
 .avatar[data-more] {
   background: var(--quiet);
   color: var(--text);
-  font-size: calc(var(--size) * 0.42 * var(--px));
+  font-size: calc(var(--size) * 0.5 * var(--px));
+  letter-spacing: -0.04em;
 }
 
 .members {
@@ -563,7 +564,7 @@
   --edge-press: #5fb2dd;
 
   padding: 0 calc(10 * var(--px));
-  font-size: var(--type-small);
+  font-size: var(--type-detail);
   font-weight: 600;
 }
 
@@ -1211,10 +1212,6 @@ label.project:has(.more:active) {
   color: var(--selected-ink);
 }
 
-[data-selected] > .projectAbout {
-  color: var(--text-label);
-}
-
 .projectName > :first-child {
   color: var(--primary);
 }
@@ -1232,13 +1229,6 @@ label.project:has(.more:active) {
   height: calc(24 * var(--px));
   margin: calc(-2 * var(--px)) calc(-8 * var(--px)) calc(-2 * var(--px)) auto;
   border-radius: var(--radius-small);
-}
-
-.projectAbout {
-  font-size: var(--type-small);
-  line-height: calc(17 * var(--px));
-  color: var(--text-quiet);
-  text-wrap: pretty;
 }
 
 .counts {
@@ -1352,15 +1342,8 @@ label.permission:active > i {
 /* Activity ---------------------------------------------------------------- */
 
 .activity {
-  display: flex;
-  align-items: center;
-  gap: calc(16 * var(--px));
-  color: var(--text-label);
-}
-
-.activity > div {
-  flex: 1;
   min-width: 0;
+  color: var(--text-label);
 }
 
 .activity p,

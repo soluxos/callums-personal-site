@@ -111,7 +111,7 @@ export function Avatar({ name, size = 22, className }) {
   );
 }
 
-export function Members({ names, more, size = 22 }) {
+export function Members({ names, more, size = 23 }) {
   return (
     <span className={styles.members}>
       {names.map(name => (
@@ -612,7 +612,7 @@ export function Usage({ percent, ...props }) {
 
 /** A project: the agent, and everything it holds. A radio button when given `onSelect`. */
 export function ProjectCard({ project, selected, hinted, group, onSelect, className, ...props }) {
-  const { name, about, counts, members, more } = project;
+  const { name, counts, members, more } = project;
   const Card = onSelect ? "label" : "div";
   return (
     <Card
@@ -631,7 +631,6 @@ export function ProjectCard({ project, selected, hinted, group, onSelect, classN
           <Icon name="more" size={16} />
         </button>
       </span>
-      <span className={styles.projectAbout}>{about}</span>
       <span className={styles.counts}>
         {counts.map(count => (
           <Count key={count}>{count}</Count>
@@ -664,24 +663,17 @@ export function Permission({ checked, locked, onChange, children, className, ...
 }
 
 /** One thing that happened, who asked for it, and through which project. */
-export function ActivityRow({ entry, hovered, pressed, onOpen, compact, className, ...props }) {
+export function ActivityRow({ entry }) {
   const { person, action, target, project, mechanism = "AI action", time } = entry;
   return (
-    <div className={cx(styles.activity, className)} {...props}>
-      <div>
-        <p>
-          <b>{person}</b> · {action}
-          {target ? ` · ${target}` : null}
-        </p>
-        <small>
-          {time} · {project} · {mechanism}
-        </small>
-      </div>
-      {compact ? null : (
-        <Button variant="neutral" icon="eye" hovered={hovered} pressed={pressed} onClick={onOpen}>
-          View transcript
-        </Button>
-      )}
+    <div className={styles.activity}>
+      <p>
+        <b>{person}</b> · {action}
+        {target ? ` · ${target}` : null}
+      </p>
+      <small>
+        {time} · {project} · {mechanism}
+      </small>
     </div>
   );
 }

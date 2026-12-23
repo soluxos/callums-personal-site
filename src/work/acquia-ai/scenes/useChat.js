@@ -156,15 +156,21 @@ export function useChat() {
   return { state, ask, answer, choose: project => act({ do: "choose", project }) };
 }
 
-/** What someone typing for themselves most likely means, here or in another project. */
+/**
+ * What someone typing for themselves most likely means: whatever has the most of its words in it. The
+ * project they're in is looked at first, so it wins a draw.
+ */
 export function understand(text, project) {
   const wanted = text.toLowerCase();
-  const places = [project, ...NAMES.filter(name => name !== project)];
-  for (const place of places) {
-    const prompt = PROMPTS[place].find(({ words }) => words.test(wanted));
-    if (prompt) return { place, prompt };
+  let best = null;
+  let most = 0;
+  for (const place of [project, ...NAMES.filter(name => name !== project)]) {
+    for (const prompt of PROMPTS[place]) {
+      const found = new Set(wanted.match(new RegExp(prompt.words, "g"))).size;
+      if (found > most) [best, most] = [{ place, prompt }, found];
+    }
   }
-  return null;
+  return best;
 }
 
 /** Whether a typed reply says yes or no. The product reads them the same way. */

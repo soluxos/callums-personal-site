@@ -5,14 +5,15 @@
  */
 
 .scene {
-  --scale: clamp(0.9px, 100cqi / 1240, 1.25px);
+  --scale: clamp(0.98px, 100cqi / 1240, 1.4px);
   --gap: calc(44 * var(--px));
   --edge: calc(26 * var(--px));
 
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: calc(256 * var(--px)) minmax(0, 1fr) calc(256 * var(--px));
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: calc(236 * var(--px)) minmax(0, 1fr) calc(264 * var(--px));
   gap: var(--gap);
   padding: var(--edge) calc(40 * var(--px));
   overflow: clip;
@@ -62,7 +63,6 @@
   position: relative;
   display: grid;
   align-content: space-between;
-  gap: calc(12 * var(--px));
   translate: calc(var(--pointer-x, 0) * -3 * var(--px)) calc(var(--pointer-y, 0) * -3 * var(--px));
 }
 

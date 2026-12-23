@@ -66,8 +66,6 @@ const OUTLINED = {
   folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />,
   check: <path d="M20 6 9 17l-5-5" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
-  chevron: <path d="m9 6 6 6-6 6" />,
-  shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
   image: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -103,12 +101,6 @@ const OUTLINED = {
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="m9 9 6 6M15 9l-6 6" />
-    </>
-  ),
-  search: (
-    <>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m20 20-4.2-4.2" />
     </>
   ),
   more: <path d="M12 5h.01M12 12h.01M12 19h.01" strokeWidth="3.4" />,

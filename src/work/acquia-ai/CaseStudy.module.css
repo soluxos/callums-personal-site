@@ -1,0 +1,5 @@
+/* A number and a word. On a phone the two together are smaller than a number would be alone. */
+.figure {
+  font-size: min(1em, 23.5cqi);
+  white-space: nowrap;
+}

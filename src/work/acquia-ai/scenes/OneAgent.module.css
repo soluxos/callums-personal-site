@@ -1,0 +1,482 @@
+/*
+ * The team fills the scene, with a request waiting in the box below. Then everyone on it goes into
+ * the box, at the place where its project is named, and the work it does fills the space they left.
+ *
+ * Everything is placed on a frame of its own, in `--u`, so that anyone can work out how far they are
+ * from the box: `--x` and `--y` are a corner, `--w` and `--h` a size, and `--to-x` and `--to-y` where
+ * the project's name is.
+ */
+
+.scene {
+  --u: min(100cqi / 696, 100cqb / 900);
+  --wide: 696;
+  --tall: 900;
+  --edge: 24;
+  --box: 140;
+  --to-x: 262;
+  --to-y: 832;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  overflow: clip;
+}
+
+.frame {
+  position: relative;
+  width: calc(var(--wide) * var(--u));
+  height: calc(var(--tall) * var(--u));
+}
+
+/* What was chosen between ---------------------------------------------------- */
+
+.choice {
+  position: absolute;
+  top: calc(30 * var(--u));
+  right: calc((var(--edge) + 4) * var(--u));
+  left: calc((var(--edge) + 4) * var(--u));
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(24 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.choice > span {
+  position: relative;
+  color: #a9a9ae;
+  transition: color 0.4s;
+}
+
+.choice > span:last-child {
+  color: var(--color-ink);
+}
+
+/* Crossed out. */
+.choice > span:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 54% -0.12em auto;
+  height: max(1.5px, 0.07em);
+  background: currentcolor;
+  transform-origin: 0 50%;
+  transition: transform 0.55s 0.25s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+[data-team] .choice > span:first-child {
+  color: var(--color-ink);
+}
+
+[data-team] .choice > span:last-child {
+  color: #a9a9ae;
+}
+
+[data-team] .choice > span:first-child::after {
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition-duration: 0.35s;
+  transition-delay: 0s;
+}
+
+/* The team ------------------------------------------------------------------ */
+
+.team {
+  position: absolute;
+  inset: 0;
+}
+
+.team > h4 {
+  position: absolute;
+  top: calc(96 * var(--u));
+  left: calc((var(--edge) + 4) * var(--u));
+  font-size: calc(19 * var(--u));
+  font-weight: 420;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+[data-team] .team > h4 {
+  opacity: 1;
+  transition: opacity 0.4s 0.5s;
+}
+
+[data-step="clear"] .team > h4 {
+  opacity: 0;
+  transition: none;
+}
+
+.card,
+.face {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.card {
+  --scale: calc(1.6 * var(--u));
+  --w: 316;
+  --h: 374;
+  --x: var(--edge);
+  --y: 138;
+}
+
+.card + .card {
+  --x: 356;
+}
+
+.card > * {
+  width: 100%;
+  height: 100%;
+}
+
+.face {
+  --w: 72;
+  --h: 72;
+  --y: 550;
+  --x: calc(var(--edge) + var(--index) * 96);
+}
+
+.face > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* Drawn back a little, then in. */
+:is(.card, .face) {
+  opacity: 0;
+  transform: translate(
+      calc((var(--to-x) - var(--x) - var(--w) / 2) * var(--u)),
+      calc((var(--to-y) - var(--y) - var(--h) / 2) * var(--u))
+    )
+    scale(var(--small));
+}
+
+.card {
+  --small: 0.1;
+}
+
+.face {
+  --small: 0.3;
+}
+
+[data-team] :is(.card, .face) {
+  opacity: 1;
+  transform: none;
+}
+
+[data-step="fold"] :is(.card, .face) {
+  --wait: calc(var(--turn) * 0.075s);
+
+  transition:
+    opacity 0.12s calc(0.5s + var(--wait)),
+    transform 0.62s var(--wait) cubic-bezier(0.6, var(--back, -0.2), 0.72, 0.36);
+}
+
+[data-step="clear"] :is(.card, .face) {
+  opacity: 0;
+  transform: translate(
+      calc((var(--to-x) - var(--x) - var(--w) / 2) * var(--u)),
+      calc((var(--to-y) - var(--y) - var(--h) / 2) * var(--u))
+    )
+    scale(var(--small));
+}
+
+/* And out again, last in first. */
+[data-step="gather"] :is(.card, .face) {
+  --wait: calc((8 - var(--turn)) * 0.055s);
+
+  transition:
+    opacity 0.12s var(--wait),
+    transform 0.8s var(--wait) var(--spring-glide);
+}
+
+/* Lit from behind, once there's somebody in it. */
+.glow {
+  position: absolute;
+  right: calc(-96 * var(--u));
+  bottom: calc((var(--edge) - 190) * var(--u));
+  left: calc(-96 * var(--u));
+  height: calc((var(--box) + 380) * var(--u));
+  background: radial-gradient(closest-side, rgb(98 180 228 / 0.5), rgb(98 180 228 / 0));
+  transition:
+    opacity 0.7s,
+    transform 1s var(--spring-glide);
+}
+
+[data-team] .glow {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+/* The box ------------------------------------------------------------------- */
+
+.box {
+  position: absolute;
+  right: calc(var(--edge) * var(--u));
+  bottom: calc(var(--edge) * var(--u));
+  left: calc(var(--edge) * var(--u));
+  display: grid;
+  height: calc(var(--box) * var(--u));
+}
+
+.box > * {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 1;
+  transition: opacity 0.35s 0.45s;
+}
+
+.box > :first-child {
+  --scale: calc(1.6 * var(--u));
+
+  opacity: 0;
+}
+
+.box > :last-child {
+  --scale: calc(1.5 * var(--u));
+}
+
+.box > :last-child > * {
+  align-content: space-between;
+}
+
+[data-team] .box > :first-child {
+  opacity: 1;
+}
+
+[data-team] .box > :last-child {
+  opacity: 0;
+}
+
+[data-team] .box > * {
+  transition: opacity 0.35s 0.2s;
+}
+
+/* Everyone lands here, and it swells to take them. */
+.project {
+  display: block;
+}
+
+[data-step="fold"] .project {
+  animation: take 1.15s 0.42s both;
+}
+
+@keyframes take {
+  0% {
+    transform: scale(0.5);
+  }
+
+  14% {
+    transform: scale(1.12);
+  }
+
+  26% {
+    transform: scale(0.98);
+  }
+
+  40% {
+    transform: scale(1.12);
+  }
+
+  54% {
+    transform: scale(1);
+  }
+
+  68% {
+    transform: scale(1.09);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* What came of asking it ------------------------------------------------------ */
+
+.thread {
+  --scale: calc(1.86 * var(--u));
+
+  position: absolute;
+  right: calc(var(--edge) * var(--u));
+  bottom: calc((var(--edge) + var(--box) + 34) * var(--u));
+  left: calc(var(--edge) * var(--u));
+  display: grid;
+  gap: calc(20 * var(--px));
+  color: var(--text-strong);
+}
+
+.thread > p {
+  opacity: 0;
+  transform: translateY(calc(90 * var(--u))) scale(0.9);
+  transform-origin: 100% 100%;
+}
+
+.thread[data-asked] > p {
+  opacity: 1;
+  transform: none;
+}
+
+[data-step="work"] .thread > p {
+  transition:
+    opacity 0.2s,
+    transform 0.65s var(--spring-snap);
+}
+
+.thread > div {
+  display: grid;
+}
+
+.thread > div > * {
+  grid-area: 1 / 1;
+  align-self: start;
+  opacity: 0;
+}
+
+[data-step="work"] .thread > div > span {
+  opacity: 1;
+  transition: opacity 0.3s 0.35s;
+}
+
+.thread > div > div {
+  display: grid;
+  gap: calc(9 * var(--px));
+}
+
+.thread > [data-answered] > div {
+  opacity: 1;
+}
+
+.thread > div > div > :last-child {
+  margin-top: calc(5 * var(--px));
+  opacity: 0;
+  transform: translateY(calc(14 * var(--px)));
+}
+
+.thread > [data-answered] > div > :last-child {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.55s,
+    transform 0.8s 0.55s var(--spring-glide);
+}
+
+[data-step="clear"] .thread {
+  opacity: 0;
+  transform: translateY(calc(-30 * var(--u)));
+  transition:
+    opacity 0.3s,
+    transform 0.38s ease-in;
+}
+
+/* Wider than it's tall ---------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) {
+  .scene {
+    --u: min(100cqi / 768, 100cqb / 640);
+    --wide: 768;
+    --tall: 640;
+    --box: 124;
+    --to-x: 250;
+    --to-y: 590;
+  }
+
+  .choice {
+    top: calc(20 * var(--u));
+    font-size: calc(22 * var(--u));
+  }
+
+  .team > h4 {
+    top: calc(68 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+
+  .card {
+    --scale: calc(1.34 * var(--u));
+    --w: 352;
+    --h: 256;
+    --y: 102;
+  }
+
+  .card + .card {
+    --x: 392;
+  }
+
+  .face {
+    --w: 64;
+    --h: 64;
+    --y: 390;
+    --x: calc(var(--edge) + var(--index) * 109);
+  }
+
+  .box > :last-child {
+    --scale: calc(1.36 * var(--u));
+  }
+
+  .thread {
+    --scale: calc(1.36 * var(--u));
+  }
+}
+
+/* A phone: one card to a row, so there's room to read them. ----------------------- */
+
+@container (max-aspect-ratio: 1 / 1) and (max-width: 520px) {
+  .scene {
+    --u: min(100cqi / 358, 100cqb / 580);
+    --wide: 358;
+    --tall: 580;
+    --edge: 12;
+    --box: 96;
+    --back: -0.06;
+    --to-x: 172;
+    --to-y: 546;
+  }
+
+  .choice {
+    top: calc(14 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+
+  .team > h4 {
+    display: none;
+  }
+
+  .card {
+    --scale: calc(1.1 * var(--u));
+    --w: 334;
+    --h: 152;
+    --y: 48;
+  }
+
+  .card + .card {
+    --x: var(--edge);
+    --y: 208;
+  }
+
+  .card > * {
+    padding: calc(13 * var(--px)) calc(14 * var(--px)) calc(12 * var(--px));
+  }
+
+  .face {
+    --w: 40;
+    --h: 40;
+    --y: 392;
+    --x: calc(var(--edge) + var(--index) * 49);
+  }
+
+  .box > :first-child,
+  .box > :last-child {
+    --scale: calc(1.08 * var(--u));
+  }
+
+  .thread {
+    --scale: calc(1.08 * var(--u));
+
+    bottom: calc((var(--edge) + var(--box) + 24) * var(--u));
+  }
+}
