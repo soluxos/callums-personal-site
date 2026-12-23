@@ -92,7 +92,7 @@ export default function AcquiaSource() {
       </Arrives>
       <Facts items={FACTS} />
 
-      <Problem question="How do you make half a dozen products, each with its own interface, feel like one platform?">
+      <Problem question="Half a dozen products, each with its own interface. What would make them feel like one platform?">
         Acquia grew by building and buying products: hosting, site building, a DAM, Web Governance
         and more. Each came with its own navigation and its own way of managing people, so customers
         relearn where things live every time they switch.

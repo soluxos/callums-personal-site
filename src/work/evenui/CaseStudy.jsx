@@ -48,7 +48,7 @@ export default function EvenUI() {
       </Arrives>
       <Facts items={FACTS} />
 
-      <Problem question="How do you check a page for inconsistent UI the way a picky designer would?">
+      <Problem question="Could an extension check a page for inconsistent UI the way a picky designer would?">
         Most inconsistent UI is small: a 22px gap where everything else uses 24, or a blue one shade
         off the brand blue. Finding it by hand means inspecting elements one at a time, and AI
         agents build pages faster than anyone can check them.

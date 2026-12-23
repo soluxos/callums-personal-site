@@ -137,7 +137,7 @@ export default function UnionRoasted() {
       <Chapter
         act
         title="The library"
-        text="Union’s customers choose a coffee by its roast, its notes and how they brew it, so that’s most of what’s here. I’ve rebuilt these pieces of the live site in code, along with everything above that moves."
+        text="Most of these are for choosing a coffee: its roast, its notes and how to brew it. I’ve rebuilt them from the live site in code, along with everything above that moves."
       >
         <Library />
       </Chapter>
