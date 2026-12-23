@@ -2,93 +2,54 @@
 
 import Stage from "@/components/Stage/Stage";
 import { useSequence, useTyping } from "@/components/Stage/useSequence";
-import { Button, CanvasUI, CodeBlock, Panel, Tabs } from "../ui";
+import { Button, CanvasUI, CodeBlock, Tabs } from "../ui";
+import Photo from "./Photo";
 import styles from "./WriteCode.module.css";
 
 const STEPS = [
+  ["select", 700],
   ["clear", 1000],
-  ["write", 5000],
-  ["open css", 900],
-  ["style", 3000],
+  ["write", 6900],
+  ["look", 900],
   ["press", 320],
   ["added", 3600],
 ];
-const ORDER = STEPS.map(([name]) => name);
 
-// The lines that get written, and the file they are written into.
-const MARKUP = `    <form action="/submit" method="post">
-      <h2>Letters from the road</h2>
-      <label htmlFor="email">Email</label>
-      <input id="email" type="email" />
-      <button>Sign up</button>
-    </form>`;
-const JSX = `export default function SignUp() {
-  return (
-${MARKUP}
-  );
+const CSS = `.trip {
+  background: #26406f;
+  color: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  font-family: Marcellus;
+}
+
+.trip img {
+  border-radius: 50% 50% 0 0;
+}
+
+.trip h3 {
+  font-size: 48px;
 }`;
-const RULES = `  border-radius: 24px;
-  background: #b9653c;
-  color: #ffffff;`;
-const CSS = `.sign-up button {
-  padding: 12px 20px;
-${RULES}
-}`;
+const LINES = CSS.split("\n").length;
 
-const lines = text => text.split("\n").length;
-
-/** A component written in the browser, taking shape as it is typed. */
+/** A plain card, styled one line at a time. Each line changes what it says it does, and nothing else. */
 export default function WriteCode({ mode }) {
   const step = useSequence(STEPS, { mode, rest: "added" });
-  const at = ORDER.indexOf(step);
-  const markup = useTyping(MARKUP, { typing: step === "write", done: at > 1, speed: 21 });
-  const rules = useTyping(RULES, { typing: step === "style", done: at > 3, speed: 34 });
+  const cleared = step === "clear" || step === "write";
+  const typed = useTyping(CSS, { typing: step === "write", done: !cleared, speed: 27 });
 
-  // How many lines are finished, and so can be seen in the preview.
-  const built = at > 1 ? 9 : lines(markup) - 1 + (markup.endsWith(">") ? 1 : 0);
-  const styled = lines(rules) - 1 + (rules.endsWith(";") ? 1 : 0);
-  const css = at > 1;
-  const added = step === "added";
+  // A line counts once it's finished.
+  const rules = typed.split(";").length - 1;
+  const has = rule => rules >= rule || undefined;
+  const added = step === "added" || step === "select" || step === "clear";
 
   return (
     <Stage mode={mode}>
       <CanvasUI className={styles.scene}>
         <div className={styles.editor}>
-          <Panel>
+          <div className={styles.bar}>
             <div className={styles.tabs}>
-              <Tabs tabs={["index.jsx", "index.css"]} active={css ? "index.css" : "index.jsx"} />
-            </div>
-            <div data-px="" className={styles.files} data-css={css || undefined}>
-              <CodeBlock
-                code={JSX}
-                draft={{ from: 2, count: lines(MARKUP), text: markup }}
-                typing={step === "write"}
-              />
-              <CodeBlock
-                code={CSS}
-                language="css"
-                draft={{ from: 2, count: lines(RULES), text: rules }}
-                typing={step === "style"}
-              />
-            </div>
-          </Panel>
-        </div>
-
-        <div className={styles.preview}>
-          <Panel title="Preview" icon="eye">
-            <div className={styles.canvas}>
-              <div
-                className={styles.form}
-                data-built={built > 0 || undefined}
-                data-round={styled > 0 || undefined}
-                data-colour={styled > 1 || undefined}
-                data-text={styled > 2 || undefined}
-              >
-                <h4 data-in={built > 1 || undefined}>Letters from the road</h4>
-                <span data-in={built > 2 || undefined}>Email</span>
-                <i data-in={built > 3 || undefined} />
-                <b data-in={built > 4 || undefined}>Sign up</b>
-              </div>
+              <Tabs tabs={["index.jsx", "index.css"]} active="index.css" />
             </div>
             <div className={styles.add} data-added={added || undefined}>
               <Button pressed={step === "press"}>Add to components</Button>
@@ -96,7 +57,42 @@ export default function WriteCode({ mode }) {
                 In your components
               </Button>
             </div>
-          </Panel>
+          </div>
+          <div data-px="" className={styles.code} data-selected={step === "select" || undefined}>
+            <CodeBlock
+              code={CSS}
+              language="css"
+              draft={{ from: 0, count: LINES, text: typed }}
+              typing={step === "write"}
+            />
+          </div>
+        </div>
+
+        <div className={styles.preview}>
+          <div
+            className={styles.trip}
+            data-background={has(1)}
+            data-colour={has(2)}
+            data-padding={has(3)}
+            data-round={has(4)}
+            data-font={has(5)}
+            data-arch={has(6)}
+            data-size={has(7)}
+          >
+            <div className={styles.photo}>
+              <Photo name="boat" width={420} loading="eager" />
+            </div>
+            <div className={styles.words}>
+              <h4>
+                <span>Slow boats</span>
+                <span>Slow boats</span>
+              </h4>
+              <p>
+                <span>Three islands and no plans.</span>
+                <span>Three islands and no plans.</span>
+              </p>
+            </div>
+          </div>
         </div>
       </CanvasUI>
     </Stage>

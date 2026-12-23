@@ -1,40 +1,49 @@
 "use client";
 
 import Stage from "@/components/Stage/Stage";
-import { useLoop, useTyping } from "@/components/Stage/useSequence";
-import { CanvasUI, PromptBar, SelectionOutline } from "../ui";
+import { useSequence, useTyping } from "@/components/Stage/useSequence";
+import { CanvasUI, Cursor, PromptBar, SelectionOutline } from "../ui";
 import styles from "./AskFor.module.css";
+import Photo from "./Photo";
 import { COMPONENTS } from "./sections";
 import { SiteHeader } from "./TravelSite";
 
 const STEPS = [
   ["clear", 1100],
-  ["ask", 2100],
+  ["ask", 1900],
   ["send", 320],
-  ["build", 1900],
-  ["built", 3800],
+  ["build", 1700],
+  ["built", 1500],
+  ["reach", 900],
+  ["pick", 500],
+  ["type", 1500],
+  ["edited", 3600],
 ];
+const ORDER = STEPS.map(([name]) => name);
 
-const REQUESTS = [
-  ["Add a quote from our journal", "Quote"],
-  ["Show the places we loved most", "Cards"],
-  ["Ask where people are going next", "Callout"],
+const REQUEST = "Plan three days by the sea";
+const DAYS = [
+  ["Day one", "Get lost in the old streets", "street"],
+  ["Day two", "Take a slow boat out", "boat"],
+  ["Day three", "Find the gardens", "flowers"],
 ];
+const REWRITTEN = "Miss the last boat back";
 
-/** Ask for something and it becomes part of the page. A different request each time round. */
+/** One request becomes a new section of the page. Then a person makes it theirs. */
 export default function AskFor({ mode }) {
-  const { step, index, lap } = useLoop(STEPS, { mode, rest: "built" });
+  const step = useSequence(STEPS, { mode, rest: "edited" });
+  const at = ORDER.indexOf(step);
+  const asked = useTyping(REQUEST, { typing: step === "ask" || step === "send" });
+  // It's put back as it was once nobody can see it.
+  const rewritten = useTyping(REWRITTEN, {
+    typing: step === "type",
+    done: step === "edited" || step === "clear",
+  });
 
-  // Until the last request has been cleared away, it is still the one on the page.
-  const turn = index <= 0 ? lap + REQUESTS.length - 1 : lap;
-  const [request, type] = REQUESTS[turn % REQUESTS.length];
-  const [next] = REQUESTS[lap % REQUESTS.length];
-  const asked = useTyping(next, { typing: step === "ask" || step === "send" });
-
-  // While the space is shut, the next section waits behind its placeholder.
-  const open = step === "build" || step === "built";
-  const ready = step === "built" || step === "clear";
-  const { draw, starts } = COMPONENTS[type];
+  const open = at >= ORDER.indexOf("build");
+  const ready = at >= ORDER.indexOf("built") || step === "clear";
+  const picked = at >= ORDER.indexOf("pick");
+  const reached = at >= ORDER.indexOf("reach");
 
   return (
     <Stage mode={mode}>
@@ -47,19 +56,39 @@ export default function AskFor({ mode }) {
           <div className={styles.space} data-open={open || undefined}>
             <div>
               <div className={styles.section} data-built={ready || undefined}>
-                <div className={styles.site} key={request}>
-                  {draw(starts)}
+                <div data-px="" className={styles.days}>
+                  {DAYS.map(([day, title, photo], index) => (
+                    <div key={day} className={styles.day} style={{ "--index": index }}>
+                      <div className={styles.photo}>
+                        <Photo name={photo} width={200} loading="eager" />
+                      </div>
+                      <div>
+                        <span>{day}</span>
+                        <p>
+                          {index === 1 && (rewritten || step === "type") ? rewritten : title}
+                          {index === 1 && step === "type" ? <i /> : null}
+                        </p>
+                      </div>
+                      {index === 1 ? <SelectionOutline label="Day" visible={picked} /> : null}
+                    </div>
+                  ))}
                 </div>
                 <div className={styles.building} />
-                <SelectionOutline label={type} visible={step === "built"} />
+                <SelectionOutline label="Itinerary" visible={ready && open && !picked} />
               </div>
+            </div>
+            <div className={styles.hand}>
+              <Cursor
+                x={reached ? 300 : 470}
+                y={reached ? 164 : 260}
+                pressed={step === "pick"}
+                hidden={!reached}
+              />
             </div>
           </div>
           <div className={styles.site}>
             {COMPONENTS["Image + text"].draw(COMPONENTS["Image + text"].starts)}
-            <div className={styles.more}>
-              {COMPONENTS["Logo band"].draw(COMPONENTS["Logo band"].starts)}
-            </div>
+            {COMPONENTS["Logo band"].draw(COMPONENTS["Logo band"].starts)}
           </div>
         </div>
         <div className={styles.prompt}>

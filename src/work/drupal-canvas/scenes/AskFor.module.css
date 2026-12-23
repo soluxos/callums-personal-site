@@ -1,35 +1,32 @@
+/* A page as wide as the scene, with the prompt over the foot of it. */
 .scene {
-  --scale: clamp(0.8px, 100cqi / 1180, 1.25px);
-  --page-px: calc(1.36 * var(--scale));
+  --scale: min(1.25px, 100cqi / 560);
+  --page-px: calc((100cqi - 96px) / 456);
 
   position: absolute;
   inset: 0;
 }
 
-/* The hero's lower edge sits a third of the way down, so what's added is in the middle. */
 .page {
   position: absolute;
-  top: calc(34cqb - 280 * var(--page-px));
-  left: calc(50% - 228 * var(--page-px));
+  top: 48px;
+  left: 48px;
   width: calc(456 * var(--page-px));
   /* Runs off the bottom, whatever is on it. */
-  min-height: calc(66cqb + 300 * var(--page-px));
+  min-height: 100cqb;
   background: #ffffff;
-  box-shadow: var(--lift-3);
-  translate: calc(var(--pointer-x, 0) * -4px) calc(var(--pointer-y, 0) * -3px);
 }
 
-.site {
+.site,
+.days,
+.hand {
   --px: var(--page-px);
-}
-
-/* Only a phone sees this far down the page. */
-.more {
-  display: none;
 }
 
 /* Opens to fit whatever arrives. */
 .space {
+  position: relative;
+  background: #fbf6ef;
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.85s var(--ease-out-soft);
@@ -39,7 +36,7 @@
   grid-template-rows: 1fr;
 }
 
-.space > div {
+.space > div:first-child {
   min-height: 0;
   overflow: clip;
 }
@@ -54,7 +51,7 @@
   z-index: 1;
 }
 
-.section > .site {
+.section > .days {
   filter: blur(calc(14 * var(--px)));
   opacity: 0;
   transition:
@@ -62,7 +59,7 @@
     opacity 0.6s;
 }
 
-.section[data-built] > .site {
+.section[data-built] > .days {
   filter: none;
   opacity: 1;
 }
@@ -94,9 +91,61 @@
   }
 }
 
+/* What was asked for ------------------------------------------------------ */
+
+.section > .days {
+  padding: calc(8 * var(--px)) 0;
+  background: #fbf6ef;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--px));
+  padding: calc(8 * var(--px)) calc(16 * var(--px));
+  font-family: var(--canvas-font-page), serif;
+  letter-spacing: 0;
+  color: #22304c;
+}
+
+.day > div:nth-child(2) > span {
+  font-family: var(--canvas-font), sans-serif;
+  font-size: calc(9.5 * var(--px));
+  color: #b9653c;
+}
+
+.day p {
+  position: relative;
+  font-size: calc(23 * var(--px));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.day p i {
+  position: absolute;
+  top: 10%;
+  width: calc(1.25 * var(--px));
+  height: 84%;
+  margin-left: calc(1 * var(--px));
+  background: var(--blue);
+}
+
+.day > .photo {
+  position: relative;
+  flex: none;
+  width: calc(124 * var(--px));
+  height: calc(76 * var(--px));
+}
+
+.hand {
+  position: absolute;
+  z-index: 2;
+}
+
 .prompt {
   position: absolute;
-  bottom: calc(30 * var(--px));
+  bottom: 48px;
   left: 50%;
   width: min(430 * var(--px), 100% - 32px);
   translate: calc(-50% - var(--pointer-x, 0) * 8px) calc(var(--pointer-y, 0) * -6px);
@@ -110,20 +159,11 @@
 
   .page {
     top: 12px;
-    min-height: 100cqb;
+    left: 12px;
   }
 
-  .more {
-    display: block;
-  }
-
-  /* The photo takes up what's left, so the page always ends behind the prompt. */
-  .page > :first-child > :last-child {
-    height: max(240 * var(--px), 100cqb - 312 * var(--px) - 88px);
-  }
-
-  /* A smaller label, clear of the headings. */
-  .section > :last-child {
+  /* Smaller labels, clear of the headings. */
+  .section [data-px]:last-child {
     --px: 0.76px;
   }
 

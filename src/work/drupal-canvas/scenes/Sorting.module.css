@@ -1,7 +1,7 @@
 /* Three columns, and every piece knows the way from its place in them to where it was found. */
 
 .scene {
-  --scale: clamp(0.8px, 100cqi / 1180, 1.25px);
+  --scale: clamp(0.8px, 100cqi / 1110, 1.7px);
 
   position: absolute;
   inset: 0;

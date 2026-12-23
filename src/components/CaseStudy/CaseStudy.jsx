@@ -10,28 +10,37 @@ export function CaseStudy(props) {
   return <main className={styles.page} {...props} />;
 }
 
-/** `facts` are [label, value] pairs. `link` is { href, label } for something to go and try. */
-export function Opening({ title, facts, link, children }) {
+/** The name, very large, and a sentence or two on what it is. Four lines at most, so the hero fits. */
+export function Opening({ title, children }) {
   return (
     <header className={`${styles.row} ${styles.opening}`}>
       <h1>{title}</h1>
-      <div className={styles.lead}>
-        <p>{children}</p>
-        {link ? (
-          <p>
-            <Away href={link.href}>{link.label}</Away>
-          </p>
-        ) : null}
-      </div>
-      <dl>
-        {facts.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className={styles.lead}>{children}</p>
     </header>
+  );
+}
+
+/** Under the hero. `items` are up to four [label, value] pairs; a value can be a link. */
+export function Facts({ items }) {
+  return (
+    <dl className={`${styles.row} ${styles.facts}`}>
+      {items.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** What came of it, as one very large figure and a sentence. */
+export function Outcome({ figure, children }) {
+  return (
+    <section className={`${styles.row} ${styles.outcome}`}>
+      <strong>{figure}</strong>
+      <p>{children}</p>
+    </section>
   );
 }
 
@@ -45,56 +54,88 @@ export function Away({ href, children }) {
   );
 }
 
-/**
- * A heading and a few lines of text, then whatever shows it.
- *
- * lead  one sentence in larger type: the question the project answered
- * text  a paragraph, or an array of them
- */
-export function Chapter({ title, lead, text, children }) {
+const Paragraphs = ({ children }) => (
+  <div className={styles.text}>
+    {[children].flat().map((paragraph, index) => (
+      <p key={index}>{paragraph}</p>
+    ))}
+  </div>
+);
+
+/** The question the project answered, and what made it worth asking. Starts a new part of the page. */
+export function Problem({ question, children }) {
   return (
-    <section className={styles.chapter}>
+    <section className={styles.chapter} data-act="">
+      <div className={`${styles.row} ${styles.problem}`}>
+        <h2>{question}</h2>
+        <Paragraphs>{children}</Paragraphs>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * A heading and a few lines of text, and whatever shows it. The layout sets the size of a `Scene`
+ * inside it. Never use the same one twice running.
+ *
+ * layout  "statement"  the page's best moment, once: a large heading, then edge to edge
+ *         "side"       words in one column, which follow along beside a scene three columns wide
+ *         "tall"       half and half, for something that runs down
+ *         "plain"      words, then whatever's under them, on the page's own columns
+ * flip    puts the scene on the left, for "side" and "tall"
+ * text    a paragraph, or an array of them
+ * act     starts a new part of the page, with more room above it
+ */
+export function Chapter({ title, text, layout = "plain", flip, act, children }) {
+  return (
+    <section
+      className={styles.chapter}
+      data-layout={layout}
+      data-flip={flip || undefined}
+      data-act={act ? "" : undefined}
+    >
       <div className={styles.row}>
         <h2>{title}</h2>
-        {lead || text ? (
-          <div className={styles.text}>
-            {lead ? <p className={styles.question}>{lead}</p> : null}
-            {[text ?? []].flat().map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
-        ) : null}
+        {text ? <Paragraphs>{text}</Paragraphs> : null}
       </div>
       {children}
     </section>
   );
 }
 
-/** Who did what. Each list is an array of short lines; leave one out when it's empty. */
-export function Role({ summary, owned, shared, others }) {
-  const groups = [
-    ["What I owned", owned],
-    ["What I shared", shared],
-    ["What others did", others],
-  ].filter(([, items]) => items?.length);
+/** Two chapters next to each other, each half as wide. */
+export function Pair({ children }) {
+  return <div className={styles.pair}>{children}</div>;
+}
+
+/** Who did what: a sentence each. Leave one out when it's empty. */
+export function Role({ owned, shared, others }) {
+  const lines = [
+    ["I owned", owned],
+    ["I shared", shared],
+    ["Others did", others],
+  ].filter(([, line]) => line);
   return (
-    <Chapter title="My role" text={summary}>
-      <div className={`${styles.row} ${styles.role}`} data-groups={groups.length}>
-        {groups.map(([title, items]) => (
-          <div key={title}>
-            <h3>{title}</h3>
-            <Points items={items} />
+    <section className={styles.chapter} data-act="">
+      <div className={`${styles.row} ${styles.role}`}>
+        <h2>My role</h2>
+        {lines.map(([label, line]) => (
+          <div key={label}>
+            <h3>{label}</h3>
+            {[line].flat().map((sentence, index) => (
+              <p key={index}>{sentence}</p>
+            ))}
           </div>
         ))}
       </div>
-    </Chapter>
+    </section>
   );
 }
 
-/** Short lines with a rule above each. On its own it runs across the page's columns. */
+/** Short lines with a rule above each, across the page's columns. */
 export function Points({ items }) {
   return (
-    <ul className={styles.points}>
+    <ul className={`${styles.row} ${styles.points}`}>
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}
@@ -126,21 +167,22 @@ export function Arrives({ slug, children }) {
 }
 
 /**
- * Real screenshots, each on a grey card with an optional caption under it. The first is shown
- * large and the rest in pairs; `wide` makes any other one large too.
+ * Real screenshots, three at most. The first is shown whole. The rest are cropped to a detail at the
+ * size it really is, and on a phone they all are. `focus` is the part to show, as [across, down] in
+ * percent. `width` and `height` are the file's own, at two pixels to one.
  */
 export function Screens({ images }) {
   return (
     <div className={styles.screens}>
-      {images.map(({ src, alt, width, height, caption, wide }, index) => (
-        <figure key={src} data-wide={wide || index === 0 || undefined}>
-          <div>
+      {images.map(({ src, alt, width, height, caption, focus = [0, 0] }, index) => (
+        <figure key={src}>
+          <div style={{ "--width": width / 2, "--x": focus[0], "--y": focus[1] }}>
             <Image
               src={src}
               alt={alt}
               width={width}
               height={height}
-              sizes="(width < 672px) 750px, 1400px"
+              sizes={index ? `${width / 2}px` : `(width < 672px) ${width / 2}px, 1400px`}
             />
           </div>
           {caption ? <figcaption>{caption}</figcaption> : null}
@@ -159,7 +201,7 @@ export function More({ slug }) {
   const next = [1, 2].map(step => studies[(from + step) % studies.length]);
   const cells = arrange([WIDE, TALL]);
   return (
-    <Chapter title="More work">
+    <Chapter title="More work" act>
       <Masonry>
         {next.map(({ size, ...study }, index) => (
           <div key={study.slug} {...cells[index]}>

@@ -223,9 +223,9 @@
 
 /* Narrow: runs down the screen --------------------------------------------- */
 
-@container (width < 640px) {
+@container (aspect-ratio < 1) {
   .scene {
-    --scale: min(0.8px, 100cqi / 420);
+    --scale: min(100cqi / 420, 100cqb / 580);
     --card: 208;
   }
 

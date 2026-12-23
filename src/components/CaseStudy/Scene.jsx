@@ -6,11 +6,12 @@ import styles from "./CaseStudy.module.css";
 /**
  * A grey card holding one animation. The one nearest the middle of the screen plays; the rest wait.
  *
- * shape  "wide" by default; "hero" and "tall" are taller. See the stylesheet.
+ * shape  "hero" for the first one, which fits the screen. Leave it out for the rest: the chapter's
+ *        layout decides how large they are.
  * phone  how tall it is on a phone, in pixels, when what it shows needs less (or more) than usual.
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
-export default function Scene({ shape = "wide", phone, label, children: Animation, ...props }) {
+export default function Scene({ shape, phone, label, children: Animation, ...props }) {
   const { ref, mode, handlers } = useStage({ autoplay: true });
   return (
     <div

@@ -38,30 +38,6 @@ function useMoment(resting, ms) {
   return [value, setValue];
 }
 
-function Buttons() {
-  const [state, setState] = useState();
-  useEffect(() => {
-    if (!state) return;
-    const [next, ms] = state === "busy" ? ["done", 900] : [undefined, 1400];
-    const timer = setTimeout(() => setState(next), ms);
-    return () => clearTimeout(timer);
-  }, [state]);
-  return (
-    <div className={styles.row}>
-      <Button state={state} onClick={() => setState(state ?? "busy")}>
-        Save
-      </Button>
-      <Button variant="soft" icon="plus" {...picture}>
-        Add
-      </Button>
-      <IconButton icon="dots" label="More" {...picture} />
-      <p className="sr-only" role="status">
-        {state === "done" ? "Saved" : ""}
-      </p>
-    </div>
-  );
-}
-
 const STATUSES = ["draft", "changed", "published"];
 
 function Statuses() {
@@ -115,21 +91,6 @@ function Layers() {
   );
 }
 
-const COLOURS = [
-  ["Action", "#0090ff"],
-  ["Component", "#8e4ec6"],
-  ["Region", "#30a46c"],
-  ["Changed", "#fff7c2"],
-  ["Text", "#1c2024"],
-  ["Quiet text", "#60646c"],
-];
-
-const Colours = () => (
-  <div className={styles.colours}>
-    <ColourSwatches colours={COLOURS} radius="4px" />
-  </div>
-);
-
 function LiveToolbar() {
   const [preview, setPreview] = useState(false);
   const [published, setPublished] = useMoment(false, 1800);
@@ -142,47 +103,6 @@ function LiveToolbar() {
       onPublish={() => setPublished(true)}
     />
   );
-}
-
-const FILES = {
-  "index.jsx": {
-    code: `export default function Card({ title }) {
-  return (
-    <article>
-      <h3>{title}</h3>
-      <a href="/journal">Read more</a>
-    </article>
-  );
-}`,
-  },
-  "index.css": {
-    language: "css",
-    code: `article {
-  padding: 24px;
-  border-radius: 6px;
-  background: #fbf6ef;
-}`,
-  },
-};
-
-function Code() {
-  const [file, setFile] = useState("index.jsx");
-  return (
-    <Panel className={styles.code}>
-      <Tabs label="Files" tabs={Object.keys(FILES)} active={file} onChange={setFile} />
-      <CodeBlock key={file} {...FILES[file]} />
-    </Panel>
-  );
-}
-
-const ALIGN = ["left", "center", "right"].map((icon, index) => ({
-  icon,
-  label: ["Left", "Centre", "Right"][index],
-}));
-
-function Toggle() {
-  const [active, setActive] = useState(0);
-  return <Segmented label="Align" options={ALIGN} active={active} onChange={setActive} />;
 }
 
 function Amount() {
@@ -211,37 +131,6 @@ function PhotoPicker() {
     </Swatches>
   );
 }
-
-const ICONS = [
-  ...["component", "region", "slot", "layers", "page", "folder"],
-  ...["image", "code", "spark", "eye", "search", "plus"],
-  ...["left", "center", "right", "up", "down", "trash"],
-];
-
-const Icons = () => (
-  <div className={styles.icons}>
-    {ICONS.map(name => (
-      <span key={name}>
-        <Icon name={name} size={18} />
-      </span>
-    ))}
-  </div>
-);
-
-const Type = () => (
-  <div className={styles.type}>
-    <span>Aa</span>
-    <p>
-      <b>Panel title</b> 12 semibold
-    </p>
-    <p>
-      <span>Field text</span> 12 regular
-    </p>
-    <p>
-      <small>Label</small> 11 regular
-    </p>
-  </div>
-);
 
 function Tiles() {
   const [picked, setPicked] = useState("Hero");
@@ -287,20 +176,14 @@ function Selection() {
 
 /** Sizes are columns by rows, as on the homepage. Every one of these can be used. */
 const PIECES = [
-  ["Button", "One solid button to a view", "1x1", Buttons],
   ["Layers", "Everything on the page, in order", "1x2", Layers],
-  ["Colour", "Click one to copy it", { 4: "2x1", 1: "1x1" }, Colours],
-  ["Status", "How far a page has got", "1x1", Statuses],
   ["Toolbar", "Always above the page", { 4: "2x1", 1: "1x1" }, LiveToolbar],
-  ["Code", "Written where it’s used", { 4: "2x2", 1: "1x2" }, Code],
-  ["Toggle", "For one of a few", "1x1", Toggle],
-  ["Icon", "One set, everywhere", "1x2", Icons],
-  ["Slider", "For amounts judged by eye", "1x1", Amount],
-  ["Type", "Inter, kept small", "1x2", Type],
-  ["Component", "The parts of a page", "1x2", Tiles],
-  ["Field", "Changes the page as you type", "1x1", TextField],
+  ["Components", "Drawn, so you can pick by looking", "1x2", Tiles],
   ["Selection", "Purple means component", "1x2", Selection],
-  ["Photo picker", "Chosen by looking", "1x1", PhotoPicker],
+  ["Field", "Changes the page as you type", "1x1", TextField],
+  ["Status", "How far a page has got", "1x1", Statuses],
+  ["Photo picker", "Photos, never file names", "1x1", PhotoPicker],
+  ["Slider", "For amounts judged by eye", "1x1", Amount],
 ];
 
 export default function Library() {

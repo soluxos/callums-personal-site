@@ -1,177 +1,39 @@
+/* Code on the left, right down the scene, and the component it makes at the size it really is. */
 .scene {
-  --scale: clamp(0.78px, 100cqi / 1130, 1.28px);
+  --scale: min(100cqi / 1052, 100cqb / 640);
 
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(20 * var(--px));
+  display: grid;
+  grid-template-columns: 47% 1fr;
 }
 
 .editor {
-  width: calc(560 * var(--px));
-  translate: calc(var(--pointer-x, 0) * -5px) calc(var(--pointer-y, 0) * -4px);
-}
-
-.preview {
-  width: calc(340 * var(--px));
-  translate: calc(var(--pointer-x, 0) * -9px) calc(var(--pointer-y, 0) * -7px);
-}
-
-.editor section,
-.preview section {
-  display: flex;
-  flex-direction: column;
-  height: calc(336 * var(--px));
-}
-
-.preview section > div {
-  flex: 1;
-  grid-template-rows: 1fr auto;
-}
-
-.tabs {
-  width: calc(220 * var(--px));
-  margin: calc(-6 * var(--px)) 0 0 calc(-14 * var(--px));
-}
-
-/* The line under the tabs carries on across the panel. */
-.tabs::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  left: 0;
-  height: 1px;
-  margin-top: -1px;
-  background: var(--line-soft);
-}
-
-.editor section {
   position: relative;
-}
-
-.files {
-  --px: calc(1.16 * var(--scale));
-
-  position: relative;
-  padding-top: calc(4 * var(--px));
-}
-
-/* Both files are always open, one in front of the other. */
-.files > div {
-  transition:
-    opacity 0.3s,
-    transform 0.6s var(--spring-glide);
-}
-
-.files > div:last-child {
-  position: absolute;
-  top: calc(4 * var(--px));
-  left: 0;
-  opacity: 0;
-  transform: translateX(calc(16 * var(--px)));
-}
-
-.files[data-css] > div:last-child {
-  opacity: 1;
-  transform: none;
-}
-
-.files[data-css] > div:first-child {
-  opacity: 0;
-  transform: translateX(calc(-16 * var(--px)));
-}
-
-/* What the code makes ------------------------------------------------------ */
-
-.canvas {
-  display: grid;
-  align-content: center;
-  padding: 0 calc(26 * var(--px));
-  border-radius: var(--radius-control);
-  background: var(--surface-quiet);
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(8 * var(--px));
-  padding: calc(20 * var(--px));
-  border: calc(1 * var(--px)) dashed transparent;
-  border-radius: calc(4 * var(--px));
-  transition:
-    background 0.4s,
-    box-shadow 0.4s;
-}
-
-.form[data-built] {
+  margin: calc(20 * var(--px)) 0 calc(20 * var(--px)) calc(20 * var(--px));
+  border-radius: var(--radius-panel);
   background: #ffffff;
   box-shadow: var(--lift-1);
 }
 
-.form > * {
-  opacity: 0;
-  scale: 0.9;
-  transform-origin: 0 50%;
-  transition:
-    opacity 0.25s,
-    scale 0.7s var(--spring-snap),
-    background 0.4s,
-    color 0.4s,
-    border-radius 0.6s var(--spring-snap);
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(52 * var(--px));
+  padding-right: calc(12 * var(--px));
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.form > [data-in] {
-  opacity: 1;
-  scale: 1;
-}
-
-.form h4 {
-  margin-bottom: calc(4 * var(--px));
-  font-family: var(--canvas-font-page), serif;
-  font-size: calc(20 * var(--px));
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0;
-  color: #22304c;
-}
-
-.form span {
-  font-size: calc(11 * var(--px));
-}
-
-.form i {
-  width: 100%;
-  height: calc(32 * var(--px));
-  border: 1px solid #b9bbc6;
-  border-radius: calc(3 * var(--px));
-}
-
-/* A plain browser button, until the stylesheet gets to it. */
-.form b {
-  padding: calc(8 * var(--px)) calc(18 * var(--px));
-  border-radius: calc(3 * var(--px));
-  background: #dfe0e6;
-  font-size: calc(12 * var(--px));
-  font-weight: 550;
-}
-
-.form[data-round] b {
-  border-radius: calc(24 * var(--px));
-}
-
-.form[data-colour] b {
-  background: #b9653c;
-}
-
-.form[data-text] b {
-  color: #ffffff;
+.tabs {
+  width: calc(190 * var(--px));
+  align-self: end;
+  margin-bottom: -1px;
 }
 
 .add {
   display: grid;
+  justify-items: end;
 }
 
 .add > button {
@@ -191,41 +53,171 @@
   opacity: 1;
 }
 
-@container (width < 640px) {
+.code {
+  --px: calc(1.66 * var(--scale));
+
+  padding: calc(14 * var(--px)) calc(6 * var(--px)) 0;
+}
+
+/* Everything selected, about to go. */
+.code > div > div > span:not(:first-child) {
+  transition: background-color 0.2s;
+}
+
+.code[data-selected] > div > div > span:not(:first-child) {
+  background: rgb(0 144 255 / 0.22);
+}
+
+/* What it makes ------------------------------------------------------------ */
+
+.preview {
+  display: grid;
+  place-items: center;
+}
+
+.trip {
+  --move: 0.7s var(--ease-out-soft);
+
+  position: relative;
+  width: calc(384 * var(--px));
+  height: calc(532 * var(--px));
+  background: #ffffff;
+  color: #000000;
+  transition:
+    background 0.5s,
+    color 0.5s,
+    border-radius var(--move);
+}
+
+.photo {
+  position: absolute;
+  inset: 0 0 calc(144 * var(--px));
+  clip-path: inset(0 round 0);
+  transition: clip-path var(--move);
+}
+
+.words {
+  position: absolute;
+  inset: auto 0 calc(24 * var(--px));
+  transition: transform var(--move);
+}
+
+/* A browser's own idea of type, and then the site's, in the same place. */
+.words :is(h4, p) {
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  white-space: nowrap;
+}
+
+.words span {
+  grid-area: 1 / 1;
+  font-family: "Times New Roman", Times, serif;
+  letter-spacing: 0;
+  line-height: 1.15;
+  transition:
+    opacity 0.3s,
+    transform var(--move);
+}
+
+.words span:last-child {
+  font-family: var(--canvas-font-page), serif;
+  opacity: 0;
+}
+
+.words h4 span {
+  font-size: calc(30 * var(--px));
+  font-weight: 700;
+}
+
+.words h4 span:last-child {
+  font-size: calc(48 * var(--px));
+  font-weight: 400;
+  transform: scale(0.62);
+  transform-origin: 0 82%;
+}
+
+.words p {
+  margin-top: calc(6 * var(--px));
+  font-size: calc(18 * var(--px));
+}
+
+.trip[data-background] {
+  background: #26406f;
+}
+
+.trip[data-colour] {
+  color: #ffffff;
+}
+
+.trip[data-padding] {
+  .photo {
+    clip-path: inset(calc(24 * var(--px)) calc(24 * var(--px)) 0 round 0);
+  }
+
+  .words {
+    transform: translateX(calc(24 * var(--px)));
+  }
+}
+
+.trip[data-round] {
+  border-radius: calc(10 * var(--px));
+}
+
+.trip[data-arch] .photo {
+  clip-path: inset(
+    calc(24 * var(--px)) calc(24 * var(--px)) 0 round calc(168 * var(--px)) calc(168 * var(--px)) 0
+      0
+  );
+}
+
+.trip[data-font] .words {
+  span:first-child {
+    opacity: 0;
+  }
+
+  span:last-child {
+    opacity: 1;
+  }
+}
+
+.trip[data-size] h4 span:last-child {
+  transform: none;
+}
+
+/* Upright: what it makes above, the code below. */
+@container (aspect-ratio < 1) {
   .scene {
-    --scale: min(0.84px, 100cqi / 426);
+    --scale: min(100cqi / 358, 100cqb / 560);
 
-    flex-direction: column;
-    gap: 12px;
-    padding: 14px 12px;
-  }
-
-  .editor,
-  .preview {
-    flex: 46 1 0;
-    width: 100%;
-    min-height: 0;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 1fr;
   }
 
   .preview {
-    flex-grow: 54;
+    --px: calc(0.48 * var(--scale));
+
+    order: -1;
   }
 
-  .editor section,
-  .preview section {
-    height: 100%;
+  .editor {
+    margin: 0 calc(12 * var(--px)) calc(12 * var(--px));
   }
 
-  .canvas {
-    padding: 0 16px;
+  .bar {
+    height: calc(40 * var(--px));
+    padding-right: calc(8 * var(--px));
   }
 
-  /* Where it's going to be: here the preview is half of what there is to look at. */
-  .form:not([data-built]) {
-    border-color: #c4c6d0;
+  .tabs {
+    width: calc(160 * var(--px));
   }
 
+  /* As tall as all of it, so nothing moves while it's written. */
   .code {
-    font-size: 9px;
+    --px: calc(0.9 * var(--scale));
+
+    height: calc(262 * var(--px));
+    padding-top: calc(7 * var(--px));
   }
 }

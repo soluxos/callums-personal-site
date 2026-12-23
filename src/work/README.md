@@ -68,17 +68,40 @@ about a second, and want to look at each one for longer.
 
 ## The page, in order
 
-1. `Opening`: about 30 words on what it is and what Callum did. Facts: Role, Team, When, Outcome.
-2. `Arrives` around a `Scene shape="hero"`: the product, working. Visitors can really use it. It
-   demos itself until they do.
-3. `Chapter title="The problem"` with a `lead`: the question the project answered.
-4. `Role`: what Callum owned, what was shared, what others did. Right after the problem.
-5. Three to six chapters, each one decision and why, each with its own scene.
-6. `Chapter title="The library"`: the UI library, playable, in the masonry grid.
-7. `Chapter title="The real thing"` with `Screens`: real product screens, with captions.
-8. Results. Numbers with `Figures` when there are real ones, otherwise `Points` or text.
-9. Reflection, on finished projects only.
-10. `<More slug="…" />`.
+A visitor should know what it is and what came of it within thirty seconds, then find at least one
+moment they'd describe to someone else. Every page has the same parts and the same voice, but no two
+have the same floor plan.
+
+1. `Opening`: the name and about 30 words on what it is and what Callum did. Four lines at most.
+2. `Arrives` around a `Scene shape="hero"`: the product, working. Visitors can really use it. It demos
+   itself until they do. All of it fits on the first screen, so check it at 1440 by 900 and 1280 by 720.
+3. `Facts`: Role, Team, When, and one more.
+4. The outcome, large: `Outcome figure="…"`, or a `Chapter` with a scene that shows it. Only something
+   that's already true and already on the live page. Leave it out if there isn't one.
+5. `Problem question="…"`: the question the project answered.
+6. Three to five chapters, each one decision and why. At least one shows what was rejected or replaced, if
+   there's real material for it. See the layouts below.
+7. `Role`: three sentences. What I owned, what I shared, what others did.
+8. `Chapter title="The real thing" act` with `Screens`: three real screens at most. The first is shown
+   whole and the rest cropped to a detail at its real size, so choose a `focus` worth looking at.
+9. `Chapter title="The library"`: six to eight pieces, playable. Each could only belong to this
+   product: no Aa, colour, icon or plain button tiles. Its text has the page's one note that things were
+   rebuilt in code for it.
+10. `Chapter title="Reflection" act`, on finished projects only.
+11. `<More slug="…" />`.
+
+### Layouts
+
+`Chapter` takes a `layout`, which sets how large its scene is. Never the same one twice running.
+
+- `statement`: once a page, for its best moment. A large heading, then edge to edge. 1440 × 760.
+- `side`: words in one column that follow along beside a scene three columns wide. 1052 × 640.
+- `tall`: half and half, for anything that runs down. 696 × 900.
+- `<Pair>` around two chapters: two halves next to each other. 696 × 520 each.
+- `plain`: words above, then the scene right across. 1408 × 640. For charts and very wide things.
+
+`flip` puts the scene on the other side. `act` starts a new part of the page, with more room above it.
+Under 1112px wide they all stack, and on a phone a scene is about 358 × 520.
 
 ## Words
 
@@ -97,11 +120,11 @@ about a second, and want to look at each one for longer.
 
 ## Shared pieces (don't edit these while making a case study)
 
-- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Chapter, Role, Points, Figures, Arrives,
-Screens, More, Away`.
-- `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape`
-  is "wide", "tall" or "hero". `label` describes what happens and makes it a picture; leave it out
-  only when visitors can use what's inside. `phone` is its height on a phone, if the usual is wrong.
+- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
+Screens, Arrives, More, Away`.
+- `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape="hero"`
+  for the first; the layout sizes the rest. `label` describes what happens and makes it a picture; leave
+  it out only when visitors can use what's inside. `phone` is its height on a phone, if the usual is wrong.
 - `@/components/CaseStudy/Swatches`: a library's colours, to copy.
 - `@/components/Stage/Stage`: wrap every scene in it. It's a size container, so use `cqi` / `cqb`.
 - `@/components/Stage/useSequence`: `useSequence`, `useLoop`, `useTyping`. Timelines as named beats.
@@ -204,7 +227,7 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
   a piece can't take its height from its tile there.
 - A finger needs 40 pixels for anything that stands alone and 32 for rows in a list. Make the area
   larger with `@media (pointer: coarse)`, not the control.
-- `Screens` turns into a strip to swipe along.
+- `Screens` are all cropped to their `focus`, at four fifths of their real size.
 
 ## Before calling it done
 
