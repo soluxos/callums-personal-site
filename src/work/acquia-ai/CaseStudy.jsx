@@ -50,19 +50,19 @@ const SCREENS = [
     "source-dashboard",
     "The Source dashboard with the Ask Acquia AI composer, a project picker and suggested prompts",
     "The composer on the Source dashboard. It knows which project you’re working in and suggests things to ask.",
-    { focus: [41, 12] }
+    { focus: [41, 12], phone: { focus: [66, 12], zoom: 0.6 } }
   ),
   screen(
     "first-version-decline",
     "A chat in the first version of Acquia AI, where the marketing teammate declines a request to audit Acquia Cloud and suggests another teammate might be able to",
     "The first version. Asked for something she can’t do, the marketing teammate says so and suggests who might.",
-    { height: 1267, focus: [45, 90] }
+    { height: 1267, focus: [45, 90], phone: { focus: [49, 90], zoom: 0.7 } }
   ),
   screen(
     "chat-declined",
     "Acquia AI declining to publish Signal UK because the project lacks publish permission, and naming a project that has it",
     "That idea carried straight into Source. Asked from the wrong project, the agent declines and says which one can.",
-    { focus: [47, 32] }
+    { focus: [47, 32], phone: { focus: [59, 26], zoom: 0.62 } }
   ),
 ];
 

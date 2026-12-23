@@ -54,6 +54,7 @@ const SCREENS = [
     width: 2400,
     height: 1500,
     focus: [14, 24],
+    phone: { focus: [9, 24] },
   },
   {
     src: "/images/case-studies/evenui/compare.webp",
@@ -62,6 +63,7 @@ const SCREENS = [
     width: 2400,
     height: 1500,
     focus: [28, 15],
+    phone: { focus: [25.5, 15] },
   },
 ];
 

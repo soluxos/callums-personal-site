@@ -90,7 +90,8 @@ have the same floor plan.
    there's real material for it. See the layouts below.
 7. `Role`: three sentences. What I owned, what I shared, what others did.
 8. `Chapter title="The real thing" act` with `Screens`: three real screens at most. The first is shown
-   whole and the rest cropped to a detail at its real size, so choose a `focus` worth looking at.
+   whole and the rest cropped to a detail at its real size, so choose a `focus` worth looking at. On a
+   phone they are all cropped: give one a `phone` focus and zoom when what matters is too wide to fit.
 9. `Chapter title="The library"`: six to eight pieces, playable. Each could only belong to this
    product: no Aa, colour, icon or plain button tiles. Its text has the page's one note that things were
    rebuilt in code for it.

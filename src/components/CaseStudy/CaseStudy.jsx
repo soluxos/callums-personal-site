@@ -169,14 +169,24 @@ export function Arrives({ slug, children }) {
 /**
  * Real screenshots, three at most. The first is shown whole. The rest are cropped to a detail at the
  * size it really is, and on a phone they all are. `focus` is the part to show, as [across, down] in
- * percent. `width` and `height` are the file's own, at two pixels to one.
+ * percent. `width` and `height` are the file's own, at two pixels to one. `phone` takes a `focus` of its
+ * own and a `zoom` (0.8 unless you say), for when what matters is too wide to fit.
  */
 export function Screens({ images }) {
   return (
     <div className={styles.screens}>
-      {images.map(({ src, alt, width, height, caption, focus = [0, 0] }, index) => (
+      {images.map(({ src, alt, width, height, caption, focus = [0, 0], phone }, index) => (
         <figure key={src}>
-          <div style={{ "--width": width / 2, "--x": focus[0], "--y": focus[1] }}>
+          <div
+            style={{
+              "--width": width / 2,
+              "--x": focus[0],
+              "--y": focus[1],
+              "--phone-x": phone?.focus?.[0],
+              "--phone-y": phone?.focus?.[1],
+              "--phone-zoom": phone?.zoom,
+            }}
+          >
             <Image
               src={src}
               alt={alt}

@@ -51,7 +51,7 @@ const SCREENS = [
     "code-editor.png",
     "The Canvas code editor, writing a code component with a live preview and its props alongside",
     "The code editor. I designed all three of these, and the Canvas engineers built them.",
-    { width: 2880, height: 2080, focus: [28, 0] }
+    { width: 2880, height: 2080, focus: [28, 0], phone: { focus: [42, 0], zoom: 0.66 } }
   ),
 ];
 
