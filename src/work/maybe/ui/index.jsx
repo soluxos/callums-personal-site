@@ -49,7 +49,12 @@ export function PostCard({ title, src, focus }) {
   return (
     <article className={styles.post}>
       <div>
-        <ScenePhoto src={src} fill sizes="(width < 672px) 420px, 1040px" style={{ objectPosition: focus }} />
+        <ScenePhoto
+          src={src}
+          fill
+          sizes="(width < 672px) 420px, 1040px"
+          style={{ objectPosition: focus }}
+        />
       </div>
       <span className={styles.pill}>Blog post</span>
       <p>{title}</p>
