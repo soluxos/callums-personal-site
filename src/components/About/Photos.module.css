@@ -1,11 +1,23 @@
 .photos {
   --gap: var(--spacing-gutter);
 
+  position: relative;
   overflow: clip;
+  outline: none;
   cursor: grab;
   /* Up and down still scrolls the page. */
   touch-action: pan-y;
   user-select: none;
+}
+
+/* Inside the photos, as they go right to the edges of the window. */
+.photos:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--color-ink);
 }
 
 .photos[data-held] {
@@ -15,7 +27,8 @@
 .strip {
   display: flex;
   width: max-content;
-  height: clamp(320px, 100svh - 268px, 680px);
+  /* Leaves room under it for the facts. */
+  height: clamp(280px, 100svh - 384px, 620px);
   will-change: transform;
 }
 
@@ -49,7 +62,7 @@
 
 @media (width < 672px) {
   .strip {
-    height: min(400px, 100svh - 330px);
+    height: clamp(240px, 100svh - 460px, 400px);
   }
 
   .photos {

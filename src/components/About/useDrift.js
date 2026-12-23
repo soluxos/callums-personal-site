@@ -4,10 +4,13 @@ import { useEffect, useRef } from "react";
 const DRIFT = -26;
 // How quickly a throw settles back to drifting.
 const DRAG = 2.4;
+// How far an arrow key goes.
+const STEP = 420;
 
 /**
  * Moves a strip made of two identical halves along for ever. It can be dragged and thrown, and waits
- * while it's held or pointed at. With reduced motion it only moves when it's dragged.
+ * while it's held, pointed at or focused. The arrow keys move it too. With reduced motion, that and
+ * dragging are all that does.
  */
 export function useDrift(strip) {
   const state = useRef({ at: 0, speed: DRIFT, held: null, over: false });
@@ -94,6 +97,21 @@ export function useDrift(strip) {
       live.at += moved;
       live.speed += (moved / seconds - live.speed) * 0.35;
       live.held = { x: event.clientX, time: event.timeStamp };
+    },
+    onKeyDown: event => {
+      const way = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+      if (!way || event.metaKey || event.ctrlKey || event.altKey) return;
+      event.preventDefault();
+      const live = state.current;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) live.at += way * STEP;
+      // Slows down as a throw does, so this is how fast it has to start to go that far.
+      else live.speed = way * STEP * DRAG;
+    },
+    onFocus: event => {
+      if (event.currentTarget.matches(":focus-visible")) state.current.over = true;
+    },
+    onBlur: () => {
+      state.current.over = false;
     },
     onPointerUp: release,
     onPointerCancel: release,

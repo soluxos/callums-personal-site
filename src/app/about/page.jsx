@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Experience from "@/components/About/Experience";
+import Career from "@/components/About/Career";
+import { month } from "@/components/About/career";
 import Photos from "@/components/About/Photos";
 import { Away, CaseStudy, Chapter, Facts, Opening } from "@/components/CaseStudy/CaseStudy";
 import styles from "@/components/About/About.module.css";
@@ -18,14 +19,15 @@ const Study = ({ slug, children }) => (
 );
 
 const FACTS = [
-  ["Where", "Brighton"],
   [
-    "Now",
+    "What I do",
     <>
-      Leading design on <Study slug="acquia-ai">Acquia AI</Study> and{" "}
+      Product design and design engineering. I lead design on{" "}
+      <Study slug="acquia-ai">Acquia AI</Study> and{" "}
       <Study slug="acquia-source">Acquia Source</Study>
     </>,
   ],
+  ["Where", "Brighton"],
   [
     "Before that",
     <>
@@ -44,26 +46,28 @@ const FACTS = [
 ];
 
 export default function About() {
+  // Worked out when the site is built.
+  const today = new Date();
+  const monthsSoFar = month(today.getFullYear(), today.getMonth() + 1);
+
   return (
     <CaseStudy>
       <Opening title="About me">
-        I’m a product designer and design engineer. I lead design on two of Acquia’s products, and I
-        still build a lot of what I design.
+        I got my first laptop when I was around 10, and very quickly I was messing about trying to
+        make my own applications and websites. I’ve known that I wanted to work with computers ever
+        since.
       </Opening>
       <div className={styles.bleed}>
         <Photos />
       </div>
       <Facts items={FACTS} />
 
-      <Experience />
+      <Career now={monthsSoFar} />
 
       <Chapter
         act
         title="Outside of work"
-        text={[
-          "I got my first laptop when I was around 10, and very quickly I was messing about trying to make my own applications and websites. I’ve known that I wanted to work with computers ever since.",
-          "When I’m not making things I’m a huge gamer, and spend far too long playing them. I love fantasy and sci-fi books, and exploring the world with my wife.",
-        ]}
+        text="When I’m not making things I’m a huge gamer, and spend far too long playing them. I love fantasy and sci-fi books, and exploring the world with my wife."
       />
     </CaseStudy>
   );
