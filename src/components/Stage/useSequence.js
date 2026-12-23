@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { LapContext } from "./turns";
 
 // A pointer only passing over a card shouldn't set it off.
 const INTENT = 90;
@@ -23,13 +24,15 @@ export function useSequence(steps, options) {
 /**
  * The same, for scenes that move on to something new each time round: `lap` counts the loops that
  * have finished. Keep adding to angles and positions with it, and nothing ever has to rewind.
- * `index` is the current step's place in the timeline, or -1 at rest.
+ * `index` is the current step's place in the timeline, or -1 at rest. `start` sets off a single loop,
+ * whatever the mode.
  */
 export function useLoop(steps, { mode, rest }) {
   const [{ index, lap }, setPlace] = useState({ index: -1, lap: 0 });
   const running = index >= 0;
   const moving = mode === "play" || mode === "rest";
 
+  const onLap = useContext(LapContext);
   const wanted = useRef(false);
   useEffect(() => {
     wanted.current = mode === "play";
@@ -45,13 +48,19 @@ export function useLoop(steps, { mode, rest }) {
     if (!running || !moving) return;
     const timer = setTimeout(() => {
       if (index < steps.length - 1) return setPlace({ index: index + 1, lap });
-      setPlace({ index: wanted.current ? 0 : -1, lap: lap + 1 });
+      const over = onLap?.();
+      setPlace({ index: wanted.current && !over ? 0 : -1, lap: lap + 1 });
     }, steps[index][1]);
     return () => clearTimeout(timer);
-  }, [running, moving, index, lap, steps]);
+  }, [running, moving, index, lap, steps, onLap]);
+
+  const start = useCallback(
+    () => setPlace(place => (place.index < 0 ? { ...place, index: 0 } : place)),
+    []
+  );
 
   const resting = !running || mode === "still";
-  return { step: resting ? rest : steps[index][0], index: resting ? -1 : index, lap };
+  return { step: resting ? rest : steps[index][0], index: resting ? -1 : index, lap, start };
 }
 
 /** Types `text` out while `typing`, first letter at once; shows all of it once `done`. */

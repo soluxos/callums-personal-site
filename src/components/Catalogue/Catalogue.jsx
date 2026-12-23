@@ -22,7 +22,7 @@ export default function Catalogue() {
 
   return (
     <Masonry>
-      <div {...introCell}>
+      <div {...introCell} className={`${introCell.className} ${styles.intro}`}>
         <div className={styles.card} data-arriving={arriving} style={{ "--turn": 0 }}>
           <Intro />
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { finish, hold, join } from "./turns";
 
 function useMediaQuery(query, serverValue = false) {
   return useSyncExternalStore(
@@ -67,52 +68,6 @@ const centred = {
   },
 };
 
-// On the homepage, cards perform one at a time, in reading order, so there's always something going on
-// and never two things at once. It waits while someone is busy with a card of their own.
-const TURN = 4400;
-const turns = {
-  cards: new Map(),
-  current: null,
-  last: null,
-  timer: 0,
-  busy: false,
-  next: () => {
-    turns.cards.get(turns.current)?.(false);
-    turns.current = null;
-    const waiting = [...turns.cards.keys()]
-      .map(node => ({ node, box: node.getBoundingClientRect() }))
-      .filter(({ box }) => {
-        const seen = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
-        return seen > Math.min(box.height, window.innerHeight) * 0.55;
-      })
-      .sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left)
-      .map(({ node }) => node);
-    if (!turns.busy && waiting.length) {
-      const node = waiting[(waiting.indexOf(turns.last) + 1) % waiting.length];
-      turns.current = turns.last = node;
-      turns.cards.get(node)(true);
-    }
-    turns.timer = setTimeout(turns.next, turns.current ? TURN : 600);
-  },
-  hold: busy => {
-    turns.busy = busy;
-    if (!busy) return;
-    turns.cards.get(turns.current)?.(false);
-    turns.current = null;
-  },
-  add: (node, notify) => {
-    turns.cards.set(node, notify);
-    // Everything gets to land first.
-    if (turns.cards.size === 1) turns.timer = setTimeout(turns.next, 1100);
-    return () => {
-      turns.cards.delete(node);
-      notify(false);
-      if (turns.current === node) turns.current = null;
-      if (!turns.cards.size) clearTimeout(turns.timer);
-    };
-  },
-};
-
 /**
  * Publishes the pointer as --pointer-x and --pointer-y (-1 to 1 from the centre) on `node`, eased so
  * layers drift after it. Written straight to the element: no renders.
@@ -163,9 +118,10 @@ function followPointer(node) {
  *       "play"   hovered, focused, or centred on a touch screen: the full sequence
  *
  * With `autoplay` it also plays whenever it is centred, whatever the screen. With `turns` it takes
- * turns at playing with everything else on screen that does.
+ * turns at playing with everything else on screen that does, and `onLap` goes in LapContext so that
+ * its loop can say when a turn is over.
  */
-export function useStage({ autoplay = false, turns: takesTurns = false } = {}) {
+export function useStage({ autoplay = false, turns = false } = {}) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
   const [engaged, setEngaged] = useState(false);
@@ -189,15 +145,17 @@ export function useStage({ autoplay = false, turns: takesTurns = false } = {}) {
   }, [canHover, autoplay, inView]);
 
   useEffect(() => {
-    if (!takesTurns || !canHover || !inView || !pageVisible || reduced) return;
-    return turns.add(ref.current, setIsItsTurn);
-  }, [takesTurns, canHover, inView, pageVisible, reduced]);
+    if (!turns || !canHover || !inView || !pageVisible || reduced) return;
+    return join(ref.current, setIsItsTurn);
+  }, [turns, canHover, inView, pageVisible, reduced]);
 
   useEffect(() => {
-    if (!takesTurns || !engaged) return;
-    turns.hold(true);
-    return () => turns.hold(false);
-  }, [takesTurns, engaged]);
+    if (!turns || !engaged) return;
+    hold(true);
+    return () => hold(false);
+  }, [turns, engaged]);
+
+  const onLap = useCallback(() => finish(ref.current), []);
 
   useEffect(() => {
     if (!reduced) return followPointer(ref.current);
@@ -216,6 +174,7 @@ export function useStage({ autoplay = false, turns: takesTurns = false } = {}) {
   return {
     ref,
     mode,
+    onLap,
     handlers: {
       onPointerEnter: onPointer,
       // Covers a pointer that was already here before the page hydrated.

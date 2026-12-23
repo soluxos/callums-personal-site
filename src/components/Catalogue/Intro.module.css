@@ -12,6 +12,11 @@
   background: var(--color-card);
 }
 
+/* It's on its way to another card, or back. */
+.card[data-out] {
+  overflow: visible;
+}
+
 .scene {
   --text: 83px;
   --hello: min(46cqi, (100cqb - var(--text) - 64px) / 3);
@@ -37,8 +42,10 @@
   white-space: nowrap;
 }
 
+/* Each is held to its own width, so that a heavier one doesn't push the next one along. */
 .hello span {
-  display: inline-block;
+  display: inline-flex;
+  justify-content: center;
 }
 
 /* Its top left corner is the tip, and the label sits in the arrow's notch. */
@@ -49,6 +56,7 @@
   font-size: var(--name);
   transform-origin: 0 0;
   will-change: transform;
+  pointer-events: none;
 }
 
 .arrow {

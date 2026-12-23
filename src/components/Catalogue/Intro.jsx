@@ -9,11 +9,12 @@ const ARROW = "M1.5 1.5 7.9 17.4 10.6 10.6 17.4 7.9Z";
 
 /**
  * The first card in the grid. The name is on a cursor, the way a designer's is in the tools they
- * work in. It takes its turn with the other cards, and becomes yours when you point at it.
+ * work in. When it's this card's turn it goes and does some work on the card beside it, or if that isn't
+ * in view, goes round the letters. Point at it, and it's yours.
  */
 export default function Intro() {
-  const { ref, mode, handlers } = useStage({ turns: true });
-  useCursor(ref, mode);
+  const { ref, mode, handlers, onLap } = useStage({ turns: true });
+  useCursor(ref, mode, onLap);
 
   return (
     <div ref={ref} className={styles.card} {...handlers}>

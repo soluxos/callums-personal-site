@@ -2,6 +2,11 @@
   height: 100%;
 }
 
+/* Above the rest: its cursor goes over them. */
+.intro {
+  z-index: 1;
+}
+
 /* One after another, but close together: what you can see has landed in well under a second. */
 .card[data-arriving] {
   animation: arrive 0.7s calc(var(--turn) * 55ms) var(--ease-out-soft) backwards;

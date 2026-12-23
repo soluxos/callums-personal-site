@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { LapContext } from "@/components/Stage/turns";
 import { useStage } from "@/components/Stage/useStage";
 import styles from "./WorkCard.module.css";
 
@@ -12,7 +13,7 @@ import styles from "./WorkCard.module.css";
  * A scene that has gone dark to its edges says so with `data-dark`, and the label turns white.
  */
 export default function WorkCard({ slug, title, meta, href, Card }) {
-  const { ref, mode, handlers } = useStage({ turns: true });
+  const { ref, mode, handlers, onLap } = useStage({ turns: true });
   const external = href.startsWith("http");
 
   return (
@@ -33,7 +34,9 @@ export default function WorkCard({ slug, title, meta, href, Card }) {
       <p className={styles.meta}>{meta.join("\u2002·\u2002")}</p>
       <ViewTransition name={`stage-${slug}`} share="auto" default="none">
         <div inert className={styles.stage}>
-          {Card ? <Card mode={mode} /> : null}
+          <LapContext.Provider value={onLap}>
+            {Card ? <Card mode={mode} /> : null}
+          </LapContext.Provider>
         </div>
       </ViewTransition>
     </article>
