@@ -12,7 +12,7 @@ const ROAMING = 0.7;
 const SHORT = 58;
 const HOME = 1600;
 const REGULAR = 500;
-const HEAVIEST = 900;
+const HEAVIEST = 820;
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const ease = t => t * t * (3 - 2 * t);
@@ -57,7 +57,8 @@ function measure({ scene, cursor, name, about, letters }, route) {
     x: letter.offsetLeft + letter.offsetWidth / 2,
     y: letter.offsetTop + letter.offsetHeight / 2,
   }));
-  const edge = home.x < width / 2 ? home.x : 20;
+  // The same distance in as the text.
+  const edge = about.offsetLeft;
   const drop = 0.52 * parseFloat(getComputedStyle(name).fontSize);
   return {
     width,
@@ -356,7 +357,14 @@ export function useCursor(ref, { mode, route, onLap }) {
 
     const resize = () => {
       size = card.offsetWidth ? measure(parts, route) : null;
-      if (size) draw();
+      if (!size) return;
+      // The other card may have gone somewhere else, or out of view.
+      if (visit && visit.target !== "home") {
+        state.down = false;
+        setOff("home", performance.now());
+        wake();
+      }
+      draw();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(card);

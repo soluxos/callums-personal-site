@@ -6,10 +6,10 @@ import styles from "./Card.module.css";
 import { Agency, Drink, Heading, MaybeUI, NavBar, PostCard, ProductCard } from "./ui";
 
 const STEPS = [
-  ["agency", 2700],
-  ["post", 2500],
-  ["top", 1050],
-  ["pour", 4300],
+  ["agency", 2000],
+  ["post", 1900],
+  ["top", 1000],
+  ["pour", 3200],
 ];
 
 function Page({ place, drink, ready }) {

@@ -27,6 +27,8 @@
 .window {
   position: absolute;
   inset: 0;
+  /* Until the photo has loaded. */
+  background: #1b2733;
   clip-path: inset(
     var(--top) var(--side) var(--foot) round calc(var(--radius-card) * var(--canvas-open))
   );
@@ -86,7 +88,10 @@
 /* Set for the open page, and brought down to fit the block. */
 .heading {
   position: absolute;
-  bottom: calc(var(--foot) + (30 + 58 * var(--canvas-open)) * var(--px));
+  /* Open, its tails stay clear of the card's title. */
+  bottom: calc(
+    var(--foot) + 30 * var(--px) * var(--shut) + max(88 * var(--px), 78px) * var(--canvas-open)
+  );
   left: calc(var(--side) + 34 * var(--px) - 14 * var(--canvas-open) * var(--px));
   color: #ffffff;
   font-family: var(--canvas-font-page), serif;
@@ -127,7 +132,7 @@
 
   /* Open, it clears the card's title and lines up with it. */
   .heading {
-    bottom: calc(var(--foot) + 30 * var(--px) * var(--shut) + 66px * var(--canvas-open));
+    bottom: calc(var(--foot) + 30 * var(--px) * var(--shut) + 82px * var(--canvas-open));
     left: calc(
       var(--side) + 34 * var(--px) * var(--shut) + (var(--spacing-inset) - 2px) * var(--canvas-open)
     );

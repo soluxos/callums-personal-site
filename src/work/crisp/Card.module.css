@@ -116,7 +116,7 @@
 }
 
 /* The names of what's still to come don't cross the card's own title. */
-.pair figcaption {
+.page figcaption {
   transition: opacity 0.4s;
 }
 

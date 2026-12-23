@@ -8,9 +8,9 @@ import { CrispUI, FloatingNav, Greeting, Project } from "./ui";
 const LINKS = ["Home", "About", "Projects", "Blog", "Contact"];
 
 const STEPS = [
-  ["home", 1900],
-  ["shop", 3000],
-  ["pair", 3000],
+  ["home", 1700],
+  ["shop", 2400],
+  ["pair", 2300],
 ];
 
 function Page({ place }) {

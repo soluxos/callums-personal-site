@@ -59,7 +59,9 @@ function next() {
 /** Someone has picked a card themselves, or has just left it. */
 export function hold(isBusy) {
   busy = isBusy;
-  if (busy) stop();
+  if (!busy) return wait(BETWEEN);
+  clearTimeout(timer);
+  stop();
 }
 
 /** Whose turn it was says that it has finished. Returns whether it was indeed their turn. */
