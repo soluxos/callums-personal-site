@@ -1,0 +1,8 @@
+/* A line under the hero: whose design this is. Set like a screenshot's caption. */
+.credit {
+  max-width: 44em;
+  padding: 12px var(--spacing-inset) 0;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}

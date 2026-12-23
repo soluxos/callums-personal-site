@@ -1,0 +1,101 @@
+/*
+ * The page is 340 wide, a phone's width, and set out by hand from the top so the scroll knows where
+ * everything is.
+ */
+
+.scene {
+  --scale: calc(100cqi / 340);
+  --heading: 34;
+  --product: 376;
+  --post: 372;
+  --first: 202;
+  --second: calc(var(--first) + var(--product) + 12);
+  --third: calc(var(--second) + var(--product) + 12);
+  --page-length: calc(var(--third) + var(--post) + 34);
+  /* The title sits on what's left at the bottom. */
+  --view: calc(100cqb - 64px);
+  --scroll: 1.15s cubic-bezier(0.62, 0, 0.18, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 128px;
+  background: linear-gradient(transparent, var(--page) 52%);
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--lap) * var(--page-length) * -1 * var(--px) + var(--at, 0px)));
+  transition: transform var(--scroll);
+  will-change: transform;
+}
+
+[data-step="agency"] .strip {
+  --at: calc(var(--view) / 2 - (var(--second) + var(--product) / 2) * var(--px));
+}
+
+[data-step="post"] .strip {
+  --at: calc(var(--view) / 2 - (var(--third) + var(--post) / 2) * var(--px));
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--place) * var(--page-length) * var(--px)) calc(12 * var(--px)) auto;
+}
+
+.page > * {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.page > nav {
+  top: calc(20 * var(--px));
+  right: calc(8 * var(--px));
+  left: calc(8 * var(--px));
+}
+
+.page > p {
+  top: calc(60 * var(--px));
+  left: calc(7 * var(--px));
+}
+
+.page > article {
+  height: calc(var(--product) * var(--px));
+}
+
+.page > p + article {
+  top: calc(var(--first) * var(--px));
+}
+
+.page > article + article {
+  top: calc(var(--second) * var(--px));
+}
+
+.page > article:last-child {
+  top: calc(var(--third) * var(--px));
+  height: calc(var(--post) * var(--px));
+}
+
+/* The picture takes whatever its card has left. */
+.page > article:not(:last-child) {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* The photo lags a little behind the page. */
+.page > article:last-child > div {
+  inset: -7% 0;
+  transform: translateY(-6%);
+  transition: transform var(--scroll);
+}
+
+[data-step="post"] .page > article:last-child > div {
+  transform: none;
+}

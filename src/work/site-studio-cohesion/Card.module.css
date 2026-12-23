@@ -1,0 +1,86 @@
+.scene {
+  --scale: min(100cqi / 712, 100cqb / 348);
+
+  position: absolute;
+  inset: 0;
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--spacing-inset) * 0.8) calc(var(--spacing-inset) * 0.8) 68px;
+  container-type: size;
+}
+
+/*
+ * Every block is as large as the page, and trimmed to its place on it. Moving one only moves where
+ * it's trimmed, so nothing is ever stretched.
+ */
+.block {
+  /* Half the gap between blocks. The outside edges give up nothing. */
+  --half: calc(4 * var(--px));
+  --move: 1.15s cubic-bezier(0.66, 0, 0.12, 1);
+
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    calc(var(--t) * 1% + min(var(--t), 1) * var(--half))
+      calc(var(--r) * 1% + min(var(--r), 1) * var(--half))
+      calc(var(--b) * 1% + min(var(--b), 1) * var(--half))
+      calc(var(--l) * 1% + min(var(--l), 1) * var(--half)) round calc(7 * var(--px))
+  );
+  transition: clip-path var(--move);
+}
+
+.block[data-block="words"] {
+  --move: 1.15s 0.06s cubic-bezier(0.66, 0, 0.12, 1);
+
+  background: #ffd426;
+  color: #111318;
+}
+
+.block[data-block="button"] {
+  --move: 1.15s 0.12s cubic-bezier(0.66, 0, 0.12, 1);
+
+  background: #00a5dc;
+  color: #ffffff;
+}
+
+/* Follows the middle of what can be seen of it. */
+.block[data-block="photo"] > div {
+  position: absolute;
+  inset: 0 -18%;
+  transform: translate(
+      calc((var(--l) - var(--r)) * 0.26cqi + var(--pointer-x, 0) * -5 * var(--px)),
+      calc((var(--t) - var(--b)) * 0.2cqb)
+    )
+    scale(1.12);
+  transition: transform var(--move);
+}
+
+.block p {
+  position: absolute;
+  bottom: calc(18 * var(--px));
+  left: calc(22 * var(--px));
+  font-family: var(--inspace-font), system-ui, sans-serif;
+  font-size: calc(58 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  white-space: nowrap;
+  transform: translate(
+    calc(var(--l) * 1cqi + min(var(--l), 1) * var(--half)),
+    calc(var(--b) * -1cqb - min(var(--b), 1) * var(--half))
+  );
+  transition: transform var(--move);
+}
+
+.block[data-block="button"] p {
+  font-size: calc(40 * var(--px));
+}
+
+/* Square, on a phone: the words still fit their narrowest block. */
+@container (aspect-ratio < 1.4) {
+  .scene {
+    --scale: min(100cqi / 580, 100cqb / 420);
+  }
+}

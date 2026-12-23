@@ -1,387 +1,119 @@
-@import "tailwindcss/theme.css";
-@import "tailwindcss/preflight.css";
-@import "tailwindcss/utilities.css";
+@import "tailwindcss";
+@import "../components/Stage/springs.css";
 
-/* Undo Preflight's heading reset — our utilities should control font-size */
-@layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-size: revert;
-    font-weight: revert;
-  }
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
 }
 
-/* CSS Reset */
-@layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  /* Remove the universal margin reset that conflicts with Tailwind */
-  html,
-  body,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  blockquote,
-  pre,
-  dl,
-  dd,
-  ol,
-  ul,
-  figure,
-  hr,
-  fieldset,
-  legend {
-    margin: 0;
-    padding: 0;
-  }
-
-  html,
-  body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    color: #484848;
-    background-color: #f5f5f5;
-  }
-
-  body {
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  img,
-  picture,
-  video,
-  canvas,
-  svg {
-    display: block;
-    max-width: 100%;
-  }
-
-  input,
-  button,
-  textarea,
-  select {
-    font: inherit;
-  }
-
-  p,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    overflow-wrap: break-word;
-  }
-
-  button {
-    cursor: pointer;
-    border: none;
-    background: none;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  ul,
-  ol {
-    list-style: none;
-  }
-
-  table {
-    border-collapse: collapse;
-    border-spacing: 0;
-  }
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: italic;
 }
 
 @theme {
-  --breakpoint-xs: 30rem;
+  --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #000000;
+  --color-muted: #69696b;
+  --color-subtle: #737373;
+  --color-card: #f4f4f6;
+  --color-card-hover: #eeeef0;
+  --color-card-press: #e7e7ea;
+  --color-focus: #0090ff;
+
+  --radius-card: 10px;
+  --spacing-gutter: 16px;
+  /* From a card's edge to its text. */
+  --spacing-inset: 20px;
+  --spacing-nav: 64px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* PPMondwest Font */
-@font-face {
-  font-family: "ppmondwest";
-  src:
-    url("/fonts/ppmondwest-regular-webfont.woff2") format("woff2"),
-    url("/fonts/ppmondwest-regular-webfont.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* DepartureMono Font */
-@font-face {
-  font-family: "DepartureMono";
-  src:
-    url("/fonts/DepartureMono-Regular.woff2") format("woff2"),
-    url("/fonts/DepartureMono-Regular.woff") format("woff"),
-    url("/fonts/DepartureMono-Regular.otf") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Alternative webfont version */
-@font-face {
-  font-family: "departure_monoergular";
-  src:
-    url("/fonts/departuremono-regular-webfont.woff2") format("woff2"),
-    url("/fonts/departuremono-regular-webfont.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Satoshi */
-
-@font-face {
-  font-family: "Satoshi-Light";
-  src:
-    url("/fonts/Satoshi-Light.woff2") format("woff2"),
-    url("/fonts/Satoshi-Light.woff") format("woff"),
-    url("/fonts/Satoshi-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi-LightItalic";
-  src:
-    url("/fonts/Satoshi-LightItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-LightItalic.woff") format("woff"),
-    url("/fonts/Satoshi-LightItalic.ttf") format("truetype");
-  font-weight: 300;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi-Regular";
-  src:
-    url("/fonts/Satoshi-Regular.woff2") format("woff2"),
-    url("/fonts/Satoshi-Regular.woff") format("woff"),
-    url("/fonts/Satoshi-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi-Italic";
-  src:
-    url("/fonts/Satoshi-Italic.woff2") format("woff2"),
-    url("/fonts/Satoshi-Italic.woff") format("woff"),
-    url("/fonts/Satoshi-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi-Medium";
-  src:
-    url("/fonts/Satoshi-Medium.woff2") format("woff2"),
-    url("/fonts/Satoshi-Medium.woff") format("woff"),
-    url("/fonts/Satoshi-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi-MediumItalic";
-  src:
-    url("/fonts/Satoshi-MediumItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-MediumItalic.woff") format("woff"),
-    url("/fonts/Satoshi-MediumItalic.ttf") format("truetype");
-  font-weight: 500;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi-Bold";
-  src:
-    url("/fonts/Satoshi-Bold.woff2") format("woff2"),
-    url("/fonts/Satoshi-Bold.woff") format("woff"),
-    url("/fonts/Satoshi-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi-BoldItalic";
-  src:
-    url("/fonts/Satoshi-BoldItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-BoldItalic.woff") format("woff"),
-    url("/fonts/Satoshi-BoldItalic.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi-Black";
-  src:
-    url("/fonts/Satoshi-Black.woff2") format("woff2"),
-    url("/fonts/Satoshi-Black.woff") format("woff"),
-    url("/fonts/Satoshi-Black.ttf") format("truetype");
-  font-weight: 900;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi-BlackItalic";
-  src:
-    url("/fonts/Satoshi-BlackItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-BlackItalic.woff") format("woff"),
-    url("/fonts/Satoshi-BlackItalic.ttf") format("truetype");
-  font-weight: 900;
-  font-display: swap;
-  font-style: italic;
-}
-/**
-* This is a variable font
-* You can control variable axes as shown below:
-* font-variation-settings: wght 900.0;
-*
-* available axes:
-'wght' (range from 300.0 to 900.0
-*/
-@font-face {
-  font-family: "Satoshi-Variable";
-  src:
-    url("/fonts/Satoshi-Variable.woff2") format("woff2"),
-    url("/fonts/Satoshi-Variable.woff") format("woff"),
-    url("/fonts/Satoshi-Variable.ttf") format("truetype");
-  font-weight: 300 900;
-  font-display: swap;
-  font-style: normal;
-}
-/**
-* This is a variable font
-* You can control variable axes as shown below:
-* font-variation-settings: wght 900.0;
-*
-* available axes:
-'wght' (range from 300.0 to 900.0
-*/
-@font-face {
-  font-family: "Satoshi-VariableItalic";
-  src:
-    url("/fonts/Satoshi-VariableItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-VariableItalic.woff") format("woff"),
-    url("/fonts/Satoshi-VariableItalic.ttf") format("truetype");
-  font-weight: 300 900;
-  font-display: swap;
-  font-style: italic;
-}
-
-/* Custom utilities using @layer for Tailwind v4 */
-@layer utilities {
-  .font-ppmondwest {
-    font-family: "ppmondwest", serif;
+@layer base {
+  html {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+    /* Clears the navigation when jumping to a section. */
+    scroll-padding-top: calc(var(--spacing-nav) + 16px);
   }
 
-  .font-departure-mono {
-    font-family: "DepartureMono", "departure_monoergular", monospace;
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
   }
 
-  .font-satoshi {
-    font-family: "Satoshi-Variable", "Satoshi-Regular", sans-serif;
+  button,
+  summary,
+  select,
+  label:has(input:not([type="text"], [type="search"])) {
+    cursor: pointer;
   }
 
-  .font-satoshi-light {
-    font-family: "Satoshi-Light", sans-serif;
-    font-weight: 300;
+  :is(button, select, input):disabled,
+  [aria-disabled="true"] {
+    cursor: default;
   }
 
-  .font-satoshi-regular {
-    font-family: "Satoshi-Regular", sans-serif;
-    font-weight: 400;
+  /* Controls draw their own pressed state, so the browser's grey flash on touch isn't needed. */
+  :is(a, button, label, select, input, summary) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
-  .font-satoshi-medium {
-    font-family: "Satoshi-Medium", sans-serif;
-    font-weight: 500;
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
   }
-
-  .font-satoshi-bold {
-    font-family: "Satoshi-Bold", sans-serif;
-    font-weight: 700;
-  }
-
-  .font-satoshi-black {
-    font-family: "Satoshi-Black", sans-serif;
-    font-weight: 900;
-  }
-}
-
-/* Test utility class */
-.test-departure-font {
-  font-family: "DepartureMono", "departure_monoergular", "Courier New", monospace !important;
-  background: red;
-  color: white;
-}
-
-/* Nav max width */
-
-@layer utilities {
-  .nav-max-width {
-    max-width: calc(100vw - 80px);
-  }
-}
-
-@keyframes noiseShift {
-  0% {
-    transform: translate3d(0, 0, 0);
-    background-position: 0 0;
-  }
-  50% {
-    transform: translate3d(-2%, -1%, 0);
-    background-position: 40% 60%;
-  }
-  100% {
-    transform: translate3d(1%, 2%, 0);
-    background-position: 100% 0;
-  }
-}
-
-.noise-overlay {
-  position: fixed;
-  inset: -25% -25% -25% -25%;
-  pointer-events: none;
-  z-index: 10;
-  opacity: 0.7;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  will-change: transform, background-position;
-  transform: translateZ(0);
-  animation: noiseShift 0.4s steps(2) infinite;
 }
 
 *::selection {
-  background: #00000070;
+  background: #000000;
   color: #ffffff;
 }
-*::-moz-selection {
-  background: #00000070;
-  color: #ffffff;
+
+/* Card to case study: the grey stage morphs, everything else cross-fades. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-*::-webkit-selection {
-  background: #00000070;
-  color: #ffffff;
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The navigation stays put above the page, and stays live, so it never cross-fades with itself. */
+::view-transition-group(nav) {
+  z-index: 10;
+}
+
+::view-transition-old(nav) {
+  display: none;
+}
+
+::view-transition-new(nav) {
+  animation: none;
 }

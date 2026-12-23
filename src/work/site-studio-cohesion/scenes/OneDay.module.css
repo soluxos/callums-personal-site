@@ -1,0 +1,248 @@
+/*
+ * Four pages side by side, and a camera that goes from one to the next then pulls back to show them
+ * all. Upright, they stand two by two. Pages are drawn in --u, their own pixels.
+ */
+
+.scene {
+  --scale: clamp(0.84px, 100cqi / 1320, 1.1px);
+  --bar: calc(52 * var(--px));
+  --from: calc(34 * var(--px));
+  --u: calc(100cqi / 1300);
+  --far: 0.43;
+  --deep: 1000;
+  --hour: calc(118 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Light -------------------------------------------------------------------- */
+
+.morning,
+.evening,
+.dark {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--beat) linear;
+}
+
+.morning {
+  background: radial-gradient(90% 140% at 0% 0%, #d3e6fb, transparent 72%);
+  opacity: calc(0.5 - var(--sun) * 0.5);
+}
+
+.evening {
+  background: radial-gradient(90% 140% at 100% 0%, #ffcf9a, transparent 74%);
+  opacity: calc(0.5 + var(--sun) * 0.5);
+}
+
+.dark {
+  background: #1d2136;
+  opacity: 0;
+}
+
+.scene[data-night] .dark {
+  opacity: 1;
+}
+
+/* Sites -------------------------------------------------------------------- */
+
+.site {
+  position: absolute;
+  inset: 0 0 var(--bar);
+  transition: transform 1.4s cubic-bezier(0.6, 0, 0.15, 1);
+}
+
+.site[data-when="gone"] {
+  transform: translateY(-115%);
+}
+
+.site[data-when="next"] {
+  transform: translateY(125%);
+}
+
+/* The camera: which page it is on, how far down, and how close. */
+.world {
+  --col: 0;
+  --row: 0;
+  --scrolled: calc(var(--down) * var(--u));
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: 0 0;
+  transform: translate(
+    calc((var(--col) * -644 - 300) * var(--u)),
+    calc(var(--from) - var(--row) * 1044 * var(--u) - var(--scrolled))
+  );
+  transition: transform 1.05s cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+.world[data-page="1"] {
+  --col: 1;
+}
+
+.world[data-page="2"] {
+  --col: 2;
+}
+
+.world[data-page="3"] {
+  --col: 3;
+}
+
+.world[data-page="all"] {
+  transform: translate(
+      calc(-0.5 * var(--far) * var(--wide, 2532) * var(--u)),
+      calc((100cqb - var(--bar) - var(--deep) * var(--far) * var(--u)) / 2)
+    )
+    scale(var(--far));
+  transition-duration: 1.4s;
+}
+
+.world[data-quick] {
+  --each: 150ms;
+}
+
+.sheet {
+  position: absolute;
+  top: calc(var(--r, 0) * 1044 * var(--u));
+  left: calc(var(--c, var(--n)) * 644 * var(--u));
+}
+
+/* Its shadow falls away from the sun. */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: calc(16 * var(--u)) calc(14 * var(--u)) calc(-6 * var(--u));
+  background: #1b2036;
+  filter: blur(calc(22 * var(--u)));
+  opacity: 0.26;
+  transform: translate(calc(var(--sun) * -44 * var(--u)), calc(14 * var(--u)));
+  transition: transform var(--beat) linear;
+}
+
+/* The time ----------------------------------------------------------------- */
+
+.clock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--bar);
+  background: var(--night);
+}
+
+.ruler {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(calc(var(--now) * -1 * var(--hour)));
+  transition: transform var(--beat) linear;
+}
+
+/* A tick each quarter of an hour, and a longer one on the hour. */
+.ruler ol {
+  --tick: max(1px, calc(1 * var(--px)));
+
+  position: absolute;
+  top: 0;
+  left: calc(var(--day) * var(--hour));
+  width: calc(8.5 * var(--hour) + var(--tick));
+  height: 100%;
+  background:
+    repeating-linear-gradient(90deg, #dcdde0 0 var(--tick), transparent var(--tick) var(--hour)) 0
+      0 / 100% calc(14 * var(--px)) no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        #7d7e85 0 var(--tick),
+        transparent var(--tick) calc(var(--hour) / 4)
+      )
+      0 0 / 100% calc(8 * var(--px)) no-repeat;
+}
+
+/* The night in between. */
+.ruler ol::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(8.75 * var(--hour));
+  width: var(--hour);
+  height: 100%;
+  background: #2d3558;
+}
+
+.ruler li {
+  position: absolute;
+  top: calc(20 * var(--px));
+  left: calc(var(--h) * var(--hour));
+  font-size: calc(13 * var(--px));
+  font-variant-numeric: tabular-nums;
+  color: var(--on-dark-quiet);
+  transform: translateX(-50%);
+}
+
+/* Where the recording has got to. */
+.now {
+  position: absolute;
+  top: calc(-7 * var(--px));
+  bottom: 0;
+  left: 50%;
+  width: calc(2 * var(--px));
+  margin-left: calc(-1 * var(--px));
+  background: #ff4a3d;
+}
+
+.now::before {
+  content: "";
+  position: absolute;
+  top: calc(-3 * var(--px));
+  left: 50%;
+  width: calc(11 * var(--px));
+  height: calc(11 * var(--px));
+  border-radius: 50%;
+  background: inherit;
+  transform: translateX(-50%);
+}
+
+/* Upright: two pages on two, with the camera close to one at a time, and nothing else in view. */
+@container (max-aspect-ratio: 1) {
+  .scene {
+    --from: 12px;
+    --u: min(100cqi / 640, 100cqb / 860);
+    --far: 0.39;
+    --wide: 1244;
+    --deep: 2044;
+    --hour: calc(84 * var(--px));
+  }
+
+  /* All the way down leaves the same space under a page as there was above it. */
+  .world {
+    --scrolled: calc(
+      var(--share) * max(0px, 1000 * var(--u) + 2 * var(--from) + var(--bar) - 100cqb)
+    );
+  }
+
+  .sheet:nth-child(odd) {
+    --c: 0;
+  }
+
+  .sheet:nth-child(even) {
+    --c: 1;
+  }
+
+  .sheet:nth-child(n + 3) {
+    --r: 1;
+  }
+
+  .world[data-page="2"] {
+    --col: 0;
+    --row: 1;
+  }
+
+  .world[data-page="3"] {
+    --col: 1;
+    --row: 1;
+  }
+}

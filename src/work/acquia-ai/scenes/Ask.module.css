@@ -1,0 +1,70 @@
+/* Upright, from 1:2 to 2:3. The conversation takes whatever height the composer leaves. */
+
+.scene {
+  --scale: clamp(0.74px, 100cqi / 342, 1.4px);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(18 * var(--px)) 74px;
+  overflow: clip;
+}
+
+.glow {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 330 * var(--px));
+  width: calc(660 * var(--px));
+  height: calc(560 * var(--px));
+  background: radial-gradient(closest-side, rgb(118 190 232 / 0.5), rgb(118 190 232 / 0));
+  opacity: 0.4;
+  transform: translateY(16%) scale(0.86);
+  transition:
+    opacity 0.9s,
+    transform 1.4s var(--spring-glide);
+}
+
+.glow[data-lit] {
+  opacity: 1;
+  transform: none;
+}
+
+.thread {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  translate: calc(var(--pointer-x, 0) * -2 * var(--px)) calc(var(--pointer-y, 0) * -2 * var(--px));
+}
+
+.composer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Waits out of the way at the lower left, then goes for Approve. */
+.pointer.pointer {
+  top: auto;
+  right: calc(46 * var(--px));
+  bottom: calc(74px + 113 * var(--px));
+  left: auto;
+  opacity: 0;
+  transform: translate(calc(-120 * var(--px)), calc(130 * var(--px)));
+}
+
+.scene:has([data-step="waiting"]) .pointer {
+  transition: none;
+}
+
+.scene:has(:is([data-step="reach"], [data-step="press"])) .pointer {
+  opacity: 1;
+  transform: none;
+}
+
+.scene:has([data-step="approved"]) .pointer {
+  opacity: 0;
+  transform: translate(calc(14 * var(--px)), calc(18 * var(--px)));
+  transition:
+    opacity 0.4s 0.35s,
+    transform 0.9s 0.2s var(--spring-glide);
+}

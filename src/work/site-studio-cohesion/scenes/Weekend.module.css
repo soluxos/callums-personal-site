@@ -1,0 +1,195 @@
+/*
+ * The same page four times over, each copy trimmed to its own band. Wide, the bands stand side by
+ * side with their names along the bottom. Upright, they lie on top of each other.
+ */
+
+.scene {
+  --scale: clamp(0.84px, 100cqi / 1320, 1.1px);
+  --bar: calc(52 * var(--px));
+  --edge: calc(34 * var(--px));
+  --u: calc((100cqi - 2 * var(--edge)) / 1340);
+  --slide: 1.15s cubic-bezier(0.65, 0, 0.1, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.sheet,
+.days {
+  position: absolute;
+  right: var(--edge);
+  left: var(--edge);
+}
+
+.sheet {
+  top: calc(30 * var(--px));
+  bottom: var(--bar);
+  overflow: clip;
+  outline: 0.5px solid rgb(0 0 20 / 0.12);
+}
+
+/* A day slides over the one before it, while the page inside slides back to stay where it was. */
+.day,
+.day > div {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--slide);
+}
+
+.day {
+  overflow: clip;
+  transform: translateX(calc(var(--from) * 100%));
+}
+
+.day > div {
+  transform: translateX(calc(var(--from) * -100%));
+}
+
+/* The cut. */
+.day:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(3 * var(--px));
+  background: var(--night);
+  transition: opacity 0.3s;
+}
+
+.scene[data-landed] .day::after {
+  opacity: 0;
+  transition-delay: 0.8s;
+}
+
+/* A photo that settles as the finished page is shown. */
+.day:last-child img {
+  scale: 1.12;
+  transition: scale 3.4s var(--ease-out-soft);
+}
+
+.scene[data-landed] .day:last-child img {
+  scale: 1;
+}
+
+/* Whose band is whose ------------------------------------------------------ */
+
+.days {
+  bottom: 0;
+  height: var(--bar);
+  color: #ffffff;
+}
+
+.days::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--edge));
+  background: var(--night);
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  font-size: calc(15 * var(--px));
+  font-weight: 500;
+  line-height: var(--bar);
+  white-space: nowrap;
+  transform: translateX(calc(var(--from) * 100%));
+  transition:
+    transform var(--slide),
+    opacity 0.15s;
+}
+
+.label span {
+  position: absolute;
+  left: calc(14 * var(--px));
+}
+
+.label b {
+  font-weight: inherit;
+}
+
+.label i {
+  font-style: normal;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.label[data-open] i {
+  opacity: 1;
+  transition: opacity 0.5s 0.45s;
+}
+
+.label[data-shut] {
+  opacity: 0;
+}
+
+/* Upright: one above the other, with their names down the side. */
+@container (max-aspect-ratio: 1) {
+  .scene {
+    --bar: 34px;
+    --edge: 14px;
+    --u: calc((100cqi - var(--edge) - var(--bar)) / 420);
+    /* As little room as a name takes up. */
+    --name: 38px;
+    --slide: 0.95s cubic-bezier(0.65, 0, 0.1, 1);
+  }
+
+  .sheet {
+    top: var(--edge);
+    right: var(--bar);
+    bottom: 0;
+  }
+
+  .day {
+    transform: translateY(var(--at));
+  }
+
+  .day > div {
+    transform: translateY(calc(-1 * var(--at)));
+  }
+
+  .day:not(:first-child)::after {
+    inset: 0 0 auto;
+    width: auto;
+    height: calc(3 * var(--px));
+  }
+
+  .day[data-top]::after {
+    opacity: 0;
+    transition-delay: 0.6s;
+  }
+
+  .days {
+    top: var(--edge);
+    right: 0;
+    left: auto;
+    width: var(--bar);
+    height: auto;
+  }
+
+  .days::before {
+    inset: calc(-1 * var(--edge)) 0 0;
+  }
+
+  /* Beside its day, or in line with the others that are out of the way. */
+  .label {
+    font-size: 13px;
+    transform: translateY(
+      clamp(var(--i) * var(--name), var(--at), 100% - (4 - var(--i)) * var(--name))
+    );
+  }
+
+  .scene[data-landed] .label {
+    transform: translateY(var(--at));
+  }
+
+  .label span {
+    top: 10px;
+    left: 0;
+    writing-mode: vertical-rl;
+  }
+
+  .label b {
+    display: none;
+  }
+}

@@ -1,0 +1,243 @@
+/* A strip of parts with no end, and the one being worked on always in the middle. */
+
+.scene {
+  --scale: clamp(0.84px, 100cqi / 1320, 1.1px);
+  --bar: calc(52 * var(--px));
+  --top: calc(62 * var(--px));
+  --deep: calc(100cqb - var(--bar) - var(--top) - 34 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.foot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--bar);
+  background: var(--night);
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  left: 50%;
+  transform: translateX(calc(var(--at) * -1 * var(--px)));
+  transition: transform 1s cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+.part {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x) * var(--px));
+  width: calc(var(--w) * var(--px));
+}
+
+/* Only while it turns: text in perspective is never quite sharp. */
+.part[data-turning] {
+  perspective: calc(1500 * var(--px));
+}
+
+/* AngularJS, then React ---------------------------------------------------- */
+
+.label {
+  position: absolute;
+  top: calc(28 * var(--px));
+  display: grid;
+  overflow: clip;
+  font-size: calc(15 * var(--px));
+  font-weight: 500;
+  line-height: calc(22 * var(--px));
+}
+
+.label > span {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.7s var(--spring-glide),
+    opacity 0.3s;
+}
+
+.label > :first-child {
+  color: #777982;
+}
+
+.label > :last-child {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.part[data-turned] .label > :first-child {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.part[data-turned] .label > :last-child {
+  opacity: 1;
+  transform: none;
+}
+
+.card {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: 100%;
+  height: var(--deep);
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.part[data-turned] .card {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  box-shadow: var(--lift-2);
+}
+
+.face:last-child {
+  background: #ffffff;
+  transform: rotateY(180deg);
+}
+
+.face > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* Tests -------------------------------------------------------------------- */
+
+.test {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  height: var(--bar);
+  font-size: calc(14 * var(--px));
+  white-space: nowrap;
+  color: #a2a3a9;
+  transition: color 0.3s;
+}
+
+.test i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(18 * var(--px));
+  height: calc(18 * var(--px));
+  color: #ffffff;
+}
+
+.test i::before,
+.test i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.test i::before {
+  border: calc(2 * var(--px)) solid #55565c;
+}
+
+.test i::after {
+  background: var(--green);
+  scale: 0;
+  transition: scale 0.5s var(--spring-snap);
+}
+
+.test svg {
+  z-index: 1;
+  scale: 0;
+  transition: scale 0.5s var(--spring-snap) 0.08s;
+}
+
+.test[data-state="running"] {
+  color: #ffffff;
+}
+
+.test[data-state="running"] i::before {
+  border-color: var(--yellow) #55565c #55565c;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.test[data-state="passed"] {
+  color: #ffffff;
+}
+
+.test[data-state="passed"] i::after,
+.test[data-state="passed"] svg {
+  scale: 1;
+}
+
+/* Parts put together only for this ------------------------------------------ */
+
+.canvas {
+  overflow: clip;
+  padding: 0 calc(14 * var(--px));
+}
+
+.canvas > :first-child {
+  display: flex;
+  gap: calc(5 * var(--px));
+  padding: calc(14 * var(--px)) 0 calc(10 * var(--px));
+}
+
+.editor {
+  overflow: clip;
+  padding: calc(14 * var(--px));
+  background: var(--charcoal);
+  color: #ffffff;
+}
+
+.builder {
+  --u: calc(var(--w) / 1100 * var(--px));
+
+  overflow: clip;
+}
+
+.publish {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: calc(14 * var(--px));
+  padding: calc(16 * var(--px));
+}
+
+.publish > :first-child {
+  position: relative;
+  grid-column: 1 / -1;
+  align-self: stretch;
+}
+
+.publish h4 {
+  grid-column: 1 / -1;
+  font-size: calc(20 * var(--px));
+  font-weight: 500;
+}
+
+/* The next part along is always near enough to see. */
+@container (max-aspect-ratio: 1) {
+  .scene {
+    --scale: calc(100cqi / 452);
+    --top: calc(72 * var(--px));
+  }
+
+  .label {
+    top: calc(36 * var(--px));
+  }
+}

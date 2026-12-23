@@ -1,0 +1,1539 @@
+/*
+ * Site Studio: tokens and components.
+ *
+ * Every size is in design pixels (--px), measured from the product. They are true size by default;
+ * to fit the library into something else, set --scale on the root.
+ */
+
+.root {
+  --px: var(--scale, 1px);
+
+  /* On white, things turn blue. On blue, they go a shade deeper. */
+  --blue: #0e68a7;
+  --blue-deep: #0b5185;
+  --blue-press: #083a60;
+  --wash: #f6fafd;
+  --wash-hover: #e9f2f9;
+  --wash-press: #c9dfef;
+
+  /* Plain blue sinks into charcoal, so anything drawn straight onto it uses these. */
+  --blue-bright: #1a7dc4;
+  --blue-light: #55aeea;
+
+  --yellow: #fec231;
+  --green: #6cb400;
+  --green-light: #8bd41b;
+
+  --black: #000000;
+  --ink-black: #111111;
+  --night: #212121;
+  --coal: #2b2b2b;
+  --charcoal: #333333;
+  --slate: #434343;
+  --seam: #575757;
+  --on-dark: #ffffff;
+  --on-dark-quiet: #dedede;
+  --on-dark-faint: #97989d;
+
+  --text: #1f2027;
+  --text-quiet: #5c5d66;
+  --line: #b5b6ba;
+  --line-soft: #dcdde0;
+
+  /* The line round whatever is chosen. */
+  --chosen: var(--blue);
+  --chosen-hover: var(--blue-deep);
+  --chosen-press: var(--blue-press);
+  --reached: var(--line);
+
+  --lift-1:
+    0 0 0 0.5px rgb(0 0 20 / 0.08), 0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 20 / 0.06);
+  --lift-2:
+    0 0 0 0.5px rgb(0 0 20 / 0.1), 0 calc(2 * var(--px)) calc(4 * var(--px)) rgb(0 0 20 / 0.05),
+    0 calc(10 * var(--px)) calc(20 * var(--px)) calc(-6 * var(--px)) rgb(0 0 20 / 0.12),
+    0 calc(28 * var(--px)) calc(48 * var(--px)) calc(-16 * var(--px)) rgb(0 0 20 / 0.18);
+  --lift-3:
+    0 calc(3 * var(--px)) calc(6 * var(--px)) rgb(0 0 20 / 0.1),
+    0 calc(16 * var(--px)) calc(28 * var(--px)) calc(-6 * var(--px)) rgb(0 0 20 / 0.28);
+
+  font-family: var(--studio-font), system-ui, sans-serif;
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* Sizes. Anything that changes --px for what's inside it needs these worked out again. */
+.root,
+.scaled {
+  --hair: max(1px, calc(1 * var(--px)));
+  --ring: max(2px, calc(3 * var(--px)));
+
+  /* Everything is square but its buttons. */
+  --radius: calc(3 * var(--px));
+
+  --control: calc(32 * var(--px));
+  --control-small: calc(28 * var(--px));
+
+  --type-title: calc(17 * var(--px));
+  --type-group: calc(15 * var(--px));
+  --type-control: calc(14 * var(--px));
+  --type-body: calc(13 * var(--px));
+  --type-small: calc(11 * var(--px));
+}
+
+/* States ------------------------------------------------------------------ */
+
+/*
+ * Every control in the library. Each one names its colours and this picks the one to show, so they
+ * all answer the same way: hover is one step, pressed is two and gives a little, focus is one ring.
+ */
+:where(.control) {
+  --fill: transparent;
+  --fill-hover: rgb(14 104 167 / 0.09);
+  --fill-press: rgb(14 104 167 / 0.22);
+  --ink: currentcolor;
+  --ink-hover: var(--ink);
+  --ink-press: var(--ink-hover);
+  --edge: transparent;
+  --edge-hover: var(--edge);
+  --edge-press: var(--edge-hover);
+  --give: 1;
+}
+
+.control {
+  --fill-now: var(--fill);
+  --ink-now: var(--ink);
+  --edge-now: var(--edge);
+  --line-now: 0px;
+
+  background: var(--fill-now);
+  box-shadow:
+    inset 0 0 0 var(--hair) var(--edge-now),
+    0 0 0 var(--line-now) var(--night);
+  color: var(--ink-now);
+  transition:
+    background var(--hover),
+    box-shadow var(--hover),
+    color var(--hover),
+    scale var(--up);
+}
+
+@media (hover: hover) {
+  .control:hover {
+    --fill-now: var(--fill-hover);
+    --ink-now: var(--ink-hover);
+    --edge-now: var(--edge-hover);
+  }
+}
+
+.control[data-hover] {
+  --fill-now: var(--fill-hover);
+  --ink-now: var(--ink-hover);
+  --edge-now: var(--edge-hover);
+}
+
+.control:is(:active, [data-pressed]) {
+  --fill-now: var(--fill-press);
+  --ink-now: var(--ink-press);
+  --edge-now: var(--edge-press);
+
+  scale: var(--give);
+  transition:
+    background var(--down),
+    box-shadow var(--down),
+    color var(--down),
+    scale var(--down);
+}
+
+/*
+ * The product frames whatever has focus in yellow, tight against it. A dark line round that keeps it
+ * clear on white.
+ */
+.root :focus-visible {
+  outline: var(--ring) solid var(--yellow);
+  outline-offset: 0;
+}
+
+.control:focus-visible {
+  --line-now: calc(var(--ring) + var(--hair));
+}
+
+/* Edge to edge with its neighbours, where a ring outside would be cut off. */
+.root .inset:focus-visible {
+  outline-offset: calc(-1 * var(--ring));
+  box-shadow: inset 0 0 0 calc(var(--ring) + var(--hair)) var(--night);
+}
+
+.control:is(:disabled, [aria-disabled="true"]) {
+  --fill-now: var(--fill);
+  --ink-now: var(--ink);
+  --edge-now: var(--edge);
+
+  cursor: default;
+  opacity: 0.42;
+  scale: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    scale: none !important;
+  }
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+.button,
+.iconButton {
+  --give: 0.95;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control);
+  border-radius: var(--radius);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.button {
+  padding: 0 calc(16 * var(--px));
+  font-size: var(--type-control);
+}
+
+.iconButton {
+  width: calc(50 * var(--px));
+}
+
+.iconButton[data-kind="primary"] {
+  width: calc(53 * var(--px));
+}
+
+:is(.button, .iconButton)[data-kind="primary"] {
+  --fill: var(--blue);
+  --fill-hover: var(--blue-deep);
+  --fill-press: var(--blue-press);
+  --ink: #ffffff;
+}
+
+:is(.button, .iconButton)[data-kind="outline"] {
+  --fill: #ffffff;
+  --fill-hover: var(--wash-hover);
+  --fill-press: var(--wash-press);
+  --ink: var(--text);
+  --edge: var(--line);
+  --edge-hover: var(--blue);
+  --edge-press: var(--blue-deep);
+}
+
+.iconButton[data-kind="outline"] {
+  --ink: #55565e;
+  --ink-hover: var(--blue);
+  --ink-press: var(--blue-deep);
+}
+
+/* White, on charcoal. */
+.button[data-kind="light"] {
+  --fill: #ffffff;
+  --fill-hover: #d6e6f2;
+  --fill-press: #a9c9e0;
+  --ink: var(--ink-black);
+}
+
+/* Black and square, on charcoal. */
+.iconButton[data-kind="dark"] {
+  --fill: #181818;
+  --fill-hover: var(--black);
+  --fill-press: var(--black);
+  --ink-hover: var(--blue-light);
+  --ink-press: var(--blue-bright);
+
+  width: var(--control);
+  border-radius: 0;
+}
+
+.words {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+}
+
+/* While it's happening, and once it has. In the place of the words, so the button stays the same. */
+.button[data-state] > .words {
+  opacity: 0;
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.progress > i {
+  width: calc(14 * var(--px));
+  height: calc(14 * var(--px));
+  border: calc(2 * var(--px)) solid rgb(255 255 255 / 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.progress > svg {
+  animation: tick 0.35s var(--spring-snap);
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* "?", beside anything with more to say. */
+.help {
+  --ink: var(--on-dark-faint);
+  --ink-hover: #ffffff;
+  --fill-hover: var(--charcoal);
+  --fill-press: var(--slate);
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  width: var(--control);
+  margin-left: auto;
+  border-left: var(--hair) solid var(--charcoal);
+}
+
+.help > i {
+  --side: calc(16 * var(--px));
+
+  display: grid;
+  place-items: center;
+  width: var(--side);
+  height: var(--side);
+  border-radius: 50%;
+  background: currentcolor;
+  font-size: var(--type-small);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.help > i::before {
+  content: "?";
+  color: var(--mark, var(--night));
+}
+
+/* Publishing -------------------------------------------------------------- */
+
+.publish {
+  --on: 0;
+  --fill: #5b5c62;
+  --fill-hover: #4b4c52;
+  --fill-press: #3c3d42;
+  --ink: #ffffff;
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  height: calc(36 * var(--px));
+  padding: 0 calc(12 * var(--px)) 0 calc(16 * var(--px));
+  font-size: var(--type-control);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.publish[data-on] {
+  --on: 1;
+  --fill: var(--green);
+  --fill-hover: #5e9e00;
+  --fill-press: #4f8500;
+}
+
+.publishWords {
+  display: grid;
+  overflow: clip;
+  text-align: right;
+}
+
+.publishWords > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s,
+    transform 0.5s var(--spring-glide);
+}
+
+.publishWords > :first-child {
+  opacity: calc(1 - var(--on));
+  transform: translateY(calc(var(--on) * -80%));
+}
+
+.publishWords > :last-child {
+  opacity: var(--on);
+  transform: translateY(calc((1 - var(--on)) * 80%));
+}
+
+.publishTrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(38 * var(--px));
+  height: calc(20 * var(--px));
+  padding-left: calc(8 * var(--px));
+  border-radius: var(--radius);
+  background: #2f3034;
+  color: var(--green-light);
+}
+
+.publishTrack svg {
+  opacity: var(--on);
+  scale: calc(0.4 + 0.6 * var(--on));
+  transition:
+    opacity 0.2s,
+    scale 0.5s var(--spring-snap) 0.1s;
+}
+
+.publishTrack i {
+  position: absolute;
+  top: calc(2 * var(--px));
+  left: calc(2 * var(--px));
+  width: calc(7 * var(--px));
+  height: calc(16 * var(--px));
+  border-radius: calc(1 * var(--px));
+  background: #ffffff;
+  translate: calc(var(--on) * 27 * var(--px));
+  transform-origin: 0 50%;
+  transition:
+    translate 0.45s var(--spring-snap),
+    scale var(--up);
+}
+
+/* Stretches towards the middle while it's held, from whichever side it's on. */
+.publish[data-on] .publishTrack i {
+  transform-origin: 100% 50%;
+}
+
+.publish:is([role]:active, [data-pressed]) .publishTrack i {
+  scale: 1.6 1;
+}
+
+/* Elements ---------------------------------------------------------------- */
+
+.tile {
+  --tile: var(--blue);
+
+  display: grid;
+  flex: none;
+  place-content: center;
+  align-self: stretch;
+  width: calc(40 * var(--px));
+  background: var(--tile);
+  color: #ffffff;
+}
+
+.tile[data-holds] {
+  --tile: var(--yellow);
+}
+
+.tile svg {
+  width: calc(40 * var(--px));
+  height: var(--control);
+}
+
+.element {
+  --fill: var(--night);
+  --fill-hover: #131313;
+  --fill-press: var(--black);
+  --ink: #ffffff;
+  --add: var(--blue-bright);
+
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: calc(36 * var(--px));
+  padding: calc(2 * var(--px));
+  text-align: left;
+  white-space: nowrap;
+}
+
+.element > span:nth-child(2) {
+  margin-left: calc(10 * var(--px));
+}
+
+.element > svg {
+  margin: 0 calc(7 * var(--px)) 0 auto;
+  color: var(--add);
+  transition: color var(--hover);
+}
+
+@media (hover: hover) {
+  .element:hover {
+    --add: var(--blue-light);
+  }
+}
+
+.element[data-hover] {
+  --add: var(--blue-light);
+}
+
+.element:is(:active, [data-pressed]) {
+  --add: #ffffff;
+}
+
+.element[data-added] {
+  --add: var(--green-light);
+}
+
+.element[data-chip] {
+  --fill: transparent;
+  --fill-hover: var(--night);
+
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(4 * var(--px));
+  width: auto;
+  min-width: calc(64 * var(--px));
+  height: calc(60 * var(--px));
+  padding: 0 calc(5 * var(--px));
+  font-size: var(--type-small);
+}
+
+.element[data-chip] .tile {
+  align-self: center;
+  width: calc(46 * var(--px));
+  height: var(--control);
+}
+
+.element[data-chip] > span:nth-child(2) {
+  margin: 0;
+}
+
+.element > * {
+  transition: opacity 0.2s;
+}
+
+/* Out being carried: only the hole it came from is left. */
+.element[data-taken] {
+  --fill-now: transparent;
+
+  outline: var(--hair) dashed var(--seam);
+  outline-offset: calc(-1 * var(--hair));
+  transition: none;
+}
+
+.element[data-taken] > * {
+  opacity: 0;
+  transition-duration: 0s;
+}
+
+/* In the hand, it's framed as a row is. Over nowhere it can go, the blue goes out of it. */
+.element[data-lifted] {
+  outline: calc(2 * var(--px)) solid var(--blue-bright);
+  transition: outline-color var(--hover);
+}
+
+.element[data-nowhere] {
+  --add: var(--seam);
+
+  outline-color: var(--seam);
+}
+
+.group > :first-child {
+  --ink: var(--on-dark-quiet);
+  --ink-hover: #ffffff;
+  --fill-hover: var(--coal);
+  --fill-press: var(--night);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% + 20 * var(--px));
+  height: var(--control);
+  margin: calc(5 * var(--px)) calc(-10 * var(--px)) calc(4 * var(--px));
+  padding: 0 calc(18 * var(--px)) 0 calc(10 * var(--px));
+  font-size: var(--type-group);
+  white-space: nowrap;
+}
+
+.group > :first-child > svg {
+  transition: rotate 0.45s var(--spring-snap);
+}
+
+.group:not([data-open]) > :first-child > svg {
+  rotate: 90deg;
+}
+
+.groupItems {
+  display: grid;
+  gap: calc(8 * var(--px));
+}
+
+/* Closes over whatever is in it, leaving room at the sides for a ring. */
+.fold {
+  --room: calc(4 * var(--px));
+
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.45s var(--ease-out-soft);
+}
+
+.fold[data-shut] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease-out-soft),
+    visibility 0s 0.45s;
+}
+
+.fold > div {
+  overflow: clip;
+  min-height: 0;
+  margin: calc(-1 * var(--room));
+  padding: var(--room);
+}
+
+/* Charcoal panels --------------------------------------------------------- */
+
+.sidebar,
+.panel,
+.charcoal {
+  --chosen: var(--blue-light);
+  --chosen-hover: #8ccaf4;
+  --chosen-press: var(--blue-bright);
+  --reached: var(--on-dark-faint);
+
+  background: var(--charcoal);
+  box-shadow: var(--lift-2);
+  color: var(--on-dark);
+}
+
+.sidebar,
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+
+.sidebar > header {
+  display: flex;
+  flex: none;
+  height: calc(41 * var(--px));
+  background: var(--black);
+}
+
+.sidebarTitle {
+  --fill-hover: var(--night);
+  --fill-press: var(--charcoal);
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 calc(15 * var(--px)) 0 calc(12 * var(--px));
+  font-size: var(--type-title);
+  font-weight: 700;
+  text-align: left;
+}
+
+.sidebar > div {
+  flex: 1;
+  min-height: 0;
+  padding: 0 calc(10 * var(--px)) calc(12 * var(--px));
+}
+
+.sidebar[data-scrolls] > div {
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--seam) transparent;
+}
+
+.closer {
+  --fill: var(--blue);
+  --fill-hover: var(--blue-deep);
+  --fill-press: var(--blue-press);
+  --ink: #ffffff;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(42 * var(--px));
+}
+
+.search {
+  display: flex;
+  gap: calc(8 * var(--px));
+  margin: 0 calc(-10 * var(--px));
+  padding: calc(10 * var(--px));
+  border-bottom: var(--hair) solid var(--seam);
+  background: #303030;
+}
+
+.search > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.nothing {
+  padding: calc(16 * var(--px)) 0;
+  color: var(--on-dark-quiet);
+}
+
+.panel > header {
+  flex: none;
+  padding: calc(13 * var(--px)) calc(14 * var(--px)) 0;
+  background: var(--night);
+  box-shadow: inset 0 calc(-1 * var(--hair)) 0 var(--seam);
+}
+
+.panel > header h4 {
+  height: calc(30 * var(--px));
+  font-size: var(--type-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.panelBody {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(12 * var(--px));
+  min-height: 0;
+  padding: calc(12 * var(--px)) calc(14 * var(--px)) calc(16 * var(--px));
+}
+
+.panel > footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12 * var(--px)) calc(14 * var(--px));
+  border-top: var(--hair) solid var(--seam);
+  background: var(--night);
+}
+
+.tabs {
+  display: flex;
+}
+
+.tabs > * {
+  --fill-hover: var(--coal);
+  --fill-press: var(--charcoal);
+  --ink: #ffffff;
+
+  position: relative;
+  height: var(--control);
+  padding: 0 calc(15 * var(--px));
+  border: var(--hair) solid var(--seam);
+  border-bottom: 0;
+  margin-right: calc(-1 * var(--hair));
+  font-size: var(--type-control);
+  line-height: var(--control);
+}
+
+/* Part of the panel under it. Bold without moving its neighbour. */
+.tabs > [data-active] {
+  --fill: var(--charcoal);
+  --fill-hover: var(--slate);
+  --fill-press: #505050;
+
+  text-shadow:
+    0.35px 0 currentcolor,
+    -0.35px 0 currentcolor;
+}
+
+.bar > :first-child {
+  --fill: var(--blue);
+  --fill-hover: var(--blue-deep);
+  --fill-press: var(--blue-press);
+  --ink: #ffffff;
+
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  width: 100%;
+  height: var(--control);
+  padding: 0 calc(6 * var(--px));
+  font-size: var(--type-control);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bar > :first-child > svg {
+  transition: rotate 0.45s var(--spring-snap);
+}
+
+.bar:not([data-open]) > :first-child > svg {
+  rotate: -90deg;
+}
+
+.settings {
+  background: var(--coal);
+}
+
+.settings h5 {
+  display: flex;
+  align-items: center;
+  height: var(--control);
+  padding-left: calc(12 * var(--px));
+  background: var(--night);
+  font-size: var(--type-control);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.settings > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(12 * var(--px));
+  padding: calc(12 * var(--px)) calc(12 * var(--px)) calc(16 * var(--px));
+}
+
+.screenRow {
+  display: grid;
+  grid-template-columns: calc(28 * var(--px)) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: calc(14 * var(--px));
+  margin: 0 calc(-12 * var(--px));
+  padding: 0 calc(12 * var(--px));
+  color: #ffffff;
+}
+
+.screenRow + .screenRow {
+  padding-top: calc(12 * var(--px));
+  border-top: var(--hair) solid #3a3a3a;
+}
+
+.screen {
+  --fill-hover: var(--slate);
+  --fill-press: var(--seam);
+  --ink: var(--on-dark-faint);
+  --ink-hover: #ffffff;
+
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  margin: 0 calc(-2 * var(--px));
+}
+
+.screenRow[data-active] > .screen {
+  --ink: var(--chosen);
+  --ink-hover: var(--chosen-hover);
+}
+
+/* Fields ------------------------------------------------------------------ */
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(4 * var(--px));
+}
+
+.field > :is(label, span) {
+  line-height: 1.2;
+}
+
+.input {
+  --fill: #ffffff;
+  --fill-hover: #ffffff;
+  --fill-press: #ffffff;
+  --ink: #222222;
+  --edge: #c9cacd;
+  --edge-hover: var(--blue-bright);
+  --edge-press: var(--blue);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--control);
+  white-space: nowrap;
+}
+
+/* The line is twice as thick once it's reached for, or it would be lost against charcoal. */
+.input:is([data-hover], :has([data-hover])) {
+  --hair: max(1px, calc(2 * var(--px)));
+}
+
+@media (hover: hover) {
+  .input:hover {
+    --hair: max(1px, calc(2 * var(--px)));
+  }
+}
+
+.input:has([data-hover]) {
+  --edge-now: var(--edge-hover);
+}
+
+/* The ring says enough. */
+.input:is([data-focused], :has(:is(:focus-visible, [data-focused]))) {
+  --edge-now: var(--edge);
+}
+
+.input[data-select] {
+  --fill-hover: var(--wash);
+  --fill-press: var(--wash-press);
+}
+
+.input[data-lines] {
+  height: auto;
+}
+
+.input > :is(span, input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 0 calc(10 * var(--px));
+}
+
+.root .input > :focus-visible {
+  outline: none;
+}
+
+.input > :is(input, select) {
+  height: 100%;
+}
+
+.input > ::placeholder {
+  color: #6f7076;
+  opacity: 1;
+}
+
+.input > textarea {
+  display: block;
+  padding: calc(8 * var(--px)) calc(10 * var(--px));
+  line-height: 1.35;
+  resize: none;
+}
+
+/* iOS zooms the whole page into any field smaller than this. */
+@media (pointer: coarse) {
+  .input > :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+
+.input > select {
+  padding-right: calc(26 * var(--px));
+  appearance: none;
+}
+
+.input > svg {
+  position: absolute;
+  right: calc(8 * var(--px));
+  pointer-events: none;
+}
+
+.input[data-search] > svg {
+  right: auto;
+  left: calc(8 * var(--px));
+  color: #6f7076;
+}
+
+.input[data-search] > :is(span, input) {
+  overflow: hidden;
+  padding-left: calc(28 * var(--px));
+}
+
+.input[data-search] > span {
+  color: #6f7076;
+}
+
+/* The ring again, but drawn outside the field so nothing in it moves as it lands. */
+.input::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--ring));
+  border: var(--ring) solid var(--yellow);
+  box-shadow: 0 0 0 1px var(--night);
+  opacity: 0;
+  pointer-events: none;
+  scale: 1.03 1.18;
+  transition:
+    opacity 0.12s,
+    scale 0.35s var(--spring-snap);
+}
+
+.input:is([data-focused], :has(:is(:focus-visible, [data-focused])))::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.input:has(> .caret) > span {
+  width: auto;
+  padding-right: 0;
+}
+
+.caret {
+  width: max(1px, calc(1.25 * var(--px)));
+  height: calc(16 * var(--px));
+  margin-left: calc(1 * var(--px));
+  background: var(--ink-black);
+}
+
+/* Squares to pick from, each with room round it for a line and then the ring. */
+.choices {
+  --frame: calc(4 * var(--px));
+
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: calc(12 * var(--px));
+  padding: var(--frame);
+}
+
+.choice {
+  --edge-hover: var(--reached);
+  --edge-press: var(--chosen);
+  --give: 0.94;
+
+  position: relative;
+  height: var(--control);
+}
+
+.choice[data-active] {
+  --edge: var(--chosen);
+  --edge-hover: var(--chosen-hover);
+  --edge-press: var(--chosen-press);
+}
+
+.choice.choice {
+  background: none;
+  box-shadow: none;
+}
+
+.choice > :not(input) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.choice::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--frame));
+  border: calc(2 * var(--px)) solid var(--edge-now);
+  transition:
+    border-color var(--hover),
+    box-shadow var(--hover);
+}
+
+.choice[data-active]::after {
+  animation: chosen 0.45s var(--spring-snap);
+}
+
+@keyframes chosen {
+  from {
+    scale: 0.86;
+  }
+}
+
+.choice:has(:focus-visible)::after {
+  box-shadow:
+    0 0 0 var(--ring) var(--yellow),
+    0 0 0 calc(var(--ring) + 1px) var(--night);
+}
+
+/* The real control, laid invisibly over its picture. */
+.choice > input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* White surfaces ---------------------------------------------------------- */
+
+.section {
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+}
+
+.section > header {
+  position: relative;
+}
+
+.sectionTitle {
+  --ink: #3b3c46;
+  --ink-hover: var(--blue);
+  --ink-press: var(--blue-deep);
+
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  width: 100%;
+  height: calc(50 * var(--px));
+  padding: 0 calc(16 * var(--px)) 0 calc(14 * var(--px));
+  font-size: var(--type-title);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sectionTitle > svg {
+  transition: rotate 0.45s var(--spring-snap);
+}
+
+.section[data-open] .sectionTitle > svg {
+  rotate: 180deg;
+}
+
+.section > header > .help {
+  --mark: #ffffff;
+  --ink: var(--blue);
+  --ink-hover: var(--blue-deep);
+  --ink-press: var(--blue-press);
+  --fill-hover: transparent;
+  --fill-press: transparent;
+  --give: 0.92;
+
+  position: absolute;
+  top: calc(9 * var(--px));
+  right: calc(10 * var(--px));
+  height: var(--control);
+  border: 0;
+}
+
+.section > header > .help > i {
+  --side: calc(20 * var(--px));
+
+  font-size: var(--type-body);
+}
+
+.section > div {
+  transition: opacity 0.2s ease-out;
+}
+
+/* Closed, it's still there to be measured. */
+.section:not([data-open]) > div {
+  position: absolute;
+  right: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.menu {
+  position: absolute;
+  z-index: 60;
+  width: calc(148 * var(--px));
+  padding: calc(5 * var(--px)) 0;
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+  transform-origin: 100% 0;
+  animation: menu-open 0.3s var(--spring-snap);
+}
+
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.menu > button {
+  --fill-hover: var(--blue);
+  --fill-press: var(--blue-press);
+  --ink: var(--text);
+  --ink-hover: #ffffff;
+
+  display: block;
+  width: 100%;
+  height: var(--control);
+  padding: 0 calc(14 * var(--px));
+  text-align: left;
+}
+
+/* Layout canvas ----------------------------------------------------------- */
+
+.canvas {
+  --glide: transform 0.6s var(--spring-glide);
+
+  position: relative;
+  width: calc(var(--width) * var(--px));
+  height: calc(var(--height) * var(--px));
+}
+
+.box,
+.slot {
+  position: absolute;
+  z-index: calc(var(--z) + 1);
+  top: 0;
+  left: 0;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition: var(--glide);
+}
+
+.box {
+  --rule: var(--line);
+  --ground: #ffffff;
+  --sx: calc(var(--w) / var(--width));
+  --sy: calc(var(--h) / 400);
+
+  pointer-events: none;
+}
+
+.box > .face,
+.controls > * {
+  pointer-events: auto;
+}
+
+.canvas[data-still] * {
+  transition: none !important;
+}
+
+/* Four edges and a fill, each stretched along its length only, so lines never thicken. */
+.box > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition:
+    var(--glide),
+    background var(--hover);
+}
+
+.box > [data-fill] {
+  width: calc(var(--width) * var(--px));
+  height: calc(400 * var(--px));
+  background: var(--ground);
+  transform: scale(var(--sx), var(--sy));
+}
+
+.box > [data-edge] {
+  background: var(--rule);
+}
+
+.box > :is([data-edge="top"], [data-edge="bottom"]) {
+  width: calc(var(--width) * var(--px));
+  height: var(--hair);
+  transform: scaleX(var(--sx));
+}
+
+.box > :is([data-edge="left"], [data-edge="right"]) {
+  width: var(--hair);
+  height: calc(400 * var(--px));
+  transform: scaleY(var(--sy));
+}
+
+.box > [data-edge="bottom"] {
+  transform: translateY(calc(var(--h) * var(--px) - 100%)) scaleX(var(--sx));
+}
+
+.box > [data-edge="right"] {
+  transform: translateX(calc(var(--w) * var(--px) - 100%)) scaleY(var(--sy));
+}
+
+/* Reaching for anything on a row reaches for the row. */
+.box:has(> .face[data-hover], > .controls > [data-hover]) {
+  --rule: var(--blue);
+}
+
+@media (hover: hover) {
+  .box:hover {
+    --rule: var(--blue);
+  }
+}
+
+.box[data-selected] {
+  --rule: var(--blue);
+  --ground: var(--wash);
+}
+
+/* What it would go inside. */
+.box[data-over] {
+  --rule: var(--blue);
+  --ground: var(--wash-hover);
+}
+
+.box[data-lifted="root"] {
+  --rule: var(--blue);
+}
+
+.box:has(> .face:is(:active, [data-pressed])) {
+  --rule: var(--blue-deep);
+}
+
+.box:is([data-selected], [data-lifted="root"]) > :is([data-edge="top"], [data-edge="bottom"]) {
+  height: calc(2 * var(--px));
+}
+
+.box:is([data-selected], [data-lifted="root"]) > :is([data-edge="left"], [data-edge="right"]) {
+  width: calc(2 * var(--px));
+}
+
+.face {
+  --ink: var(--ink-black);
+
+  position: absolute;
+  top: calc(2 * var(--px));
+  left: calc(2 * var(--px));
+  display: flex;
+  align-items: center;
+  width: calc(var(--w) * var(--px) - 4 * var(--px));
+  height: calc(36 * var(--px));
+  text-align: left;
+  white-space: nowrap;
+
+  /* Its fill goes right up to the edges of the row. */
+  box-shadow:
+    0 0 0 var(--hair) var(--fill-now),
+    0 0 0 var(--line-now) var(--night);
+}
+
+/* The rest of the row is still being pointed at while one of its controls is. */
+@media (hover: hover) {
+  .box:hover > .face:not(:active) {
+    --fill-now: var(--fill-hover);
+  }
+}
+
+:is(.face, .element)[data-grab] {
+  cursor: grab;
+}
+
+/* Scrolling with a finger still works everywhere but on the tile, which is for dragging. */
+[data-grab] .tile {
+  touch-action: none;
+}
+
+/* In a row, a sideways finger scrolls it and any other picks the element up. */
+[data-grab][data-chip] .tile {
+  touch-action: pan-x;
+}
+
+.face > :last-child {
+  margin-left: calc(10 * var(--px));
+}
+
+/* The two at the end of a row: open or close it, and everything else. */
+.controls {
+  --reach: calc(60 * var(--px));
+
+  position: absolute;
+  top: calc(2 * var(--px));
+  left: calc(-1 * var(--reach));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--reach);
+  height: calc(36 * var(--px));
+  padding-right: calc(4 * var(--px));
+  color: var(--blue);
+  transform: translateX(calc(var(--w) * var(--px)));
+  transition: var(--glide);
+}
+
+.controls > * {
+  --ink-hover: var(--blue-deep);
+  --ink-press: var(--blue-press);
+  --fill-hover: #cfe2f0;
+  --fill-press: #a5c8e1;
+
+  display: grid;
+  place-items: center;
+  width: var(--control-small);
+  height: var(--control-small);
+}
+
+/* Its menu is open. */
+.controls > [aria-expanded="true"] {
+  --fill: var(--blue);
+  --fill-hover: var(--blue-deep);
+  --fill-press: var(--blue-press);
+  --ink: #ffffff;
+  --ink-hover: #ffffff;
+  --ink-press: #ffffff;
+}
+
+.slot {
+  --z: 30;
+
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+  background: rgb(14 104 167 / 0.12);
+  outline: calc(1.5 * var(--px)) dashed var(--blue);
+  outline-offset: calc(-1.5 * var(--px));
+}
+
+/* Whatever is being carried goes exactly where the pointer goes. */
+.box[data-lifted] {
+  z-index: calc(var(--z) + 40);
+  transform: translate(
+    calc((var(--x) + var(--dx, 0)) * var(--px)),
+    calc((var(--y) + var(--dy, 0)) * var(--px))
+  );
+  transition: var(--carry, none);
+}
+
+.box[data-lifted="root"] {
+  filter: drop-shadow(0 calc(10 * var(--px)) calc(10 * var(--px)) rgb(0 0 20 / 0.22));
+}
+
+/* With something in the hand, nothing else answers. */
+.canvas[data-carrying] :is(.box > .face, .controls > *) {
+  pointer-events: none;
+}
+
+.after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(calc((var(--height) + 12) * var(--px)));
+  transition: var(--glide);
+}
+
+/* On the page ------------------------------------------------------------- */
+
+.outline {
+  --tint: transparent;
+
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  outline: calc(2 * var(--px)) solid var(--blue);
+  outline-offset: calc(10 * var(--px));
+  background: var(--tint);
+  box-shadow: 0 0 0 calc(3 * var(--px)) var(--tint);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    background var(--hover),
+    box-shadow var(--hover),
+    outline-offset 0.5s var(--spring-snap);
+}
+
+.outline[data-visible] {
+  opacity: 1;
+  outline-offset: calc(3 * var(--px));
+}
+
+/* A part of the page that can be picked. Only the innermost one under the pointer answers. */
+@media (hover: hover) {
+  :hover:not(:has([data-part]:hover)) > .outline[data-live] {
+    --tint: rgb(14 104 167 / 0.08);
+
+    opacity: 1;
+    outline-offset: calc(3 * var(--px));
+  }
+
+  :hover:not(:has([data-part]:hover)) > .outline[data-live]:not([data-visible]) {
+    outline-width: var(--hair);
+    transition:
+      opacity var(--hover),
+      background var(--hover),
+      box-shadow var(--hover);
+  }
+}
+
+[data-hover] > .outline[data-live] {
+  --tint: rgb(14 104 167 / 0.08);
+
+  opacity: 1;
+  outline-offset: calc(3 * var(--px));
+}
+
+:active:not(:has([data-part]:active)) > .outline[data-live] {
+  --tint: rgb(14 104 167 / 0.2);
+}
+
+.cursor {
+  position: absolute;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transform: translate(calc(var(--x, 0) * var(--px)), calc(var(--y, 0) * var(--px)));
+  transition:
+    var(--carry, none),
+    opacity 0.3s;
+}
+
+.cursor[data-hidden] {
+  opacity: 0;
+}
+
+.cursor svg {
+  display: block;
+  width: calc(24 * var(--px));
+  height: calc(30 * var(--px));
+  margin: calc(-3 * var(--px)) 0 0 calc(-3 * var(--px));
+  filter: drop-shadow(0 calc(2 * var(--px)) calc(2 * var(--px)) rgb(0 0 0 / 0.3));
+  transform-origin: 15% 10%;
+  transition: transform 0.3s var(--spring-snap);
+}
+
+.cursor[data-pressed] svg {
+  transform: scale(0.84);
+}
+
+/* Fingers ----------------------------------------------------------------- */
+
+/*
+ * A finger needs more to aim at than a pointer does. Nothing looks any different: what answers is
+ * taller than what can be seen, as far as whatever is next to it allows.
+ */
+@media (pointer: coarse) {
+  :is(.publish, .screen, .bar > :first-child, .group > :first-child) {
+    position: relative;
+  }
+
+  :is(.button, .iconButton, .publish)::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, (100% - 44px) / 2) 0;
+  }
+
+  :is(.tabs > *, .screen, .bar > :first-child, .controls > *)::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  /* The ends of a row reach further out. */
+  .controls > * {
+    position: relative;
+  }
+
+  .controls > :first-child::before {
+    left: -8px;
+  }
+
+  .controls > :last-child::before {
+    right: -4px;
+  }
+
+  .group > :first-child::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0 -2px;
+  }
+
+  .input:not([data-lines]) > :is(input, select) {
+    height: calc(100% + 8px);
+    margin-block: -4px;
+  }
+
+  .choice > input {
+    inset: -4px 0;
+    height: calc(100% + 8px);
+  }
+}

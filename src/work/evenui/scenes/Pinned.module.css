@@ -1,0 +1,137 @@
+/*
+ * Drawn 340 wide and as tall as the card. The bottom 57px belong to the homepage's label, and
+ * everything keeps 20 from it and from the edges.
+ */
+
+.scene {
+  --scale: calc(100cqi / 340);
+  --frame-w: calc(300 * var(--px));
+  --u: calc(var(--frame-w) / 390);
+  --top: calc(80 * var(--px));
+  --bottom: calc(57px + 20 * var(--px));
+  --fix: calc((196 + 19.2 * var(--lines)) * var(--px));
+
+  /* How much of the page shows between its top bar and the fix, and so how far it has to move. */
+  --view: calc(100cqb - var(--top) - 30 * var(--px) - var(--fix) - var(--bottom));
+  --need: calc(var(--end) * var(--u) - var(--view));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.header {
+  position: absolute;
+  inset: calc(20 * var(--px)) calc(20 * var(--px)) auto;
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+}
+
+.header > div {
+  flex: 1;
+}
+
+.header h4 {
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+}
+
+.header p {
+  color: var(--e-text-3);
+}
+
+.frame {
+  position: absolute;
+  top: var(--top);
+  bottom: calc(var(--bottom) + 12 * var(--px));
+  left: calc(20 * var(--px));
+  width: var(--frame-w);
+  translate: calc(var(--pointer-x, 0) * -2px) calc(var(--pointer-y, 0) * -2px);
+}
+
+/*
+ * It only ever stops in a gap between two things, so the top bar never cuts one in half. These are
+ * the gaps, and the first one far enough down wins: the rest are pushed out of the running.
+ */
+.page {
+  --a: calc(86 * var(--u));
+  --b: calc(144 * var(--u));
+  --c: calc(242 * var(--u));
+  --d: calc(1522 * var(--u));
+  --e: calc(1705 * var(--u));
+
+  transform: translateY(
+    calc(
+      -1 *
+        min(
+          9999 * max(0px, var(--need)),
+          var(--a) + 9999 * max(0px, var(--need) - var(--a)),
+          var(--b) + 9999 * max(0px, var(--need) - var(--b)),
+          var(--c) + 9999 * max(0px, var(--need) - var(--c)),
+          var(--d) + 9999 * max(0px, var(--need) - var(--d)),
+          var(--e)
+        )
+    )
+  );
+  transition: transform 1s var(--spring-glide);
+}
+
+/* The line gets to these at different moments, and later when the card is short. */
+.scene[data-step="scan"] {
+  --scan: 1.6s;
+  --reach: 0.84s;
+}
+
+@container (max-aspect-ratio: 11 / 20) {
+  .scene[data-step="scan"] {
+    --reach: 0.68s;
+  }
+}
+
+.scene[data-step="scan"] [data-issue] > i {
+  transition-delay: var(--reach);
+}
+
+.scene[data-step="scan"] [data-issue="contrast"] > i {
+  transition-delay: calc(var(--reach) + 0.1s);
+}
+
+.scene[data-step="scan"] [data-issue="section"] > i {
+  transition-delay: calc(var(--reach) + 0.5s);
+}
+
+/* The fix floats over the page, and off the end of it. */
+.fix {
+  position: absolute;
+  right: calc(20 * var(--px));
+  bottom: var(--bottom);
+  left: calc(44 * var(--px));
+  border-radius: var(--radius-panel);
+  box-shadow: var(--lift-2);
+  opacity: 0;
+  transform: translateY(calc(34 * var(--px))) scale(0.96);
+  translate: calc(var(--pointer-x, 0) * 4px) calc(var(--pointer-y, 0) * 4px);
+  transition:
+    opacity 0.2s,
+    transform 0.4s cubic-bezier(0.4, 0, 0.8, 0.4);
+}
+
+.fix[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s,
+    transform 0.75s var(--spring-snap);
+}
+
+/* A shorter card has to leave more of the page in view. */
+@container (min-aspect-ratio: 11 / 20) {
+  .scene {
+    --fix: calc(166 * var(--px));
+  }
+
+  .fix pre {
+    display: none;
+  }
+}

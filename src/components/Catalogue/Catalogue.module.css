@@ -1,0 +1,21 @@
+.card {
+  height: 100%;
+}
+
+/* One after another, but close together: what you can see has landed in well under a second. */
+.card[data-arriving] {
+  animation: arrive 0.7s calc(var(--turn) * 55ms) var(--ease-out-soft) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-arriving] {
+    animation: none;
+  }
+}

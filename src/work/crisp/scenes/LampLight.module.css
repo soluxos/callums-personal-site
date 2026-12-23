@@ -1,0 +1,268 @@
+/*
+ * Drawn on 1408 design pixels of width. Lengths that start with a hook are measured down from it:
+ * the middle of the top edge, where the lamp hangs.
+ */
+
+.scene {
+  --scale: calc(100cqi / 1408);
+  --greeting: 262;
+  --words: 270;
+  --cord: 96;
+  --lamp: 1;
+  /* From the hook to the bulb. */
+  --bulb: calc(var(--cord) + 126 * var(--lamp));
+  /* From the hook to the furthest corner, which the darkness has to reach however far it swings. */
+  --far: hypot(50cqi, 100cqb);
+
+  position: absolute;
+  inset: 0;
+}
+
+.room {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Plaster, as it looks in full light. */
+.wall,
+.grain {
+  --speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .14 0 0 0 0 .08 .9 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  position: absolute;
+  inset: 0;
+  background: var(--speckle) 0 0 / 240px;
+}
+
+.wall {
+  background-color: #ab8f69;
+}
+
+/* Over everything, so the slow falloff doesn't show in bands. */
+.grain {
+  opacity: 0.16;
+}
+
+.words {
+  position: absolute;
+  inset: calc(var(--words) * var(--px)) 0 auto;
+}
+
+/* The words stand off the wall, so each letter's shadow falls away from the bulb: the same words,
+   scaled up from wherever the bulb is. Further from the wall is further from sharp. */
+.cast {
+  --away: 0.028;
+  --soft: 2.5;
+
+  position: absolute;
+  inset: 0;
+  color: rgb(24 13 4);
+  opacity: 0.62;
+  transform-origin: 50% 0;
+  transform: translate(
+      calc(var(--swing-x, 0) * var(--bulb) * var(--away) * var(--px)),
+      calc(var(--swing-y, 1) * var(--bulb) * var(--away) * -1 * var(--px))
+    )
+    scale(calc(1 + var(--away)));
+}
+
+.cast > * {
+  filter: blur(calc(var(--soft) * var(--px)));
+}
+
+.cast[data-depth="2"] {
+  --away: 0.075;
+  --soft: 8;
+
+  opacity: 0.46;
+}
+
+.cast[data-depth="3"] {
+  --away: 0.145;
+  --soft: 20;
+
+  opacity: 0.4;
+}
+
+/* The room's only other light is the page's own. */
+.nav {
+  position: absolute;
+  inset: calc(24 * var(--px)) 20px auto;
+  opacity: 0.5;
+}
+
+/* Lamp -------------------------------------------------------------------- */
+
+.rig {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: rotate(calc(var(--swing, 0) * 1deg));
+}
+
+.rig > * {
+  position: absolute;
+}
+
+/* The shade cuts the light off to either side; within that, it falls away as light does. */
+.dark {
+  --y: calc(0.45 * var(--far) + var(--bulb) * var(--px));
+
+  top: calc(-0.45 * var(--far));
+  left: calc(-1 * var(--far));
+  width: calc(2 * var(--far));
+  height: calc(1.5 * var(--far));
+  background:
+    conic-gradient(
+      from 180deg at 50% calc(var(--y) - 14 * var(--px)),
+      transparent 63deg,
+      rgb(8 7 7 / 0.42) 71deg,
+      rgb(8 7 7 / 0.86) 80deg,
+      rgb(8 7 7 / 0.93) 96deg 264deg,
+      rgb(8 7 7 / 0.86) 280deg,
+      rgb(8 7 7 / 0.42) 289deg,
+      transparent 297deg
+    ),
+    radial-gradient(
+      circle at 50% var(--y),
+      rgb(8 7 7 / 0) 0,
+      rgb(8 7 7 / 0.05) calc(140 * var(--px)),
+      rgb(8 7 7 / 0.2) calc(270 * var(--px)),
+      rgb(8 7 7 / 0.42) calc(400 * var(--px)),
+      rgb(8 7 7 / 0.64) calc(540 * var(--px)),
+      rgb(8 7 7 / 0.81) calc(700 * var(--px)),
+      rgb(8 7 7 / 0.93) calc(940 * var(--px))
+    );
+}
+
+/* What catches the air around the bulb. */
+.halo {
+  top: calc((var(--bulb) - 330) * var(--px));
+  left: calc(-420 * var(--px));
+  width: calc(840 * var(--px));
+  height: calc(700 * var(--px));
+  background: radial-gradient(
+    closest-side,
+    rgb(255 196 112 / 0.34),
+    rgb(255 180 96 / 0.13) 34%,
+    rgb(255 170 90 / 0.04) 66%,
+    transparent
+  );
+}
+
+.cord {
+  top: calc(-60 * var(--px));
+  left: calc(-1.5 * var(--px));
+  width: calc(3 * var(--px));
+  height: calc((var(--cord) + 62) * var(--px));
+  background: linear-gradient(90deg, #131213, #3a383a 45%, #131213);
+}
+
+.lamp {
+  top: calc(var(--cord) * var(--px));
+  left: calc(-130 * var(--lamp) * var(--px));
+  width: calc(260 * var(--lamp) * var(--px));
+}
+
+/* The bulb, dimmed. */
+.dim {
+  top: calc((var(--cord) + 109 * var(--lamp)) * var(--px));
+  left: calc(-124 * var(--lamp) * var(--px));
+  width: calc(248 * var(--lamp) * var(--px));
+  height: calc(30 * var(--lamp) * var(--px));
+  border-radius: 50%;
+  background: #1b1309;
+  opacity: 0;
+}
+
+.out {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  opacity: 0;
+}
+
+[data-step="falter"] :is(.out, .dim) {
+  animation: falter 0.7s linear;
+}
+
+[data-step="falter"] .halo {
+  animation: glimmer 0.7s linear;
+}
+
+@keyframes falter {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.72;
+  }
+  16% {
+    opacity: 0.15;
+  }
+  26%,
+  40% {
+    opacity: 0.9;
+  }
+  47% {
+    opacity: 0.2;
+  }
+  58% {
+    opacity: 0.5;
+  }
+  72% {
+    opacity: 0.04;
+  }
+}
+
+@keyframes glimmer {
+  8% {
+    opacity: 0.3;
+  }
+  16% {
+    opacity: 0.85;
+  }
+  26%,
+  40% {
+    opacity: 0.06;
+  }
+  47% {
+    opacity: 0.8;
+  }
+  58% {
+    opacity: 0.5;
+  }
+  72% {
+    opacity: 1;
+  }
+}
+
+/* Two columns: closer in. */
+@container (aspect-ratio < 1.75) {
+  .scene {
+    --scale: calc(100cqi / 1060);
+    --greeting: 236;
+    --words: 330;
+    --cord: 128;
+  }
+}
+
+/* Upright: one word above the other. */
+@container (aspect-ratio < 1.1) {
+  .scene {
+    --scale: calc(100cqi / 560);
+    --greeting: 232;
+    --words: 268;
+    --cord: 72;
+    --lamp: 0.82;
+  }
+
+  .words span {
+    display: block;
+  }
+
+  .nav li:not([data-current], :last-child) {
+    display: none;
+  }
+}

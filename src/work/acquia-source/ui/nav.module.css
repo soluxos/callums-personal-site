@@ -1,0 +1,614 @@
+/*
+ * The navigation. Rows are absolutely placed and moved with transforms, so opening a section,
+ * collapsing to icons and coming back are all one continuous movement.
+ */
+
+.nav {
+  --full: calc(240 * var(--px));
+  --rail: calc(48 * var(--px));
+  --glide: 0.62s var(--spring-glide);
+
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--full);
+  user-select: none;
+}
+
+/*
+ * Folding slides the panel out from under its own contents, which hold still. Both are transforms on
+ * the same spring, so its edge and what it reveals never come apart. It slides off to the left, so
+ * whatever holds it either clips it there or says how to with --plate.
+ */
+.plate {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  clip-path: var(--plate);
+  border-right: max(1px, calc(1 * var(--px))) solid var(--chrome-150);
+  background: #ffffff;
+  transition:
+    transform var(--glide),
+    clip-path var(--glide),
+    box-shadow 0.3s;
+}
+
+.nav[data-collapsed] .plate {
+  transform: translateX(calc(var(--rail) - var(--full)));
+}
+
+/* Opened over the page, on a tablet. */
+.nav[data-over]:not([data-collapsed]) .plate {
+  box-shadow: 0 0 calc(40 * var(--px)) rgb(20 45 65 / 0.18);
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(48 * var(--px));
+  transition: transform var(--glide);
+}
+
+.nav[data-collapsed] .inner {
+  transform: translateX(calc(var(--full) - var(--rail)));
+}
+
+.brand {
+  position: absolute;
+  top: calc(9 * var(--px));
+  left: calc(12 * var(--px));
+}
+
+/* Sections ---------------------------------------------------------------- */
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: calc(4 * var(--px)) calc(4 * var(--px)) calc(10 * var(--px));
+  mask-image: linear-gradient(#000 calc(100% - 14 * var(--px)), transparent);
+}
+
+.list {
+  position: relative;
+  height: calc(var(--height) * var(--px));
+}
+
+.section {
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(calc(var(--y) * var(--px)));
+  transition: transform var(--glide);
+}
+
+/* The panel behind an open section and its pages. */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc((var(--row) + var(--inside)) * var(--px));
+  border-radius: var(--radius-small);
+  background: var(--chrome-nav);
+  clip-path: inset(0 0 calc(var(--inside) * var(--px)) 0 round calc(4 * var(--px)));
+  opacity: 0;
+  transition:
+    clip-path var(--glide),
+    opacity 0.3s;
+}
+
+.section[data-current]::before {
+  opacity: 1;
+}
+
+.section[data-open]::before {
+  clip-path: inset(0 0 0 0 round calc(4 * var(--px)));
+}
+
+.row {
+  --ink: var(--chrome-700);
+  --ink-hover: var(--chrome-900);
+  --give: 1;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  width: 100%;
+  height: calc(var(--row, 40) * var(--px));
+  padding: 0 calc(12 * var(--px));
+  border-radius: var(--radius-small);
+  font-size: calc(14 * var(--px));
+  text-align: left;
+  white-space: nowrap;
+}
+
+.section,
+.foot {
+  isolation: isolate;
+}
+
+.row > svg:first-child {
+  color: var(--chrome-500);
+  transition: color 0.25s;
+}
+
+.section[data-current] .row {
+  --ink: var(--chrome-950);
+
+  font-weight: 600;
+}
+
+.section[data-current] .row > svg:first-child {
+  color: var(--primary-800);
+}
+
+.label,
+.chevron {
+  transition: opacity 0.3s;
+}
+
+.nav[data-collapsed] :is(.label, .chevron) {
+  opacity: 0;
+}
+
+/* A shortcut that sits on a row, with states of its own. */
+.extra {
+  --ink: var(--chrome-600);
+  --ink-hover: var(--chrome-900);
+  --fill-hover: rgb(78 120 150 / 0.16);
+  --fill-press: rgb(78 120 150 / 0.28);
+  --give: 0.92;
+
+  position: absolute;
+  top: calc((var(--row) - 26) / 2 * var(--px));
+  right: calc(32 * var(--px));
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
+  border-radius: var(--radius-small);
+}
+
+.extra[data-boxed] {
+  --fill: #ffffff;
+  --fill-hover: var(--chrome-50);
+  --fill-press: var(--chrome-100);
+  --edge: var(--chrome-200);
+  --edge-hover: var(--chrome-400);
+}
+
+.nav[data-collapsed] .extra {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+}
+
+.chevron {
+  margin-left: auto;
+  color: var(--chrome-700);
+  rotate: -90deg;
+  transition:
+    rotate var(--glide),
+    opacity 0.3s;
+}
+
+.section[data-open] .chevron {
+  rotate: 0deg;
+}
+
+/* One bar for the whole list, so it travels from section to section. */
+.accent {
+  position: absolute;
+  z-index: 1;
+  top: calc(13 * var(--px));
+  left: 0;
+  width: calc(3 * var(--px));
+  height: calc(14 * var(--px));
+  border-radius: calc(1.5 * var(--px));
+  background: var(--nav-accent);
+  transform: translateY(calc(var(--at) * var(--px)));
+  transition: transform var(--glide);
+  pointer-events: none;
+}
+
+/* Pages in the open section ----------------------------------------------- */
+
+.pages {
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: calc(4 * var(--px)) calc(8 * var(--px)) calc(4 * var(--px)) calc(30 * var(--px));
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--glide),
+    visibility 0s 0.62s;
+}
+
+.section[data-open] .pages {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path var(--glide),
+    visibility 0s;
+}
+
+.pages::before {
+  content: "";
+  position: absolute;
+  inset: calc(4 * var(--px)) calc(8 * var(--px)) auto calc(30 * var(--px));
+  height: calc(32 * var(--px));
+  border-radius: var(--radius-small);
+  /* The same bar as the section it's in, on a fill a step darker than the panel. */
+  background:
+    linear-gradient(var(--nav-accent), var(--nav-accent)) 0 50% / calc(3 * var(--px))
+      calc(14 * var(--px)) no-repeat,
+    var(--nav-selected);
+  transform: translateY(calc(var(--page) * 36 * var(--px)));
+  transition: transform 0.5s var(--spring-glide);
+}
+
+.pages li + li {
+  margin-top: calc(4 * var(--px));
+}
+
+.page {
+  --ink: var(--chrome-600);
+  --ink-hover: var(--chrome-900);
+  --give: 1;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(32 * var(--px));
+  padding: 0 calc(16 * var(--px));
+  border-radius: var(--radius-small);
+  font-size: calc(14 * var(--px));
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Its fill is drawn behind the list, so that it can travel. */
+.page[aria-current] {
+  --ink: var(--nav-accent);
+  --ink-hover: var(--nav-accent);
+
+  font-weight: 500;
+}
+
+/* Beside it --------------------------------------------------------------- */
+
+.popout,
+.tooltip {
+  position: absolute;
+  z-index: 3;
+  left: calc(100% + 8 * var(--px));
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(calc(-8 * var(--px)));
+  transition:
+    opacity 0.16s,
+    transform 0.45s var(--spring-glide),
+    visibility 0s 0.16s;
+}
+
+.popout[data-shown],
+.tooltip[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.16s,
+    transform 0.45s var(--spring-snap);
+}
+
+.nav[data-collapsed] :is(.popout, .tooltip) {
+  left: calc(var(--rail) + 8 * var(--px));
+}
+
+.popout {
+  top: min(
+    calc((52 + var(--y)) * var(--px) - var(--scrolled, 0px)),
+    calc(100% - (var(--tall) + 12) * var(--px))
+  );
+  min-width: calc(200 * var(--px));
+  padding: calc(8 * var(--px)) calc(4 * var(--px));
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+}
+
+/* So the pointer can cross the gap. */
+.popout::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 calc(-10 * var(--px));
+}
+
+.popout .page {
+  padding: 0 calc(16 * var(--px)) 0 calc(12 * var(--px));
+}
+
+.popout .page:not([aria-current]) {
+  --ink: var(--chrome-800);
+}
+
+.popout .page[aria-current] {
+  --fill: var(--nav-selected);
+  --fill-hover: #cddde8;
+  --fill-press: #bdd2e0;
+}
+
+.tooltip {
+  top: calc((52 + 7 + var(--y)) * var(--px) - var(--scrolled, 0px));
+  height: calc(26 * var(--px));
+  padding: 0 calc(10 * var(--px));
+  border-radius: var(--radius-small);
+  background: var(--chrome-900);
+  font-size: var(--type-detail);
+  font-weight: 500;
+  line-height: calc(26 * var(--px));
+  white-space: nowrap;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  top: calc(9 * var(--px));
+  left: calc(-3 * var(--px));
+  width: calc(8 * var(--px));
+  height: calc(8 * var(--px));
+  border-radius: calc(1 * var(--px));
+  background: inherit;
+  rotate: 45deg;
+}
+
+/* Foot -------------------------------------------------------------------- */
+
+.foot {
+  display: grid;
+  gap: calc(4 * var(--px));
+  padding: calc(4 * var(--px)) calc(4 * var(--px)) calc(6 * var(--px));
+}
+
+.organisation {
+  --ink: var(--chrome-900);
+  --edge: var(--chrome-250);
+  --edge-hover: var(--chrome-400);
+  --edge-press: var(--chrome-500);
+
+  gap: calc(12 * var(--px));
+  font-weight: 600;
+}
+
+.organisation[aria-expanded="true"] {
+  --fill: var(--chrome-nav);
+  --edge: var(--chrome-400);
+}
+
+.nav[data-collapsed] .organisation {
+  --edge: transparent;
+  --edge-hover: transparent;
+  --edge-press: transparent;
+}
+
+.organisation > .chevron {
+  rotate: 180deg;
+}
+
+.organisation[aria-expanded="true"] > .chevron {
+  rotate: 0deg;
+}
+
+.name {
+  display: grid;
+  min-width: 0;
+}
+
+.name > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapse > svg:first-child {
+  transition: rotate var(--glide);
+}
+
+.nav[data-collapsed] .collapse > svg:first-child {
+  rotate: 180deg;
+}
+
+.menu {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(96 * var(--px));
+  left: calc(6 * var(--px));
+  width: calc(228 * var(--px));
+  padding: calc(10 * var(--px)) calc(4 * var(--px)) calc(6 * var(--px));
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(8 * var(--px)));
+  transition:
+    opacity 0.16s,
+    transform 0.45s var(--spring-glide),
+    visibility 0s 0.16s;
+}
+
+.menu[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.16s,
+    transform 0.45s var(--spring-snap);
+}
+
+.nav[data-collapsed] .menu {
+  bottom: calc(50 * var(--px));
+  left: calc(56 * var(--px));
+}
+
+.menu > p {
+  padding: 0 calc(10 * var(--px)) calc(6 * var(--px));
+  font-size: calc(10.5 * var(--px));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--chrome-500);
+}
+
+.choice {
+  --ink: var(--chrome-800);
+  --ink-hover: var(--chrome-950);
+  --give: 1;
+
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  width: 100%;
+  height: calc(34 * var(--px));
+  padding: 0 calc(10 * var(--px));
+  border-radius: var(--radius-small);
+  font-size: var(--type-body);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.choice[aria-checked="true"] {
+  --ink: var(--chrome-950);
+
+  font-weight: 600;
+}
+
+.choice > svg {
+  margin-left: auto;
+  color: var(--primary-800);
+}
+
+/* Phones: one menu, with sections as accordions ---------------------------- */
+
+.sheet {
+  --glide: 0.55s var(--spring-glide);
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: calc(10 * var(--px)) calc(8 * var(--px)) calc(24 * var(--px));
+  background: #ffffff;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.5s var(--ease-out-soft),
+    visibility 0s 0.5s;
+}
+
+.sheet[data-shown] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.6s var(--ease-out-soft);
+}
+
+.sheet .list {
+  margin-top: calc(10 * var(--px));
+  transform: translateY(calc(-14 * var(--px)));
+  transition: transform 0.6s var(--spring-glide);
+}
+
+.sheet[data-shown] .list {
+  transform: none;
+}
+
+.sheet .row {
+  font-size: calc(15 * var(--px));
+}
+
+.sheet .accent {
+  top: calc(17 * var(--px));
+}
+
+.sheet .organisation {
+  height: calc(46 * var(--px));
+  font-size: calc(14 * var(--px));
+}
+
+.sheet .organisation > .chevron {
+  rotate: 0deg;
+}
+
+.sheet .organisation[aria-expanded="true"] > .chevron {
+  rotate: 180deg;
+}
+
+.sheet .menu {
+  top: calc(58 * var(--px));
+  right: calc(8 * var(--px));
+  bottom: auto;
+  left: calc(8 * var(--px));
+  width: auto;
+  transform: translateY(calc(-8 * var(--px)));
+}
+
+.sheet .menu[data-shown] {
+  transform: none;
+}
+
+.sheet .choice {
+  height: calc(42 * var(--px));
+  font-size: calc(14 * var(--px));
+}
+
+.sheet .pages {
+  padding: calc(4 * var(--px)) calc(8 * var(--px)) calc(6 * var(--px)) calc(30 * var(--px));
+}
+
+.sheet .pages::before {
+  inset: calc(4 * var(--px)) calc(8 * var(--px)) auto calc(30 * var(--px));
+  height: calc(38 * var(--px));
+  transform: translateY(calc(var(--page) * 42 * var(--px)));
+}
+
+.sheet .page {
+  height: calc(38 * var(--px));
+  font-size: calc(15 * var(--px));
+}
+
+/* Nothing to mark in a section you're only looking through. */
+.sheet .pages[data-elsewhere]::before {
+  opacity: 0;
+}
+
+/* Touch: rows meet, so there's nowhere between them to miss, and a swipe carries on down the page. */
+@media (pointer: coarse) {
+  .row::after,
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: calc(-2 * var(--px)) 0;
+  }
+
+  .extra::after {
+    content: "";
+    position: absolute;
+    inset: calc(-7 * var(--px)) calc(-5 * var(--px));
+  }
+
+  .choice {
+    min-height: 36px;
+  }
+
+  .scroller,
+  .sheet {
+    overscroll-behavior: auto;
+  }
+}

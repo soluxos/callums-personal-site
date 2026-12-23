@@ -1,0 +1,149 @@
+.scene {
+  --scale: min(100cqi / 712, 100cqb / 348);
+  --big: 264;
+  --small: 172;
+  --gap: 158;
+  --mark: 54;
+  /* The widest part of a drop, where its mark goes, as a share of its height. */
+  --belly: 0.616;
+  /* Every drop's belly sits on this line, so they run together along it. */
+  --level: 182;
+
+  position: absolute;
+  inset: 0;
+}
+
+.filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.liquid {
+  position: absolute;
+  inset: 0;
+  filter: url("#source-liquid");
+}
+
+.drop,
+.source,
+.flower,
+.product {
+  --h: calc(var(--small) * var(--px));
+
+  position: absolute;
+  top: calc(var(--level) * var(--px) - var(--belly) * var(--h));
+  left: calc(50% - var(--h) * 24 / 62);
+  width: calc(var(--h) * 24 / 31);
+  height: var(--h);
+  transform-origin: 50% calc(var(--belly) * 100%);
+}
+
+.source,
+.flower {
+  --h: calc(var(--big) * var(--px));
+}
+
+.scene svg:not(.filter) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Pulled apart quickly, like something under tension. Coming back, they fall into each other. */
+.drop,
+.product {
+  transition:
+    transform 1.05s cubic-bezier(0.7, 0, 0.18, 1),
+    opacity 0.25s;
+}
+
+.source {
+  transition: transform 0.9s 0.35s var(--spring-snap);
+}
+
+[data-step="apart"] .source {
+  transform: scale(0);
+  transition: transform 0.75s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+[data-step="apart"] :is(.drop, .product) {
+  transform: translateX(calc(var(--place) * var(--gap) * var(--px)));
+  transition:
+    transform 1.25s var(--spring-snap),
+    opacity 0.35s 0.35s;
+}
+
+.product {
+  opacity: 0;
+  color: #ffffff;
+}
+
+[data-step="apart"] .product {
+  opacity: 1;
+}
+
+.scene .product svg {
+  position: absolute;
+  top: calc(var(--belly) * 100% - var(--mark) / 2 * var(--px));
+  left: calc(50% - var(--mark) / 2 * var(--px));
+  width: calc(var(--mark) * var(--px));
+  height: calc(var(--mark) * var(--px));
+}
+
+.flower {
+  transition:
+    transform 0.95s 0.42s var(--spring-snap),
+    opacity 0.2s 0.42s;
+}
+
+[data-step="apart"] .flower {
+  opacity: 0;
+  transform: scale(0.3) rotate(-90deg);
+  transition:
+    transform 0.4s ease-in,
+    opacity 0.25s;
+}
+
+/* Always turning. Its petals are a sixth of a turn apart, so that is all one loop has to be. */
+.flower svg {
+  transform-origin: 50% calc(var(--belly) * 100%);
+  animation: turn 6s linear infinite;
+}
+
+[data-mode="paused"] .flower svg,
+[data-mode="still"] .flower svg {
+  animation-play-state: paused;
+}
+
+@keyframes turn {
+  to {
+    rotate: 60deg;
+  }
+}
+
+/* Square, on a phone. */
+@container (aspect-ratio < 1.4) {
+  .scene {
+    --scale: min(100cqi / 420, 100cqb / 420);
+    --big: 296;
+    --small: 142;
+    --gap: 152;
+    --mark: 44;
+    --level: 212;
+  }
+  [data-step="apart"] :is(.drop, .product) {
+    transform: translate(
+      calc(var(--column) * var(--gap) * var(--px)),
+      calc(var(--row) * var(--gap) * var(--px))
+    );
+  }
+}
+
+/* Upright, at the end of a case study: in the middle of the space above the title. */
+@container (aspect-ratio < 0.85) {
+  .scene {
+    --level: 314;
+  }
+}

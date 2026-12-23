@@ -1,0 +1,386 @@
+/* The part of the page being checked is 340 x 280, in the middle of whatever is above the title. */
+
+.scene {
+  --title: 60px;
+  --scale: min(100cqi / 340, (100cqb - var(--title)) / 280);
+  --row: 58;
+  --gap: 12;
+  --top: 26;
+
+  position: absolute;
+  inset: 0 0 var(--title);
+  display: grid;
+  place-content: center;
+}
+
+.page {
+  position: relative;
+  width: calc(340 * var(--px));
+  height: calc(280 * var(--px));
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+}
+
+.set {
+  position: absolute;
+  inset: 0;
+}
+
+.item {
+  position: absolute;
+  inset: calc((var(--top) + var(--place) * (var(--row) + var(--gap))) * var(--px))
+    calc(54 * var(--px)) auto;
+  height: calc(var(--row) * var(--px));
+  animation: arrive 0.85s calc(var(--place) * 60ms) var(--spring-glide) backwards;
+}
+
+.set[data-first] .item {
+  animation: none;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(100cqb);
+  }
+}
+
+.set[data-state="gone"] .item {
+  animation: go 0.5s calc(var(--place) * 45ms) cubic-bezier(0.6, 0, 0.85, 0.35) forwards;
+}
+
+@keyframes go {
+  to {
+    transform: translateY(-100cqb);
+  }
+}
+
+/* The things themselves ----------------------------------------------------- */
+
+.button,
+.plan,
+.setting {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-radius: calc(10 * var(--px));
+  font-size: calc(17 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.button {
+  justify-content: center;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.plan,
+.setting {
+  justify-content: space-between;
+  padding: 0 calc(18 * var(--px));
+  background: #ffffff;
+  box-shadow:
+    0 0 0 var(--hairline) rgb(9 9 11 / 0.07),
+    0 calc(2 * var(--px)) calc(5 * var(--px)) rgb(9 9 11 / 0.05);
+  color: #0f172a;
+}
+
+.plan b {
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.setting {
+  padding-right: calc(14 * var(--px));
+}
+
+.setting i {
+  width: calc(52 * var(--px));
+  height: calc(30 * var(--px));
+  padding: calc(3 * var(--px));
+  border-radius: calc(15 * var(--px));
+  background: #22c55e;
+  transition: background-color 0.4s;
+}
+
+.setting i::before {
+  content: "";
+  display: block;
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+  margin-left: auto;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 calc(1 * var(--px)) calc(3 * var(--px)) rgb(0 0 0 / 0.2);
+}
+
+/* The odd one out is always the last, until it's fixed. */
+.item:nth-child(3) .button {
+  border-radius: calc(29 * var(--px));
+  transition: border-radius 0.6s var(--spring-snap);
+}
+
+.item:nth-child(3) .plan {
+  transform: translateY(calc(26 * var(--px)));
+  transition: transform 0.6s var(--spring-snap);
+}
+
+.item:nth-child(3) .setting i {
+  background: #14b8a6;
+}
+
+.set:is([data-state="fix"], [data-state="gone"]) .item:nth-child(3) {
+  .button {
+    border-radius: calc(10 * var(--px));
+  }
+
+  .plan {
+    transform: none;
+  }
+
+  .setting i {
+    background: #22c55e;
+  }
+}
+
+/* What EvenUI says about it ------------------------------------------------- */
+
+.finding {
+  --colour: var(--e-high);
+  --x: 54;
+  --y: 166;
+  --w: 232;
+  --h: 58;
+  --around: 5;
+  --corner: 34;
+
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--y) - var(--around)) * var(--px));
+  left: calc((var(--x) - var(--around)) * var(--px));
+  width: calc((var(--w) + 2 * var(--around)) * var(--px));
+  height: calc((var(--h) + 2 * var(--around)) * var(--px));
+  font-family: "Satoshi", system-ui, sans-serif;
+}
+
+.set[data-kind="plans"] .finding {
+  --y: 154;
+  --h: 38;
+  --around: 0;
+  --corner: 4;
+}
+
+.set[data-kind="switches"] .finding {
+  --x: 220;
+  --y: 180;
+  --w: 52;
+  --h: 30;
+  --corner: 20;
+}
+
+/* The outline: closes in on the element, then stays exactly on it. */
+.finding::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: calc(2.5 * var(--px)) solid var(--colour);
+  border-radius: calc(var(--corner) * var(--px));
+  background: color-mix(in srgb, var(--colour), transparent 100%);
+  transition:
+    inset 0.5s var(--spring-snap),
+    border-radius 0.6s var(--spring-snap),
+    border-color 0.25s,
+    opacity 0.2s;
+}
+
+/* A gap has nothing in it to outline, so it's filled. */
+.set[data-kind="plans"] .finding::before {
+  border-width: calc(1.5 * var(--px)) 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--colour), transparent 62%) 0 calc(1.5 * var(--px)),
+    color-mix(in srgb, var(--colour), transparent 88%) 0 calc(7 * var(--px))
+  );
+}
+
+.finding > b {
+  position: absolute;
+  top: calc(-13 * var(--px));
+  left: calc(-13 * var(--px));
+  display: grid;
+  place-items: center;
+  width: calc(29 * var(--px));
+  height: calc(29 * var(--px));
+  border: calc(2.5 * var(--px)) solid #ffffff;
+  border-radius: 50%;
+  background: var(--colour);
+  box-shadow: 0 calc(2 * var(--px)) calc(6 * var(--px)) rgb(9 9 11 / 0.2);
+  color: #ffffff;
+  font-size: calc(14 * var(--px));
+  font-weight: 700;
+  transition:
+    scale 0.45s 0.12s var(--spring-snap),
+    background-color 0.25s;
+}
+
+.set[data-kind="plans"] .finding > b {
+  top: calc(4.5 * var(--px));
+  left: calc(-15 * var(--px));
+}
+
+.finding > b > * {
+  grid-area: 1 / 1;
+  transition: scale 0.35s var(--spring-snap);
+}
+
+.finding > b > svg {
+  scale: 0;
+  stroke-width: 3;
+}
+
+.finding p {
+  position: absolute;
+  top: calc(100% + 9 * var(--px));
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  height: calc(34 * var(--px));
+  padding: 0 calc(13 * var(--px));
+  border-radius: calc(8 * var(--px));
+  background: #18181b;
+  box-shadow: 0 calc(8 * var(--px)) calc(20 * var(--px)) calc(-6 * var(--px)) rgb(9 9 11 / 0.4);
+  color: #a1a1aa;
+  font-family: var(--mono);
+  font-size: calc(13 * var(--px));
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition:
+    opacity 0.2s,
+    transform 0.5s var(--spring-snap);
+}
+
+.set[data-kind="buttons"] .finding p {
+  right: 50%;
+  translate: 50% 0;
+}
+
+.set[data-kind="plans"] .finding p {
+  top: 50%;
+  right: 50%;
+  height: calc(30 * var(--px));
+  translate: 50% -50%;
+}
+
+.set[data-kind="switches"] .finding p {
+  top: calc(100% + 18 * var(--px));
+  right: calc(-9 * var(--px));
+}
+
+.finding :is(s, em) {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  color: #ff9499;
+  font-style: normal;
+}
+
+.finding em {
+  color: #6ee7b0;
+}
+
+.finding p i {
+  width: calc(11 * var(--px));
+  height: calc(11 * var(--px));
+  border-radius: calc(3 * var(--px));
+}
+
+/* Not found yet, or dealt with and on its way out. */
+.set:not([data-state="found"], [data-state="fix"]) .finding {
+  &::before {
+    inset: calc(-14 * var(--px));
+    opacity: 0;
+    transition-duration: 0.2s;
+  }
+
+  > b {
+    scale: 0;
+    transition: scale 0.2s ease-in;
+  }
+
+  p {
+    opacity: 0;
+    transform: translateY(calc(8 * var(--px)));
+    transition-duration: 0.15s;
+  }
+}
+
+.set[data-state="found"] .finding p {
+  transition-delay: 0.22s;
+}
+
+/* Fixed: it all goes green, and the outline takes the element's new shape. */
+.set:is([data-state="fix"], [data-state="gone"]) .finding {
+  --colour: var(--e-good);
+
+  > b > span {
+    scale: 0;
+  }
+
+  > b > svg {
+    scale: 1;
+  }
+}
+
+.set[data-kind="buttons"]:is([data-state="fix"], [data-state="gone"]) .finding {
+  --corner: 15;
+}
+
+.set[data-kind="plans"]:is([data-state="fix"], [data-state="gone"]) .finding {
+  height: calc(12 * var(--px));
+  transition: height 0.6s var(--spring-snap);
+
+  > b {
+    top: calc(-8.5 * var(--px));
+  }
+
+  p {
+    opacity: 0;
+    transition-duration: 0.15s;
+  }
+}
+
+/* Passes down the page before anything's said about it. */
+.scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(120 * var(--px));
+  border-bottom: calc(1.5 * var(--px)) solid rgb(9 9 11 / 0.55);
+  background: linear-gradient(transparent, rgb(9 9 11 / 0.06));
+  opacity: 0;
+  transform: translateY(-101%);
+}
+
+.scan[data-active] {
+  animation: scan 1.05s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes scan {
+  0% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(100cqb - var(--title) - 100%));
+  }
+}
+
+/* A phone's card is all but square, so what's said about the last one needs more air under it. */
+@media (width < 640px) {
+  .scene {
+    --title: 76px;
+  }
+}

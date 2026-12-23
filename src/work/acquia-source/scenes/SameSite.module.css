@@ -1,0 +1,267 @@
+/*
+ * Each window is hung by the place the site turns up in it: --at-x and --at-y are where that is, in
+ * design pixels from the window's corner. So the name never moves, and the product goes past it.
+ */
+
+.scene {
+  --scale: min(100cqi / 1000, 100cqb / 424);
+  --width: 660;
+  --apart: 700;
+  --pin-x: calc(50cqi - 66 * var(--px));
+  --pin-y: min(100cqb - 152 * var(--px), 284 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.window {
+  position: absolute;
+  top: calc(var(--pin-y) - var(--at-y) * var(--px));
+  left: calc(var(--pin-x) - var(--at-x) * var(--px));
+  width: calc(var(--width) * var(--px));
+  height: calc(700 * var(--px));
+  overflow: clip;
+  border-radius: calc(8 * var(--px));
+  background: var(--page);
+  box-shadow: var(--lift-3);
+  transform: translateX(calc(var(--place) * var(--apart) * var(--px)));
+  transition:
+    transform 1.05s cubic-bezier(0.7, 0, 0.16, 1),
+    opacity 0.7s 0.1s;
+}
+
+.window:not([data-here]) {
+  opacity: 0.5;
+}
+
+.window[data-away] {
+  opacity: 0;
+}
+
+.window > header:first-child {
+  background: #ffffff;
+  border-bottom: var(--hairline) solid var(--chrome-150);
+}
+
+.window[data-view="dashboard"] {
+  --at-x: 264;
+  --at-y: 240;
+}
+
+.window[data-view="sites"] {
+  --at-x: 264;
+  --at-y: 253;
+}
+
+.window[data-view="chat"] {
+  --at-x: 264;
+  --at-y: 237;
+}
+
+/* The site ------------------------------------------------------------------ */
+
+/* Round the whole of whatever it's written on: a tag, or what an AI answer used. */
+.window :is(header, p) :has(> .found),
+.window[data-view="sites"] .found {
+  position: relative;
+}
+
+.window h4:has(.found) {
+  overflow: visible;
+}
+
+.found > i {
+  position: absolute;
+  inset: calc(-4 * var(--px));
+  border-radius: calc(16 * var(--px));
+  background: rgb(38 163 221 / 0.12);
+  box-shadow:
+    inset 0 0 0 calc(1.75 * var(--px)) var(--primary-400),
+    0 0 0 calc(4 * var(--px)) rgb(38 163 221 / 0.16);
+  opacity: 0;
+  transform: scale(1.35, 1.8);
+  transition:
+    opacity 0.25s,
+    transform 0.4s ease-in;
+}
+
+.window[data-view="sites"] .found > i {
+  inset: calc(-4 * var(--px)) calc(-8 * var(--px));
+  border-radius: calc(6 * var(--px));
+}
+
+.window[data-here] .found > i {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.72s,
+    transform 0.6s var(--spring-snap) 0.72s;
+}
+
+/* The windows --------------------------------------------------------------- */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: calc(16 * var(--px));
+  padding: calc(20 * var(--px));
+}
+
+.dashboard > :is(form, h3) {
+  grid-column: 1 / -1;
+}
+
+.dashboard h3 {
+  margin-top: calc(4 * var(--px));
+  font-size: calc(21 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: calc(28 * var(--px));
+  color: var(--text);
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(3, calc(290 * var(--px)));
+  justify-content: center;
+  gap: calc(18 * var(--px));
+  padding: calc(20 * var(--px)) 0;
+}
+
+.chatBar {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  height: calc(42 * var(--px));
+  padding: 0 calc(18 * var(--px));
+  border-bottom: var(--hairline) solid var(--chrome-150);
+  font-size: calc(13.5 * var(--px));
+  color: var(--text);
+}
+
+.chatBar > svg {
+  margin-right: calc(4 * var(--px));
+  rotate: 90deg;
+  color: var(--chrome-600);
+}
+
+.chatBar b {
+  font-weight: 500;
+  color: var(--primary-800);
+}
+
+.chat {
+  display: grid;
+  gap: calc(18 * var(--px));
+  max-width: calc(520 * var(--px));
+  margin: 0 auto;
+  padding: calc(24 * var(--px)) 0;
+}
+
+.shared {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  min-height: calc(34 * var(--px));
+  padding: calc(6 * var(--px)) calc(12 * var(--px));
+  border-radius: calc(6 * var(--px));
+  background: var(--primary-50);
+  box-shadow: inset 0 0 0 var(--hairline) #bfe3f4;
+  font-size: calc(13 * var(--px));
+  line-height: calc(18 * var(--px));
+  color: var(--nav-accent);
+}
+
+.chat .result {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  padding: calc(14 * var(--px)) calc(16 * var(--px));
+}
+
+.result > svg {
+  color: var(--primary-800);
+}
+
+.result > div {
+  flex: 1;
+}
+
+.result b {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.result small {
+  font-size: calc(12.5 * var(--px));
+  color: var(--text-quiet);
+}
+
+/* In between: closer, so the card is still full. ----------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) and (max-width: 1000px) {
+  .scene {
+    --scale: min(100cqi / 780, 100cqb / 424);
+    --pin-x: calc(50cqi - 66 * var(--px));
+  }
+}
+
+/* Upright: one thing to a window. ------------------------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 392, 100cqb / 520);
+    --width: 340;
+    --apart: 364;
+    --pin-x: 50cqi;
+    --pin-y: clamp(276 * var(--px), 50cqb - 24 * var(--px), 296 * var(--px));
+  }
+
+  .window[data-view] {
+    --at-x: 170;
+  }
+
+  .window {
+    height: calc(800 * var(--px));
+  }
+
+  .window[data-view="sites"] {
+    --at-y: 258;
+  }
+
+  .window[data-view="chat"] {
+    --at-y: 266;
+  }
+
+  .sites .side:first-child {
+    display: none;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sites {
+    grid-template-columns: calc(300 * var(--px));
+  }
+
+  .chat {
+    padding: calc(20 * var(--px)) calc(18 * var(--px));
+  }
+}
+
+/* On a phone the message box is where it would be, at the bottom of the screen. */
+@container (width < 640px) {
+  .chat {
+    grid-template-rows: auto auto auto auto 1fr;
+    height: calc(100cqb - var(--pin-y) + 176 * var(--px));
+  }
+
+  .chat > :last-child {
+    align-self: end;
+  }
+}

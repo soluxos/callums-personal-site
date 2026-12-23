@@ -1,0 +1,192 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+.stand {
+  /* A toolbar always fits. */
+  --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 304);
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 300px);
+  align-content: center;
+  justify-content: center;
+  padding: 8px var(--spacing-inset) 0;
+}
+
+.stand:has(.row, .status, .colours, .icons) {
+  grid-template-columns: auto;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  --px: 1.4px;
+}
+
+.layers {
+  width: 100%;
+}
+
+.layers > div {
+  gap: 0;
+  padding: calc(7 * var(--px));
+}
+
+/* Code -------------------------------------------------------------------- */
+
+.code {
+  width: min(480px, 100cqi - 2 * var(--spacing-inset));
+}
+
+.stand:has(.code) {
+  grid-template-columns: auto;
+}
+
+.code > div {
+  min-height: calc(214 * var(--px));
+  align-content: start;
+  padding-top: 0;
+}
+
+.code [role="tablist"] {
+  width: 200px;
+  margin-left: calc(-14 * var(--px));
+}
+
+/* Icons ------------------------------------------------------------------- */
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 44px));
+  gap: 2px;
+  color: var(--text-quiet);
+}
+
+.icons > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  transition:
+    background var(--hover),
+    color var(--hover);
+}
+
+.icons svg {
+  transition: scale 0.5s var(--spring-snap);
+}
+
+@media (hover: hover) {
+  .icons > span:hover {
+    background: #ffffff;
+    color: var(--purple);
+  }
+
+  .icons > span:hover svg {
+    scale: 1.25;
+  }
+}
+
+/* Type -------------------------------------------------------------------- */
+
+.type > span {
+  display: block;
+  margin: 0 0 18px -5px;
+  font-size: min(112px, 34cqi);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+}
+
+.type p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-quiet);
+}
+
+.type p > * {
+  color: var(--text);
+}
+
+.type b {
+  font-weight: 600;
+}
+
+.type small {
+  font-size: var(--type-label);
+}
+
+/* Components --------------------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  padding: 8px 0 0;
+}
+
+.selection {
+  display: grid;
+  gap: 16px;
+}
+
+.selection > div {
+  position: relative;
+  height: min(104px, 26cqb);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    grid-template-columns: minmax(0, calc(304 * var(--px)));
+    margin-bottom: 42px;
+    padding-block: 28px 18px;
+  }
+
+  .layers button {
+    min-height: 32px;
+  }
+}

@@ -1,0 +1,305 @@
+/*
+ * The working builder. The interface is close to true size everywhere, so it can be used; only the
+ * page being made (--u) changes to fit. Wide: elements, layout and page side by side. Medium: the
+ * elements become a strip along the bottom. Narrow: the page sits above the layout.
+ */
+
+.scene {
+  --scale: clamp(0.9px, 100cqi / 1240, 1.25px);
+  --edge: calc(28 * var(--px));
+  --gap: calc(14 * var(--px));
+  --top: calc(30 * var(--px));
+  --side: calc(232 * var(--px));
+  --middle: calc(400 * var(--px));
+  --page: calc(100cqi - 2 * var(--edge) - 2 * var(--gap) - var(--side) - var(--middle));
+  --u: calc(var(--page) / 1100);
+  --first: calc((var(--middle) - 28 * var(--px)) / 372);
+  --mx: calc(var(--pointer-x, 0) * var(--px));
+  --my: calc(var(--pointer-y, 0) * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* The page ---------------------------------------------------------------- */
+
+/* How much of each can be seen. They slide to keep whatever is in use within it. */
+.pageWindow,
+.canvasWindow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pageWindow > *,
+.canvasWindow > * {
+  pointer-events: auto;
+}
+
+.page {
+  position: absolute;
+  top: var(--top);
+  right: var(--edge);
+  width: var(--page);
+  min-height: calc(100cqb - var(--top) + 1px);
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+  transform: translateY(var(--pan, 0));
+  transition: transform 0.9s var(--spring-glide);
+}
+
+/* The layout -------------------------------------------------------------- */
+
+.sheet {
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--edge) + var(--side) + var(--gap));
+  width: var(--middle);
+  transform: translateY(var(--pan, 0));
+  transition: transform 0.9s var(--spring-glide);
+}
+
+.sheet > section[data-open] {
+  min-height: calc(100cqb - var(--top) + 1px);
+}
+
+.tools {
+  display: flex;
+  gap: calc(5 * var(--px));
+  padding: calc(8 * var(--px)) calc(14 * var(--px)) calc(10 * var(--px));
+}
+
+.canvas {
+  position: relative;
+  margin: 0 calc(14 * var(--px));
+}
+
+/* Until it's been measured, it's drawn at its usual width and shrunk to fit. */
+.canvas[data-first] > :first-child {
+  --px: var(--first);
+}
+
+.ruler {
+  position: absolute;
+  top: 0;
+  width: calc(100 * var(--px));
+}
+
+.foot {
+  position: absolute;
+  top: calc(100 * var(--px));
+  right: calc(14 * var(--px));
+  left: calc(14 * var(--px));
+  display: flex;
+  justify-content: space-between;
+  transition: transform 0.6s var(--spring-glide);
+}
+
+/* Charcoal ---------------------------------------------------------------- */
+
+.elements,
+.settings {
+  position: absolute;
+  z-index: 1;
+  top: var(--top);
+  left: var(--edge);
+  width: var(--side);
+  transition:
+    transform 0.6s var(--spring-glide),
+    opacity 0.25s;
+}
+
+.elements > *,
+.settings > * {
+  height: calc(100cqb - 2 * var(--top));
+}
+
+.strip {
+  display: none;
+}
+
+/* Two settings that can share a line where there's little height to spare. */
+.pair {
+  display: contents;
+}
+
+/* One steps back as the other comes forward. */
+.scene:not([data-panel="elements"]) .elements {
+  opacity: 0;
+  transform: scale(0.95);
+  transition-delay: 0s, 0.15s;
+}
+
+.scene:not([data-panel="settings"]) .settings {
+  opacity: 0;
+  transform: translateX(calc(-60 * var(--px)));
+}
+
+/* Carrying ---------------------------------------------------------------- */
+
+/* Whatever it passes over keeps still. */
+.scene[data-carrying] {
+  cursor: grabbing;
+}
+
+.scene[data-carrying] > :not(.carrier, .cursor) {
+  pointer-events: none;
+}
+
+.scene[data-carrying] > :not(.carrier, .cursor) * {
+  pointer-events: none;
+}
+
+.carrier,
+.cursor {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.carrier > * {
+  position: absolute;
+  top: calc(-18 * var(--px));
+  left: calc(-22 * var(--px));
+  width: calc(190 * var(--px));
+  filter: drop-shadow(0 calc(10 * var(--px)) calc(10 * var(--px)) rgb(0 0 20 / 0.28));
+}
+
+/* Medium: the elements dock along the bottom, and settings open over the page ---------------- */
+
+@container (width < 1080px) {
+  .scene {
+    --scale: 1px;
+    --edge: 20px;
+    --top: 20px;
+    --middle: clamp(292px, 44cqi, 420px);
+    --page: calc(100cqi - 2 * var(--edge) - var(--gap) - var(--middle));
+    --strip: 92px;
+  }
+
+  .sheet {
+    left: var(--edge);
+  }
+
+  .pageWindow,
+  .canvasWindow {
+    bottom: var(--strip);
+  }
+
+  .elements {
+    display: none;
+  }
+
+  .strip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: safe center;
+    height: var(--strip);
+    padding: 16px 12px;
+    overflow: auto hidden;
+    background: var(--charcoal);
+    box-shadow: 0 -10px 30px -10px rgb(0 0 20 / 0.3);
+    color: #ffffff;
+    scrollbar-width: none;
+    transition: transform 0.6s var(--spring-glide);
+  }
+
+  .settings {
+    top: auto;
+    right: var(--edge);
+    bottom: calc(var(--strip) + 16px);
+    left: auto;
+    width: 264px;
+  }
+
+  .settings > * {
+    height: auto;
+  }
+
+  .scene[data-panel="settings"] .pageWindow {
+    bottom: 440px;
+  }
+
+  .scene:not([data-panel="settings"]) .settings {
+    transform: translateY(40px);
+  }
+
+  .scene[data-panel="none"] .strip {
+    transform: translateY(110%);
+  }
+
+  .scene[data-panel="none"] :is(.pageWindow, .canvasWindow) {
+    bottom: 0;
+  }
+}
+
+/* Narrow: the page, then the layout it's made from ------------------------------------------- */
+
+@container (width < 640px) {
+  .scene {
+    --edge: 12px;
+    --top: 12px;
+    --fold: clamp(250px, 49cqb, 316px);
+    --middle: calc(100cqi - 2 * var(--edge));
+    --page: calc(100cqi - 2 * var(--edge));
+    --wide: 760;
+    --u: calc(var(--page) / 760);
+    --strip: 84px;
+  }
+
+  .pageWindow,
+  .scene:is([data-panel="settings"], [data-panel="none"]) .pageWindow {
+    bottom: calc(100% - var(--fold) + 12px);
+  }
+
+  /* The page stops where the layout begins, though its shadow can still spread sideways. */
+  .pageWindow {
+    clip-path: inset(0 -20px -12px);
+  }
+
+  .canvasWindow {
+    top: var(--fold);
+    overflow: clip;
+    margin: 0 -20px;
+    padding: 0 20px;
+    transition: bottom 0s;
+  }
+
+  .sheet {
+    top: 0;
+    left: calc(20px + var(--edge));
+  }
+
+  .strip {
+    justify-content: start;
+    padding: 12px 8px;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: calc(12 * var(--px));
+  }
+
+  .settings {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+  }
+
+  .scene[data-panel="settings"] .strip {
+    transform: translateY(100%);
+  }
+
+  .scene:not([data-panel="settings"]) .settings {
+    transform: translateY(60%);
+  }
+}

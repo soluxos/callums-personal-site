@@ -1,0 +1,698 @@
+/*
+ * The box has two layouts, and every piece knows its place in both: --x and --y before, --to-x and
+ * --to-y after. The device switch belongs to neither, since it leaves one thing for another.
+ */
+
+.scene {
+  --scale: calc(100cqi / 1180);
+  --left: 160;
+  --box-w: 860;
+  --box-y: 98;
+  --before-h: 162;
+  --after-h: 98;
+  --lift: -68;
+  --gap: 22;
+  --move: 1s cubic-bezier(0.6, 0, 0.12, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--e-chrome);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+.page[data-arriving] {
+  animation: arrive 1.15s cubic-bezier(0.6, 0, 0.12, 1) both;
+}
+
+.page[data-leaving] {
+  animation: leave 1.15s cubic-bezier(0.6, 0, 0.12, 1) both;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(112cqb);
+  }
+}
+
+@keyframes leave {
+  to {
+    transform: translateY(-112cqb);
+  }
+}
+
+/* The room it saves goes to the page being looked at. */
+.lift {
+  position: absolute;
+  top: 0;
+  left: calc(var(--left) * var(--px));
+  width: calc(var(--box-w) * var(--px));
+  transition: transform var(--move);
+}
+
+.page[data-less] .lift {
+  transform: translateY(calc(var(--lift) * var(--px)));
+}
+
+.lift > h3 {
+  position: absolute;
+  top: calc(28 * var(--px));
+  font-size: calc(24 * var(--px));
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  transition: opacity 0.4s;
+}
+
+.lift > p {
+  position: absolute;
+  top: calc(60 * var(--px));
+  font-size: var(--type-row);
+  white-space: nowrap;
+  color: var(--e-text-2);
+  transition: opacity 0.4s;
+}
+
+.page[data-less] .lift > :is(h3, p) {
+  opacity: 0;
+}
+
+/* The box -------------------------------------------------------------------------------- */
+
+.box {
+  position: absolute;
+  top: calc(var(--box-y) * var(--px));
+  width: 100%;
+  height: calc(var(--before-h) * var(--px));
+}
+
+.box > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition: transform var(--move);
+}
+
+.page[data-less] .box > * {
+  transform: translate(calc(var(--to-x) * var(--px)), calc(var(--to-y) * var(--px)));
+}
+
+/* Its two ends. The bottom one slides up behind the top one. */
+.box > i {
+  --x: 0;
+  --y: 0;
+  --to-x: 0;
+  --to-y: 0;
+
+  width: 100%;
+  background: var(--e-surface);
+}
+
+.box > :nth-child(1) {
+  --y: calc(var(--before-h) - var(--after-h));
+
+  height: calc(var(--after-h) * var(--px));
+  border: solid var(--e-line-2);
+  border-width: 0 var(--hairline) var(--hairline);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 calc(26 * var(--px)) calc(44 * var(--px)) calc(-24 * var(--px)) rgb(9 9 11 / 0.24);
+}
+
+.box > :nth-child(2) {
+  height: calc((var(--after-h) - 14) * var(--px));
+  border: solid var(--e-line-2);
+  border-width: var(--hairline) var(--hairline) 0;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+
+/* A field within a box becomes just the box. */
+.box > .field {
+  --x: 16;
+  --y: 58;
+  --to-x: 16;
+  --to-y: 6;
+
+  width: calc((var(--box-w) - 32) * var(--px));
+  height: calc(46 * var(--px));
+  border-radius: var(--radius-panel);
+  background: none;
+  box-shadow: inset 0 0 0 var(--hairline) var(--e-line-3);
+  transition:
+    transform var(--move),
+    opacity 0.35s;
+}
+
+.page[data-less] .field {
+  opacity: 0;
+}
+
+.address {
+  --x: 30;
+  --y: 58;
+  --to-x: 20;
+  --to-y: 5;
+
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  height: calc(46 * var(--px));
+  font-size: var(--type-heading);
+}
+
+.address > svg {
+  color: var(--e-text-3);
+}
+
+.kind {
+  --x: 16;
+  --y: 16;
+  --to-x: 12;
+  --to-y: 56;
+}
+
+/* It changes places with the address, so it's gone while they pass. */
+.page[data-less] .kind {
+  animation: pass 0.95s both;
+}
+
+@keyframes pass {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  22%,
+  62% {
+    opacity: 0;
+  }
+}
+
+.kind > * {
+  transition: opacity 0s 0.35s;
+}
+
+.kind > :nth-child(2) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.page[data-less] .kind > :nth-child(1) {
+  opacity: 0;
+}
+
+.page[data-less] .kind > :nth-child(2) {
+  opacity: 1;
+}
+
+.hint {
+  --x: 254;
+  --y: 22;
+  --to-x: 254;
+  --to-y: 40;
+
+  color: var(--e-text-3);
+  white-space: nowrap;
+}
+
+.box > .hint {
+  transition:
+    transform var(--move),
+    opacity 0.2s;
+}
+
+.page[data-less] .hint {
+  opacity: 0;
+}
+
+.system,
+.options {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  height: var(--control);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  color: var(--e-text-2);
+}
+
+.system {
+  --x: 602;
+  --y: 116;
+  --to-x: 207;
+  --to-y: 56;
+}
+
+.system > span {
+  position: absolute;
+  left: calc(22 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  transition: opacity 0.2s;
+}
+
+.system > span + span,
+.page[data-less] .system > span {
+  opacity: 0;
+}
+
+.page[data-less] .system > span + span {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+
+.options {
+  --x: 774;
+  --y: 116;
+  --to-x: 317;
+  --to-y: 56;
+
+  padding-left: calc(22 * var(--px));
+}
+
+.options > span {
+  position: absolute;
+  left: 0;
+  transition: opacity 0.2s;
+}
+
+.options > span + span,
+.page[data-less] .options > span {
+  opacity: 0;
+}
+
+.page[data-less] .options > span + span {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+
+.go {
+  --x: calc(var(--box-w) - 132);
+  --y: 66;
+  --to-x: calc(var(--box-w) - 120);
+  --to-y: 56;
+
+  display: grid;
+  place-items: center;
+  width: calc(108 * var(--px));
+  height: var(--control);
+  border-radius: var(--radius-control);
+  background: var(--e-accent);
+  box-shadow: var(--lift-solid);
+  font-weight: var(--weight-strong);
+  color: var(--e-on-accent);
+}
+
+.go > span {
+  transform: translateX(calc(11 * var(--px)));
+  transition: transform var(--move);
+}
+
+.page[data-less] .go > span {
+  transform: translateX(calc(-11 * var(--px)));
+}
+
+.go > svg {
+  position: absolute;
+  left: calc(12 * var(--px));
+  transition:
+    transform var(--move),
+    opacity 0.2s;
+}
+
+.go > span + svg {
+  right: calc(12 * var(--px));
+  left: auto;
+  opacity: 0;
+  transform: translateX(calc(-10 * var(--px)));
+}
+
+.page[data-less] .go > svg {
+  opacity: 0;
+}
+
+.page[data-less] .go > span + svg {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s, 0.55s;
+}
+
+/* What it found -------------------------------------------------------------------------- */
+
+.result {
+  position: absolute;
+  top: calc((var(--box-y) + var(--before-h) + var(--gap)) * var(--px));
+  width: 100%;
+  height: calc(
+    100cqb - (var(--box-y) + var(--after-h) + var(--gap) + var(--lift) - 14) * var(--px)
+  );
+  overflow: clip;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--e-surface);
+  box-shadow: 0 0 0 var(--hairline) var(--e-line-2);
+  transition: transform var(--move);
+}
+
+.page[data-less] .result {
+  transform: translateY(calc((var(--after-h) - var(--before-h)) * var(--px)));
+}
+
+.result > header {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(44 * var(--px));
+  padding: 0 calc(16 * var(--px));
+  border-bottom: var(--hairline) solid var(--e-line);
+}
+
+.result > header > b {
+  font-weight: var(--weight-heading);
+}
+
+.result > header > span {
+  color: var(--e-text-3);
+}
+
+.canvas {
+  position: absolute;
+  inset: calc(44 * var(--px)) 0 0;
+  overflow: clip;
+}
+
+.frame {
+  position: absolute;
+  top: calc(18 * var(--px));
+  bottom: calc(-20 * var(--px));
+  left: 50%;
+  width: var(--frame-w);
+  translate: -50%;
+  opacity: 0;
+  scale: 0.985;
+  transition:
+    opacity 0.22s,
+    scale 0.22s;
+}
+
+.frame[data-shown] {
+  z-index: 1;
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.22s,
+    scale 0.6s var(--spring-snap);
+}
+
+.frame[data-size="mobile"] {
+  --frame-w: calc(290 * var(--px));
+}
+
+.frame[data-size="tablet"] {
+  --frame-w: calc(520 * var(--px));
+}
+
+.frame[data-size="desktop"] {
+  --frame-w: calc(800 * var(--px));
+}
+
+/* The device switch ----------------------------------------------------------------------- */
+
+.devices {
+  --full: 336;
+  --small: 132;
+  --x: 16;
+  --y: calc(var(--box-y) + 116);
+  --to-x: calc(var(--box-w) - var(--small) - 7);
+  --to-y: calc(var(--box-y) + var(--after-h) + var(--gap) + 7);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--full) * var(--px));
+  height: var(--control);
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition: transform 1.05s cubic-bezier(0.6, 0, 0.12, 1);
+}
+
+.page[data-less] .devices {
+  transform: translate(calc(var(--to-x) * var(--px)), calc(var(--to-y) * var(--px)));
+}
+
+.devices > i {
+  position: absolute;
+  inset: 0;
+  /* Solid, because of what it passes over. */
+  background: color-mix(in srgb, var(--e-surface), var(--e-text) 6%);
+  clip-path: inset(0 0 0 0 round var(--radius-control));
+  transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.12, 1) 0.05s;
+}
+
+.page[data-less] .devices > i {
+  clip-path: inset(
+    0 calc((var(--full) - var(--small)) * var(--px)) 0 0 round var(--radius-control)
+  );
+}
+
+/* From where each option starts to where it ends. */
+.devices > i + i {
+  --start: 252.5;
+  --end: 334;
+
+  background: var(--e-raised);
+  clip-path: inset(
+    calc(2 * var(--px)) calc((var(--full) - var(--end)) * var(--px)) calc(2 * var(--px))
+      calc(var(--start) * var(--px)) round var(--radius-inner)
+  );
+  transition: clip-path 0.55s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.page[data-less] .devices > i + i {
+  clip-path: inset(
+    calc(2 * var(--px)) calc((var(--full) - var(--end)) * var(--px)) calc(2 * var(--px))
+      calc(var(--start) * var(--px)) round var(--radius-inner)
+  );
+}
+
+.page[data-less] .devices[data-device="3"] > i + i {
+  --start: 98;
+  --end: 130;
+
+  transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.12, 1) 0.05s;
+}
+
+.page[data-less] .devices[data-device="2"] > i + i {
+  --start: 66;
+  --end: 98;
+}
+
+.page[data-less] .devices[data-device="0"] > i + i {
+  --start: 2;
+  --end: 34;
+}
+
+.devices > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  height: 100%;
+  padding-left: calc(10 * var(--px));
+  font-weight: var(--weight-strong);
+  color: var(--e-text-2);
+  transform: translateX(calc(var(--at) * var(--px)));
+  transition:
+    transform 0.8s cubic-bezier(0.6, 0, 0.12, 1) 0.05s,
+    color 0.2s;
+}
+
+.devices > div[data-active] {
+  color: var(--e-text);
+}
+
+.devices > div > span {
+  transition: opacity 0.2s;
+}
+
+.page[data-less] .devices > div > span {
+  opacity: 0;
+}
+
+.devices > :nth-child(3) {
+  --at: 2;
+}
+
+.devices > :nth-child(4) {
+  --at: 92.4;
+}
+
+.devices > :nth-child(5) {
+  --at: 175.3;
+}
+
+.devices > :nth-child(6) {
+  --at: 252.5;
+}
+
+/* Only the icons, each in the middle of its own 32. */
+.page[data-less] .devices > :nth-child(3) {
+  --at: 0;
+}
+
+.page[data-less] .devices > :nth-child(4) {
+  --at: 32;
+}
+
+.page[data-less] .devices > :nth-child(5) {
+  --at: 64;
+}
+
+.page[data-less] .devices > :nth-child(6) {
+  --at: 96;
+}
+
+/* Less room -------------------------------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) and (max-width: 1000px) {
+  .scene {
+    --scale: calc(100cqi / 920);
+    --left: 30;
+  }
+}
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: calc(100cqi / 372);
+    --left: 12;
+    --box-w: 348;
+    --box-y: 104;
+    --before-h: 150;
+    --after-h: 98;
+    --lift: -92;
+    --gap: 14;
+  }
+
+  .lift > p {
+    top: calc(52 * var(--px));
+    white-space: normal;
+  }
+
+  .lift > h3 {
+    top: calc(20 * var(--px));
+  }
+
+  .hint,
+  .system,
+  .options {
+    display: none;
+  }
+
+  .box > .field {
+    --x: 12;
+    --y: 52;
+    --to-x: 12;
+
+    width: calc((var(--box-w) - 24) * var(--px));
+  }
+
+  .address {
+    --x: 24;
+    --y: 52;
+  }
+
+  .kind {
+    --x: 12;
+    --y: 12;
+  }
+
+  .go {
+    --x: calc(var(--box-w) - 128);
+    --y: 60;
+  }
+
+  .devices {
+    --x: 12;
+    --y: calc(var(--box-y) + 108);
+    --full: 324;
+  }
+
+  .devices > i + i {
+    --start: 243.5;
+    --end: 322;
+  }
+
+  .devices > :nth-child(3) {
+    --at: 0.5;
+  }
+
+  .devices > :nth-child(4) {
+    --at: 87.9;
+  }
+
+  .devices > :nth-child(5) {
+    --at: 167.8;
+  }
+
+  .devices > :nth-child(6) {
+    --at: 242;
+  }
+
+  /* The whole width of the page at every size, since showing that is what the switch is for. */
+  .frame[data-size="mobile"] {
+    --frame-w: calc(256 * var(--px));
+  }
+
+  .frame[data-size="tablet"] {
+    --frame-w: calc(292 * var(--px));
+  }
+
+  .frame[data-size="desktop"] {
+    --frame-w: calc(324 * var(--px));
+  }
+
+  /* Folds to the right, and is out of the way before the result comes up under it. */
+  .page[data-less] .devices {
+    transition: transform 0.55s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+
+  .page[data-less]
+    .devices:is([data-device="3"], [data-device="2"], [data-device="0"])
+    > i:first-child,
+  .page[data-less] .devices[data-device="3"] > i + i {
+    transition: clip-path 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+
+  .page[data-less] .devices > div {
+    transition:
+      transform 0.55s cubic-bezier(0.5, 0, 0.1, 1),
+      color 0.2s;
+  }
+
+  .page[data-arriving] {
+    animation-name: arrive-close;
+  }
+
+  .page[data-leaving] {
+    animation-name: leave-close;
+  }
+}
+
+/* One right after the other, with nothing empty between them. */
+@keyframes arrive-close {
+  from {
+    transform: translateY(100cqb);
+  }
+}
+
+@keyframes leave-close {
+  to {
+    transform: translateY(-100cqb);
+  }
+}

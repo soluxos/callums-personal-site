@@ -1,0 +1,267 @@
+/* Three columns, and every piece knows the way from its place in them to where it was found. */
+
+.scene {
+  --scale: clamp(0.8px, 100cqi / 1180, 1.25px);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, calc(330 * var(--px))));
+  justify-content: center;
+  align-content: center;
+  gap: calc(18 * var(--px));
+  padding: 0 calc(24 * var(--px));
+}
+
+.group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: calc(14 * var(--px)) calc(20 * var(--px));
+  padding: calc(18 * var(--px)) calc(20 * var(--px)) calc(20 * var(--px));
+}
+
+/* The column itself, which only exists once there is something to put in it. */
+.group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-window);
+  background: rgb(255 255 255 / 0.62);
+  box-shadow: inset 0 0 0 1px rgb(0 0 30 / 0.05);
+}
+
+.group::before,
+.group h3 {
+  transition:
+    opacity 0.6s,
+    transform 0.9s var(--spring-glide);
+}
+
+.scene[data-step="mess"] .group::before {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.group h3 {
+  position: relative;
+  width: 100%;
+  font-size: var(--type-title);
+  font-weight: 600;
+}
+
+.scene[data-step="mess"] .group h3 {
+  opacity: 0;
+  transform: translateY(calc(8 * var(--px)));
+}
+
+.slot {
+  position: relative;
+}
+
+.slot[data-fill] {
+  width: 100%;
+}
+
+.piece {
+  position: relative;
+  /* In the mess, nearer pieces follow the pointer further. */
+  translate: calc(var(--loose, 0) * var(--pointer-x, 0) * (4 + var(--order)) * var(--px))
+    calc(var(--loose, 0) * var(--pointer-y, 0) * (3 + var(--order) * 0.6) * var(--px));
+  transition:
+    transform 1.15s var(--spring-glide),
+    opacity 0.35s;
+  transition-delay: calc(var(--order) * 42ms);
+}
+
+.scene[data-step="mess"] .piece {
+  --loose: 1;
+
+  /* A percentage of the scene's width, until the columns stop growing with it. */
+  transform: translate(calc(var(--x) * min(1cqi, 11.8 * var(--scale))), calc(var(--y) * 1cqb))
+    rotate(var(--turn));
+  transition-delay: calc(var(--order) * 16ms);
+}
+
+/* What each frame used to be called, then what it is. */
+.was,
+.name {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--px));
+  font-size: var(--type-tag);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--text-quiet);
+  transition: opacity 0.35s;
+}
+
+.was {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.name {
+  margin-bottom: calc(6 * var(--px));
+}
+
+.name svg {
+  color: var(--green);
+  opacity: 0;
+  scale: 0.2;
+  transition:
+    opacity 0.2s,
+    scale 0.6s var(--spring-snap);
+}
+
+.scene[data-step="mess"] .was {
+  opacity: 1;
+}
+
+.scene[data-step="mess"] .name {
+  opacity: 0;
+}
+
+.scene[data-step="ready"] .name svg {
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(var(--order) * 55ms);
+}
+
+/* The versions that didn't make it. They land on the one that did and are gone. */
+.piece[data-old] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.scene[data-step="sort"] .piece[data-old] {
+  transition-delay: calc(var(--order) * 42ms), calc(var(--order) * 42ms + 380ms);
+}
+
+.scene[data-step="mess"] .piece[data-old] {
+  opacity: 1;
+}
+
+.old {
+  display: flex;
+  align-items: center;
+  height: calc(30 * var(--px));
+  margin-top: calc(17 * var(--px));
+  padding: 0 calc(14 * var(--px));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+[data-old="square"] .old {
+  background: #0062b8;
+  color: #ffffff;
+}
+
+[data-old="pill"] .old {
+  height: calc(36 * var(--px));
+  padding: 0 calc(20 * var(--px));
+  border-radius: 99px;
+  background: #12a594;
+  color: #ffffff;
+}
+
+[data-old="outline"] .old {
+  height: calc(26 * var(--px));
+  border: calc(1.5 * var(--px)) solid #3a5bc7;
+  border-radius: calc(8 * var(--px));
+  color: #3a5bc7;
+}
+
+[data-old="tag"] .old {
+  height: calc(20 * var(--px));
+  padding: 0 calc(8 * var(--px));
+  border-radius: 99px;
+  background: #ffdbdc;
+  font-size: calc(10 * var(--px));
+  color: #ce2c31;
+}
+
+[data-old="input"] .old {
+  width: calc(190 * var(--px));
+  height: calc(38 * var(--px));
+  border-bottom: calc(1.5 * var(--px)) solid #8b8d98;
+  background: #e8e8ec;
+  color: var(--text-quiet);
+}
+
+[data-old="wire"] .old {
+  width: calc(170 * var(--px));
+  height: calc(128 * var(--px));
+  border: calc(1 * var(--px)) solid #b9bbc6;
+  background:
+    linear-gradient(#d9d9e0 0 0) calc(14 * var(--px)) calc(14 * var(--px)) / 50% calc(9 * var(--px))
+      no-repeat,
+    linear-gradient(#e8e8ec 0 0) calc(14 * var(--px)) calc(34 * var(--px)) / 80%
+      calc(24 * var(--px)) no-repeat,
+    linear-gradient(#e8e8ec 0 0) calc(14 * var(--px)) calc(68 * var(--px)) / 80%
+      calc(24 * var(--px)) no-repeat,
+    #ffffff;
+}
+
+.set {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+}
+
+.set[data-icons] {
+  gap: calc(14 * var(--px));
+  color: var(--text-quiet);
+}
+
+.tree {
+  margin: 0 calc(-4 * var(--px));
+}
+
+/* The toolbar, cut to the column. */
+.group:last-child .slot:nth-of-type(1) .piece > div {
+  --width: 290;
+  --px: min(var(--scale), ((100cqi - 84 * var(--scale)) / 3 - 40 * var(--scale)) / 290);
+}
+
+/* Narrow: the columns become rows, and only the pieces that fit come along. */
+@container (width < 640px) {
+  .scene {
+    --scale: min(0.94px, 100cqi / 380);
+
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .group {
+    gap: 12px 20px;
+    padding: 12px 14px 14px;
+  }
+
+  .group:nth-child(1) .slot:nth-of-type(n + 5),
+  .group:nth-child(2) .slot:nth-of-type(n + 3),
+  .group:nth-child(3) .slot:nth-of-type(n + 2) {
+    display: none;
+  }
+
+  .group:nth-child(2) .slot {
+    width: calc(50% - 10px);
+  }
+
+  .group:last-child .slot:nth-of-type(1) .piece > div {
+    --px: min(var(--scale), (100cqi - 52px) / 290);
+  }
+
+  .scene[data-step="mess"] .piece {
+    transform: translate(calc(var(--phone-x) * 1cqi), calc(var(--phone-y) * 1cqb))
+      rotate(var(--phone-turn));
+  }
+}

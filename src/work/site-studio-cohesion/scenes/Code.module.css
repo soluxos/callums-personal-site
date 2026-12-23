@@ -1,0 +1,51 @@
+.code {
+  height: 100%;
+  overflow: clip;
+  padding: calc(18 * var(--px)) 0;
+  background: #1b1d23;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: calc(12.5 * var(--px));
+  line-height: calc(23 * var(--px));
+  color: #d3d6de;
+  counter-reset: line;
+}
+
+.code code {
+  display: block;
+  font: inherit;
+  white-space: pre;
+}
+
+.code code::before {
+  content: counter(line);
+  display: inline-block;
+  width: calc(36 * var(--px));
+  padding-right: calc(14 * var(--px));
+  text-align: right;
+  color: #5b606c;
+  counter-increment: line;
+}
+
+.code [data-kind="string"] {
+  color: #f0c27b;
+}
+
+.code [data-kind="tag"] {
+  color: #ef7d84;
+}
+
+.code [data-kind="scope"] {
+  color: #82c4ff;
+}
+
+.code [data-kind="attribute"] {
+  color: #b8a3f5;
+}
+
+.code [data-kind="keyword"] {
+  color: #ef7d84;
+}
+
+.code [data-kind="name"] {
+  color: #8fd6b4;
+}

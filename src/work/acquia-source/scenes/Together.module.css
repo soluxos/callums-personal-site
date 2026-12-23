@@ -1,0 +1,454 @@
+/*
+ * Every row has two addresses: one in its product's menu, one in Source's navigation. Both are
+ * worked out here, so there's nothing to measure.
+ */
+
+.scene {
+  --scale: min(100cqi / 1120, 100cqb / 598);
+
+  /* The old menus, bigger than they'll end up. --mu is one of their pixels. */
+  --grow: 1.36;
+  --mu: calc(var(--grow) * var(--px));
+  --width: calc(218 * var(--mu));
+  --gap: calc(20 * var(--mu));
+  --left: calc(50cqi - 2 * var(--width) - 1.5 * var(--gap));
+  --top: calc(50cqb - 118 * var(--mu));
+
+  /* Source. */
+  --window-x: calc(50cqi - 520 * var(--px));
+  --window-y: calc(30 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Source ------------------------------------------------------------------- */
+
+.window {
+  position: absolute;
+  top: var(--window-y);
+  bottom: calc(-12 * var(--px));
+  left: var(--window-x);
+  width: calc(1040 * var(--px));
+  overflow: clip;
+  border-radius: calc(8 * var(--px));
+  background: var(--page);
+  box-shadow: var(--lift-3);
+}
+
+.top {
+  position: absolute;
+  inset: 0 0 auto calc(240 * var(--px));
+  border-bottom: max(1px, calc(1 * var(--px))) solid var(--chrome-150);
+  background: #ffffff;
+}
+
+.page {
+  --tiles: start;
+
+  position: absolute;
+  inset: calc(48 * var(--px)) 0 0 calc(240 * var(--px));
+  overflow: clip;
+}
+
+.scene[data-step="part"] .window {
+  opacity: 0;
+  transform: translateY(calc(-34 * var(--px)));
+  transition:
+    transform 0.6s ease-in,
+    opacity 0.45s;
+}
+
+.scene[data-step="apart"] .window {
+  opacity: 0;
+  transform: translateY(calc(44 * var(--px)));
+}
+
+.scene[data-step="fold"] .window {
+  transition:
+    transform 1.1s var(--spring-glide) 0.1s,
+    opacity 0.5s 0.1s;
+}
+
+.window [data-foot] {
+  display: none;
+}
+
+.scene[data-step="one"] .window [data-section] > *,
+.scene[data-step="one"] .window [data-page] {
+  transition: none;
+}
+
+/* Gaps for the rows on their way. They land exactly on top, and swap with the real thing. */
+.scene:is([data-step="apart"], [data-step="fold"])
+  .window
+  :is(
+    [data-section="sites"],
+    [data-section="assets"],
+    [data-section="codebases"],
+    [data-section="insights"],
+    [data-page$="/Users and teams"],
+    [data-page$="/Compliance"],
+    [data-page$="/Security and CDN"]
+  )
+  > * {
+  opacity: 0;
+  transition: none;
+}
+
+.scene:is([data-step="apart"], [data-step="fold"])
+  .window
+  :is(
+    [data-page$="/Users and teams"],
+    [data-page$="/Compliance"],
+    [data-page$="/Security and CDN"]
+  ) {
+  color: transparent;
+  transition: none;
+}
+
+/* The old menus ------------------------------------------------------------- */
+
+.menu {
+  --x: calc(var(--left) + var(--column) * (var(--width) + var(--gap)));
+  --y: calc(var(--top) + var(--nudge) * var(--mu));
+  --round: 0px;
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.menu[data-product="hosting"] {
+  --nudge: -24;
+  --back: #1b2430;
+  --name: #ffffff;
+  --mark: #46d39a;
+  --ink: #a7b4c2;
+  --active: #2f3d4e;
+  --active-ink: #ffffff;
+}
+
+.menu[data-product="building"] {
+  --nudge: 58;
+  --back: #ffffff;
+  --name: #4a2d96;
+  --mark: #7b4fe0;
+  --ink: #6a6280;
+  --active: #ece5fb;
+  --active-ink: #4a2d96;
+  --round: calc(20 * var(--px));
+}
+
+.menu[data-product="dam"] {
+  --nudge: -34;
+  --back: #fdf4ec;
+  --name: #a8440f;
+  --mark: #e0702b;
+  --ink: #7d6a5b;
+  --active: #f6dcc9;
+  --active-ink: #93390a;
+  --round: calc(10 * var(--px));
+}
+
+.menu[data-product="governance"] {
+  --nudge: 36;
+  --back: #0a6b62;
+  --name: #ffffff;
+  --mark: #ffd166;
+  --ink: #c4e6e0;
+  --active: #ffffff;
+  --active-ink: #0a6b62;
+  --round: calc(3 * var(--px));
+}
+
+.plate {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--mu));
+  width: var(--width);
+  height: calc((60 + var(--rows) * 42) * var(--mu));
+  padding: 0 calc(18 * var(--mu));
+  border-radius: calc(6 * var(--mu));
+  background: var(--back);
+  box-shadow: var(--lift-3);
+  color: var(--name);
+}
+
+.plate svg {
+  width: calc(20 * var(--mu));
+  height: calc(20 * var(--mu));
+  color: var(--mark);
+}
+
+.plate :is(svg, b) {
+  position: relative;
+  top: calc((-6 - var(--rows) * 21) * var(--mu));
+}
+
+.plate b {
+  font-size: calc(15 * var(--mu));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The page you're on. */
+.plate i {
+  position: absolute;
+  inset: calc(52 * var(--mu)) calc(6 * var(--mu)) auto;
+  height: calc(40 * var(--mu));
+  border-radius: var(--round);
+  background: var(--active);
+}
+
+.row {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: calc(206 * var(--px));
+  height: calc(40 * var(--px));
+  transform: translate(
+      calc(var(--x) + 6 * var(--mu)),
+      calc(var(--y) + (52 + var(--row) * 42) * var(--mu))
+    )
+    scale(var(--grow));
+  transform-origin: 0 0;
+  font-size: calc(14 * var(--px));
+  line-height: calc(40 * var(--px));
+}
+
+.row span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  padding-left: calc(12 * var(--px));
+  white-space: nowrap;
+}
+
+/* What it rides on. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: calc(1 * var(--px)) 0;
+  border-radius: calc(5 * var(--px));
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+  opacity: 0;
+}
+
+.was {
+  color: var(--ink);
+}
+
+.row[data-active] .was {
+  color: var(--active-ink);
+}
+
+.is {
+  color: var(--chrome-700);
+  opacity: 0;
+}
+
+.is svg {
+  color: var(--chrome-500);
+}
+
+.row[data-page] .is {
+  color: var(--chrome-600);
+}
+
+.row[data-page] .is svg {
+  opacity: 0;
+}
+
+.row[data-current] .is {
+  font-weight: 500;
+  color: var(--nav-accent);
+}
+
+/* In ------------------------------------------------------------------------ */
+
+.scene[data-step="one"] .menu {
+  visibility: hidden;
+}
+
+.scene[data-step="part"] .menu {
+  animation: enter 0.9s var(--spring-glide) calc(0.08s + var(--column) * 0.07s) backwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(90 * var(--px)));
+  }
+}
+
+/* Across -------------------------------------------------------------------- */
+
+.scene[data-step="fold"] .plate {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 0.45s calc(0.12s + var(--column) * 0.09s),
+    transform 0.6s calc(0.12s + var(--column) * 0.09s);
+}
+
+.scene[data-step="fold"] .row {
+  --wait: calc(var(--order) * 0.055s);
+
+  transform: translate(
+      calc(var(--window-x) + 4 * var(--px)),
+      calc(var(--window-y) + var(--to) * var(--px))
+    )
+    scale(1);
+  transition: transform 1s var(--spring-glide) var(--wait);
+}
+
+.scene[data-step="fold"] .row::before {
+  animation: carry 0.95s linear var(--wait);
+}
+
+.scene[data-step="fold"] .was {
+  opacity: 0;
+  transition: opacity 0.22s var(--wait);
+}
+
+.scene[data-step="fold"] .is {
+  opacity: 1;
+  transition: opacity 0.22s var(--wait);
+}
+
+/* More than one thing can end up in the same place. */
+.scene[data-step="fold"] .row[data-extra] .is {
+  opacity: 0;
+}
+
+.scene[data-step="fold"] .row[data-extra] {
+  opacity: 0;
+  transition:
+    transform 1s var(--spring-glide) var(--wait),
+    opacity 0.3s calc(var(--wait) + 0.35s);
+}
+
+@keyframes carry {
+  12%,
+  52% {
+    opacity: 1;
+  }
+}
+
+/* Two by two ---------------------------------------------------------------- */
+
+@container (max-width: 1000px) and (min-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 900, 100cqb / 598);
+    --grow: 1.04;
+    --width: calc(200 * var(--mu));
+    --gap: calc(12 * var(--mu));
+    --window-x: calc(30 * var(--px));
+  }
+}
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 416, 100cqb / 640);
+    --grow: 1;
+    --width: calc(186 * var(--mu));
+    --gap: calc(12 * var(--mu));
+    --left: calc(50cqi - var(--width) - 0.5 * var(--gap));
+    --top: calc(50cqb - 224 * var(--mu));
+    --window-x: calc(18 * var(--px));
+    --window-y: calc(20 * var(--px));
+  }
+
+  .menu {
+    --x: calc(var(--left) + var(--pair) * (var(--width) + var(--gap)));
+    --y: calc(var(--top) + (var(--line) * 204 + var(--nudge)) * var(--mu));
+  }
+
+  .menu:is([data-product="hosting"], [data-product="dam"]) {
+    --nudge: 0;
+  }
+
+  .menu[data-product="building"] {
+    --nudge: 26;
+  }
+
+  .menu[data-product="governance"] {
+    --nudge: 12;
+  }
+
+  .row {
+    width: calc(174 * var(--px));
+  }
+}
+
+/*
+ * On a phone it all happens in one place, so it takes turns: the old menus go, the rows cross on
+ * their own cards, and then the rest of the navigation fills in round them.
+ */
+@container (width < 640px) {
+  .scene[data-step="part"] .window {
+    transition:
+      transform 0.35s ease-in,
+      opacity 0.25s;
+  }
+
+  .scene[data-step="part"] .menu {
+    animation: enter 0.6s var(--spring-glide) calc(0.25s + var(--column) * 0.05s) backwards;
+  }
+
+  .scene[data-step="fold"] .plate {
+    transition:
+      opacity 0.24s calc(var(--column) * 0.04s),
+      transform 0.36s calc(var(--column) * 0.04s);
+  }
+
+  .scene[data-step="fold"] .window {
+    transition:
+      transform 0.8s var(--spring-glide) 0.22s,
+      opacity 0.3s 0.22s;
+  }
+
+  .scene[data-step="fold"] .row::before {
+    animation-name: carry-all-the-way;
+  }
+
+  .scene[data-step="fold"] :is(.was, .is) {
+    transition-duration: 0.12s;
+  }
+
+  .scene[data-step="apart"]
+    .window
+    :where([data-section] > *, [data-section] + button, [data-page]) {
+    opacity: 0;
+    transition: none;
+  }
+
+  .scene[data-step="fold"]
+    .window
+    :where([data-section] > *, [data-section] + button, [data-page]) {
+    transition: opacity 0.4s 1.05s;
+  }
+
+  /* What shares a place goes before it can get in the way. */
+  .scene[data-step="fold"] .row[data-extra] {
+    transition:
+      transform 1s var(--spring-glide) var(--wait),
+      opacity 0.15s var(--wait);
+  }
+}
+
+@keyframes carry-all-the-way {
+  6%,
+  72% {
+    opacity: 1;
+  }
+}

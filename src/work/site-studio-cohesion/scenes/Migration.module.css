@@ -1,0 +1,611 @@
+/*
+ * A wall of small websites, 1320 of the wall's own pixels (--u) across, or 600 when upright. It is
+ * drawn three times in step, and the pointer moves the two seams between the copies.
+ */
+
+.scene {
+  --scale: clamp(0.84px, 100cqi / 1320, 1.1px);
+  --u: calc(100cqi / 1240);
+  --band: 0.15;
+  --seam: calc(0.5 - var(--band) / 2 + var(--pointer-x, 0) * 0.27);
+  --step: 266;
+  --deep: 182;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Each window slides one way and what's behind it slides back, so only the edge appears to move. */
+.window,
+.window > div {
+  position: absolute;
+  inset: 0;
+}
+
+.window {
+  overflow: clip;
+  background: var(--color-card, #efeff1);
+}
+
+.window[data-skin="boxes"] {
+  --at: var(--seam);
+}
+
+.window[data-skin="new"] {
+  --at: calc(var(--seam) + var(--band));
+}
+
+.window:not([data-skin="old"]) {
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.window:not([data-skin="old"]) > div {
+  transform: translateX(calc(var(--at) * -100%));
+}
+
+.window:not([data-skin="old"])::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(3 * var(--px));
+  background: var(--night);
+}
+
+.window[data-skin="boxes"] {
+  background: #dfe8ef;
+}
+
+/* The wall ----------------------------------------------------------------- */
+
+.wall {
+  position: absolute;
+  inset: 0;
+  font-size: calc(10 * var(--u));
+  line-height: 1.35;
+}
+
+.row {
+  position: absolute;
+  top: calc((var(--row) * 1 - 0.06) * (var(--deep) + 16) * var(--u));
+  left: 0;
+  display: flex;
+  gap: calc(16 * var(--u));
+  width: max-content;
+  animation: pass 64s linear infinite;
+}
+
+.row:nth-child(even) {
+  animation-duration: 82s;
+}
+
+.row:nth-child(3) {
+  animation-duration: 72s;
+}
+
+/* Six sites on, the row looks just as it did. */
+@keyframes pass {
+  from {
+    transform: translateX(calc(-6 * var(--step) * var(--u)));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* One site ----------------------------------------------------------------- */
+
+.site {
+  --ink: #3c1238;
+
+  position: relative;
+  flex: none;
+  width: calc((var(--step) - 16) * var(--u));
+  height: calc(var(--deep) * var(--u));
+  overflow: clip;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 20 / 0.12),
+    0 calc(6 * var(--u)) calc(14 * var(--u)) calc(-4 * var(--u)) rgb(0 0 20 / 0.18);
+}
+
+.site > * {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.head {
+  --x: 0;
+  --y: 0;
+  --w: 250;
+  --h: 27;
+
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: 0 calc(11 * var(--u));
+}
+
+.head b {
+  margin-right: auto;
+  font-size: calc(11.5 * var(--u));
+  white-space: nowrap;
+}
+
+.head i {
+  width: calc(18 * var(--u));
+  height: calc(3 * var(--u));
+  background: currentcolor;
+  opacity: 0.5;
+}
+
+.picture {
+  overflow: clip;
+}
+
+.title {
+  font-size: calc(20 * var(--u));
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  font-size: calc(9.5 * var(--u));
+  white-space: nowrap;
+}
+
+/* Words beside a picture. */
+.site[data-look="0"] {
+  & .picture {
+    --x: 128;
+    --y: 27;
+    --w: 122;
+    --h: 155;
+  }
+
+  & .title {
+    --x: 11;
+    --y: 38;
+    --w: 112;
+    --h: 60;
+  }
+
+  & .line {
+    --x: 11;
+    --y: 103;
+    --w: 110;
+    --h: 40;
+  }
+
+  & .action {
+    --x: 11;
+    --y: 150;
+    --w: 66;
+    --h: 21;
+  }
+}
+
+/* A picture across the top. */
+.site[data-look="1"] {
+  & .picture {
+    --x: 0;
+    --y: 27;
+    --w: 250;
+    --h: 84;
+  }
+
+  & .title {
+    --x: 11;
+    --y: 119;
+    --w: 148;
+    --h: 24;
+  }
+
+  & .line {
+    --x: 11;
+    --y: 146;
+    --w: 148;
+    --h: 28;
+  }
+
+  & .action {
+    --x: 172;
+    --y: 150;
+    --w: 67;
+    --h: 21;
+  }
+}
+
+/* Centred words, then two boxes. */
+.site[data-look="2"] {
+  & .picture {
+    --x: 11;
+    --y: 84;
+    --w: 124;
+    --h: 87;
+  }
+
+  & .title {
+    --x: 11;
+    --y: 36;
+    --w: 228;
+    --h: 42;
+  }
+
+  & .line {
+    --x: 145;
+    --y: 86;
+    --w: 94;
+    --h: 56;
+  }
+
+  & .action {
+    --x: 145;
+    --y: 150;
+    --w: 67;
+    --h: 21;
+  }
+}
+
+/* A picture behind everything. */
+.site[data-look="3"] {
+  & .picture {
+    --x: 0;
+    --y: 0;
+    --w: 250;
+    --h: 182;
+  }
+
+  & .title {
+    --x: 11;
+    --y: 86;
+    --w: 170;
+    --h: 44;
+  }
+
+  & .line {
+    --x: 11;
+    --y: 139;
+    --w: 128;
+    --h: 30;
+  }
+
+  & .action {
+    --x: 172;
+    --y: 150;
+    --w: 67;
+    --h: 21;
+  }
+
+  & .head {
+    z-index: 1;
+  }
+}
+
+/* Something down the left. */
+.site[data-look="4"] {
+  & .picture {
+    --x: 76;
+    --y: 38;
+    --w: 163;
+    --h: 76;
+  }
+
+  & .title {
+    --x: 76;
+    --y: 122;
+    --w: 163;
+    --h: 22;
+  }
+
+  & .line {
+    --x: 76;
+    --y: 146;
+    --w: 163;
+    --h: 28;
+  }
+
+  & .action {
+    --x: 6;
+    --y: 150;
+    --w: 60;
+    --h: 21;
+  }
+}
+
+/* As they were: five different ideas of a website --------------------------- */
+
+.wall[data-skin="old"] {
+  & .title {
+    font-weight: 700;
+  }
+
+  & .site[data-look="0"] {
+    font-family: Verdana, Geneva, sans-serif;
+    color: #333333;
+
+    & .head {
+      background: linear-gradient(#a9cdf0, #3f79ba);
+      color: #ffffff;
+    }
+
+    & .line {
+      font-size: calc(8 * var(--u));
+    }
+
+    & .title {
+      font-size: calc(15.5 * var(--u));
+      color: #2c62a0;
+    }
+
+    & .action {
+      border: max(1px, calc(1 * var(--u))) solid #b46a12;
+      border-radius: calc(4 * var(--u));
+      background: linear-gradient(#ffd48a, #f29b27);
+      font-size: calc(8 * var(--u));
+      color: #5c3300;
+    }
+  }
+
+  & .site[data-look="1"] {
+    background: #f5efdc;
+    font-family: Georgia, serif;
+    color: #40321f;
+
+    & .head {
+      background: #7a1d1d;
+      color: #f5efdc;
+    }
+
+    & .title {
+      font-size: calc(17 * var(--u));
+      font-style: italic;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    & .action {
+      text-decoration: underline;
+      color: #7a1d1d;
+    }
+  }
+
+  & .site[data-look="2"] {
+    background: #e6f0d8;
+    font-family: "Trebuchet MS", sans-serif;
+    color: #2f4a17;
+    text-align: center;
+
+    & .head {
+      border-bottom: calc(4 * var(--u)) solid #8dba3b;
+      background: #4f7a1f;
+      color: #ffffff;
+    }
+
+    & .picture {
+      border: calc(4 * var(--u)) solid #ffffff;
+    }
+
+    & .line {
+      padding: calc(5 * var(--u));
+      border: max(1px, calc(1 * var(--u))) dotted #4f7a1f;
+      background: #ffffff;
+      font-size: calc(9 * var(--u));
+    }
+
+    & .action {
+      border-radius: calc(20 * var(--u));
+      background: #8dba3b;
+      color: #ffffff;
+    }
+  }
+
+  & .site[data-look="3"] {
+    background: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+
+    & .head {
+      background: rgb(0 0 0 / 0.75);
+      color: #ffcc00;
+    }
+
+    & .picture {
+      opacity: 0.72;
+    }
+
+    & .title {
+      text-transform: uppercase;
+      font-size: calc(17 * var(--u));
+      color: #ffcc00;
+    }
+
+    & .action {
+      background: #cc0000;
+      font-weight: 700;
+    }
+  }
+
+  & .site[data-look="4"] {
+    background: linear-gradient(90deg, #ccd8ea 0 28.8%, #ffffff 0);
+    font-family: "Times New Roman", Times, serif;
+    font-size: calc(11 * var(--u));
+    color: #000000;
+
+    & .head {
+      border-bottom: max(1px, calc(1 * var(--u))) solid #8d9cb5;
+      background: #ffffff;
+      color: #1a2f5a;
+    }
+
+    & .title {
+      text-decoration: underline;
+      font-size: calc(17 * var(--u));
+      white-space: nowrap;
+      color: #0000cc;
+    }
+
+    & .action {
+      border: max(1px, calc(1.5 * var(--u))) outset #dddddd;
+      background: #e4e4e4;
+    }
+  }
+}
+
+/* In Site Studio: the same parts, as boxes ----------------------------------- */
+
+.wall[data-skin="boxes"] {
+  & .site {
+    border: calc(2 * var(--u)) solid var(--yellow);
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  & .site > * {
+    margin: calc(-2 * var(--u)) 0 0 calc(-2 * var(--u));
+    background: #ffffff;
+    box-shadow: inset 0 0 0 max(1px, calc(1 * var(--u))) var(--line);
+  }
+
+  & .head {
+    border-left: calc(11 * var(--u)) solid var(--yellow);
+  }
+
+  & .action {
+    place-items: start;
+  }
+
+  & .picture {
+    background: #eef5fa;
+  }
+
+  & .site > * > * {
+    width: calc(24 * var(--u));
+    height: calc(21 * var(--u));
+  }
+
+  & .site > * > * svg {
+    width: calc(24 * var(--u));
+    height: calc(19 * var(--u));
+  }
+}
+
+/* As they came out: one brand, however each is laid out ---------------------- */
+
+.wall[data-skin="new"] {
+  font-family: var(--wrenfield-font), system-ui, sans-serif;
+
+  & .site {
+    --ground: #3c1238;
+    --lead: #ffb27d;
+    --body: #fff4ea;
+
+    background: var(--ground);
+    color: var(--body);
+  }
+
+  & .site[data-tone="1"] {
+    --ground: #ffb27d;
+    --lead: #3c1238;
+    --body: #3c1238;
+  }
+
+  & .site[data-tone="2"] {
+    --ground: #fff4ea;
+    --lead: #3c1238;
+    --body: #5d2256;
+  }
+
+  & .site[data-tone="3"] {
+    --ground: #6d2a5e;
+    --lead: #ffd9bd;
+    --body: #fff4ea;
+  }
+
+  & .head {
+    background: #ffffff;
+    color: #3c1238;
+  }
+
+  & .head b {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  & .title {
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    font-size: calc(22 * var(--u));
+    color: var(--lead);
+  }
+
+  & .line {
+    letter-spacing: -0.005em;
+  }
+
+  & .picture {
+    border-radius: 0 calc(34 * var(--u)) 0 calc(34 * var(--u));
+  }
+
+  & .action {
+    border-radius: 0 calc(8 * var(--u)) 0 calc(8 * var(--u));
+    background: var(--lead);
+    font-weight: 600;
+    color: var(--ground);
+  }
+
+  & .site[data-look="0"] .picture {
+    --y: 38;
+    --w: 111;
+    --h: 133;
+  }
+
+  /* Three lines of it have to clear the words below. */
+  & .site[data-look="0"] .title {
+    font-size: calc(19.5 * var(--u));
+  }
+
+  & .site:is([data-look="1"], [data-look="4"]) .title {
+    white-space: nowrap;
+  }
+
+  & .site[data-look="1"] .picture {
+    border-radius: 0 0 0 calc(34 * var(--u));
+  }
+
+  & .site[data-look="3"] {
+    --lead: #ffffff;
+    --body: #ffffff;
+    --ground: #3c1238;
+
+    & .picture {
+      border-radius: 0;
+    }
+
+    & .picture::after {
+      content: "";
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgb(60 18 56 / 0.92) 75%);
+    }
+
+    & .action {
+      --lead: #ffb27d;
+    }
+  }
+}
+
+/* Upright: larger sites, and five rows of them, however tall that has to be. */
+@container (max-aspect-ratio: 1) {
+  .scene {
+    --u: max(100cqi / 490, 100cqb / 950);
+    --band: 0.26;
+    --seam: calc(0.5 - var(--band) / 2 + var(--pointer-x, 0) * 0.2);
+  }
+}

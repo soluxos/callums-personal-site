@@ -1,0 +1,89 @@
+/* As many tiles across as fit, and everything else lined up with the first of them. */
+.page {
+  --tile: var(--fit, calc(312 * var(--px)));
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--tile));
+  justify-content: var(--tiles, center);
+  align-items: stretch;
+  gap: calc(16 * var(--px)) calc(20 * var(--px));
+  padding: calc(26 * var(--px)) calc(16 * var(--px)) calc(40 * var(--px));
+}
+
+.page > header,
+.tabs,
+.welcome,
+.tile[data-kind="rows"] {
+  grid-column: 1 / -1;
+}
+
+.page > header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(16 * var(--px));
+  margin-bottom: calc(4 * var(--px));
+}
+
+.page h3 {
+  font-size: calc(23 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: calc(30 * var(--px));
+  color: var(--text);
+}
+
+.page > header p {
+  font-size: calc(13.5 * var(--px));
+  color: var(--text-quiet);
+}
+
+.tabs {
+  margin-bottom: calc(4 * var(--px));
+}
+
+.tile > article {
+  height: 100%;
+}
+
+.tile:is([data-kind="metrics"], [data-kind="insight"]) > article {
+  min-height: calc(150 * var(--px));
+}
+
+.welcome {
+  display: grid;
+  justify-self: center;
+  width: min(100%, calc(560 * var(--px)));
+  padding: calc(18 * var(--px)) 0 calc(26 * var(--px));
+  text-align: center;
+}
+
+.welcome h3 {
+  font-size: calc(26 * var(--px));
+  font-weight: 400;
+  line-height: calc(34 * var(--px));
+}
+
+.welcome h3 b {
+  font-weight: 600;
+}
+
+.welcome p {
+  margin-bottom: calc(16 * var(--px));
+  color: var(--text-quiet);
+}
+
+.welcome form {
+  text-align: left;
+}
+
+/* The narrowest phones: what to do goes under what it is. */
+@container (width < 340px) {
+  .page > header {
+    flex-wrap: wrap;
+  }
+
+  .page > header > :first-child {
+    flex: 1 0 100%;
+  }
+}

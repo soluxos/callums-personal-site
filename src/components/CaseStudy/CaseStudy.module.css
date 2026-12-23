@@ -1,0 +1,392 @@
+.page {
+  container-type: inline-size;
+  padding: 0 var(--spacing-gutter) var(--spacing-gutter);
+}
+
+.row {
+  display: grid;
+  gap: 12px var(--spacing-gutter);
+  padding: 0 var(--spacing-inset);
+}
+
+.row h1 {
+  margin-left: -0.047em;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.038em;
+  line-height: 1.06;
+}
+
+.row h2 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.opening {
+  gap: 20px var(--spacing-gutter);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.lead,
+.question {
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.024em;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.lead {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 30em;
+}
+
+.away {
+  /* Room for a finger. It's in a line of text, so this moves nothing. */
+  padding-block: 11px;
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  color: var(--color-ink);
+  transition:
+    text-decoration-color var(--hover),
+    opacity var(--hover);
+}
+
+.away span {
+  display: inline-block;
+  transition: translate 0.4s var(--spring-glide);
+}
+
+.away:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+@media (hover: hover) {
+  .away:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  .away:hover span {
+    translate: 1.5px -1.5px;
+  }
+}
+
+.lead .away {
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+
+.opening dl {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px;
+  line-height: 1.4;
+}
+
+.opening dt {
+  color: var(--color-muted);
+}
+
+.text {
+  display: grid;
+  gap: 1em;
+  max-width: 34em;
+  font-size: 16px;
+  letter-spacing: -0.012em;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+.text .question {
+  max-width: 24em;
+  margin-bottom: 4px;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+
+/* Who did what, and results. ------------------------------------------------ */
+
+.role {
+  gap: 40px var(--spacing-gutter);
+}
+
+.role h3 {
+  padding-bottom: 12px;
+  color: var(--color-muted);
+}
+
+.points {
+  display: grid;
+  gap: 0 var(--spacing-gutter);
+}
+
+.points li {
+  padding: 12px 0 16px;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.chapter > .points {
+  padding: 0 var(--spacing-inset);
+}
+
+.figures {
+  gap: 0 var(--spacing-gutter);
+}
+
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 12px 0 28px;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+}
+
+.figures dd {
+  font-size: 36px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.038em;
+  line-height: 1.06;
+}
+
+.figures dt {
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+.chapter {
+  display: grid;
+  gap: 28px;
+  padding-top: 88px;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+
+/* Phones first. Never taller than what's left of the screen under the navigation. */
+.scene {
+  --room: calc(100svh - var(--spacing-nav) - 16px);
+}
+
+.scene[data-shape="wide"] {
+  height: min(var(--phone, 520px), max(var(--room), 420px));
+}
+
+.scene[data-shape="tall"] {
+  height: min(var(--phone, 580px), max(var(--room), 480px));
+}
+
+.scene[data-shape="hero"] {
+  height: min(var(--phone, 720px), max(var(--room), 540px));
+}
+
+@container (width >= 640px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .opening dl {
+    grid-column: 2;
+  }
+
+  .role > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .role > div:first-child .points,
+  .chapter > .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scene[data-shape="wide"] {
+    height: 480px;
+  }
+
+  .scene[data-shape="tall"] {
+    height: 620px;
+  }
+
+  .scene[data-shape="hero"] {
+    height: 720px;
+  }
+}
+
+/* A phone on its side: as short as each can go before something's cut off. */
+@media (max-height: 499px) and (min-width: 640px) and (max-width: 1079px) {
+  .scene[data-shape="wide"] {
+    height: 440px;
+  }
+
+  .scene[data-shape="tall"] {
+    height: 500px;
+  }
+
+  .scene[data-shape="hero"] {
+    height: 580px;
+  }
+}
+
+/* The gaps add up so that each column starts where a card's text would. */
+@container (width >= 1080px) {
+  .row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
+  }
+
+  .row > :is(.lead, .text) {
+    grid-column: span 2;
+  }
+
+  .role > div:first-child {
+    grid-column: span 2;
+  }
+
+  .role[data-groups="1"] > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .role[data-groups="1"] .points,
+  .chapter > .points {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .points,
+  .role > div:first-child .points {
+    column-gap: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
+  }
+
+  .role {
+    row-gap: 40px;
+  }
+
+  .opening {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .opening dl {
+    grid-column: 4;
+    padding-top: 0;
+  }
+
+  .chapter {
+    gap: 40px;
+    padding-top: 128px;
+  }
+
+  .scene[data-shape="wide"] {
+    height: clamp(480px, 40cqi, 640px);
+  }
+
+  .scene[data-shape="tall"] {
+    height: clamp(560px, 48cqi, 760px);
+  }
+
+  .scene[data-shape="hero"] {
+    height: clamp(620px, 56cqi, 880px);
+  }
+}
+
+.screens {
+  display: grid;
+  gap: 28px var(--spacing-gutter);
+}
+
+.screens figure > div {
+  padding: clamp(14px, 4cqi, 64px);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.screens img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 30 / 0.08),
+    0 12px 24px -6px rgb(0 0 30 / 0.08),
+    0 30px 60px -20px rgb(0 0 30 / 0.16);
+}
+
+.screens figcaption {
+  max-width: 44em;
+  padding: 12px var(--spacing-inset) 0;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+@container (width >= 640px) {
+  .screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screens figure[data-wide] {
+    grid-column: span 2;
+  }
+
+  .screens figure:not([data-wide]) > div {
+    padding: clamp(14px, 2.5cqi, 40px);
+  }
+}
+
+/*
+ * On a phone, one strip to swipe along, with every screen large enough to read. Each caption stays
+ * in view for as long as its picture does.
+ */
+@container (width < 640px) {
+  .screens {
+    display: flex;
+    gap: var(--spacing-gutter);
+    margin-inline: calc(-1 * var(--spacing-gutter));
+    padding-inline: var(--spacing-gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .screens figure {
+    flex: none;
+  }
+
+  .screens figure > div {
+    padding: 14px;
+  }
+
+  .screens img {
+    width: auto;
+    max-width: none;
+    height: min(440px, 62svh);
+  }
+
+  .screens figcaption {
+    position: sticky;
+    left: var(--spacing-gutter);
+    width: calc(100cqi - 2 * var(--spacing-gutter));
+  }
+}

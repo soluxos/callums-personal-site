@@ -1,0 +1,444 @@
+/*
+ * Four sheets, each laid over the one before it, narrowing towards the answer. A used source slides
+ * out from its sheet, passes under the rest of them, and comes out at the far side. Wide: they read
+ * left to right. Upright: top to bottom, and nothing travels.
+ */
+
+.scene {
+  --scale: clamp(0.62px, 100cqi / 1240, 1.4px);
+  --strip: 192;
+  --edge: 36;
+  --stack: 818;
+  --step: 40;
+  --beat: 0.27s;
+  --from: translateX(calc(-190 * var(--px)));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Layers ------------------------------------------------------------------ */
+
+.layer {
+  --go: translateX(calc((var(--stack) - var(--edge) - var(--layer) * var(--strip)) * var(--px)));
+
+  position: absolute;
+  z-index: calc(1 + var(--layer));
+  top: calc((32 + var(--layer) * var(--step)) * var(--px));
+  bottom: calc((32 + var(--layer) * var(--step)) * var(--px));
+  left: calc((var(--edge) + var(--layer) * var(--strip)) * var(--px));
+  width: calc(
+    (var(--stack) - var(--edge) - var(--layer) * var(--strip) - (3 - var(--layer)) * 14) * var(--px)
+  );
+  padding: calc(16 * var(--px)) calc(16 * var(--px));
+  border-radius: var(--radius-window);
+  background: color-mix(in oklab, #ffffff calc(34% + var(--layer) * 22%), #cfe6f3);
+  box-shadow:
+    0 0 0 var(--hairline) rgb(3 70 120 / 0.09),
+    calc(-10 * var(--px)) 0 calc(26 * var(--px)) calc(-10 * var(--px)) rgb(3 70 120 / 0.16);
+  translate: calc(var(--pointer-x, 0) * (1 + var(--layer) * 1.6) * -1 * var(--px))
+    calc(var(--pointer-y, 0) * (1 + var(--layer) * 1.2) * -1 * var(--px));
+}
+
+.layer > header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 calc(8 * var(--px));
+  align-items: center;
+  margin-bottom: calc(14 * var(--px));
+  white-space: nowrap;
+}
+
+.layer > header svg {
+  color: var(--primary);
+}
+
+.layer > header b {
+  color: var(--text-strong);
+}
+
+.layer > header small {
+  grid-column: 2;
+  color: var(--text-quiet);
+}
+
+.layer ul {
+  display: grid;
+  justify-items: start;
+  gap: calc(9 * var(--px));
+}
+
+.layer li {
+  position: relative;
+}
+
+/* Everything else it holds. */
+.layer li[data-more] {
+  width: calc(var(--width) * 150 * var(--px));
+  height: calc(26 * var(--px));
+  border-radius: calc(13 * var(--px));
+  background: #ffffff;
+  opacity: calc(0.62 - var(--place) * 0.13);
+}
+
+/* Each layer is looked at in turn. */
+[data-step="look"] .layer {
+  animation: lean 0.9s calc(var(--layer) * var(--beat)) ease-in-out;
+}
+
+@keyframes lean {
+  40% {
+    transform: translateY(calc(-7 * var(--px)));
+  }
+}
+
+/* The copy that travels, and the mark it leaves behind. */
+.copy {
+  position: absolute;
+  isolation: isolate;
+  inset: 0;
+  opacity: 0;
+}
+
+:is([data-step="look"], [data-step="answer"], [data-step="read"]) .copy {
+  opacity: 1;
+}
+
+[data-step="look"] .copy {
+  animation: light 0.35s calc(var(--layer) * var(--beat) + 0.1s) backwards;
+}
+
+[data-step="clear"] .copy {
+  transition: opacity 0.4s;
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.copy::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: calc(13 * var(--px));
+  background: var(--primary);
+  opacity: 0;
+}
+
+[data-step="look"] .copy::after {
+  animation: go 0.85s calc(var(--layer) * var(--beat) + 0.3s) cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+@keyframes go {
+  0% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(
+      calc((var(--stack) - var(--edge) - var(--layer) * var(--strip)) * var(--px))
+    );
+  }
+}
+
+/* The message ------------------------------------------------------------- */
+
+.said {
+  display: grid;
+  gap: calc(12 * var(--px));
+  color: var(--text-strong);
+}
+
+.said > p {
+  text-wrap: pretty;
+}
+
+.said:not([data-settled]) > * {
+  animation: arrive 0.7s 0.05s var(--spring-glide) backwards;
+}
+
+.said:not([data-settled]) > ul {
+  animation-delay: 0.2s;
+}
+
+[data-step="clear"] .said {
+  opacity: 0;
+  transform: translateY(calc(-14 * var(--px)));
+  transition:
+    opacity 0.3s 0.1s,
+    transform 0.5s ease-in;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(16 * var(--px)));
+  }
+}
+
+/* The answer -------------------------------------------------------------- */
+
+.answer {
+  position: absolute;
+  top: calc(50% - 118 * var(--px));
+  right: calc(var(--edge) * var(--px));
+  left: calc((var(--stack) + 40) * var(--px));
+  display: grid;
+  gap: calc(12 * var(--px));
+  color: var(--text-strong);
+  font-size: var(--type-heading);
+  line-height: calc(23 * var(--px));
+  translate: calc(var(--pointer-x, 0) * -5 * var(--px)) calc(var(--pointer-y, 0) * -4 * var(--px));
+}
+
+.answer > ul {
+  display: grid;
+  justify-items: start;
+  gap: calc(7 * var(--px));
+}
+
+/* Out from under the last sheet. */
+[data-step="look"] .answer li {
+  animation: emerge 0.8s calc(var(--layer) * var(--beat) + 0.72s) var(--spring-glide) backwards;
+}
+
+[data-step="ask"] .answer li {
+  opacity: 0;
+}
+
+@keyframes emerge {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+
+  25% {
+    opacity: 1;
+  }
+}
+
+.state {
+  display: grid;
+  height: calc(24 * var(--px));
+  align-items: center;
+  color: var(--text-quiet);
+  font-size: var(--type-detail);
+}
+
+.state > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--spring-glide);
+}
+
+.state > span:last-child {
+  transition-delay: 0.16s;
+}
+
+.state > span:first-child {
+  opacity: 0;
+  transform: translateY(calc(-8 * var(--px)));
+}
+
+:is([data-step="ask"], [data-step="look"]) .state > span:first-child {
+  opacity: 1;
+  transform: none;
+}
+
+:is([data-step="ask"], [data-step="look"]) .state > span:last-child {
+  opacity: 0;
+  transform: translateY(calc(8 * var(--px)));
+}
+
+[data-step="ask"] .state {
+  animation: arrive 0.6s 0.4s var(--spring-glide) backwards;
+}
+
+[data-step="clear"] .answer {
+  opacity: 0;
+  transform: translateY(calc(-26 * var(--px)));
+  transition:
+    opacity 0.35s,
+    transform 0.55s ease-in;
+}
+
+/* Top to bottom ------------------------------------------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) or (max-width: 999px) {
+  .scene {
+    --scale: calc(100cqi / 360);
+    --top: 12;
+    --strip: 71;
+    --stack: 356;
+    --edge: 12;
+    --side: 12;
+    --from: translateY(calc(-60 * var(--px)));
+  }
+
+  .layer {
+    --go: translateY(calc((var(--stack) - 60 - var(--layer) * var(--strip)) * var(--px)));
+
+    top: calc((var(--top) + var(--layer) * var(--strip)) * var(--px));
+    right: calc((var(--side) + var(--layer) * 3) * var(--px));
+    bottom: auto;
+    left: calc((var(--edge) + var(--layer) * 3) * var(--px));
+    width: auto;
+    height: calc(
+      (var(--stack) - var(--top) - var(--layer) * var(--strip) - (3 - var(--layer)) * 7) * var(--px)
+    );
+    padding: calc(10 * var(--px)) calc(12 * var(--px));
+    box-shadow:
+      0 0 0 var(--hairline) rgb(3 70 120 / 0.09),
+      0 calc(-8 * var(--px)) calc(20 * var(--px)) calc(-10 * var(--px)) rgb(3 70 120 / 0.18);
+  }
+
+  .layer > header {
+    grid-template-columns: auto auto 1fr;
+    margin-bottom: calc(8 * var(--px));
+  }
+
+  .layer > header small {
+    grid-column: auto;
+  }
+
+  .layer > ul {
+    display: flex;
+    margin-right: calc(-12 * var(--px));
+    overflow-x: clip;
+    gap: calc(7 * var(--px));
+  }
+
+  .layer li {
+    flex: none;
+  }
+
+  .said {
+    gap: calc(9 * var(--px));
+  }
+
+  .answer {
+    top: calc((var(--stack) + 12) * var(--px));
+    left: calc(20 * var(--px));
+    right: calc(16 * var(--px));
+    gap: calc(8 * var(--px));
+    font-size: var(--type-body);
+    line-height: calc(19 * var(--px));
+  }
+
+  .answer > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--px));
+  }
+
+  .state {
+    height: calc(20 * var(--px));
+  }
+}
+
+/* With the answer to the side of them, when there's room. */
+@container (min-aspect-ratio: 1 / 1) and (max-width: 999px) {
+  .scene {
+    --scale: clamp(0.86px, 100cqi / 860, 1.1px);
+    --top: 26;
+    --strip: 104;
+    --stack: 506;
+    --edge: 24;
+    --side: 400;
+    --from: translateX(calc(-90 * var(--px)));
+  }
+
+  .layer {
+    right: calc(47cqi + var(--layer) * 3 * var(--px));
+    padding: calc(16 * var(--px));
+  }
+
+  .layer > header {
+    margin-bottom: calc(14 * var(--px));
+  }
+
+  .answer {
+    top: calc(50% - 120 * var(--px));
+    left: calc(53cqi + 26 * var(--px));
+    font-size: var(--type-body);
+    line-height: calc(20 * var(--px));
+  }
+}
+
+/*
+ * Upright. The sheets fill the card while they're being looked through, each showing two rows of what
+ * it holds. Then they close up like files in a drawer, which makes room for the answer.
+ */
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 360, 100cqb / 488);
+    --shut: calc(36 * var(--px));
+    --message: calc(128 * var(--px));
+    --open: min(134 * var(--px), (100cqb - var(--message) - 24 * var(--px)) / 3);
+  }
+
+  .layer {
+    top: calc(12 * var(--px) + var(--layer) * var(--shut));
+    right: calc(12 * var(--px));
+    left: calc(12 * var(--px));
+    height: calc(var(--open) + 12 * var(--px));
+    translate: none;
+    transition: translate 0.9s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+
+  .layer[data-message] {
+    height: var(--message);
+  }
+
+  :is([data-step="clear"], [data-step="ask"], [data-step="look"]) .layer {
+    translate: 0 calc(var(--layer) * (var(--open) - var(--shut)));
+  }
+
+  [data-step="clear"] .layer {
+    transition-delay: 0.2s;
+  }
+
+  /* Two whole rows, with room round them for a chip's own edge. */
+  .layer > ul {
+    flex-wrap: wrap;
+    height: calc(67 * var(--px));
+    margin: calc(-4 * var(--px));
+    padding: calc(4 * var(--px));
+    overflow: clip;
+  }
+
+  /* Nothing travels: the answer isn't there yet. */
+  .copy::after {
+    display: none;
+  }
+
+  .answer {
+    top: calc(12 * var(--px) + 3 * var(--shut) + var(--message) + 14 * var(--px));
+  }
+
+  :is([data-step="ask"], [data-step="look"]) .answer {
+    opacity: 0;
+    transform: translateY(calc(16 * var(--px)));
+  }
+
+  [data-step="answer"] .answer {
+    transition:
+      opacity 0.3s 0.5s,
+      transform 0.9s 0.45s var(--spring-glide);
+  }
+
+  [data-step="answer"] .answer li {
+    animation: arrive 0.6s calc(0.55s + var(--layer) * 0.07s) var(--spring-glide) backwards;
+  }
+}

@@ -1,0 +1,155 @@
+/*
+ * Nifty: tokens and components.
+ *
+ * Every size is in design pixels (--px). They are true size by default; set --scale on the root to
+ * fit the library into something smaller.
+ */
+
+.root {
+  --px: var(--scale, 1px);
+
+  --ink: #111111;
+  --blue: #5fb0dd;
+  --pink: #e883bf;
+  --red: #f2512c;
+  --yellow: #ffcb3d;
+  --green: #36a35f;
+
+  color: var(--ink);
+  font-family: var(--nifty-font), system-ui, sans-serif;
+}
+
+.headline {
+  font-size: calc(var(--headline, 35) * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-align: center;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  height: calc(46 * var(--px));
+  padding: 0 calc(20 * var(--px)) 0 calc(17 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: var(--ink);
+  color: #ffffff;
+  font-size: calc(15 * var(--px));
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition:
+    scale var(--up),
+    background-color var(--hover);
+}
+
+.button[data-pressed] {
+  scale: 0.93;
+  background: #33333a;
+  transition:
+    scale var(--down),
+    background-color var(--down);
+}
+
+.basket {
+  width: calc(18 * var(--px));
+  height: calc(18 * var(--px));
+}
+
+.doodle {
+  display: block;
+  width: calc(var(--width) * var(--px));
+  height: auto;
+  overflow: visible;
+}
+
+/* A tile fills whatever holds it. Its corners are part of its character: any of them can be sharp. */
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--turns) * 180deg));
+  transition: transform 0.95s var(--delay) var(--spring-glide);
+}
+
+.tile > span {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.tile > span:last-child {
+  transform: rotateY(180deg);
+}
+
+.piece,
+.pattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 30 / 0.08),
+    0 calc(12 * var(--px)) calc(20 * var(--px)) calc(-10 * var(--px)) rgb(0 0 30 / 0.22);
+}
+
+/* Ink all over, with the white laid on top, so the outline and the filled half are one shape. */
+.piece {
+  background: var(--ink);
+}
+
+.piece::before {
+  content: "";
+  position: absolute;
+  inset: calc(7.5 * var(--px));
+  border-radius: inherit;
+  background: #ffffff;
+}
+
+.piece[data-place="0"]::before {
+  clip-path: inset(0 0 0 50%);
+}
+
+.piece[data-place="1"] {
+  border-radius: 50% 50% 50% 12%;
+}
+
+.piece[data-place="2"]::before {
+  clip-path: inset(0 0 50% 0);
+}
+
+.piece[data-place="3"] {
+  border-radius: 12% 12% 50% 50%;
+}
+
+.pattern {
+  border-radius: var(--corners, 50%);
+}
+
+.pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Wiped only once the tile has turned away. */
+.pattern [pathLength] {
+  stroke-dasharray: 1 1.02;
+  stroke-dashoffset: 1.01;
+  transition: stroke-dashoffset 0s 1s;
+}
+
+.pattern[data-drawn] [pathLength] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s calc(var(--delay, 0ms) + 0.3s) var(--ease-out-soft);
+}
+
+.confetti {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+}

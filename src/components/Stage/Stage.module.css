@@ -1,0 +1,21 @@
+.stage {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  /* Or the browser may steady the page against something moving in here, and the page jumps. */
+  overflow-anchor: none;
+}
+
+/* Off screen, everything holds where it is. */
+.stage:is([data-mode="paused"], [data-mode="still"]) *,
+.stage:is([data-mode="paused"], [data-mode="still"]) *::before,
+.stage:is([data-mode="paused"], [data-mode="still"]) *::after {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: only ever the composed frame. */
+.stage[data-mode="still"] *,
+.stage[data-mode="still"] *::before,
+.stage[data-mode="still"] *::after {
+  transition: none !important;
+}

@@ -1,0 +1,292 @@
+/*
+ * Everything is placed from the middle of the card. The folder is drawn in two halves with the team
+ * between them, so they can go inside it.
+ */
+
+.scene {
+  --scale: clamp(0.8px, 100cqi / 1120, 1.5px);
+  --px: var(--scale);
+  --unit: var(--scale);
+
+  /* The team: how far apart, how much the ends drop, and how much each one leans. */
+  --spread: 152;
+  --sag: 5;
+  --lean: 2.6deg;
+  --team-y: -50;
+  --folder-y: 84;
+  --rise: 330;
+
+  /* What they turn into. */
+  --zoom: 1.24;
+  --width: 392;
+  --top: -146;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.centre {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.centre > * {
+  position: absolute;
+}
+
+/* The team ---------------------------------------------------------------- */
+
+.team {
+  z-index: 2;
+  translate: calc(var(--pointer-x, 0) * -5 * var(--px)) calc(var(--pointer-y, 0) * -4 * var(--px));
+}
+
+/* Two layers each: this one goes sideways, the one inside it goes up, over and in. */
+.team > div {
+  position: absolute;
+  z-index: calc(9 - var(--far));
+  top: calc((var(--team-y) - 89) * var(--px));
+  left: calc(-74 * var(--px));
+  transform: translateX(calc(var(--k) * var(--spread) * var(--px)));
+}
+
+.team > div > * {
+  transform: translateY(calc(var(--far) * var(--far) * var(--sag) * var(--px)))
+    rotate(calc(var(--k) * var(--lean)));
+}
+
+[data-step="fold"] .team > div {
+  transform: none;
+  transition: transform 0.62s calc(var(--turn) * 0.17s) cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+[data-step="fold"] .team > div > * {
+  animation: drop 0.85s calc(var(--turn) * 0.17s) both;
+}
+
+@keyframes drop {
+  0% {
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  42% {
+    transform: translateY(calc(-46 * var(--px))) rotate(calc(var(--k) * -1.4deg)) scale(0.94);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1);
+  }
+
+  100% {
+    transform: translateY(calc((var(--folder-y) - var(--team-y) + 6) * var(--px)))
+      rotate(calc(var(--k) * 0.7deg)) scale(0.82);
+  }
+}
+
+/* Inside, and out of sight until the next lot arrive. */
+:is([data-step="close"], [data-step="become"], [data-step="ask"], [data-step="leave"]) .team {
+  visibility: hidden;
+}
+
+[data-step="gather"] .team > div {
+  animation: deal 1.05s calc(var(--far) * 0.075s) var(--spring-glide) backwards;
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translate(
+        calc(var(--k) * var(--spread) * 0.4 * var(--px)),
+        calc(var(--rise) * var(--px))
+      )
+      rotate(calc(var(--k) * 5deg));
+  }
+
+  20% {
+    opacity: 1;
+  }
+}
+
+/* The folder -------------------------------------------------------------- */
+
+.folder {
+  --at: 0, calc(var(--folder-y) * var(--px));
+
+  z-index: 1;
+  top: calc(-95 * var(--px));
+  left: calc(-140 * var(--px));
+  width: calc(280 * var(--px));
+  height: calc(190 * var(--px));
+  transform: translate(var(--at));
+}
+
+.folder[data-front] {
+  z-index: 3;
+  perspective: calc(900 * var(--px));
+  perspective-origin: 50% 20%;
+}
+
+.folder > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.flap {
+  position: absolute;
+  inset: calc(48 * var(--px)) 0 0;
+  display: grid;
+  place-items: center;
+  border-radius: calc(10 * var(--px)) calc(10 * var(--px)) calc(12 * var(--px)) calc(12 * var(--px));
+  background: linear-gradient(#cdeafa, #9dd3f0);
+  box-shadow:
+    inset 0 calc(1.5 * var(--px)) 0 rgb(255 255 255 / 0.75),
+    0 calc(-3 * var(--px)) calc(10 * var(--px)) rgb(3 70 120 / 0.14),
+    0 calc(22 * var(--px)) calc(36 * var(--px)) calc(-16 * var(--px)) rgb(3 70 120 / 0.45);
+  color: var(--primary);
+  transform-origin: 50% 100%;
+}
+
+:is([data-step="open"], [data-step="fold"]) .flap {
+  transform: rotateX(-26deg);
+}
+
+[data-step="open"] .flap {
+  transition: transform 0.9s 0.4s var(--spring-snap);
+}
+
+[data-step="close"] .flap {
+  transition: transform 0.5s var(--spring-snap);
+}
+
+[data-step="gather"] .folder {
+  transform: translate(0, calc(380 * var(--px)));
+}
+
+[data-step="open"] .folder {
+  transition: transform 1.05s var(--spring-glide);
+}
+
+/*
+ * Everyone's in: it takes the weight. Not with `transform`, or the folder would jump when the next step
+ * moves that: a browser won't start a transition on something an animation has only just let go of.
+ */
+[data-step="close"] .folder {
+  animation: settle 0.56s ease-out;
+}
+
+@keyframes settle {
+  35% {
+    scale: 1.03 0.97;
+    translate: 0 calc(9 * var(--px));
+  }
+}
+
+/* Down to the size of the project's own icon, where it belongs. */
+:is([data-step="become"], [data-step="ask"], [data-step="leave"]) .folder {
+  opacity: 0;
+  transform: translate(
+      calc((var(--width) / -2 + 24) * var(--zoom) * var(--px)),
+      calc((var(--top) + 24 * var(--zoom)) * var(--px))
+    )
+    scale(0.075);
+  transition:
+    transform 0.75s cubic-bezier(0.6, 0, 0.15, 1),
+    opacity 0.12s 0.66s;
+}
+
+/* The project -------------------------------------------------------------- */
+
+.project {
+  --scale: calc(var(--zoom) * var(--unit));
+
+  z-index: 0;
+  top: calc(var(--top) * var(--unit));
+  left: calc(var(--width) / -2 * var(--zoom) * var(--unit));
+  display: grid;
+  gap: calc(14 * var(--px));
+  width: calc(var(--width) * var(--px));
+  translate: calc(var(--pointer-x, 0) * -4 * var(--px)) calc(var(--pointer-y, 0) * -3 * var(--px));
+}
+
+.project > * {
+  opacity: 0;
+  transform: translateY(calc(18 * var(--px)));
+}
+
+.project > :first-child {
+  transform: scale(0.7);
+  transform-origin: calc(24 * var(--px)) calc(24 * var(--px));
+}
+
+:is([data-step="become"], [data-step="ask"]) .project > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s 0.5s,
+    transform 0.8s 0.45s var(--spring-glide);
+}
+
+[data-step="become"] .project > :first-child {
+  transition:
+    opacity 0.25s 0.42s,
+    transform 0.8s 0.42s var(--spring-snap);
+}
+
+:is([data-step="leave"], [data-step="gather"]) .project > * {
+  transform: translateY(calc(-44 * var(--px)));
+  transition:
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+
+:is([data-step="leave"], [data-step="gather"]) .project > :last-child {
+  transition-delay: 0.06s;
+}
+
+@container (min-aspect-ratio: 1 / 1) and (max-width: 999px) {
+  .scene {
+    --scale: 0.96px;
+    --spread: 112;
+    --lean: 3.4deg;
+  }
+}
+
+/* Upright ------------------------------------------------------------------ */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: calc(100cqi / 350);
+    --spread: 38;
+    --sag: 5.5;
+    --lean: 7deg;
+    --team-y: -78;
+    --folder-y: 104;
+    --rise: 190;
+    --zoom: 1;
+    --width: 310;
+    --top: -122;
+  }
+
+  /* It opens out of the folder while that's still closing down, so the card is never empty. */
+  :is([data-step="become"], [data-step="ask"], [data-step="leave"]) .folder {
+    transition:
+      transform 0.7s cubic-bezier(0.5, 0, 0.15, 1),
+      opacity 0.16s 0.34s;
+  }
+
+  [data-step="leave"] .project > * {
+    transition-duration: 0.2s, 0.4s;
+  }
+
+  [data-step="become"] .project > * {
+    transition:
+      opacity 0.3s 0.34s,
+      transform 0.8s 0.3s var(--spring-glide);
+  }
+
+  [data-step="become"] .project > :first-child {
+    transition:
+      opacity 0.22s 0.16s,
+      transform 0.7s 0.16s var(--spring-snap);
+  }
+}

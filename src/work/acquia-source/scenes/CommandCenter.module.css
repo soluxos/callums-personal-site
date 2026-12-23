@@ -1,0 +1,281 @@
+/* One window, bigger than the card: the conversation on the left, what it's making on the right. */
+
+.scene {
+  --scale: min(100cqi / 1210, 100cqb / 520);
+  --rail: calc(46 * var(--px));
+  --talk: calc(318 * var(--px));
+  /* How much of the conversation there's room for. */
+  --room: calc(100cqb - 144 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.window {
+  position: absolute;
+  inset: calc(34 * var(--px)) calc(36 * var(--px)) calc(-12 * var(--px));
+  overflow: clip;
+  border-radius: calc(8 * var(--px));
+  background: #ffffff;
+  box-shadow: var(--lift-3);
+  translate: calc(var(--pointer-x, 0) * -3px) calc(var(--pointer-y, 0) * -2px);
+}
+
+.rail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(21 * var(--px));
+  width: var(--rail);
+  padding: calc(9 * var(--px)) 0 calc(24 * var(--px));
+  border-right: var(--hairline) solid var(--chrome-150);
+  color: var(--chrome-600);
+}
+
+.rail b {
+  display: grid;
+  place-items: center;
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  margin-top: auto;
+  border-radius: calc(4 * var(--px));
+  background: var(--primary-900);
+  font-size: calc(11 * var(--px));
+  color: #ffffff;
+}
+
+/* The conversation ---------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  inset: 0 auto calc(12 * var(--px)) var(--rail);
+  display: flex;
+  flex-direction: column;
+  width: var(--talk);
+  border-right: var(--hairline) solid var(--chrome-150);
+  background: #ffffff;
+}
+
+.panel > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  height: calc(48 * var(--px));
+  padding: 0 calc(12 * var(--px));
+  border-bottom: var(--hairline) solid var(--chrome-150);
+}
+
+.panel > header > b {
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
+  border-radius: 50%;
+  background: var(--primary-900);
+  font-size: calc(11 * var(--px));
+  color: #ffffff;
+}
+
+.panel > header > div {
+  display: grid;
+  flex: 1;
+  font-size: calc(13.5 * var(--px));
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.panel small {
+  font-size: calc(11 * var(--px));
+  color: var(--text-quiet);
+}
+
+.thread {
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+}
+
+/* Heights of the conversation so far, so the newest thing in it is always the thing you see. */
+.roll {
+  --opening: 230;
+  --whole: 576;
+  --so-far: var(--opening);
+
+  transform: translateY(min(0px, calc(var(--room) - var(--so-far) * var(--px))));
+  transition: transform 0.9s var(--spring-glide);
+}
+
+.scene:is([data-step="send"], [data-step="build"]) .roll {
+  --so-far: 358;
+}
+
+.scene[data-step="reply"] .roll {
+  --so-far: 588;
+}
+
+.scene[data-step="clear"] .roll {
+  transform: translateY(
+    calc(min(0px, var(--room) - var(--opening) * var(--px)) - var(--whole) * var(--px))
+  );
+}
+
+/* The next conversation starts with the same words in the same place: now it's this one. */
+.scene[data-step="type"] :is(.roll, .turn) {
+  transition: none;
+}
+
+.conversation {
+  height: calc(var(--whole) * var(--px));
+}
+
+.opening,
+.turn {
+  display: grid;
+  gap: calc(12 * var(--px));
+  padding: calc(12 * var(--px)) calc(12 * var(--px)) 0;
+}
+
+.turn {
+  opacity: 0;
+  transform: translateY(calc(18 * var(--px)));
+  transition:
+    opacity 0.25s,
+    transform 0.6s var(--spring-snap);
+}
+
+.turn[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+.answers {
+  display: grid;
+  gap: calc(6 * var(--px));
+  padding: calc(10 * var(--px)) 0 calc(3 * var(--px));
+}
+
+/* What it's making ---------------------------------------------------------- */
+
+.preview {
+  position: absolute;
+  inset: 0 0 0 calc(var(--rail) + var(--talk));
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--px));
+  height: calc(48 * var(--px));
+  padding: 0 calc(18 * var(--px));
+  font-size: calc(13 * var(--px));
+  white-space: nowrap;
+  color: var(--chrome-600);
+}
+
+.crumbs b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.crumbs i {
+  width: var(--hairline);
+  height: calc(18 * var(--px));
+  background: var(--chrome-200);
+}
+
+.crumbs em {
+  font-style: normal;
+  color: var(--chrome-250);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(54 * var(--px));
+  padding: 0 calc(18 * var(--px));
+  border: solid var(--chrome-150);
+  border-width: var(--hairline) 0;
+  background: var(--page);
+}
+
+.bar h4 {
+  flex: 1;
+  margin-left: calc(6 * var(--px));
+  overflow: hidden;
+  font-size: calc(14.5 * var(--px));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.back {
+  rotate: 90deg;
+}
+
+.site {
+  aspect-ratio: 1200 / 757;
+  min-height: calc(100% - 96 * var(--px));
+  background: #d9a3b8;
+}
+
+/* Where there's more height than the picture has, it comes closer. */
+.site > canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% 0;
+}
+
+/* Upright: what it's making goes on top, and the conversation comes forward. ----------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 372, 1.15px);
+    --rail: 0px;
+    --talk: calc(100cqi - 32 * var(--px));
+    --room: calc(100cqb - 322 * var(--px));
+  }
+
+  .window {
+    inset: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+  }
+
+  .rail,
+  .crumbs,
+  .bar > :first-child {
+    display: none;
+  }
+
+  .preview,
+  .panel {
+    inset: calc(16 * var(--px)) calc(16 * var(--px)) auto;
+    overflow: clip;
+    border: 0;
+    border-radius: calc(8 * var(--px));
+    background: #ffffff;
+    box-shadow: var(--lift-3);
+  }
+
+  .bar {
+    height: calc(48 * var(--px));
+    padding: 0 calc(10 * var(--px));
+    border-top: 0;
+  }
+
+  .panel {
+    top: calc(196 * var(--px));
+    right: calc(16 * var(--px));
+    bottom: calc(16 * var(--px));
+    left: calc(16 * var(--px));
+    width: auto;
+  }
+}

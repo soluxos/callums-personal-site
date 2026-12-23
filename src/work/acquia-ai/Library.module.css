@@ -1,0 +1,299 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+/* `--zoom` is for the pieces that are small enough to be seen larger. */
+.stand {
+  --room: calc(100cqi - 2 * var(--spacing-inset));
+  --zoom: 1;
+  --scale: calc(var(--zoom) * min(1.1px, var(--room) / 296));
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  padding: 8px var(--spacing-inset) 0;
+}
+
+.stand > * {
+  max-width: var(--room);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+}
+
+/* Confirmation -------------------------------------------------------------- */
+
+.confirmation {
+  display: grid;
+  width: min(var(--room), 440px);
+}
+
+.confirmation > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.confirmation > section {
+  z-index: 1;
+  clip-path: inset(-60px);
+  transition: clip-path 0.6s var(--ease-out-soft);
+}
+
+@container (max-width: 400px) {
+  .stand:has(> .confirmation) {
+    --zoom: 0.9;
+  }
+}
+
+/* Folds up to show what came of it, and back down to ask again. */
+.confirmation[data-answered] > section {
+  clip-path: inset(0 0 100% 0 round 8px);
+  transition: clip-path 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+/* Status and usage ---------------------------------------------------------- */
+
+.stand:has(> :is(.status, .usage)) {
+  --zoom: 1.35;
+}
+
+.stand:has(> .working) {
+  --zoom: 1.5;
+}
+
+/* Permissions --------------------------------------------------------------- */
+
+.permissions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(11 * var(--px));
+  width: calc(100cqi - 2 * var(--spacing-inset));
+  padding: calc(15 * var(--px));
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    var(--lift-1);
+}
+
+.permissions > p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: calc(2 * var(--px));
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.permissions > p > span {
+  color: var(--text-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Asking -------------------------------------------------------------------- */
+
+.stand > form {
+  width: min(var(--room), 520px);
+}
+
+.stand:has(> .projects) {
+  --zoom: 0.88;
+}
+
+.projects {
+  display: grid;
+  gap: calc(12 * var(--px));
+  width: var(--room);
+}
+
+/* The menu opens upwards, so the button moves down to make room. */
+.picker {
+  transition: transform 0.7s var(--spring-glide);
+}
+
+.picker[data-open] {
+  transform: translateY(calc(78 * var(--px)));
+}
+
+.sources {
+  width: var(--room);
+}
+
+/* Activity ------------------------------------------------------------------ */
+
+.log {
+  --row: calc(58 * var(--px));
+
+  position: relative;
+  width: min(var(--room), 540px);
+  height: var(--row);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    var(--lift-1);
+}
+
+.log > div {
+  position: absolute;
+  inset: 0;
+  padding: 0 calc(15 * var(--px));
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    var(--lift-1);
+  transition: transform 0.7s var(--spring-glide);
+}
+
+.log[data-looked] > :first-child {
+  transform: translateY(-50%);
+}
+
+.log[data-looked] > :last-child {
+  transform: translateY(50%);
+}
+
+/* Icons --------------------------------------------------------------------- */
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 46px));
+  gap: 2px;
+  width: var(--room);
+  justify-content: center;
+  color: var(--text);
+}
+
+.icons > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  transition:
+    background var(--hover),
+    color var(--hover);
+}
+
+.icons svg {
+  transition: scale 0.5s var(--spring-snap);
+}
+
+.icons > span:hover {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+.icons > span:hover svg {
+  scale: 1.25;
+}
+
+/* Type ---------------------------------------------------------------------- */
+
+.type {
+  width: min(var(--room), 300px);
+}
+
+.type > span {
+  display: block;
+  margin: 0 0 20px -4px;
+  color: var(--text-strong);
+  font-size: min(116px, 34cqi);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+}
+
+.type p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-top: 1px solid var(--line-strong);
+  color: var(--text-quiet);
+}
+
+.type p > * {
+  color: var(--text-strong);
+}
+
+/* First version ------------------------------------------------------------- */
+
+.person {
+  --scale: min(1.3px, var(--room) / 230);
+}
+
+.handing {
+  --scale: min(1.25px, var(--room) / 220);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    margin-bottom: 42px;
+    padding-block: 28px 18px;
+  }
+
+  /* Room for its menu, and for the row that opens into two. */
+  .stand:has(> .picker) {
+    align-content: end;
+    padding-top: calc(28px + 4 * max(36px, 34 * var(--px)) + 22 * var(--px));
+  }
+
+  .picker[data-open] {
+    transform: none;
+  }
+
+  .stand:has(> .log) {
+    padding-block: 46px 36px;
+  }
+}
+
+/* Fingers: rows far enough apart to pick one. */
+@media (pointer: coarse) {
+  .permissions {
+    row-gap: max(calc(11 * var(--px)), 33px - 21 * var(--px));
+  }
+
+  .sources > div {
+    row-gap: max(calc(6 * var(--px)), 32px - var(--chip));
+  }
+}

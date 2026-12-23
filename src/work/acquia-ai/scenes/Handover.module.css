@@ -1,0 +1,412 @@
+/*
+ * Upright: a phone-shaped conversation, 340 design pixels across. The composer sits at the bottom and
+ * the thread is centred in what's left. Wide: the same pieces read left to right, with everyone who could
+ * have taken the job running past in the middle.
+ */
+
+.scene {
+  --scale: min(100cqi / 340, 100cqb / 458);
+  --top: 8;
+  --open: 62;
+  --mx: calc(var(--pointer-x, 0) * var(--px));
+  --my: calc(var(--pointer-y, 0) * var(--px));
+
+  position: absolute;
+  inset: 0 calc(16 * var(--px)) calc(16 * var(--px));
+}
+
+.logo {
+  position: absolute;
+  top: calc(30 * var(--px));
+  left: 50%;
+  translate: -50%;
+  opacity: 0;
+  transition:
+    transform 0.95s var(--spring-glide),
+    opacity 0.35s;
+}
+
+/* Asking: the logo and composer meet in the middle, as on Prospero's home screen. */
+[data-asking] .logo {
+  opacity: 1;
+  transform: translateY(calc(50cqb - 128 * var(--px))) scale(1.28);
+}
+
+.composer {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(90 * var(--px));
+  translate: calc(-3 * var(--mx)) calc(-2 * var(--my));
+  transition: transform 0.95s var(--spring-glide);
+}
+
+[data-asking] .composer {
+  transform: translateY(calc(-50cqb + 70 * var(--px)));
+}
+
+/* Messages ---------------------------------------------------------------- */
+
+/* Moves up as more is said, then scrolls to keep the last of it clear of the composer. */
+.thread {
+  --end: 74;
+  --spare: calc(100cqb - (2 * var(--top) + var(--end) + 90 + 16 + 14) * var(--px));
+
+  position: absolute;
+  inset: 0;
+  transform: translateY(min(var(--spare), var(--spare) / 2));
+  transition: transform 0.75s var(--spring-glide);
+}
+
+:is([data-step="pick"], [data-step="choose"]) .thread {
+  --end: 156;
+}
+
+[data-step="takeOver"] .thread {
+  --end: 224;
+}
+
+[data-step="reply"] .thread {
+  --end: 266;
+}
+
+[data-step="reply"] .scene {
+  --open: 104;
+}
+
+:is([data-step="scan"], [data-step="rank"]) .scene {
+  --open: 206;
+}
+
+:is([data-step="email"], [data-step="clear"]) .scene {
+  --open: 236;
+}
+
+:is([data-step="scan"], [data-step="rank"]) .thread {
+  --end: 368;
+}
+
+:is([data-step="email"], [data-step="clear"]) .thread {
+  --end: 398;
+}
+
+.request,
+.prospero,
+.phil {
+  position: absolute;
+  inset: calc(var(--top) * var(--px)) 0 auto;
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    transform 0.6s var(--ease-out-soft);
+}
+
+.request {
+  translate: calc(-2 * var(--mx)) calc(-1 * var(--my));
+}
+
+.prospero {
+  margin-top: calc(82 * var(--px));
+  translate: calc(-4 * var(--mx)) calc(-3 * var(--my));
+}
+
+.phil {
+  margin-top: calc(162 * var(--px));
+  translate: calc(-6 * var(--mx)) calc(-4 * var(--my));
+}
+
+/* Leaving: up and away, one after another. */
+[data-step="clear"] :is(.request, .prospero, .phil) {
+  transform: translateY(calc(-36 * var(--px))) scale(0.97);
+}
+
+[data-step="clear"] .prospero {
+  transition-delay: 0.05s;
+}
+
+[data-step="clear"] .phil {
+  transition-delay: 0.1s;
+}
+
+/* Waiting: set to rise from the composer, or out from the message above. */
+:is([data-step="type"], [data-step="press"]) .request {
+  transform: translateY(calc(50cqb - 150 * var(--px)));
+  transition: none;
+}
+
+:is([data-step="type"], [data-step="press"], [data-step="send"]) .prospero {
+  transform: translateY(calc(34 * var(--px))) scale(0.97);
+  transition: none;
+}
+
+:is(
+    [data-step="type"],
+    [data-step="press"],
+    [data-step="send"],
+    [data-step="pick"],
+    [data-step="choose"]
+  )
+  .phil {
+  transform: translateY(calc(40 * var(--px))) scale(0.96);
+  transition: none;
+}
+
+.request[data-shown],
+.prospero[data-shown],
+.phil[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s,
+    transform 0.95s var(--spring-glide);
+}
+
+/* Scrolled past. */
+:is([data-step="scan"], [data-step="rank"], [data-step="email"]) .request {
+  opacity: 0;
+}
+
+.handover {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  height: calc(26 * var(--px));
+  white-space: nowrap;
+}
+
+.handover > span:last-child {
+  opacity: 0;
+  transform: translateX(calc(-8 * var(--px)));
+}
+
+.handover > span[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.3s,
+    transform 0.6s 0.3s var(--spring-glide);
+}
+
+/* The light Phil brings with him. */
+.light {
+  position: absolute;
+  inset: calc(-10 * var(--px)) calc(-30 * var(--px)) calc(-34 * var(--px));
+  background: radial-gradient(closest-side, #46c98a, transparent);
+  opacity: 0.22;
+  animation: breathe 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+/*
+ * The card uncovers as much of itself as he has said so far. Its edge and shadow are drawn round
+ * whatever is showing, so it always looks whole.
+ */
+.phil {
+  filter: drop-shadow(0 0 calc(0.6 * var(--px)) rgb(48 150 98 / 0.75))
+    drop-shadow(0 calc(10 * var(--px)) calc(10 * var(--px)) rgb(20 120 70 / 0.12));
+}
+
+.phil > article {
+  position: relative;
+  height: calc(236 * var(--px));
+  box-shadow: none;
+  clip-path: inset(0 0 calc((236 - var(--open)) * var(--px)) 0 round calc(6 * var(--px)));
+  transition: clip-path 0.75s var(--spring-glide);
+}
+
+.phil:not([data-shown]) > article {
+  transition: none;
+}
+
+.emailed {
+  opacity: 0;
+  transform: translateY(calc(8 * var(--px)));
+}
+
+.emailed[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.15s,
+    transform 0.6s 0.15s var(--spring-glide);
+}
+
+@container (max-aspect-ratio: 1 / 1) {
+  .handover {
+    gap: calc(4 * var(--px));
+    letter-spacing: -0.02em;
+  }
+}
+
+.wheel {
+  display: none;
+}
+
+/* Wide -------------------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: clamp(0.86px, 100cqi / 1000, 1.5px);
+    --stack: calc(50cqb - 127 * var(--px));
+
+    inset: 0;
+  }
+
+  .request,
+  .prospero,
+  .composer {
+    right: auto;
+    left: 4.4cqi;
+    width: min(35cqi, 350 * var(--px));
+  }
+
+  .logo {
+    top: calc(50cqb - 98 * var(--px));
+    left: calc(4.4cqi + min(35cqi, 350 * var(--px)) / 2);
+    transform: translateY(calc(-60 * var(--px)));
+  }
+
+  [data-asking] .logo {
+    transform: scale(1.28);
+  }
+
+  .composer {
+    bottom: calc(var(--stack) - 8 * var(--px));
+  }
+
+  [data-asking] .composer {
+    transform: translateY(calc(-60 * var(--px)));
+  }
+
+  .thread {
+    transform: none;
+  }
+
+  .request,
+  .prospero,
+  .phil {
+    top: var(--stack);
+    margin-top: 0;
+  }
+
+  .prospero {
+    margin-top: calc(90 * var(--px));
+  }
+
+  .phil {
+    top: calc(50cqb - 118 * var(--px));
+    right: 4.4cqi;
+    left: auto;
+    width: min(40.5cqi, 405 * var(--px));
+    transform-origin: 0 50%;
+  }
+
+  :is([data-step="type"], [data-step="press"]) .request {
+    transform: translateY(calc(96 * var(--px)));
+  }
+
+  /* The last report stays up until there is a new one to make. */
+  :is([data-step="clear"], [data-step="type"], [data-step="press"], [data-step="send"]) .scene {
+    --open: 236;
+  }
+
+  :is([data-step="clear"], [data-step="type"], [data-step="press"], [data-step="send"]) .phil {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-step="pick"] .phil {
+    transform: translateX(calc(40 * var(--px))) scale(0.96);
+    transition:
+      opacity 0.3s,
+      transform 0.5s ease-in;
+  }
+
+  [data-step="choose"] .phil {
+    transform: translateX(calc(-70 * var(--px))) scale(0.86);
+  }
+
+  :is([data-step="scan"], [data-step="rank"], [data-step="email"]) .request {
+    opacity: 1;
+  }
+
+  /* One portrait at a time in the message: the wheel is right beside it. */
+  .handover > span:first-child > span:first-child > span {
+    clip-path: inset(0 calc(100% - 24 * var(--px)) 0 0);
+  }
+
+  .wheel {
+    --pitch: calc(74 * var(--px));
+
+    position: absolute;
+    inset: 0 auto;
+    left: calc(47.2cqi - 40 * var(--px));
+    display: block;
+    width: calc(80 * var(--px));
+    mask-image: linear-gradient(transparent, #000000 22%, #000000 78%, transparent);
+    translate: calc(4 * var(--mx)) calc(5 * var(--my));
+  }
+
+  .wheel > ol {
+    position: absolute;
+    top: calc(50% - var(--pitch) / 2);
+    left: 0;
+    transform: translateY(calc(var(--chosen) * -1 * var(--pitch)));
+  }
+
+  [data-step="pick"] .wheel > ol {
+    animation: spin 1.8s cubic-bezier(0.16, 0.6, 0.14, 1);
+  }
+
+  .wheel li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(80 * var(--px));
+    height: var(--pitch);
+    transition:
+      opacity 0.5s,
+      transform 0.7s var(--spring-snap);
+  }
+
+  .wheel li[data-chosen]::before {
+    content: "";
+    position: absolute;
+    width: calc(52 * var(--px));
+    height: calc(52 * var(--px));
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 calc(2.5 * var(--px)) var(--color-card),
+      0 0 0 calc(4.5 * var(--px)) var(--green);
+    opacity: 0;
+    transform: scale(0.86);
+    transition:
+      opacity 0.25s,
+      transform 0.6s var(--spring-snap);
+  }
+
+  .wheel[data-chosen] li:not([data-chosen]) {
+    opacity: 0.32;
+    transform: scale(0.84);
+  }
+
+  .wheel[data-chosen] li[data-chosen] {
+    transform: scale(1.14);
+  }
+
+  .wheel[data-chosen] li[data-chosen]::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translateY(calc((var(--chosen) - var(--run)) * -1 * var(--pitch)));
+  }
+}

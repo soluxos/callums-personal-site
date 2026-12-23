@@ -1,0 +1,35 @@
+"use client";
+
+import { useStage } from "@/components/Stage/useStage";
+import styles from "./CaseStudy.module.css";
+
+/**
+ * A grey card holding one animation. The one nearest the middle of the screen plays; the rest wait.
+ *
+ * shape  "wide" by default; "hero" and "tall" are taller. See the stylesheet.
+ * phone  how tall it is on a phone, in pixels, when what it shows needs less (or more) than usual.
+ * label  says what the animation shows. Leave it out when the scene is made of real controls.
+ */
+export default function Scene({ shape = "wide", phone, label, children: Animation, ...props }) {
+  const { ref, mode, handlers } = useStage({ autoplay: true });
+  return (
+    <div
+      ref={ref}
+      {...handlers}
+      {...props}
+      className={styles.scene}
+      data-shape={shape}
+      style={phone ? { "--phone": `${phone}px` } : undefined}
+      role={label ? "img" : undefined}
+      aria-label={label}
+    >
+      {label ? (
+        <div inert className={styles.picture}>
+          <Animation mode={mode} />
+        </div>
+      ) : (
+        <Animation mode={mode} />
+      )}
+    </div>
+  );
+}

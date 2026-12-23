@@ -1,0 +1,103 @@
+/*
+ * A page is as wide as the card and stops above the title. Its middle product's picture is the same
+ * page again, exactly --times smaller, so once that picture has grown to fill the card we are back
+ * where we started.
+ *
+ * Sizes are in design pixels, on a page 1052 × 458.
+ */
+
+.scene {
+  --times: 2.4;
+  --page-h: calc(100cqb - 60px);
+  --scale: min(100cqi / 1052, var(--page-h) / 458);
+  --text: 13;
+  --heading: 41;
+  --margin: 20px;
+  --nav-y: 21;
+  --heading-y: 63;
+  --products-y: 138;
+  --gap: 14;
+  /* From a page's corner to its picture's. Whole pixels, or its text is drawn a touch out of place. */
+  --picture-x: round(50cqi * (1 - 1 / var(--times)), 1px);
+  --picture-y: round((var(--products-y) + var(--text) * 3.4) * var(--px), 1px);
+  /* Lands on the corners of the card itself. */
+  --picture-radius: calc(var(--radius-card) / var(--times));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  /* Hides where a page ends, and keeps the title clear. */
+  mask-image: linear-gradient(#000 calc(100% - 92px), transparent calc(100% - 61px));
+}
+
+/* The one point that stays put, all the way in. */
+.zoom {
+  transform: scale(pow(var(--times), var(--zoom, 0)));
+  transform-origin: calc(var(--picture-x) * var(--times) / (var(--times) - 1))
+    calc(var(--picture-y) * var(--times) / (var(--times) - 1));
+}
+
+.page {
+  position: relative;
+  width: 100cqi;
+  height: var(--page-h);
+}
+
+.page > * {
+  position: absolute;
+}
+
+.nav {
+  inset: calc(var(--nav-y) * var(--px)) var(--margin) auto;
+}
+
+.heading {
+  top: calc(var(--heading-y) * var(--px));
+  left: var(--margin);
+  white-space: nowrap;
+}
+
+/* Hung from the middle picture: up by a card's padding and first line, left by a whole card. */
+.products {
+  --pad: calc(var(--text) * 0.92 * var(--px));
+
+  top: calc(var(--picture-y) - var(--text) * 3.4 * var(--px));
+  left: calc(var(--picture-x) - 100cqi / var(--times) - var(--pad) * 3 - var(--gap) * var(--px));
+  display: flex;
+  gap: calc(var(--gap) * var(--px));
+}
+
+.products > * {
+  flex: none;
+}
+
+.products > * > :nth-child(2) {
+  width: calc(100cqi / var(--times));
+  height: calc(var(--page-h) / var(--times));
+}
+
+.inside {
+  transform: scale(calc(1 / var(--times)));
+  transform-origin: 0 0;
+}
+
+@container (aspect-ratio < 1.5) {
+  .scene {
+    --times: 2.5;
+    --scale: min(100cqi / 343, var(--page-h) / 283);
+    --text: 8.5;
+    --heading: 23;
+    --nav-y: 18;
+    --heading-y: 43;
+    --products-y: 105;
+    --gap: 8;
+  }
+
+  .heading span {
+    display: block;
+  }
+
+  .nav {
+    font-size: calc(10.5 * var(--px));
+  }
+}

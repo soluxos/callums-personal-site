@@ -1,0 +1,132 @@
+/*
+ * Crisp: tokens and components.
+ *
+ * Every size is in design pixels (--px). They are true size by default; set --scale on the root to
+ * fit the library into something smaller.
+ */
+
+.root {
+  --px: var(--scale, 1px);
+
+  --night: #080707;
+  --text: #fff3de;
+  --text-quiet: #b9b1a5;
+
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--crisp-font), system-ui, sans-serif;
+  font-size: calc(15 * var(--px));
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.logo {
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav > span {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  font-size: calc(17 * var(--px));
+  font-weight: 500;
+}
+
+.nav ul {
+  display: flex;
+  gap: calc(22 * var(--px));
+  color: var(--text-quiet);
+}
+
+.nav li[data-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.floating {
+  display: flex;
+  align-items: center;
+  height: calc(44 * var(--px));
+  padding: 0 calc(8 * var(--px));
+  border-radius: calc(22 * var(--px));
+  background: rgb(26 25 25 / 0.78);
+  box-shadow:
+    inset 0 0 0 calc(1 * var(--px)) rgb(255 255 255 / 0.09),
+    0 calc(10 * var(--px)) calc(30 * var(--px)) rgb(0 0 0 / 0.28);
+  color: rgb(255 255 255 / 0.62);
+  font-size: calc(14 * var(--px));
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+.floating span {
+  display: flex;
+  align-items: center;
+  height: calc(28 * var(--px));
+  padding: 0 calc(14 * var(--px));
+  border-radius: calc(14 * var(--px));
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+}
+
+.floating span[data-current] {
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+}
+
+.project {
+  position: relative;
+  overflow: clip;
+  background: #1b1a1a;
+  color: #ffffff;
+}
+
+.project > div {
+  position: absolute;
+  inset: -9% 0;
+  transform: translateY(calc(var(--shift, 0) * 1%));
+}
+
+.project img {
+  object-fit: cover;
+}
+
+/* Enough shade for white words at the top and bottom. */
+.project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(8 7 7 / 0.52), rgb(8 7 7 / 0) 34% 58%, rgb(8 7 7 / 0.66));
+}
+
+.project figcaption {
+  position: absolute;
+  z-index: 1;
+  top: calc(26 * var(--px));
+  left: calc(20 * var(--px));
+  font-size: calc(var(--title, 44) * var(--px));
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.greeting {
+  font-size: calc(var(--greeting, 96) * var(--px));
+  font-weight: 380;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  text-align: center;
+}
+
+.lamp {
+  display: block;
+  overflow: visible;
+}

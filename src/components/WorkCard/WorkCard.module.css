@@ -1,0 +1,140 @@
+/* The card's own grey, which a scene can use to blend in with it. Registered so that it can ease. */
+@property --card-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f4f6;
+}
+
+.card {
+  --card-surface: var(--color-card);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 6px;
+  height: 100%;
+  padding: var(--spacing-inset);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card-surface);
+  transition:
+    --card-surface 0.3s,
+    scale var(--up);
+}
+
+.stage {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  user-select: none;
+}
+
+.title {
+  order: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.5s;
+}
+
+/* The whole card is the link. */
+.title a {
+  /* Tabbing to it brings the card into view, or as much of it as there is room for. */
+  scroll-margin: min(var(--height, 0px), 100svh - 200px) 0 32px;
+  outline: none;
+}
+
+.title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.meta {
+  order: 1;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.5s;
+}
+
+/* Where it goes: always shown when that is another site, otherwise only once you reach for it. */
+.arrow {
+  display: inline-block;
+  margin-left: 0.36em;
+  color: var(--color-muted);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    color 0.25s,
+    opacity 0.25s,
+    transform 0.5s var(--spring-glide);
+}
+
+.arrow[data-external] {
+  opacity: 1;
+  transform: none;
+}
+
+.card:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.card:has(:focus-visible) .arrow {
+  color: var(--color-ink);
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --card-surface: var(--color-card-hover);
+  }
+
+  .card:hover .arrow {
+    color: var(--color-ink);
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover .arrow[data-external] {
+    transform: translate(1.5px, -1.5px);
+  }
+}
+
+/* Pressed: every card gives by about the same few pixels, however wide it is. */
+.card:active {
+  --card-surface: var(--color-card-press);
+  scale: calc(1 - 0.014 / var(--span, 1));
+  transition:
+    --card-surface 0.1s,
+    scale 0.12s ease-out;
+}
+
+/* On a scene that has gone dark to its edges */
+.card:has([data-dark]) .title,
+.card:has([data-dark]):is(:hover, :has(:focus-visible)) .arrow {
+  color: #ffffff;
+}
+
+.card:has([data-dark]) :is(.meta, .arrow) {
+  color: rgb(255 255 255 / 0.62);
+}
+
+/* One that opens out to the edges: the title turns as it gets there, not before. */
+.card:has([data-dark-opens]) :is(.title, .meta) {
+  transition: color 0.3s 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:active,
+  .arrow {
+    scale: none;
+    transition: none;
+  }
+}

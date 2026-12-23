@@ -1,0 +1,381 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+.stand {
+  /* The grind styles always fit. */
+  --scale: min(1.1px, (100cqi - 2 * var(--spacing-inset)) / 304);
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  justify-items: center;
+  padding: 8px var(--spacing-inset) 0;
+}
+
+.stand > .button {
+  min-width: calc(168 * var(--px));
+}
+
+.stand > [role="radiogroup"],
+.stand > fieldset {
+  width: calc(304 * var(--px));
+}
+
+/* Bag ---------------------------------------------------------------------- */
+
+/*
+ * A thing rather than a surface. The label's corner lifts when it's reached for, and further when
+ * it's pressed, which is where it peels from.
+ */
+.bag {
+  --fill-hover: transparent;
+  --fill-press: transparent;
+  --give: 0.975;
+  --lift: calc(var(--hovered) * 9 + var(--pressed) * 7);
+
+  width: min(76cqi, (100cqb - 84px) * 0.629);
+  filter: drop-shadow(
+    0 calc((18 + 6 * var(--hovered) - 14 * var(--pressed)) * 1px)
+      calc((18 + 4 * var(--hovered) - 12 * var(--pressed)) * 1px)
+      rgb(70 40 16 / calc(0.2 + 0.08 * var(--hovered)))
+  );
+  scale: var(--size-now);
+  transition:
+    filter 0.3s var(--ease-out-soft),
+    scale var(--pace);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bag {
+    --lift: 0;
+  }
+}
+
+/* Basket ------------------------------------------------------------------- */
+
+.basket {
+  display: grid;
+  justify-items: center;
+  gap: calc(40 * var(--px));
+  width: calc(292 * var(--px));
+}
+
+.basket > :first-child {
+  --px: calc(var(--scale) * 4);
+
+  margin: calc(-6 * var(--px));
+}
+
+/* Sits on the card, so that's what goes round its badge. */
+.basket > :first-child > * {
+  --fill: var(--color-card);
+}
+
+.basket > :first-child b {
+  --badge: 11.5;
+}
+
+.basket > :last-child {
+  width: 100%;
+}
+
+/* Roast -------------------------------------------------------------------- */
+
+.roast {
+  display: grid;
+  justify-items: center;
+  gap: calc(19 * var(--px));
+  color: #3b2015;
+}
+
+.roast > :first-child {
+  --px: calc(var(--scale) * 2.9);
+}
+
+.roast > p {
+  font-size: calc(12.5 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* Pictures ------------------------------------------------------------------ */
+
+.pictures {
+  position: absolute;
+  inset: 14px 14px 2px;
+  overflow: clip;
+  border-radius: 3px;
+}
+
+.pictures > [data-shown],
+.pictures > div:has(> img) {
+  position: absolute;
+  inset: 0;
+}
+
+/* The next one opens from the side, over the last. */
+.pictures > div:has(> img) {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0s 0.8s;
+}
+
+.pictures > div:has(> img) > img {
+  scale: calc(var(--closer) * 1.12);
+  transform-origin: 62% 0;
+  transition: scale 1.1s var(--ease-out-soft);
+}
+
+.pictures > div[data-shown]:has(> img) {
+  z-index: 1;
+  clip-path: inset(0);
+  transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.pictures > div[data-shown] > img {
+  scale: var(--closer);
+}
+
+.pictures > .arrows {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+}
+
+/* Navigation: the whole top of the page, edge to edge -------------------------------- */
+
+.navigation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.stand:has(> .navigation) {
+  --scale: min(1px, 100cqi / var(--room, 300), (100cqb - 42px) / 112);
+}
+
+@container (width >= 480px) {
+  .stand:has(> .navigation) {
+    --room: 716;
+  }
+}
+
+.navigation > :last-child {
+  height: auto;
+  padding: 0 calc(28 * var(--px));
+}
+
+@container (width < 480px) {
+  .navigation > :last-child > :nth-child(2) {
+    display: none;
+  }
+}
+
+/* Type ------------------------------------------------------------------------- */
+
+.type {
+  display: grid;
+  justify-items: center;
+  gap: calc(17 * var(--px));
+  text-align: center;
+}
+
+.type b {
+  margin-bottom: calc(6 * var(--px));
+  font-family: var(--union-name), sans-serif;
+  font-size: min(124px, 38cqi);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+}
+
+.type p {
+  font-size: calc(18.5 * var(--px));
+  font-weight: 650;
+}
+
+.type em {
+  font-family: var(--union-notes), serif;
+  font-size: calc(24 * var(--px));
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--rust);
+}
+
+.type > :last-child {
+  font-size: calc(33 * var(--px));
+}
+
+/* Icon -------------------------------------------------------------------------- */
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, calc(82 * var(--px))));
+  gap: calc(6 * var(--px));
+}
+
+.icons > * {
+  --give: 0.86;
+
+  display: grid;
+  place-items: center;
+  height: calc(66 * var(--px));
+}
+
+/* The rest --------------------------------------------------------------------------- */
+
+.stand:has(> .product) {
+  --scale: min((100cqi - 2 * var(--spacing-inset)) / 330, (100cqb - 84px) / 590);
+}
+
+.product {
+  width: calc(330 * var(--px));
+}
+
+.tasting {
+  --px: calc(var(--scale) * 1.25);
+  --ink: var(--rust);
+  --ink-hover: var(--rust-hover);
+  --ink-press: var(--rust-press);
+
+  padding: 14px 18px;
+}
+
+.tasting b {
+  white-space: nowrap;
+}
+
+/* What's inside these fills them. */
+.name,
+.details {
+  --fill-hover: transparent;
+  --fill-press: transparent;
+
+  position: absolute;
+  inset: 0;
+}
+
+.name > * {
+  --name-size: 29;
+
+  gap: calc(6 * var(--px));
+  height: 100%;
+}
+
+@container (width >= 480px) {
+  .stand:has(> .details) {
+    --scale: min(1.1px, 100cqi / 640, (100cqb - 42px) / 100);
+  }
+}
+
+.details dl {
+  align-content: center;
+  height: 100%;
+  padding: 0 calc(20 * var(--px));
+  pointer-events: none;
+}
+
+@container (width < 480px) {
+  .details dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 0;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand,
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    margin-bottom: 42px;
+    padding-block: 28px 18px;
+  }
+
+  .bag {
+    width: min(54cqi, 220px);
+  }
+
+  .stand:has(> .product) {
+    --scale: min(0.9px, (100cqi - 2 * var(--spacing-inset)) / 330);
+  }
+
+  /* From the top, where the photograph's own ribbon and price are under these ones. */
+  .product > :first-child {
+    aspect-ratio: 551 / 470;
+  }
+
+  .product > :first-child img {
+    object-position: 50% 0;
+  }
+
+  .icons {
+    grid-template-columns: repeat(4, minmax(0, calc(76 * var(--px))));
+  }
+
+  /* These fill their tiles, so they need a height of their own. */
+  .stand:has(> :is(.navigation, .pictures, .name, .details)) {
+    padding: 0;
+  }
+
+  .stand:has(> .navigation) {
+    --scale: min(1.15px, 100cqi / 300);
+
+    height: calc(112 * var(--px));
+  }
+
+  .stand:has(> .pictures) {
+    aspect-ratio: 5 / 4;
+  }
+
+  .stand:has(> .name) {
+    height: calc(132 * var(--px));
+  }
+
+  .stand .name > * {
+    height: 100%;
+  }
+
+  .stand:has(> .details) {
+    height: calc(164 * var(--px));
+  }
+}

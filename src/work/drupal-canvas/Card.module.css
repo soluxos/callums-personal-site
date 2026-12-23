@@ -1,0 +1,138 @@
+/* How far open it is, from the block in the editor (0) to the whole card (1). */
+@property --canvas-open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.scene {
+  --scale: min(100cqi / 1056, 100cqb / 696);
+  --shut: calc(1 - var(--canvas-open));
+  /* The space around the block. The bottom has the title to clear. */
+  --side: calc(13cqi * var(--shut));
+  --top: calc(12.5cqb * var(--shut));
+  --foot: calc((9.5cqb + 44px) * var(--shut));
+
+  position: absolute;
+  inset: 0;
+  transition: --canvas-open 1.1s cubic-bezier(0.7, 0, 0.12, 1);
+}
+
+.scene[data-open] {
+  --canvas-open: 1;
+
+  transition-duration: 1.35s;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    var(--top) var(--side) var(--foot) round calc(var(--radius-card) * var(--canvas-open))
+  );
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* The next one opens over the last, from out at sea. */
+.photo[data-new] {
+  animation: arrive 1.5s cubic-bezier(0.6, 0, 0.1, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    clip-path: circle(0% at 82% 58%);
+  }
+  to {
+    clip-path: circle(120% at 82% 58%);
+  }
+}
+
+/* Never quite still. */
+.photo > div {
+  position: absolute;
+  inset: -3%;
+  transform: translate(calc(var(--pointer-x, 0) * -0.7%), calc(var(--pointer-y, 0) * -0.7%));
+}
+
+.photo img {
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    scale: 1.02;
+  }
+  to {
+    scale: 1.12;
+    translate: -1.2% 0.8%;
+  }
+}
+
+[data-mode="paused"] .photo img,
+[data-mode="still"] .photo img {
+  animation-play-state: paused;
+}
+
+.shade {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(8 12 24 / 0.62));
+}
+
+/* Set for the open page, and brought down to fit the block. */
+.heading {
+  position: absolute;
+  bottom: calc(var(--foot) + (30 + 58 * var(--canvas-open)) * var(--px));
+  left: calc(var(--side) + 34 * var(--px) - 14 * var(--canvas-open) * var(--px));
+  color: #ffffff;
+  font-family: var(--canvas-font-page), serif;
+  font-size: calc(104 * var(--px));
+  letter-spacing: -0.025em;
+  line-height: 1;
+  transform: scale(calc(0.66 + 0.34 * var(--canvas-open)));
+  transform-origin: 0 100%;
+  white-space: pre;
+}
+
+.heading i {
+  display: inline-block;
+  width: 0.03em;
+  height: 0.86em;
+  margin-left: 0.04em;
+  background: #ffffff;
+  vertical-align: -0.1em;
+}
+
+.outline {
+  position: absolute;
+  inset: var(--top) var(--side) var(--foot);
+}
+
+.outline > div {
+  --px: 1.25px;
+}
+
+/* Square, on a phone. */
+@container (aspect-ratio < 1.15) {
+  .scene {
+    --scale: min(100cqi / 760, 100cqb / 696);
+    --side: calc(9cqi * var(--shut));
+  }
+
+  /* Open, it clears the card's title and lines up with it. */
+  .heading {
+    bottom: calc(var(--foot) + 30 * var(--px) * var(--shut) + 66px * var(--canvas-open));
+    left: calc(
+      var(--side) + 34 * var(--px) * var(--shut) + (var(--spacing-inset) - 2px) * var(--canvas-open)
+    );
+    font-size: calc(86 * var(--px));
+  }
+
+  .outline > div {
+    --px: 0.9px;
+  }
+}

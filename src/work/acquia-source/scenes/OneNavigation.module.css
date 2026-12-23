@@ -1,0 +1,197 @@
+/*
+ * Source's window runs off the right of the card. Products come in from there, land beside its
+ * navigation, and give up their own.
+ */
+
+.scene {
+  --scale: clamp(0.72px, 100cqi / 880, 1.08px);
+  --left: calc(36 * var(--px));
+  --head: calc(34 * var(--px));
+  --side: calc(240 * var(--px));
+  --drift-x: calc(var(--pointer-x, 0) * -3 * var(--px));
+  --drift-y: calc(var(--pointer-y, 0) * -2 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.window,
+.product {
+  position: absolute;
+  top: var(--head);
+  bottom: 84px;
+  left: var(--left);
+  width: calc(1480 * var(--px));
+  border-radius: calc(8 * var(--px));
+  translate: var(--drift-x) var(--drift-y);
+}
+
+.window {
+  background: var(--page);
+  box-shadow: var(--lift-3);
+}
+
+.top {
+  position: absolute;
+  inset: 0 0 auto var(--side);
+  border-bottom: max(1px, calc(1 * var(--px))) solid var(--chrome-150);
+  background: #ffffff;
+}
+
+.wide > div,
+.narrow > div {
+  overflow: clip;
+  border-radius: calc(8 * var(--px)) 0 0 calc(8 * var(--px));
+}
+
+.narrow {
+  display: none;
+}
+
+/* Products ------------------------------------------------------------------ */
+
+.product {
+  --glide: 1s var(--spring-glide);
+
+  top: calc(var(--head) + 48 * var(--px) + max(1px, 1 * var(--px)));
+  /* A little longer than the window, so it hangs over the edge until it's part of it. */
+  --over: calc(42 * var(--px));
+
+  bottom: calc(84px - var(--over));
+  left: calc(var(--left) + var(--side));
+  overflow: clip;
+  border-radius: 0;
+  background: var(--page);
+  clip-path: inset(0 0 var(--over));
+}
+
+.product::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.product[data-at="under"] {
+  z-index: 1;
+}
+
+.product[data-at="waiting"] {
+  visibility: hidden;
+  transform: translate(calc(100cqi - 160 * var(--px)), calc(-26 * var(--px)));
+}
+
+.product[data-at="arrived"] {
+  z-index: 2;
+  border-radius: calc(8 * var(--px));
+  box-shadow: var(--lift-3);
+  clip-path: inset(calc(-90 * var(--px)));
+  transform: translate(calc(54 * var(--px)), calc(-24 * var(--px)));
+  transition: transform 1.1s var(--spring-glide);
+}
+
+.product[data-at="docked"] {
+  z-index: 2;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  transition:
+    transform var(--glide),
+    clip-path var(--glide),
+    border-radius 0.5s,
+    box-shadow 0.6s;
+}
+
+/* What it brought with it, and the room that took. */
+.product {
+  --own-x: 0px;
+  --own-y: 0px;
+}
+
+.product[data-product="hosting"] {
+  --own-x: calc(184 * var(--px));
+}
+
+.product[data-product="dam"] {
+  --own-x: calc(88 * var(--px));
+}
+
+.product:is([data-product="building"], [data-product="governance"]) {
+  --own-y: calc(56 * var(--px));
+}
+
+.chrome {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.product:is([data-product="hosting"], [data-product="dam"]) .chrome {
+  right: auto;
+}
+
+.product:is([data-product="building"], [data-product="governance"]) .chrome {
+  bottom: auto;
+}
+
+.page {
+  --tiles: start;
+
+  position: absolute;
+  inset: 0;
+  padding-left: calc(12 * var(--px));
+  transform: translate(var(--own-x), var(--own-y));
+}
+
+.product:is([data-at="docked"], [data-at="under"]) .page {
+  transform: none;
+}
+
+.product:is([data-at="docked"], [data-at="under"]) .chrome {
+  transform: translate(calc(-1 * var(--own-x)), calc(-1 * var(--own-y)));
+}
+
+.product[data-at="docked"] :is(.page, .chrome) {
+  transition: transform var(--glide);
+}
+
+.product[data-at="under"] .chrome {
+  visibility: hidden;
+}
+
+/* Small or upright: the navigation is down to its icons, and the pages have the room. --------- */
+
+@container (max-width: 520px) {
+  .scene {
+    --scale: clamp(0.74px, 100cqi / 430, 0.9px);
+    --left: calc(22 * var(--px));
+    --head: calc(22 * var(--px));
+    --side: calc(48 * var(--px));
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+
+  .product {
+    --over: calc(30 * var(--px));
+  }
+
+  .product[data-at="arrived"] {
+    transform: translate(calc(22 * var(--px)), calc(-22 * var(--px)));
+  }
+}
+
+/* Square, there's only height for the sections themselves. */
+@container (max-width: 520px) and (min-aspect-ratio: 4 / 5) {
+  .narrow [data-foot] {
+    display: none;
+  }
+}

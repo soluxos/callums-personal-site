@@ -1,0 +1,231 @@
+.scene {
+  --scale: clamp(0.78px, 100cqi / 1130, 1.28px);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--px));
+}
+
+.editor {
+  width: calc(560 * var(--px));
+  translate: calc(var(--pointer-x, 0) * -5px) calc(var(--pointer-y, 0) * -4px);
+}
+
+.preview {
+  width: calc(340 * var(--px));
+  translate: calc(var(--pointer-x, 0) * -9px) calc(var(--pointer-y, 0) * -7px);
+}
+
+.editor section,
+.preview section {
+  display: flex;
+  flex-direction: column;
+  height: calc(336 * var(--px));
+}
+
+.preview section > div {
+  flex: 1;
+  grid-template-rows: 1fr auto;
+}
+
+.tabs {
+  width: calc(220 * var(--px));
+  margin: calc(-6 * var(--px)) 0 0 calc(-14 * var(--px));
+}
+
+/* The line under the tabs carries on across the panel. */
+.tabs::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  margin-top: -1px;
+  background: var(--line-soft);
+}
+
+.editor section {
+  position: relative;
+}
+
+.files {
+  --px: calc(1.16 * var(--scale));
+
+  position: relative;
+  padding-top: calc(4 * var(--px));
+}
+
+/* Both files are always open, one in front of the other. */
+.files > div {
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--spring-glide);
+}
+
+.files > div:last-child {
+  position: absolute;
+  top: calc(4 * var(--px));
+  left: 0;
+  opacity: 0;
+  transform: translateX(calc(16 * var(--px)));
+}
+
+.files[data-css] > div:last-child {
+  opacity: 1;
+  transform: none;
+}
+
+.files[data-css] > div:first-child {
+  opacity: 0;
+  transform: translateX(calc(-16 * var(--px)));
+}
+
+/* What the code makes ------------------------------------------------------ */
+
+.canvas {
+  display: grid;
+  align-content: center;
+  padding: 0 calc(26 * var(--px));
+  border-radius: var(--radius-control);
+  background: var(--surface-quiet);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(8 * var(--px));
+  padding: calc(20 * var(--px));
+  border: calc(1 * var(--px)) dashed transparent;
+  border-radius: calc(4 * var(--px));
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
+}
+
+.form[data-built] {
+  background: #ffffff;
+  box-shadow: var(--lift-1);
+}
+
+.form > * {
+  opacity: 0;
+  scale: 0.9;
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.25s,
+    scale 0.7s var(--spring-snap),
+    background 0.4s,
+    color 0.4s,
+    border-radius 0.6s var(--spring-snap);
+}
+
+.form > [data-in] {
+  opacity: 1;
+  scale: 1;
+}
+
+.form h4 {
+  margin-bottom: calc(4 * var(--px));
+  font-family: var(--canvas-font-page), serif;
+  font-size: calc(20 * var(--px));
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #22304c;
+}
+
+.form span {
+  font-size: calc(11 * var(--px));
+}
+
+.form i {
+  width: 100%;
+  height: calc(32 * var(--px));
+  border: 1px solid #b9bbc6;
+  border-radius: calc(3 * var(--px));
+}
+
+/* A plain browser button, until the stylesheet gets to it. */
+.form b {
+  padding: calc(8 * var(--px)) calc(18 * var(--px));
+  border-radius: calc(3 * var(--px));
+  background: #dfe0e6;
+  font-size: calc(12 * var(--px));
+  font-weight: 550;
+}
+
+.form[data-round] b {
+  border-radius: calc(24 * var(--px));
+}
+
+.form[data-colour] b {
+  background: #b9653c;
+}
+
+.form[data-text] b {
+  color: #ffffff;
+}
+
+.add {
+  display: grid;
+}
+
+.add > button {
+  grid-area: 1 / 1;
+  transition:
+    background var(--hover),
+    opacity 0.3s,
+    scale var(--up);
+}
+
+.add > button:last-child,
+.add[data-added] > button:first-child {
+  opacity: 0;
+}
+
+.add[data-added] > button:last-child {
+  opacity: 1;
+}
+
+@container (width < 640px) {
+  .scene {
+    --scale: min(0.84px, 100cqi / 426);
+
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .editor,
+  .preview {
+    flex: 46 1 0;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .preview {
+    flex-grow: 54;
+  }
+
+  .editor section,
+  .preview section {
+    height: 100%;
+  }
+
+  .canvas {
+    padding: 0 16px;
+  }
+
+  /* Where it's going to be: here the preview is half of what there is to look at. */
+  .form:not([data-built]) {
+    border-color: #c4c6d0;
+  }
+
+  .code {
+    font-size: 9px;
+  }
+}

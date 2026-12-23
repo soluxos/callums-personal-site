@@ -1,0 +1,126 @@
+/*
+ * Everything is sized by the card, whatever shape it is: --hello is the greeting's type size and
+ * --name the cursor's, which its arrow and label are drawn in ems of. In an upright card the two of
+ * them stack to three times --hello, in the room that --text, the height of the text, leaves.
+ */
+.card {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.scene {
+  --text: 83px;
+  --hello: min(46cqi, (100cqb - var(--text) - 64px) / 3);
+  --name: min(19.2cqi, 0.434 * var(--hello));
+
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+
+/* The cursor has caught up with yours, so there's only one. */
+.scene[data-held] {
+  cursor: none;
+}
+
+/* The H starts on the same edges as the text below it, not where its own box does. */
+.hello {
+  padding: calc(var(--spacing-inset) - 0.076em) 0 0 calc(var(--spacing-inset) - 0.074em);
+  font-size: var(--hello);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.hello span {
+  display: inline-block;
+}
+
+/* Its top left corner is the tip, and the label sits in the arrow's notch. */
+.cursor {
+  position: absolute;
+  top: calc(var(--spacing-inset) + 1.98 * var(--hello));
+  left: var(--spacing-inset);
+  font-size: var(--name);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.arrow {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 1.44em;
+  overflow: visible;
+  fill: var(--color-focus);
+  stroke: var(--color-focus);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+/* A rim of the card's grey keeps the arrow, the label and the letters apart as they cross. */
+.arrow .rim {
+  stroke: var(--color-card);
+  stroke-width: 4.6;
+}
+
+.name {
+  position: absolute;
+  top: 1.02em;
+  left: 0.98em;
+  padding: 0.13em 0.33em 0.2em;
+  border-radius: 0.2em;
+  background: var(--color-focus);
+  box-shadow: 0 0 0 0.06em var(--color-card);
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  will-change: transform;
+}
+
+/* The same size as the titles on the other cards, and level with them. */
+.about {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: calc(var(--spacing-inset) - 1px);
+  left: var(--spacing-inset);
+  display: grid;
+  gap: 0.5em;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.about p + p {
+  color: var(--color-muted);
+}
+
+/* Its text takes six lines rather than four. */
+@container (width < 336px) {
+  .scene {
+    --text: 121px;
+  }
+}
+
+/* Two columns wide: the greeting on one, the cursor on the other, and the text on both. */
+@container (aspect-ratio >= 1.4) {
+  .scene {
+    --hello: min(20cqi, 39cqb);
+    --name: min(9.7cqi, 24cqb);
+  }
+
+  .cursor {
+    top: calc(var(--spacing-inset) + 0.38 * var(--hello));
+    left: calc(50% + var(--spacing-gutter) / 2 + var(--spacing-inset));
+  }
+
+  .about {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
+  }
+}

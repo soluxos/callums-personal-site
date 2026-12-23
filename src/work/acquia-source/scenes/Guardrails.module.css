@@ -1,0 +1,313 @@
+/* A column of cards going up on the left, and what's keeping an eye on them on the right. */
+
+.scene {
+  --scale: min(100cqi / 1010, 100cqb / 408);
+  --card: calc(430 * var(--px));
+  --pitch: calc(222 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.column {
+  position: absolute;
+  top: calc(50cqb - 90 * var(--px));
+  left: calc(50cqi - 426 * var(--px));
+  width: var(--card);
+}
+
+.slot {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(180 * var(--px));
+  transform: translateY(calc(var(--place) * var(--pitch)));
+  transition:
+    transform 1s cubic-bezier(0.7, 0, 0.16, 1),
+    opacity 0.6s 0.15s;
+}
+
+.slot:not([data-here]) {
+  opacity: 0.5;
+}
+
+.slot[data-away] {
+  opacity: 0;
+}
+
+/* The card ------------------------------------------------------------------ */
+
+.slot .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(20 * var(--px));
+}
+
+.card > header,
+.card > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card > footer {
+  justify-content: flex-start;
+  gap: calc(14 * var(--px));
+  margin-top: auto;
+}
+
+.card h4 {
+  margin-top: calc(13 * var(--px));
+  font-size: calc(16 * var(--px));
+  font-weight: 600;
+  line-height: calc(21 * var(--px));
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.part {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.part > :not(:last-child) {
+  grid-area: 1 / 1;
+  display: flex;
+}
+
+.real,
+.own {
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.22s,
+    transform 0.55s var(--spring-snap);
+}
+
+.part[data-off] .real,
+.part[data-swaps]:not([data-off]) .own {
+  opacity: 0;
+  transform: scale(0.86);
+}
+
+/* Things nobody designed, for want of knowing there was one already. */
+.bigButton {
+  display: grid;
+  place-items: center;
+  height: calc(34 * var(--px));
+  padding: 0 calc(19 * var(--px));
+  border-radius: calc(17 * var(--px));
+  background: linear-gradient(#35c26b, #1f9d51);
+  font-size: calc(14 * var(--px));
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.loudTag {
+  height: calc(23 * var(--px));
+  padding: 0 calc(9 * var(--px));
+  background: #ff3d9a;
+  font-size: calc(12.5 * var(--px));
+  font-weight: 700;
+  line-height: calc(23 * var(--px));
+  color: #ffffff;
+}
+
+.link {
+  padding: 0 calc(8 * var(--px));
+  font-family: Georgia, serif;
+  font-size: calc(15 * var(--px));
+  text-decoration: underline;
+  color: #0000ee;
+}
+
+/* Only the outlines on the card you're looking at, once it's arrived. */
+.slot[data-here] :is(.card, .part) > :last-child {
+  transition-delay: 0.65s, 0s, 0s;
+}
+
+/* The designer tools --------------------------------------------------------- */
+
+.tools,
+.lint {
+  position: absolute;
+  left: calc(50cqi + 74 * var(--px));
+  width: calc(352 * var(--px));
+  border-radius: calc(8 * var(--px));
+  box-shadow: var(--lift-3);
+  translate: calc(var(--pointer-x, 0) * -4px) calc(var(--pointer-y, 0) * -3px);
+}
+
+.tools {
+  top: calc(50cqb - 172 * var(--px));
+  display: grid;
+  gap: calc(11 * var(--px));
+  padding: calc(16 * var(--px)) calc(18 * var(--px)) calc(17 * var(--px));
+  background: #ffffff;
+}
+
+.tools header {
+  margin-bottom: calc(1 * var(--px));
+}
+
+.tools h5 {
+  font-size: calc(15 * var(--px));
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tools small {
+  font-size: calc(12.5 * var(--px));
+  color: var(--text-quiet);
+}
+
+.lint {
+  top: calc(50cqb - 24 * var(--px));
+  padding: calc(15 * var(--px)) calc(18 * var(--px)) calc(11 * var(--px));
+  background: #141a21;
+  color: #dbe3ea;
+}
+
+.lint header {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  margin-bottom: calc(7 * var(--px));
+  font-size: calc(13 * var(--px));
+  font-weight: 600;
+  color: #8fa1b1;
+}
+
+.lint header i {
+  width: calc(8 * var(--px));
+  height: calc(8 * var(--px));
+  border-radius: 50%;
+  background: #48c78e;
+}
+
+.scene[data-step="next"] .lint header i {
+  background: #5b6b7a;
+}
+
+.scene[data-step="spot"] .lint header i {
+  background: #ff7a45;
+}
+
+.lint li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--px));
+  height: calc(34 * var(--px));
+  font-size: calc(14 * var(--px));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lint li > span {
+  display: grid;
+  place-items: center;
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  border-radius: 50%;
+  background: rgb(72 199 142 / 0.18);
+  color: #5fdca2;
+  transition:
+    transform 0.5s var(--spring-snap) calc(var(--at) * 0.09s),
+    opacity 0.2s calc(var(--at) * 0.09s);
+}
+
+.lint li[data-state="waiting"] > span {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s;
+}
+
+.lint li[data-state="broken"] > span {
+  background: #f0632a;
+  color: #ffffff;
+}
+
+.lint li[data-state="broken"] {
+  color: #ffffff;
+}
+
+.lint em {
+  position: absolute;
+  right: 0;
+  padding: 0 calc(9 * var(--px));
+  border-radius: calc(4 * var(--px));
+  background: rgb(240 99 42 / 0.22);
+  font-size: calc(12.5 * var(--px));
+  font-style: normal;
+  line-height: calc(24 * var(--px));
+  color: #ffb492;
+  opacity: 0;
+  transform: translateX(calc(10 * var(--px)));
+  transition:
+    opacity 0.2s,
+    transform 0.5s var(--spring-snap);
+}
+
+.lint em[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.42s;
+}
+
+/* Upright ------------------------------------------------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 366, 100cqb / 580);
+    --card: calc(326 * var(--px));
+  }
+
+  .column {
+    top: calc(50cqb - 206 * var(--px));
+    left: calc(50cqi - var(--card) / 2);
+  }
+
+  /* The next one waits out of sight, behind the panels. */
+  .slot[data-next] {
+    opacity: 0;
+  }
+
+  .lint li {
+    gap: calc(9 * var(--px));
+  }
+
+  .lint em {
+    padding: 0 calc(7 * var(--px));
+    font-size: calc(12 * var(--px));
+  }
+
+  .tools,
+  .lint {
+    left: calc(50cqi - var(--card) / 2);
+    width: var(--card);
+  }
+
+  .tools {
+    top: calc(50cqb - 4 * var(--px));
+    padding-top: calc(15 * var(--px));
+  }
+
+  .tools header {
+    display: none;
+  }
+
+  .lint {
+    top: calc(50cqb + 84 * var(--px));
+  }
+}
+
+/* Cards come from behind the panels, so they aren't seen between them. */
+@container (width < 640px) {
+  .column {
+    clip-path: inset(calc(-300 * var(--px)) calc(-40 * var(--px)) calc(-212 * var(--px)));
+  }
+}

@@ -1,0 +1,419 @@
+/* The agent on one side, dark, and the page it's making on the other. */
+
+.scene {
+  --scale: min(100cqi / 1408, 100cqb / 540);
+  --agent: calc(520 * var(--px));
+  --turn-over: 1.2s cubic-bezier(0.6, 0, 0.12, 1) both;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.agent {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--agent);
+  overflow: clip;
+  background: var(--e-chrome);
+  color: var(--e-text);
+}
+
+.feed,
+.conversation {
+  position: absolute;
+  inset: 0;
+}
+
+.conversation {
+  padding: calc(34 * var(--px)) calc(34 * var(--px)) 0;
+}
+
+.conversation[data-moving="in"] {
+  animation: in var(--turn-over);
+}
+
+.conversation[data-moving="out"] {
+  animation: out var(--turn-over);
+}
+
+:is(.conversation, .site)[data-past] {
+  display: none;
+}
+
+@keyframes in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.conversation > p {
+  padding: calc(14 * var(--px)) calc(16 * var(--px));
+  border-radius: var(--radius-control);
+  background: var(--e-raised);
+  font-size: var(--type-heading);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.conversation > ol {
+  position: relative;
+  display: grid;
+  margin-top: calc(20 * var(--px));
+}
+
+.conversation li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(26 * var(--px)) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(41 * var(--px));
+  opacity: 0;
+  transform: translateY(calc(14 * var(--px)));
+}
+
+.conversation li[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--spring-snap);
+}
+
+.conversation li > i {
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
+  border-radius: var(--radius-inner);
+  background: var(--e-raised);
+  color: var(--e-text-2);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.conversation li[data-busy] > i {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+
+/* What joins one call to the next. */
+.conversation li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(-7.5 * var(--px));
+  left: calc(12.5 * var(--px));
+  width: max(1px, calc(1 * var(--px)));
+  height: calc(15 * var(--px));
+  background: var(--e-thumb);
+}
+
+.conversation li > b {
+  font-family: var(--mono);
+  font-size: var(--type-row);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+}
+
+.conversation li > span {
+  overflow: hidden;
+  font-size: var(--type-row);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--e-text-3);
+}
+
+.conversation li > em {
+  padding: calc(2 * var(--px)) calc(8 * var(--px));
+  border-radius: var(--radius-round);
+  background: var(--e-good-tint);
+  font-size: var(--type-body);
+  font-style: normal;
+  font-weight: var(--weight-heading);
+  color: var(--e-good-text);
+  opacity: 0;
+  scale: 0.4;
+}
+
+.conversation li > em[data-shown] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.15s,
+    scale 0.55s var(--spring-snap);
+}
+
+/* The page ------------------------------------------------------------------------------- */
+
+.canvas {
+  position: absolute;
+  inset: 0 0 0 var(--agent);
+  overflow: clip;
+}
+
+.frame {
+  --frame-w: calc(744 * var(--px));
+
+  position: absolute;
+  top: calc(34 * var(--px));
+  bottom: calc(-20 * var(--px));
+  left: 50%;
+  width: var(--frame-w);
+  translate: -50%;
+}
+
+.site {
+  position: absolute;
+  inset: 0;
+}
+
+/* The finished page lifts away from the blank one under it. */
+.site[data-moving="out"] {
+  z-index: 1;
+  animation: out var(--turn-over);
+}
+
+.compare {
+  position: absolute;
+  bottom: calc(24 * var(--px));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  width: calc(592 * var(--px));
+  height: calc(78 * var(--px));
+  padding: 0 calc(20 * var(--px));
+  border-radius: var(--radius-panel);
+  background: var(--e-raised);
+  box-shadow: var(--lift-2);
+  opacity: 0;
+  transform: translate(-50%, calc(130 * var(--px)));
+  transition:
+    opacity 0.3s 0.2s,
+    transform 0.7s cubic-bezier(0.6, 0, 0.5, 1);
+}
+
+.compare[data-shown] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.2s,
+    transform 0.8s var(--spring-snap);
+}
+
+.compare > div {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  font-size: var(--type-row);
+  font-weight: var(--weight-strong);
+}
+
+.compare > :nth-child(n + 2) {
+  opacity: 0.3;
+  transition: opacity 0.4s;
+}
+
+.compare[data-done] > * {
+  opacity: 1;
+}
+
+.compare > p {
+  margin-left: auto;
+  padding-left: calc(20 * var(--px));
+  border-left: var(--hairline) solid var(--e-line-2);
+  color: var(--e-text-2);
+  white-space: nowrap;
+}
+
+.compare[data-shown] > p {
+  opacity: 0;
+  transform: translateX(calc(10 * var(--px)));
+}
+
+.compare[data-shown][data-done] > p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s 0.35s,
+    transform 0.7s var(--spring-snap) 0.35s;
+}
+
+.compare > p > b {
+  display: block;
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+  color: var(--e-text);
+}
+
+/* Less room -------------------------------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) and (max-width: 1000px) {
+  .scene {
+    --scale: calc(100cqi / 1010);
+    --agent: calc(410 * var(--px));
+  }
+
+  .conversation {
+    padding: calc(28 * var(--px)) calc(24 * var(--px)) 0;
+  }
+
+  .frame {
+    --frame-w: calc(548 * var(--px));
+
+    top: calc(28 * var(--px));
+  }
+
+  .compare {
+    width: calc(552 * var(--px));
+    padding: 0 calc(16 * var(--px));
+  }
+}
+
+/*
+ * Upright: the whole page above, and the agent below it. There's only room for the last few calls, so
+ * the conversation is one long scroll that everything new pushes up.
+ */
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(1px, 100cqi / 372);
+    --canvas: calc(410 * var(--px));
+    --request: 74;
+    --call: 26;
+    --run-h: calc(var(--request) + 8 * var(--call) + 30);
+  }
+
+  .canvas {
+    inset: 0 0 auto;
+    height: var(--canvas);
+  }
+
+  .frame {
+    --frame-w: calc(100cqi - 24 * var(--px));
+
+    top: calc(12 * var(--px));
+  }
+
+  /* Until there's a new page to look at, the last one stays. */
+  .site[data-moving="out"] {
+    animation: none;
+  }
+
+  .site[data-past] {
+    z-index: 1;
+    display: block;
+  }
+
+  .site[data-replaced] {
+    animation: lift 0.9s cubic-bezier(0.6, 0, 0.12, 1) both;
+  }
+
+  .agent {
+    inset: var(--canvas) 0 0;
+    width: auto;
+  }
+
+  /* Older lines go under the page above. */
+  .agent::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(34 * var(--px));
+    background: linear-gradient(var(--e-chrome), transparent);
+  }
+
+  .feed {
+    inset: 100% 0 auto;
+    transform: translateY(
+      calc(
+        (var(--now) * var(--run-h) + var(--request) + 8 + var(--calls) * var(--call) + 10) * -1 *
+          var(--px)
+      )
+    );
+    transition: transform 0.7s var(--spring-glide);
+  }
+
+  .conversation,
+  .conversation[data-past] {
+    inset: calc(var(--run) * var(--run-h) * var(--px)) 0 auto;
+    display: block;
+    padding: 0 calc(12 * var(--px));
+  }
+
+  .conversation[data-moving] {
+    animation: none;
+  }
+
+  .conversation > p {
+    height: calc(var(--request) * var(--px));
+    padding: calc(8 * var(--px)) calc(12 * var(--px));
+    font-size: var(--type-row);
+    line-height: calc(19.3 * var(--px));
+  }
+
+  .conversation > ol {
+    margin-top: calc(8 * var(--px));
+  }
+
+  .conversation li {
+    grid-template-columns: calc(20 * var(--px)) auto minmax(0, 1fr) auto;
+    height: calc(var(--call) * var(--px));
+  }
+
+  .conversation li > i {
+    width: calc(20 * var(--px));
+    height: calc(20 * var(--px));
+    border-radius: var(--radius-mark);
+  }
+
+  .conversation li + li::before {
+    top: calc(-3 * var(--px));
+    left: calc(9.5 * var(--px));
+    height: calc(6 * var(--px));
+  }
+
+  .conversation li > :is(b, span) {
+    font-size: var(--type-body);
+  }
+
+  .conversation li > em {
+    padding: 0 calc(7 * var(--px));
+    font-size: var(--type-detail);
+  }
+
+  .compare {
+    bottom: calc(10 * var(--px));
+    gap: calc(10 * var(--px));
+    width: calc(100% - 44 * var(--px));
+    height: calc(54 * var(--px));
+    padding: 0 calc(10 * var(--px));
+  }
+
+  .compare > div > :last-child {
+    display: none;
+  }
+
+  .compare > p {
+    margin: 0;
+    padding-left: calc(14 * var(--px));
+  }
+
+  .compare > p > span {
+    display: none;
+  }
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}

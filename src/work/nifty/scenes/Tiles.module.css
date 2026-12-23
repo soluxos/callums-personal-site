@@ -1,0 +1,103 @@
+/*
+ * Drawn on 340 design pixels of width, in the space above the title. `--tile` is how big a piece is,
+ * and `--reach` how far its middle is from the middle of the mark.
+ */
+
+.scene {
+  --space: calc(100cqb - 58px);
+  --scale: calc(min(100cqi, var(--space) * 1.21) / 340);
+  --tile: 102;
+  --reach: 54;
+
+  position: absolute;
+  inset: 0;
+  perspective: calc(900 * var(--px));
+  perspective-origin: 50% calc(var(--space) / 2);
+}
+
+.scene[data-party] {
+  --reach: 57.5;
+}
+
+.tilt,
+.confetti {
+  position: absolute;
+  top: calc(var(--space) / 2 + 2px);
+  left: 50%;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--pointer-y, 0) * -12deg)) rotateY(calc(var(--pointer-x, 0) * 12deg));
+}
+
+.ring,
+.tile,
+.upright {
+  transform-style: preserve-3d;
+}
+
+.ring {
+  transform: rotate(calc(var(--orbits) * 90deg));
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.12, 1);
+}
+
+/* Turns back exactly as fast as the ring turns, so nothing ever leans. */
+.upright {
+  width: 100%;
+  height: 100%;
+  transform: rotate(calc(var(--orbits) * -90deg));
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.12, 1);
+}
+
+.tile {
+  position: absolute;
+  width: calc(var(--tile) * var(--px));
+  height: calc(var(--tile) * var(--px));
+  margin: calc(var(--tile) * -0.5 * var(--px));
+  transform: translate(
+    calc(var(--dx) * var(--reach) * var(--px)),
+    calc(var(--dy) * var(--reach) * var(--px))
+  );
+  transition: transform 0.7s var(--spring-snap);
+}
+
+.tile[data-tile="0"] {
+  --dx: -1;
+  --dy: -1;
+}
+
+.tile[data-tile="1"] {
+  --dx: 1;
+  --dy: -1;
+}
+
+.tile[data-tile="2"] {
+  --dx: 1;
+  --dy: 1;
+}
+
+.tile[data-tile="3"] {
+  --dx: -1;
+  --dy: 1;
+}
+
+/* Thrown out from behind the mark, and pulled back in behind it. */
+.confetti {
+  width: calc(var(--size) * var(--px));
+  height: calc(var(--size) * var(--px));
+  margin: calc(var(--size) * -0.5 * var(--px));
+  opacity: 0;
+  transform: scale(0.2) rotate(-120deg);
+  transition:
+    transform 0.5s calc(var(--i) * 25ms) cubic-bezier(0.5, 0, 0.9, 0.5),
+    opacity 0.2s calc(0.25s + var(--i) * 25ms);
+}
+
+[data-party] .confetti {
+  opacity: 1;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition:
+    transform 0.95s calc(0.12s + var(--i) * 45ms) var(--spring-snap),
+    opacity 0.15s calc(0.12s + var(--i) * 45ms);
+}

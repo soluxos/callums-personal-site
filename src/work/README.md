@@ -1,0 +1,214 @@
+# Work
+
+One folder per piece of work. Each owns its own UI library, its homepage card and, if it has one,
+its case study. `drupal-canvas/` is the finished example: read it before starting another.
+
+```
+src/work/<slug>/
+  Card.jsx          the homepage card. Default export, gets `mode`
+  CaseStudy.jsx     the page
+  Library.jsx       the UI library, laid out to be played with
+  ui/               the UI library itself: tokens, fonts and components
+  scenes/           animations, built only from ui/
+```
+
+`registry.js` lists everything on the homepage. `src/app/case-studies/<slug>/page.jsx` holds the
+page's title and description. Images are in `public/images/case-studies/<slug>/`.
+
+## The idea
+
+Incredibly animation rich, yet minimal. White page, quiet grey cards, Satoshi for the site's own
+text, and nothing decorative around the work. All the richness is inside the cards, where the real
+product is rebuilt small and does its job. Few words, each one earning its place.
+
+What Callum has asked for along the way:
+
+- The homepage sits between two failures. Cards that each showed a whole interface were "absolute
+  chaos". Small, still objects in identical boxes were "too boring". One idea per card, very large.
+- The first card is the hello. It follows the same recipe as the rest: the card's grey, Satoshi, the
+  site's blue and one very large thing that moves, a designer's cursor with the name on it. The name
+  always sits on one line. See `src/components/Catalogue/Intro.jsx`.
+- It has to look absolutely stunning up close. Detail is the point: real icons, real spacing, real
+  shadows, believable content.
+- Every animation loops smoothly. No jump, flash or rewind, ever.
+- An own take, never a copy of another site.
+- Corners inside product UI stay tight. Nothing pill-soft unless the product is.
+- No decorative graphics, no filters, no backgrounds behind text on the page.
+- Projects never share UI. Don't import from another project's folder.
+
+## The homepage card
+
+One idea, as large as the card will take. Someone glancing at the whole page should get every card in
+about a second, and want to look at each one for longer.
+
+- One thing. A bag of coffee, a book, two buttons, the top of a page. If it needs a second panel to
+  make sense, pick a different thing. Never a whole app.
+- Fill the card with it. An object takes up most of the space above the title, or runs off the edges.
+  Nothing small in the middle of empty grey.
+- Show the thing itself, large enough to read. Someone who has never heard of it should know what it is
+  before anything moves. A logo, a score or a clever metaphor about it was "too abstract, vague".
+- Then make it do what only it does. Coffee roasts as it falls. The odd button out gets pinned, fixed
+  and put back in line. A template is its own home page at true size, using its own words and pictures.
+- Give it a shape that suits it (`size` in the registry), and keep the rhythm of the page: wide next
+  to tall next to square, two or three cards to a row. Nothing goes right across: a full-width card at
+  the end, a dark one above all, looks like the site's footer.
+- At rest it's either still or moving very slowly. When it plays it tells one short story, in two to
+  five beats, that ends where it began.
+- Cards take turns playing, in reading order, so something is always happening and hardly ever two
+  things at once. `useStage({ turns: true })` does this. A visitor's own hover comes first.
+- Draw it in design pixels from the card's own size: `--scale: min(100cqi / W, 100cqb / H)`. Cards are
+  reused under "More work" in other shapes, so check it wide (3 × 3) and upright (1 × 3) as well.
+- Keep the title clear: about 60 pixels at the bottom. Things that pass behind it fade out first.
+- A scene that goes dark to its edges says so with `data-dark`, which turns the title white. If it
+  gets there gradually, add `data-dark-opens` too, and the title waits for it.
+
+## The page, in order
+
+1. `Opening`: about 30 words on what it is and what Callum did. Facts: Role, Team, When, Outcome.
+2. `Arrives` around a `Scene shape="hero"`: the product, working. Visitors can really use it. It
+   demos itself until they do.
+3. `Chapter title="The problem"` with a `lead`: the question the project answered.
+4. `Role`: what Callum owned, what was shared, what others did. Right after the problem.
+5. Three to six chapters, each one decision and why, each with its own scene.
+6. `Chapter title="The library"`: the UI library, playable, in the masonry grid.
+7. `Chapter title="The real thing"` with `Screens`: real product screens, with captions.
+8. Results. Numbers with `Figures` when there are real ones, otherwise `Points` or text.
+9. Reflection, on finished projects only.
+10. `<More slug="…" />`.
+
+## Words
+
+- The facts come from the live site's page for that project, which Callum has checked:
+  `git show origin/main:src/app/case-studies/<slug>/page.jsx`. Cut it down hard. Add nothing: no new
+  claims, numbers, outcomes or opinions. If it isn't there, leave it out.
+- Never turn "shared" or "others" into "I". If a scene shows something Callum didn't design or build,
+  the text beside it says so.
+- Callum is the only person named. Others are "an engineer", "another designer".
+- First person, British spelling, plain and direct. No em dashes. No "not X but Y", no forced
+  groups of three, no closing one-liners, no inflated words.
+- Sentence case titles. Dates as "Jan 2025 to now". Curly apostrophes in JSX text.
+- One to three sentences per chapter.
+- A product's own words inside a scene (labels, buttons, messages) match the real product.
+- Never show a state or result the product doesn't have.
+
+## Shared pieces (don't edit these while making a case study)
+
+- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Chapter, Role, Points, Figures, Arrives,
+Screens, More, Away`.
+- `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape`
+  is "wide", "tall" or "hero". `label` describes what happens and makes it a picture; leave it out
+  only when visitors can use what's inside. `phone` is its height on a phone, if the usual is wrong.
+- `@/components/CaseStudy/Swatches`: a library's colours, to copy.
+- `@/components/Stage/Stage`: wrap every scene in it. It's a size container, so use `cqi` / `cqb`.
+- `@/components/Stage/useSequence`: `useSequence`, `useLoop`, `useTyping`. Timelines as named beats.
+- `@/components/Stage/picture`: `picture`, for a control that has nowhere to go.
+- `@/components/Masonry/Masonry`: `arrange` + `Masonry fit`, for the library.
+- Easings: `--spring-snap`, `--spring-glide`, `--ease-out-soft`. Timings for states: `--hover`,
+  `--down`, `--up`.
+
+`mode` is "still" (reduced motion: a composed frame, nothing moves), "paused" (off screen), "rest"
+(one slow quiet loop) or "play" (the whole story). Every scene handles all four.
+
+## States
+
+Anything that looks like it can be pressed answers when it's reached for. `acquia-source/ui/` is the
+finished example.
+
+**What every control has**
+
+| State          | What it does                                                                                 |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| Rest           |                                                                                              |
+| Hover          | One step of colour: a fill, a darker edge, or both. Nothing moves                            |
+| Pressed        | A second step the same way, and it gives a little (`--give`)                                 |
+| Keyboard focus | The library's one ring: same colour, 2px wide, 2px out. Inside the edge on rows and in menus |
+| Selected       | Its own fill, which has hover and pressed steps of its own                                   |
+| Off            | Faded, no pointer, and it answers to nothing                                                 |
+
+Text fields: a darker edge on hover, the ring on focus. Switches: the track darkens on hover, the knob
+stretches when pressed. Sliders: the knob grows. Anything that takes a moment shows that it's
+happening, and that it's done.
+
+**How it's built**
+
+- One `.control` class in the library's `ui.module.css` does all of it. A component only names its
+  colours: `--fill`, `--fill-hover`, `--fill-press`, and the same for `--ink` (text and icons) and
+  `--edge` (a line round it). Its defaults are in `:where()`, so any class can change them.
+- Hover sits inside `@media (hover: hover)`, so it never sticks after a tap.
+- `data-hover` and `data-pressed` show the same states, for a demo's drawn cursor. When it points at
+  something, that thing hovers. When it clicks, that thing is pressed.
+- Timings are shared by the whole site: `--hover`, `--down` and `--up`, in `springs.css`.
+- Small controls give by `--give: 0.96`. Rows, tabs and anything wide use `--give: 1` and only darken.
+- With reduced motion, colours still change and nothing moves.
+
+**Nothing dead**
+
+- In a hero or the library, a control either does something real or is `{...picture}` (from
+  `@/components/Stage/picture`). Never `inert`, which leaves it dead under the pointer.
+- Scenes that are only for watching stay inert. Their controls still hover and press for the cursor.
+
+**Consistent**
+
+- One set of radii, control heights and type sizes to a library, as tokens at the top of
+  `ui.module.css`. Controls next to each other are the same height.
+- One look for "selected", one for "outlined", one ring. Check them against the real screens.
+
+## Building a scene
+
+These are the rules for scenes inside a case study. Cards have their own, above.
+
+- **Size.** Draw in design pixels: `--px: clamp(…, 100cqi / N, …)`, then `calc(12 * var(--px))`. The
+  whole scene scales as one and stays crisp. Compose a separate arrangement for upright stages with
+  a container query on `aspect-ratio`. Don't just shrink.
+- **One idea.** Only what the chapter's point needs. Leave out anything that's there for show, and
+  leave the space empty.
+- **Loops.** The last beat has to hand over to the first. Reset things only while they can't be
+  seen, or let them travel on. Counting with `lap` avoids rewinding.
+- **Moving.** Only `transform`, `translate`, `scale`, `rotate`, `opacity`, `clip-path`. Never
+  animate width, height, top or left.
+- **Layers.** Pointer drift comes from `--pointer-x` and `--pointer-y` (-1 to 1) on the card. Keep it
+  to a few pixels.
+- **Real pieces.** Scenes are made of the library's components. If a scene needs a button, it's the
+  library's button.
+- **Pictures or controls.** A library component is live when it's given `onChange` or `onClick`, and
+  a picture of itself otherwise.
+
+Things that have gone wrong before:
+
+- `overflow: hidden` lets keyboard focus scroll a scene out of place. Use `overflow: clip`.
+- `@media` and `@container` rules that join two tests with `and` have to use `min-` and `max-`. With
+  `<` in one of them, the build turns it into something browsers throw away without a word.
+- A parent's `transition` on `> :last-child` overrides a component's own.
+- `next/font` needs `preload: false`, and its loader has to be called at the top of a file.
+- Scenes start off screen: check the first frame isn't empty.
+- Text at small sizes. Anything meant to be read should be at least 10 real pixels on a phone.
+- Anything that measures the DOM has to survive the card resizing.
+
+## The hero
+
+`drupal-canvas/scenes/Editor.jsx` and `useDemo.js` show how: a demo plays on a drawn cursor, stops
+for a visiting mouse, and ends for good on the first click, key or keyboard focus. Everything has a
+real label, works by keyboard and touch, and never traps focus or scrolling.
+
+## On a phone
+
+- Safari's bars leave about 390 by 664 of an iPhone, and 320 by 568 is the smallest there is. Judge
+  scenes at those, one screen at a time, never on the full page zoomed out.
+- A scene is never taller than the space under the navigation, so a hero can be 540 to 720 tall.
+- Give it its own arrangement. No half of a scene sits empty while the other half works.
+- Library tiles are as tall as what's in them (the block at the end of each `Library.module.css`), so
+  a piece can't take its height from its tile there.
+- A finger needs 40 pixels for anything that stands alone and 32 for rows in a list. Make the area
+  larger with `@media (pointer: coarse)`, not the control.
+- `Screens` turns into a strip to swipe along.
+
+## Before calling it done
+
+- 320, 390, 430, 800, 1120, 1440 and 1920 wide, and a phone on its side (844 by 390): nothing
+  clipped by accident, no sideways scroll.
+- Every scene watched beat by beat, including the step from last to first.
+- The hero used by mouse, keyboard only, and at phone size.
+- Reduced motion: every scene composed and still.
+- Every control hovered, pressed, tabbed to and, where it can be, switched off.
+- No console errors. `npx eslint` and `npx prettier --check` pass on the folder.
+- Every sentence traced back to the live page.

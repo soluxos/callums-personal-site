@@ -1,0 +1,279 @@
+/*
+ * The working chat. There is no window round it: projects, conversation and activity each stand on
+ * the card itself. Wide: all three. Medium: the projects move into the composer's menu. Narrow: the
+ * activity goes too, and the conversation has the card to itself.
+ */
+
+.scene {
+  --scale: clamp(0.9px, 100cqi / 1240, 1.25px);
+  --gap: calc(44 * var(--px));
+  --edge: calc(26 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: calc(256 * var(--px)) minmax(0, 1fr) calc(256 * var(--px));
+  gap: var(--gap);
+  padding: var(--edge) calc(40 * var(--px));
+  overflow: clip;
+}
+
+/* Light from the thing that wants attention. */
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow::before,
+.glow::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-60 * var(--px));
+  left: calc(50% - 470 * var(--px));
+  width: calc(940 * var(--px));
+  height: calc(620 * var(--px));
+  background: radial-gradient(closest-side, rgb(118 190 232 / 0.42), rgb(118 190 232 / 0));
+  opacity: 0.35;
+  transform: translateY(18%) scale(0.86);
+  transition:
+    opacity 0.9s,
+    transform 1.4s var(--spring-glide);
+}
+
+.glow::after {
+  background: radial-gradient(closest-side, rgb(240 120 112 / 0.32), rgb(240 120 112 / 0));
+  opacity: 0;
+}
+
+.glow[data-tone="waiting"]::before,
+.glow[data-tone="danger"]::after {
+  opacity: 1;
+  transform: none;
+}
+
+.glow[data-tone="danger"]::before {
+  opacity: 0;
+}
+
+/* Projects ---------------------------------------------------------------- */
+
+.projects {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: calc(12 * var(--px));
+  translate: calc(var(--pointer-x, 0) * -3 * var(--px)) calc(var(--pointer-y, 0) * -3 * var(--px));
+}
+
+/* Conversation ------------------------------------------------------------ */
+
+.chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.threads {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Every conversation is there all the time. Changing project slides from one to the next. */
+.conversation {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.45s 0.08s,
+    transform 0.9s var(--spring-glide);
+}
+
+.conversation[data-away] {
+  opacity: 0;
+  transform: translateX(calc(var(--away) * 56 * var(--px)));
+  transition:
+    opacity 0.2s,
+    transform 0.9s var(--spring-glide);
+}
+
+.foot {
+  position: relative;
+  z-index: 2;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(48 * var(--px));
+  padding-top: calc(14 * var(--px));
+  color: var(--text-quiet);
+}
+
+.suggestions[data-new] > span + span {
+  animation: arrive 0.6s calc(var(--index) * 50ms) var(--spring-glide) backwards;
+}
+
+.suggestions > [data-lost] {
+  color: var(--primary-deep);
+  font-weight: 600;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12 * var(--px)));
+  }
+}
+
+/* Activity ---------------------------------------------------------------- */
+
+.log {
+  --row: calc(64 * var(--px));
+
+  position: relative;
+  margin-bottom: calc(var(--edge) * -1);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    var(--lift-1);
+  overflow: clip;
+  translate: calc(var(--pointer-x, 0) * -3 * var(--px)) calc(var(--pointer-y, 0) * -3 * var(--px));
+}
+
+.log > header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: calc(1 * var(--px));
+  height: calc(66 * var(--px));
+  padding: calc(14 * var(--px)) calc(16 * var(--px)) 0;
+  background: var(--surface);
+  box-shadow: 0 var(--hairline) 0 var(--line);
+}
+
+.log > header b {
+  color: var(--text-strong);
+}
+
+.log > header small {
+  color: var(--text-quiet);
+}
+
+.log > ol {
+  position: relative;
+}
+
+.log li {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: var(--row);
+  padding: 0 calc(16 * var(--px));
+  box-shadow: 0 var(--hairline) 0 var(--line);
+  transform: translateY(calc(var(--place) * var(--row)));
+  transition: transform 0.9s var(--spring-glide);
+}
+
+.log li[data-new] {
+  animation: logged 0.9s var(--spring-glide) backwards;
+}
+
+.log li[data-new]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary-tint);
+  opacity: 0;
+  animation: fresh 3.6s;
+}
+
+.log li > div {
+  position: relative;
+}
+
+@keyframes logged {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes fresh {
+  0%,
+  40% {
+    opacity: 1;
+  }
+}
+
+.pointer {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Smaller ------------------------------------------------------------------ */
+
+@container (width < 1080px) {
+  .scene {
+    --scale: clamp(0.9px, 100cqi / 800, 1.1px);
+    --gap: calc(32 * var(--px));
+
+    grid-template-columns: minmax(0, 1fr) calc(232 * var(--px));
+    padding-inline: calc(28 * var(--px));
+  }
+
+  .projects {
+    display: none;
+  }
+
+  .glow::before,
+  .glow::after {
+    left: calc(38% - 470 * var(--px));
+  }
+}
+
+@container (width < 640px) {
+  .scene {
+    --scale: clamp(0.86px, 100cqi / 390, 1.1px);
+    --edge: calc(18 * var(--px));
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: calc(18 * var(--px));
+  }
+
+  .log {
+    display: none;
+  }
+
+  .glow::before,
+  .glow::after {
+    left: calc(50% - 470 * var(--px));
+  }
+
+  /* The two rows are far enough apart for a thumb. */
+  .suggestions {
+    row-gap: max(calc(8 * var(--px)), 40px - var(--control));
+    height: calc(90 * var(--px));
+  }
+}
+
+/* A phone zooms the page towards any text box smaller than this. */
+@media (pointer: coarse) {
+  .foot input {
+    font-size: max(16px, calc(15 * var(--px)));
+  }
+}
+
+:global([data-mode="still"]) :is(.suggestions > span, .log li),
+:global([data-mode="still"]) .log li::before {
+  animation: none !important;
+}

@@ -1,0 +1,702 @@
+/*
+ * Acquia AI: tokens and components.
+ *
+ * Every size is in design pixels (--px). They are true size by default; set --scale on the root to
+ * fit the library into something smaller.
+ */
+
+.root {
+  --px: var(--scale, 1px);
+
+  --blue: #3e63dd;
+  --blue-hover: #3358d4;
+  --blue-press: #2947b0;
+  --green: #30a46c;
+  --green-hover: #2b9a66;
+  --green-press: #208255;
+  --green-text: #218358;
+  --green-line: #c4e8d1;
+  --green-tint: #e6f6eb;
+
+  --text: #60646c;
+  --text-strong: #43464d;
+  --text-faint: #8b8d98;
+  --line: #e4e4ea;
+  --line-strong: #cdced6;
+  --line-hover: #b0b2bd;
+  --line-press: #8b8d98;
+  --surface: #ffffff;
+  --surface-hover: #f9f9fb;
+  --surface-press: #f0f0f3;
+
+  --hairline: max(0.5px, calc(1 * var(--px)));
+
+  /* For what's inside a control, then controls, then cards. */
+  --radius-small: calc(3 * var(--px));
+  --radius-control: calc(4 * var(--px));
+  --radius-card: calc(6 * var(--px));
+
+  --control: calc(24 * var(--px));
+
+  --type-body: calc(12.5 * var(--px));
+  --type-detail: calc(11.5 * var(--px));
+  --type-tag: calc(10.5 * var(--px));
+
+  --card-lift:
+    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 30 / 0.04),
+    0 calc(8 * var(--px)) calc(20 * var(--px)) calc(-6 * var(--px)) rgb(0 0 30 / 0.1);
+
+  font-family: var(--agent-font), system-ui, sans-serif;
+  font-size: var(--type-body);
+  font-weight: 420;
+  line-height: calc(18 * var(--px));
+  letter-spacing: -0.004em;
+  color: var(--text);
+}
+
+/* States ------------------------------------------------------------------ */
+
+/*
+ * Every control in the library. Each one names its colours and this picks the one to show: hover is
+ * one step, pressed is two and gives a little, focus is one ring, and off drains to grey.
+ */
+:where(.control) {
+  --fill: var(--surface);
+  --fill-hover: var(--surface-hover);
+  --fill-press: var(--surface-press);
+  --fill-off: var(--surface-press);
+  --ink: var(--text);
+  --ink-hover: var(--text-strong);
+  --ink-off: #b0b2bd;
+  --edge: transparent;
+  --edge-hover: var(--edge);
+  --edge-press: var(--edge-hover);
+  --lift: 0 0 transparent;
+  --give: 0.96;
+}
+
+.control {
+  --fill-now: var(--fill);
+  --ink-now: var(--ink);
+  --edge-now: var(--edge);
+
+  background: var(--fill-now);
+  box-shadow:
+    inset 0 0 0 var(--hairline) var(--edge-now),
+    var(--lift);
+  color: var(--ink-now);
+  user-select: none;
+  transition:
+    background var(--hover),
+    box-shadow var(--hover),
+    color var(--hover),
+    scale var(--up);
+}
+
+@media (hover: hover) {
+  .control:hover {
+    --fill-now: var(--fill-hover);
+    --ink-now: var(--ink-hover);
+    --edge-now: var(--edge-hover);
+  }
+}
+
+.control:is(:active, [data-pressed]) {
+  --fill-now: var(--fill-press);
+  --ink-now: var(--ink-hover);
+  --edge-now: var(--edge-press);
+
+  scale: var(--give);
+  transition:
+    background var(--down),
+    box-shadow var(--down),
+    color var(--down),
+    scale var(--down);
+}
+
+.control[aria-disabled="true"] {
+  --fill-now: var(--fill-off);
+  --ink-now: var(--ink-off);
+  --edge-now: transparent;
+
+  scale: none;
+  cursor: default;
+}
+
+.root.root :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    scale: none !important;
+  }
+}
+
+/* Marks ------------------------------------------------------------------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  color: var(--text-strong);
+  font-size: calc(26 * var(--px));
+  font-weight: 420;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.logo svg {
+  width: calc(23 * var(--px));
+  height: calc(23 * var(--px));
+}
+
+/* People ------------------------------------------------------------------ */
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--size) * var(--px));
+  height: calc(var(--size) * var(--px));
+  border-radius: 50%;
+  background: #e8e8ec url("/images/work/acquia-ai/people.webp") 0 0 / auto 100% no-repeat;
+}
+
+.avatar[data-initial] {
+  background: var(--blue);
+  color: #ffffff;
+  font-size: calc(var(--size) * 0.38 * var(--px));
+  font-weight: 550;
+}
+
+.teammate {
+  --edge: var(--line);
+  --edge-hover: var(--line-strong);
+  --edge-press: var(--line-hover);
+  --lift: var(--card-lift);
+  --give: 0.98;
+
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: calc(9 * var(--px));
+  width: calc(148 * var(--px));
+  height: calc(178 * var(--px));
+  padding: calc(20 * var(--px)) calc(12 * var(--px));
+  border-radius: var(--radius-card);
+}
+
+.teammate strong {
+  margin: calc(4 * var(--px)) 0 calc(-7 * var(--px));
+  color: var(--text-strong);
+  font-weight: 560;
+}
+
+.teammate > span:not(.avatar) {
+  font-size: var(--type-detail);
+}
+
+.teammate > i {
+  width: calc(var(--width) * 100%);
+  height: calc(8 * var(--px));
+  margin: calc(4 * var(--px)) 0 calc(-1 * var(--px));
+  border-radius: calc(2 * var(--px));
+  background: #e3e4ea;
+}
+
+.teammate > i[data-faint] {
+  margin: calc(3 * var(--px)) 0;
+  background: #eeeef2;
+}
+
+.tools {
+  display: flex;
+  gap: calc(5 * var(--px));
+  margin-top: calc(5 * var(--px));
+}
+
+.tools > b {
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  border-radius: var(--radius-control);
+  background: rgb(20 20 70 / 0.065);
+}
+
+/* Conversation ------------------------------------------------------------ */
+
+.message {
+  display: flex;
+  gap: calc(10 * var(--px));
+  padding: calc(12 * var(--px));
+  border-radius: var(--radius-card);
+}
+
+.message[data-tone] {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    var(--card-lift);
+}
+
+.message[data-tone="green"] {
+  background: linear-gradient(#fbfefc, #ffffff);
+  box-shadow:
+    0 0 0 var(--hairline) var(--green-line),
+    0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 60 30 / 0.05),
+    0 calc(12 * var(--px)) calc(28 * var(--px)) calc(-8 * var(--px)) rgb(20 120 70 / 0.18);
+}
+
+.message[data-tone="green"] strong {
+  color: var(--green-text);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.body header {
+  display: flex;
+  align-items: baseline;
+  gap: calc(6 * var(--px));
+  margin-bottom: calc(2 * var(--px));
+  white-space: nowrap;
+}
+
+.body strong {
+  color: var(--text-strong);
+  font-weight: 560;
+}
+
+.body time {
+  color: var(--text-faint);
+  font-size: var(--type-detail);
+}
+
+/* Teammate chip ----------------------------------------------------------- */
+
+.chip {
+  --step: 28;
+  --fill: var(--green);
+  --fill-hover: var(--green-hover);
+  --fill-press: var(--green-press);
+  --ink: #ffffff;
+  --ink-hover: #ffffff;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control);
+  border-radius: var(--radius-control);
+  background: none;
+  font-size: var(--type-detail);
+  font-weight: 550;
+  vertical-align: middle;
+}
+
+/* The green, growing out from behind the portrait. */
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fill-now);
+  clip-path: inset(0 calc(100% - 24 * var(--px)) 0 0 round var(--radius-control));
+  opacity: 0;
+}
+
+.chip[data-open]::before {
+  clip-path: inset(0 0 0 0 round var(--radius-control));
+  opacity: 1;
+  transition:
+    clip-path 0.6s var(--spring-glide),
+    opacity 0.15s,
+    background var(--hover);
+}
+
+/* Still choosing: there's nobody to press yet. */
+.chip[aria-busy="true"] {
+  scale: none;
+  cursor: default;
+}
+
+.reel {
+  position: relative;
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+}
+
+/* A window onto the row of portraits, wide while they run past. */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: calc(1 * var(--px)) auto auto calc(1 * var(--px));
+  width: calc(22 * var(--px));
+  height: calc(22 * var(--px));
+  border-radius: 50%;
+  box-shadow: 0 0 0 calc(1.75 * var(--px)) var(--blue);
+  opacity: 0;
+  transform: scale(1.5);
+  transition:
+    opacity 0.25s,
+    transform 0.5s var(--spring-snap);
+}
+
+.chip[data-picking] .reel::after {
+  opacity: 1;
+  transform: none;
+}
+
+.reel > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  width: calc(218 * var(--px));
+  padding-left: calc(2 * var(--px));
+  overflow: hidden;
+  clip-path: inset(0 calc(100% - 24 * var(--px)) 0 0);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+  transition: clip-path 0.45s var(--ease-out-soft);
+}
+
+.chip[data-picking] .reel > span {
+  clip-path: inset(0);
+  transition: none;
+}
+
+.reel > span > * {
+  margin-right: calc((var(--step) - 20) * var(--px));
+  transform: translateX(calc(var(--stops) * var(--step) * -1 * var(--px)));
+}
+
+/* Fast, then slower and slower, like a wheel losing speed. */
+.chip[data-picking] .reel > span > * {
+  animation: run 1.7s cubic-bezier(0.12, 0.62, 0.12, 1) backwards;
+}
+
+@keyframes run {
+  from {
+    transform: none;
+  }
+}
+
+.chipName {
+  position: relative;
+  padding: 0 calc(7 * var(--px)) 0 calc(5 * var(--px));
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(calc(-6 * var(--px)));
+}
+
+.chip[data-open] .chipName {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.12s,
+    transform 0.55s 0.08s var(--spring-glide);
+}
+
+/* Replies ----------------------------------------------------------------- */
+
+.thought {
+  display: inline-flex;
+  align-items: center;
+  height: calc(22 * var(--px));
+  margin: calc(2 * var(--px)) 0 calc(6 * var(--px));
+  padding: 0 calc(22 * var(--px)) 0 calc(8 * var(--px));
+  border-radius: var(--radius-small);
+  color: var(--green-text);
+  font-size: var(--type-detail);
+}
+
+.thought svg {
+  width: calc(11 * var(--px));
+  height: calc(11 * var(--px));
+}
+
+/* As wide as what it ends up saying, with only the start of it showing until then. */
+.thought {
+  --short: calc(100% - 78 * var(--px));
+
+  position: relative;
+}
+
+.thought::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--green-tint);
+  transition: clip-path 0.6s var(--ease-out-soft);
+}
+
+.thought[data-active]::before {
+  clip-path: inset(0 var(--short) 0 0 round var(--radius-small));
+}
+
+.thought > span {
+  position: relative;
+  white-space: nowrap;
+  transition: opacity 0.35s;
+}
+
+.thought > span:first-child {
+  position: absolute;
+}
+
+.thought:not([data-active]) > span:first-child,
+.thought[data-active] > span:nth-child(2) {
+  opacity: 0;
+}
+
+/* The arrow rides on something as wide as the chip, so it can be moved by the chip's width. */
+.thought > i {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: calc(6 * var(--px));
+  transition: transform 0.6s var(--ease-out-soft);
+}
+
+.thought[data-active] > i {
+  transform: translateX(calc(-1 * var(--short)));
+}
+
+.thought[data-active] > *,
+.thought[data-active]::before {
+  transition: none;
+}
+
+.thought[data-active] > span:first-child {
+  background: linear-gradient(90deg, #218358 30%, #a5dcbc 50%, #218358 70%) 100% 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+
+.stream span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translateY(calc(4 * var(--px)));
+}
+
+.stream[data-shown] span {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s,
+    transform 0.6s var(--ease-out-soft);
+}
+
+.ranking {
+  --row: 30;
+
+  position: relative;
+  height: calc(var(--rows) * var(--row) * var(--px));
+  margin-top: calc(10 * var(--px));
+}
+
+.ranking li {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: calc(74 * var(--px)) 1fr calc(50 * var(--px));
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(var(--row) * var(--px));
+  border-top: var(--hairline) solid var(--line);
+  color: var(--text-strong);
+  font-size: var(--type-detail);
+  transform: translateY(calc(var(--place) * var(--row) * var(--px)));
+  transition:
+    transform 0.8s var(--spring-snap),
+    opacity 0.35s;
+}
+
+.ranking[data-state="hidden"] li {
+  opacity: 0;
+  transform: translateY(calc((var(--place) * var(--row) + 10) * var(--px)));
+  transition: none;
+}
+
+.ranking[data-state="scanning"] li {
+  transition-delay: calc(var(--index) * 90ms);
+}
+
+.ranking li[data-severity="critical"] {
+  --tone: #e5484d;
+  --tone-tint: #feebec;
+  --tone-text: #ce2c31;
+}
+
+.ranking li[data-severity="high"] {
+  --tone: #f7852b;
+  --tone-tint: #ffefd6;
+  --tone-text: #cc4e00;
+}
+
+.ranking li[data-severity="low"] {
+  --tone: #30a46c;
+  --tone-tint: #e6f6eb;
+  --tone-text: #218358;
+}
+
+.ranking i {
+  position: relative;
+  height: calc(4 * var(--px));
+  overflow: hidden;
+  border-radius: calc(2 * var(--px));
+  background: #ededf1;
+}
+
+.ranking i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tone);
+  transform: translateX(calc((var(--amount) - 1) * 100%));
+  transition:
+    transform 0.9s calc(0.15s + var(--index) * 0.12s) var(--ease-out-soft),
+    background 0.4s;
+}
+
+.ranking[data-state="hidden"] i::after {
+  transform: translateX(-100%);
+  transition: none;
+}
+
+.ranking[data-state="scanning"] i::after {
+  background: #b9bbc6;
+}
+
+.ranking b {
+  justify-self: end;
+  padding: 0 calc(6 * var(--px));
+  border-radius: var(--radius-small);
+  background: var(--tone-tint);
+  color: var(--tone-text);
+  font-size: var(--type-tag);
+  font-weight: 560;
+  line-height: calc(18 * var(--px));
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.ranking[data-state="ranked"] b {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s calc(var(--place) * 90ms),
+    transform 0.5s calc(var(--place) * 90ms) var(--spring-snap);
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  height: calc(30 * var(--px));
+  border-top: var(--hairline) solid var(--line);
+  color: var(--text-strong);
+  font-size: var(--type-detail);
+}
+
+.done svg {
+  width: calc(13 * var(--px));
+  height: calc(13 * var(--px));
+  color: var(--text-faint);
+}
+
+.done svg:last-child {
+  width: calc(15 * var(--px));
+  height: calc(15 * var(--px));
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+}
+
+/* Composer ---------------------------------------------------------------- */
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(12 * var(--px)) calc(12 * var(--px)) calc(10 * var(--px));
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 var(--hairline) var(--line),
+    var(--card-lift);
+  color: var(--text-strong);
+}
+
+.composer p[data-empty] {
+  color: var(--text-faint);
+}
+
+.caret {
+  display: inline-block;
+  width: calc(1.25 * var(--px));
+  height: calc(14 * var(--px));
+  margin: 0 0 calc(-2.5 * var(--px)) calc(1 * var(--px));
+  background: var(--blue);
+}
+
+.composer footer {
+  display: flex;
+  gap: calc(6 * var(--px));
+}
+
+.tool,
+.send {
+  --give: 0.92;
+
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--radius-control);
+}
+
+.tool {
+  --edge: var(--line-strong);
+  --edge-hover: var(--line-hover);
+  --edge-press: var(--line-press);
+}
+
+.send {
+  --fill: var(--blue);
+  --fill-hover: var(--blue-hover);
+  --fill-press: var(--blue-press);
+  --ink: #ffffff;
+  --ink-hover: #ffffff;
+
+  margin-left: auto;
+}
+
+.composer button > svg {
+  width: calc(14 * var(--px));
+  height: calc(14 * var(--px));
+}
+
+/* A finger can land a little above or below it. */
+@media (pointer: coarse) {
+  button.chip::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, (100% - 40px) / 2) 0;
+  }
+}

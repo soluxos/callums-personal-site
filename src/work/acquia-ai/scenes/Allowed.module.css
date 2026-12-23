@@ -1,0 +1,417 @@
+/*
+ * Wide: every permission on the left, running off the card, with the conversation beside them.
+ * Upright: the permissions shrink to their boxes, and the one that matters is spelled out below.
+ */
+
+.scene {
+  --scale: clamp(0.62px, 100cqi / 1240, 1.6px);
+  --row-height: calc((100cqb + 18 * var(--px)) / 20);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Permissions -------------------------------------------------------------- */
+
+.wall {
+  position: absolute;
+  top: calc(-9 * var(--px));
+  left: calc(28 * var(--px));
+  display: grid;
+  grid-template-rows: repeat(20, var(--row-height));
+  grid-auto-columns: calc(196 * var(--px));
+  grid-auto-flow: column;
+  column-gap: calc(14 * var(--px));
+  translate: calc(var(--pointer-x, 0) * -3 * var(--px)) calc(var(--pointer-y, 0) * -3 * var(--px));
+}
+
+.wall > li {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+
+.wall > li > span {
+  font-size: var(--type-small);
+  line-height: calc(16 * var(--px));
+  transition:
+    opacity 0.4s,
+    color 0.3s var(--wave);
+}
+
+.wall[data-checking] > li > span {
+  opacity: 0.4;
+}
+
+/* Ticked on, and later off, in a wave from the top left. */
+.wall > li > span,
+.wall > li > span > i,
+.wall > li > span svg {
+  --wave: calc(var(--column) * 0.16s + var(--row) * 0.028s);
+}
+
+.wall > li > span > i {
+  transition-delay: var(--wave);
+}
+
+.wall > li > span > i > svg {
+  transition:
+    transform 0.4s var(--wave) var(--spring-snap),
+    opacity 0.1s var(--wave);
+}
+
+[data-step="reset"] .wall > li > span :is(i, svg) {
+  --wave: calc(var(--column) * 0.09s + var(--row) * 0.012s);
+}
+
+/* The permission a request comes down to, lifted out where it can be read. */
+.plate {
+  position: absolute;
+  z-index: 2;
+  left: calc(-9 * var(--px));
+  padding: calc(8 * var(--px)) calc(13 * var(--px)) calc(8 * var(--px)) calc(9 * var(--px));
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 calc(1.5 * var(--px)) var(--tone, var(--danger)),
+    0 0 0 calc(5 * var(--px)) color-mix(in srgb, var(--tone, var(--danger)) 14%, transparent),
+    var(--lift-2);
+  color: var(--text-strong);
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.84);
+  transform-origin: calc(17 * var(--px)) 50%;
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
+
+.plate[data-given] {
+  --tone: var(--primary);
+}
+
+.plate > span {
+  color: var(--text-strong);
+}
+
+li[data-late] .plate {
+  right: calc(-9 * var(--px));
+  left: auto;
+  transform-origin: 100% 50%;
+}
+
+li[data-shown] .plate {
+  opacity: 1;
+  transform: scale(1.12);
+  transition:
+    opacity 0.15s 0.45s,
+    transform 0.6s 0.45s var(--spring-snap);
+}
+
+[data-step="refused"] li[data-shown] .plate:not([data-given]) {
+  animation: refuse 0.5s 0.95s ease-in-out;
+}
+
+@keyframes refuse {
+  20%,
+  60% {
+    translate: calc(-5 * var(--px));
+  }
+
+  40%,
+  80% {
+    translate: calc(5 * var(--px));
+  }
+}
+
+/* Conversation ------------------------------------------------------------- */
+
+.side {
+  position: absolute;
+  top: calc(50% - 206 * var(--px));
+  right: calc(36 * var(--px));
+  width: calc(322 * var(--px));
+  translate: calc(var(--pointer-x, 0) * -5 * var(--px)) calc(var(--pointer-y, 0) * -4 * var(--px));
+}
+
+.side > header {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  margin-bottom: calc(22 * var(--px));
+  padding-bottom: calc(12 * var(--px));
+  box-shadow: inset 0 calc(-1 * var(--hairline)) 0 var(--line-strong);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.side > header svg {
+  color: var(--primary);
+}
+
+.count {
+  display: flex;
+  gap: 0.28em;
+  margin-left: auto;
+  color: var(--text-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The number rolls up as the ticks go on. */
+.count > span {
+  height: calc(20 * var(--px));
+  overflow: clip;
+  text-align: right;
+}
+
+.count > span > span {
+  display: grid;
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.count[data-counted] > span > span {
+  transform: translateY(calc(-19 * 20 * var(--px)));
+  transition: transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+.count i {
+  height: calc(20 * var(--px));
+  color: var(--text-strong);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.exchange {
+  display: grid;
+  gap: calc(12 * var(--px));
+  margin-bottom: calc(22 * var(--px));
+}
+
+.exchange > p {
+  opacity: 0;
+  transform: translateY(calc(26 * var(--px))) scale(0.92);
+  transform-origin: 100% 100%;
+}
+
+.exchange > div {
+  display: grid;
+  color: var(--text-strong);
+}
+
+.exchange > div > * {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: stretch;
+  opacity: 0;
+}
+
+.exchange > div > div {
+  display: grid;
+  gap: calc(10 * var(--px));
+  transform: translateY(calc(14 * var(--px)));
+}
+
+.exchange[data-asked] > p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s,
+    transform 0.6s var(--spring-snap);
+}
+
+.exchange[data-asked]:not([data-answered]) > div > span {
+  opacity: 1;
+  transition: opacity 0.3s 0.3s;
+}
+
+.exchange[data-answered] > div > div {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.1s,
+    transform 0.8s 0.1s var(--spring-glide);
+}
+
+[data-step="reset"] .exchange > :is(p, div) {
+  transition: none;
+}
+
+[data-step="reset"] .exchange {
+  animation: leave 0.5s ease-in both;
+}
+
+[data-step="reset"] .exchange > p,
+[data-step="reset"] .exchange > div > div {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-26 * var(--px)));
+  }
+}
+
+/* Only the boxes ------------------------------------------------------------ */
+
+@container (max-aspect-ratio: 1 / 1) or (max-width: 999px) {
+  .wall {
+    grid-template-rows: none;
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    column-gap: 0;
+  }
+
+  .wall > li {
+    position: static;
+    justify-items: center;
+  }
+
+  .wall > li > span > span {
+    display: none;
+  }
+
+  .wall > li > span > i {
+    width: calc(19 * var(--px));
+    height: calc(19 * var(--px));
+  }
+
+  .wall > li[data-shown] > span {
+    opacity: 1;
+  }
+
+  .wall > li > span::after {
+    content: "";
+    position: absolute;
+    inset: calc(-5 * var(--px));
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--primary);
+    opacity: 0;
+    transform: scale(1.5);
+    transition:
+      opacity 0.2s,
+      transform 0.5s var(--spring-snap);
+  }
+
+  .wall > li:has([data-locked]) > span::after {
+    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--danger);
+  }
+
+  .wall > li[data-shown] > span::after {
+    opacity: 1;
+    transform: none;
+  }
+
+  .plate,
+  li[data-late] .plate {
+    top: calc(100% + 12 * var(--px));
+    right: 0;
+    left: 0;
+    white-space: normal;
+    transform-origin: 50% 50%;
+  }
+
+  .plate > span {
+    line-height: calc(18 * var(--px));
+  }
+
+  .plate > span > span {
+    white-space: normal;
+  }
+
+  li[data-shown] .plate {
+    transform: none;
+  }
+}
+
+@container (min-aspect-ratio: 1 / 1) and (max-width: 999px) {
+  .scene {
+    --scale: clamp(0.86px, 100cqi / 860, 1.1px);
+  }
+
+  .wall {
+    top: calc(50% - 212 * var(--px));
+    right: calc(50% + 24 * var(--px));
+    left: calc(26 * var(--px));
+    grid-template-columns: repeat(8, 1fr);
+    grid-auto-rows: calc(35 * var(--px));
+  }
+
+  .side {
+    right: calc(28 * var(--px));
+    left: calc(50% + 4 * var(--px));
+    width: auto;
+  }
+}
+
+/* Upright ------------------------------------------------------------------ */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 350, 100cqb / 528);
+    /* On their own, the permissions sit in the middle. They move up once there's more to show. */
+    --drop: calc(50cqb - 138 * var(--px));
+  }
+
+  .wall,
+  .side > header {
+    transition: transform 0.9s var(--spring-glide);
+  }
+
+  :is([data-step="reset"], [data-step="count"]) :is(.wall, .side > header) {
+    transform: translateY(var(--drop));
+  }
+
+  [data-step="reset"] :is(.wall, .side > header) {
+    transition: transform 0.8s 0.2s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+
+  .wall {
+    top: calc(64 * var(--px));
+    right: calc(18 * var(--px));
+    left: calc(18 * var(--px));
+    grid-template-columns: repeat(10, 1fr);
+    grid-auto-rows: calc(24 * var(--px));
+  }
+
+  .side {
+    inset: calc(18 * var(--px)) calc(20 * var(--px)) auto;
+    width: auto;
+  }
+
+  .exchange {
+    position: absolute;
+    top: calc(320 * var(--px));
+    right: 0;
+    left: 0;
+    gap: calc(10 * var(--px));
+    transition:
+      opacity 0.3s,
+      transform 0.5s ease-in;
+  }
+
+  .exchange[data-past] {
+    opacity: 0;
+    transform: translateY(calc(-26 * var(--px)));
+  }
+
+  /* The last answer has gone before the next request comes in. */
+  .exchange:last-child[data-asked] > p {
+    transition-delay: 0.35s;
+  }
+
+  .exchange:last-child[data-asked]:not([data-answered]) > div > span {
+    transition-delay: 0.6s;
+  }
+
+  [data-step="reset"] .exchange {
+    animation-duration: 0.28s;
+  }
+
+  [data-step="reset"] .exchange:not(:last-child) {
+    display: none;
+  }
+}

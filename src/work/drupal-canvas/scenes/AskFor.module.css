@@ -1,0 +1,134 @@
+.scene {
+  --scale: clamp(0.8px, 100cqi / 1180, 1.25px);
+  --page-px: calc(1.36 * var(--scale));
+
+  position: absolute;
+  inset: 0;
+}
+
+/* The hero's lower edge sits a third of the way down, so what's added is in the middle. */
+.page {
+  position: absolute;
+  top: calc(34cqb - 280 * var(--page-px));
+  left: calc(50% - 228 * var(--page-px));
+  width: calc(456 * var(--page-px));
+  /* Runs off the bottom, whatever is on it. */
+  min-height: calc(66cqb + 300 * var(--page-px));
+  background: #ffffff;
+  box-shadow: var(--lift-3);
+  translate: calc(var(--pointer-x, 0) * -4px) calc(var(--pointer-y, 0) * -3px);
+}
+
+.site {
+  --px: var(--page-px);
+}
+
+/* Only a phone sees this far down the page. */
+.more {
+  display: none;
+}
+
+/* Opens to fit whatever arrives. */
+.space {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.85s var(--ease-out-soft);
+}
+
+.space[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.space > div {
+  min-height: 0;
+  overflow: clip;
+}
+
+.space[data-open] > div:has([data-built]) {
+  /* The outline's corners sit just outside the section. */
+  overflow-clip-margin: 10px;
+}
+
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+.section > .site {
+  filter: blur(calc(14 * var(--px)));
+  opacity: 0;
+  transition:
+    filter 0.8s,
+    opacity 0.6s;
+}
+
+.section[data-built] > .site {
+  filter: none;
+  opacity: 1;
+}
+
+.building {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f7edfe;
+  transition: opacity 0.7s;
+}
+
+.building::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -100%;
+  /* The colours repeat every half, so moving by a half lands exactly where it began. */
+  background: linear-gradient(100deg, #f7edfe, #e3c8fa, #d3e1ff, #f7edfe) 0 0 / 50% 100%;
+  animation: sweep 1.6s linear infinite;
+}
+
+.section[data-built] > .building {
+  opacity: 0;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.prompt {
+  position: absolute;
+  bottom: calc(30 * var(--px));
+  left: 50%;
+  width: min(430 * var(--px), 100% - 32px);
+  translate: calc(-50% - var(--pointer-x, 0) * 8px) calc(var(--pointer-y, 0) * -6px);
+}
+
+@container (width < 640px) {
+  .scene {
+    --scale: min(1px, 100cqi / 340);
+    --page-px: calc((100cqi - 24px) / 456);
+  }
+
+  .page {
+    top: 12px;
+    min-height: 100cqb;
+  }
+
+  .more {
+    display: block;
+  }
+
+  /* The photo takes up what's left, so the page always ends behind the prompt. */
+  .page > :first-child > :last-child {
+    height: max(240 * var(--px), 100cqb - 312 * var(--px) - 88px);
+  }
+
+  /* A smaller label, clear of the headings. */
+  .section > :last-child {
+    --px: 0.76px;
+  }
+
+  .prompt {
+    bottom: 16px;
+    width: calc(100% - 48px);
+  }
+}

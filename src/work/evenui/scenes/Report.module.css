@@ -1,0 +1,712 @@
+/*
+ * The working report. EvenUI's own background is this card's grey, so the card is the app: the
+ * header sits straight on it and one white sheet runs off the bottom.
+ *
+ * Wide: issues, page and inspector side by side. Medium: the inspector floats over the page. Narrow:
+ * everything stacks, and the issues become a row to swipe through.
+ */
+
+.scene {
+  --scale: clamp(0.86px, 100cqi / 1408, 1.24px);
+  --side: calc(316 * var(--px));
+  --panel: calc(368 * var(--px));
+  --inset: calc(16 * var(--px));
+  --room: calc(100cqi - 2 * var(--inset) - var(--side) - var(--panel) - 56 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  height: calc(66 * var(--px));
+  padding: 0 var(--inset) 0 calc(22 * var(--px));
+}
+
+.header > hr {
+  width: var(--hairline);
+  height: calc(20 * var(--px));
+  margin: 0 calc(2 * var(--px));
+  border: 0;
+  background: var(--e-line-2);
+}
+
+.header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.header h3 {
+  overflow: hidden;
+  font-size: var(--type-row);
+  font-weight: var(--weight-heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header p {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  font-size: var(--type-detail);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--e-text-3);
+}
+
+.header p i {
+  width: calc(3 * var(--px));
+  height: calc(3 * var(--px));
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.5;
+}
+
+.favicon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+  border-radius: var(--radius-inner);
+  background: var(--e-surface);
+  box-shadow: var(--lift-1);
+  font-size: var(--type-detail);
+  font-weight: var(--weight-heading);
+  color: var(--e-text-2);
+}
+
+.sheet {
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--panel);
+  min-height: 0;
+  margin: 0 var(--inset);
+  overflow: clip;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: var(--e-surface);
+  box-shadow:
+    0 0 0 var(--hairline) var(--e-line-2),
+    0 calc(2 * var(--px)) calc(12 * var(--px)) rgb(9 9 11 / 0.03);
+}
+
+/* Issues ------------------------------------------------------------------------- */
+
+.issues {
+  min-width: 0;
+  border-right: var(--hairline) solid var(--e-line);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  padding: calc(16 * var(--px)) calc(16 * var(--px)) calc(8 * var(--px));
+}
+
+.summary > div {
+  min-width: 0;
+}
+
+.summary h4 {
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+}
+
+.summary p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--e-text-3);
+}
+
+.list {
+  position: relative;
+  display: grid;
+  gap: calc(2 * var(--px));
+  padding: 0 calc(8 * var(--px)) calc(8 * var(--px));
+}
+
+.list > h4 {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  height: calc(36 * var(--px));
+  padding: calc(8 * var(--px)) calc(8 * var(--px)) 0;
+  font-size: var(--type-mini);
+  font-weight: var(--weight-heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--e-text-2);
+}
+
+.list > h4 > span {
+  font-variant-numeric: tabular-nums;
+  color: var(--e-text-3);
+}
+
+.list > * {
+  transition:
+    opacity 0.25s,
+    translate 0.55s var(--spring-glide);
+}
+
+.list > :not([data-found]) {
+  opacity: 0;
+  translate: 0 calc(8 * var(--px));
+  transition-duration: 0.2s;
+}
+
+/* The page --------------------------------------------------------------------------- */
+
+.canvas {
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+}
+
+.toolbar {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--px));
+  height: calc(48 * var(--px));
+  padding: 0 calc(10 * var(--px)) 0 calc(16 * var(--px));
+  border-bottom: var(--hairline) solid var(--e-line);
+  background: var(--e-surface);
+  color: var(--e-text-3);
+}
+
+.toolbar > p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame {
+  --frame-w: min(var(--room), calc(720 * var(--px)));
+  --scan: 2.3s;
+
+  position: absolute;
+  top: calc(76 * var(--px));
+  bottom: 0;
+  left: 50%;
+  width: var(--frame-w);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  translate: -50%;
+}
+
+.scene[data-switched] .frame {
+  animation: swap 0.5s var(--ease-out-soft);
+}
+
+.frame:is([data-device="desktop"], [data-device="laptop"]) {
+  --frame-w: var(--room);
+}
+
+.frame[data-device="mobile"] {
+  --frame-w: min(var(--room), calc(400 * var(--px)));
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+.page {
+  transform: translateY(var(--pan, 0));
+  transition: transform 0.95s var(--spring-glide);
+}
+
+/* The inspector --------------------------------------------------------------------------- */
+
+.inspector {
+  position: relative;
+  min-width: 0;
+  overflow: clip;
+  border-left: var(--hairline) solid var(--e-line);
+  background: var(--e-surface);
+}
+
+.panel {
+  --pad: calc(20 * var(--px));
+
+  display: grid;
+  align-content: start;
+  gap: calc(16 * var(--px));
+  padding: 0 var(--pad) var(--pad);
+}
+
+/* The top of it lines up with the toolbar beside it. */
+.panel > :first-child {
+  display: flex;
+  align-items: center;
+  height: calc(48 * var(--px));
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0 var(--pad);
+  border-bottom: var(--hairline) solid var(--e-line);
+}
+
+.scene[data-changed] .panel {
+  animation: arrive 0.5s var(--spring-glide);
+}
+
+/* Held at its first frame, a fade would hide what it's bringing in. */
+[data-mode="still"] > .scene :is(.frame, .panel) {
+  animation: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 calc(8 * var(--px));
+  }
+}
+
+.panel > h4 {
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+}
+
+.panel h5 {
+  font-size: var(--type-mini);
+  font-weight: var(--weight-heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--e-text-3);
+}
+
+.panel > h5 {
+  margin: calc(8 * var(--px)) 0 calc(-8 * var(--px));
+}
+
+.overall {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  padding: calc(16 * var(--px));
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--e-surface), var(--e-text) 2%);
+  box-shadow: inset 0 0 0 var(--hairline) var(--e-line-2);
+}
+
+.overall p {
+  text-wrap: pretty;
+  color: var(--e-text-2);
+}
+
+.overall b {
+  display: block;
+  margin-bottom: calc(2 * var(--px));
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+  color: var(--e-medium-text);
+  transition: color 0.4s;
+}
+
+.overall b[data-good] {
+  color: var(--e-good-text);
+}
+
+.kind {
+  gap: calc(6 * var(--px));
+}
+
+/* As far from the edge as from the top and bottom. */
+.kind > button {
+  margin: 0 calc(9 * var(--px) - var(--pad)) 0 auto;
+}
+
+.panel > h3 {
+  font-size: var(--type-title);
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.016em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.why {
+  margin-top: calc(-8 * var(--px));
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--e-text-2);
+}
+
+.meant {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  margin: calc(-6 * var(--px)) 0;
+  color: var(--e-text-3);
+}
+
+.meant > button[data-variant] {
+  --ink: var(--e-text);
+}
+
+.affected {
+  display: grid;
+  gap: calc(12 * var(--px));
+  padding-top: calc(16 * var(--px));
+  border-top: var(--hairline) solid var(--e-line);
+}
+
+.affected > div {
+  display: flex;
+  gap: calc(10 * var(--px));
+  padding: calc(12 * var(--px));
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 calc(1.25 * var(--px)) var(--e-text);
+}
+
+.affected > div > b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  border-radius: 50%;
+  background: var(--e-high);
+  font-size: var(--type-detail);
+  font-weight: var(--weight-heading);
+  line-height: 1;
+  color: #ffffff;
+}
+
+.affected > div > b[data-level="medium"] {
+  background: var(--e-medium);
+  color: #18181b;
+}
+
+.affected > div > b[data-level="low"] {
+  background: var(--e-low);
+}
+
+.affected > div > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.affected > div > div > b {
+  font-weight: var(--weight-strong);
+}
+
+.affected p {
+  font-size: var(--type-detail);
+  color: var(--e-text-3);
+}
+
+.affected dl {
+  display: grid;
+  gap: calc(6 * var(--px));
+  margin-top: calc(12 * var(--px));
+}
+
+.affected dl > div {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  color: var(--e-text-2);
+}
+
+/* Over everything --------------------------------------------------------------------------- */
+
+.toast,
+.cursor {
+  position: absolute;
+  z-index: 10;
+}
+
+.toast {
+  bottom: calc(22 * var(--px));
+  left: calc(50% + (var(--side) - var(--panel)) / 2);
+  translate: -50%;
+  pointer-events: none;
+}
+
+/* Only the message can be pressed, not where it will be. */
+.toast > * {
+  pointer-events: auto;
+}
+
+/* Placed by measuring, so in real pixels. */
+.cursor {
+  --px: 1px;
+
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Medium: the inspector floats over the page ---------------------------------------------------- */
+
+@container (width < 1240px) {
+  .frame[data-device="auto"] {
+    --frame-w: min(var(--room), calc(400 * var(--px)));
+  }
+}
+
+@container (width < 1000px) {
+  .scene {
+    --scale: 0.94px;
+    --side: calc(272 * var(--px));
+    --panel: calc(312 * var(--px));
+    --room: calc(100cqi - 2 * var(--inset) - var(--side) - 48 * var(--px));
+  }
+
+  .sheet {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+  }
+
+  .frame > :last-child {
+    scroll-padding-bottom: calc(356 * var(--px));
+  }
+
+  .inspector {
+    position: absolute;
+    z-index: 7;
+    right: calc(var(--inset) + 14 * var(--px));
+    bottom: calc(18 * var(--px));
+    width: var(--panel);
+    border: 0;
+    border-radius: var(--radius-panel);
+    box-shadow: var(--lift-2);
+    opacity: 0;
+    transform: translateY(calc(24 * var(--px))) scale(0.98);
+    transition:
+      opacity 0.2s,
+      transform 0.3s;
+    pointer-events: none;
+  }
+
+  [data-open] .inspector {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s,
+      transform 0.65s var(--spring-snap);
+    pointer-events: auto;
+  }
+
+  .inspector:not(:has(.kind)) {
+    visibility: hidden;
+  }
+
+  .panel {
+    --pad: calc(16 * var(--px));
+  }
+
+  .why,
+  .affected {
+    display: none;
+  }
+
+  .toast {
+    left: 50%;
+  }
+}
+
+/*
+ * Narrow: score, page, issues, then the fix. The score takes the header's place, since the page says
+ * its own address, and the row above says all that the fix's tags would. What's saved goes to the page.
+ */
+
+@container (width < 640px) {
+  .scene {
+    --scale: 1px;
+    --inset: 12px;
+    --room: calc(100cqi - 24px);
+  }
+
+  .header {
+    gap: 10px;
+    height: 66px;
+    padding: 0 12px;
+  }
+
+  .header > :is(svg, hr, .favicon),
+  .header > div > * {
+    display: none;
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .issues {
+    display: contents;
+  }
+
+  .summary {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: calc(102 * var(--px) + 24px);
+    left: 0;
+    height: 66px;
+    padding: 0 0 0 12px;
+  }
+
+  .canvas {
+    flex: 1;
+    order: 1;
+    overflow: visible;
+    background: none;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .frame,
+  .frame[data-device] {
+    --frame-w: var(--room);
+
+    top: 1px;
+    bottom: 1px;
+    border-radius: var(--radius-panel);
+  }
+
+  .frame > :last-child {
+    scroll-padding-bottom: 0;
+  }
+
+  .list {
+    display: flex;
+    order: 2;
+    gap: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 12px;
+  }
+
+  .list > h4 {
+    display: none;
+  }
+
+  .list > div {
+    flex: none;
+    width: 252px;
+    border-radius: var(--radius-control);
+    background: var(--e-surface);
+    box-shadow: var(--lift-1);
+    scroll-snap-align: start;
+  }
+
+  .list > div > button {
+    height: 100%;
+    transition:
+      opacity 0.25s,
+      background var(--hover);
+  }
+
+  /* While a scan runs, a row of blanks for it to fill. */
+  .list > div:not([data-found]) {
+    opacity: 1;
+    translate: 0;
+  }
+
+  .list > div:not([data-found]) > button {
+    opacity: 0;
+  }
+
+  .inspector {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: 3;
+    width: auto;
+    height: calc(208 * var(--px));
+    margin: 0 12px 12px;
+    box-shadow: var(--lift-1);
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .inspector:not(:has(.kind)) {
+    visibility: visible;
+  }
+
+  .panel {
+    --pad: 12px;
+
+    gap: 12px;
+  }
+
+  .panel > :is(h3, h4, h5, .kind),
+  .panel section > p,
+  .overall {
+    display: none;
+  }
+
+  .panel {
+    padding-top: var(--pad);
+  }
+
+  .panel section {
+    position: relative;
+    gap: calc(8 * var(--px));
+    padding: calc(14 * var(--px));
+  }
+
+  /* Eight categories and eight stages fit it exactly. */
+  .panel > div > [data-grade] {
+    height: calc(23 * var(--px));
+  }
+
+  .panel ol {
+    gap: calc(5 * var(--px));
+  }
+
+  /* Its name goes inside this one, which nearly fills the space there is. */
+  .page [data-issue="spacing"] > span {
+    transform: translateY(calc(-100% - 12 * var(--px)));
+  }
+
+  /* Up beside the heading, where it's in the same place whatever the fix says. */
+  .panel section > button {
+    position: absolute;
+    top: calc(8 * var(--px));
+    right: calc(8 * var(--px));
+  }
+
+  .panel section > h4 {
+    height: calc(22 * var(--px));
+  }
+
+  /* Over the page, so it never covers what it has just changed. */
+  .toast {
+    bottom: calc(208 * var(--px) + 124px);
+  }
+}
+
+@container (width < 330px) {
+  .scene {
+    --scale: 0.84px;
+  }
+
+  .summary {
+    right: calc(102 * var(--px) + 19px);
+    gap: 7px;
+  }
+}

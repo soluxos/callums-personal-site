@@ -1,0 +1,384 @@
+/*
+ * The shop. Wide: the photograph fills the card and the panel stands in front of it. Narrow: the
+ * photograph sits above the panel. The interface is close to true size everywhere.
+ */
+
+.scene {
+  --scale: clamp(0.84px, min(100cqi / 1240, 100cqb / 722), 1.2px);
+  --head: calc(98 * var(--px));
+  --edge: calc(26 * var(--px));
+  --panel: calc(392 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--cream);
+}
+
+/* Shorter than on the site, where there's a whole page to spare. */
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.top > :first-child {
+  height: calc(28 * var(--px));
+}
+
+.top > :last-child {
+  height: calc(70 * var(--px));
+}
+
+/* The photograph ----------------------------------------------------------- */
+
+.view {
+  --room: calc(100cqb - var(--head));
+  --k: calc(var(--room) * 0.000895);
+  --base-x: calc((var(--edge) + var(--panel) + 100cqi) / 2 - 6 * var(--px));
+  --base-y: calc(var(--room) * 0.868);
+
+  position: absolute;
+  inset: var(--head) 0 0;
+}
+
+.view > :first-child > :last-child {
+  transform: translateY(0);
+}
+
+/* Leaning in to look at the farm, so the worktop drops away. */
+[data-farm] .view > :first-child > :last-child {
+  transform: translateY(calc(var(--room) * 0.56));
+}
+
+.sized {
+  position: absolute;
+  transform-origin: 0 0;
+  transition: scale 0.8s var(--spring-snap);
+}
+
+.sized[data-size="1kg"] {
+  scale: 1.2;
+}
+
+.sized > :last-child {
+  position: absolute;
+  bottom: 0;
+  left: calc(-246 * var(--k));
+  width: calc(492 * var(--k));
+}
+
+.chosen {
+  z-index: 3;
+}
+
+.another {
+  position: absolute;
+  opacity: 0;
+  translate: 0 calc(var(--y) * -492 * var(--k));
+  scale: var(--size);
+  transition:
+    translate 0.75s var(--spring-glide),
+    opacity 0.18s 0.32s;
+}
+
+.another[data-shown] {
+  opacity: 1;
+  translate: calc(var(--x) * 492 * var(--k)) calc(var(--y) * -492 * var(--k));
+  transition:
+    translate 0.85s var(--spring-glide),
+    opacity 0.12s;
+}
+
+/* A fresh one drops in where the last was taken from. */
+.bag[data-again] {
+  animation: again 0.7s 0.12s var(--spring-snap) backwards;
+}
+
+@keyframes again {
+  from {
+    opacity: 0;
+    transform: translateY(-22%) rotate(-2.5deg);
+  }
+
+  25% {
+    opacity: 1;
+  }
+}
+
+.piles {
+  position: relative;
+  z-index: 4;
+}
+
+.piles > div {
+  position: absolute;
+  top: calc(-60 * var(--k));
+  left: calc(-476 * var(--k));
+  width: calc(320 * var(--k));
+  height: calc(125 * var(--k));
+  opacity: 0;
+  transform: scale(0.7, 0.1);
+  transform-origin: 50% 74%;
+  transition:
+    opacity 0.2s,
+    transform 0.28s ease-in;
+}
+
+.piles > div[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.12s 0.16s,
+    transform 0.7s 0.16s var(--spring-snap);
+}
+
+.story {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(100cqi - var(--edge) - var(--panel));
+  padding: calc(44 * var(--px)) calc(40 * var(--px)) 0 46%;
+  background: linear-gradient(
+    to left,
+    rgb(18 12 8 / 0.84) 30%,
+    rgb(18 12 8 / 0.72) 48%,
+    transparent 88%
+  );
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.story > * {
+  translate: 0 calc(16 * var(--px));
+  transition: translate 0.9s var(--spring-glide);
+}
+
+.story h3 {
+  font-size: calc(34 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.story small {
+  display: block;
+  margin: calc(12 * var(--px)) 0 calc(22 * var(--px));
+  font-size: calc(var(--type-title) * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.story p {
+  font-size: calc(var(--type-body) * var(--px));
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-farm] .story {
+  opacity: 1;
+  transition: opacity 0.8s 0.5s;
+}
+
+[data-farm] .story > * {
+  translate: 0;
+  transition-delay: 0.5s;
+}
+
+/* The panel ----------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  top: calc(var(--head) + var(--edge));
+  bottom: var(--edge);
+  left: var(--edge);
+  width: var(--panel);
+  background: #ffffff;
+  box-shadow:
+    0 calc(2 * var(--px)) calc(6 * var(--px)) rgb(40 24 12 / 0.06),
+    0 calc(22 * var(--px)) calc(50 * var(--px)) calc(-12 * var(--px)) rgb(40 24 12 / 0.28);
+}
+
+.panel > :first-child {
+  height: calc(104 * var(--px));
+}
+
+.panel section {
+  margin: 0 calc(38 * var(--px));
+  padding: calc(18 * var(--px)) 0 calc(14 * var(--px));
+}
+
+.panel section + section {
+  border-top: calc(1.2 * var(--px)) solid var(--purple-rule);
+}
+
+.panel section:last-child {
+  padding-top: calc(22 * var(--px));
+}
+
+.panel h4 {
+  margin-bottom: calc(12 * var(--px));
+  font-size: calc(var(--type-title) * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.about {
+  margin-top: calc(20 * var(--px));
+}
+
+.about h5 {
+  margin-bottom: calc(5 * var(--px));
+  font-size: calc(var(--type-lead) * var(--px));
+  font-weight: 650;
+}
+
+.about p {
+  color: var(--grey);
+  text-wrap: pretty;
+}
+
+.arrows {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.flight,
+.pointer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pointer {
+  top: 0;
+  left: 0;
+}
+
+/* Medium: no room for the links in the header ------------------------------ */
+
+@container (width < 1080px) {
+  .scene {
+    --scale: clamp(0.84px, min(100cqi / 780, 100cqb / 722), 1.1px);
+    --panel: calc(344 * var(--px));
+  }
+
+  .top > :last-child > :nth-child(2) {
+    display: none;
+  }
+
+  .panel section {
+    margin: 0 calc(28 * var(--px));
+  }
+
+  .view {
+    --k: min(var(--room) * 0.000895, (100cqi - var(--edge) - var(--panel)) / 640);
+  }
+
+  /* The sign on the farm is the title here. */
+  .story {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 calc(28 * var(--px)) calc(74 * var(--px)) calc(26 * var(--px));
+    background: linear-gradient(to top, rgb(18 12 8 / 0.86) 24%, transparent 64%);
+  }
+
+  .story h3,
+  .story small {
+    display: none;
+  }
+
+  .view {
+    --farm-position: 0 0;
+  }
+
+  [data-farm] .view > :first-child > :last-child {
+    transform: translateY(100%);
+  }
+}
+
+/* Narrow: the photograph, then the panel ------------------------------------ */
+
+@container (width < 640px) {
+  .scene {
+    /* Not so big that there's no room for the photograph. */
+    --scale: clamp(0.84px, min(100cqi / 343, 100cqb / 620), 1.15px);
+    --head: calc(82 * var(--px));
+    --control: 48;
+    --lower: calc(392 * var(--px));
+  }
+
+  .top > :first-child {
+    height: calc(26 * var(--px));
+  }
+
+  .top > :last-child {
+    height: calc(56 * var(--px));
+    padding: 0 calc(18 * var(--px));
+  }
+
+  .top > :last-child > :first-child {
+    width: calc(64 * var(--px));
+  }
+
+  .view {
+    --room: calc(100cqb - var(--head) - var(--lower));
+    --k: calc(var(--room) * 0.00093);
+    --base-x: 50cqi;
+    --base-y: calc(var(--room) * 0.9);
+    --farm-position: 46% 0;
+
+    bottom: var(--lower);
+  }
+
+  .story {
+    width: 100%;
+    padding: 0 calc(20 * var(--px)) calc(54 * var(--px));
+    background: linear-gradient(to top, rgb(18 12 8 / 0.88) 32%, transparent 78%);
+  }
+
+  .panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: var(--lower);
+    background: var(--cream);
+    box-shadow: none;
+  }
+
+  .panel > :first-child {
+    --name-size: 27;
+
+    height: calc(78 * var(--px));
+  }
+
+  .panel section {
+    margin: 0 calc(20 * var(--px));
+    padding: calc(13 * var(--px)) 0 calc(10 * var(--px));
+  }
+
+  .panel section:last-child {
+    padding: calc(16 * var(--px)) 0 0;
+  }
+
+  .panel h4 {
+    margin-bottom: calc(7 * var(--px));
+  }
+
+  .about {
+    display: none;
+  }
+
+  .arrows {
+    bottom: var(--lower);
+  }
+}

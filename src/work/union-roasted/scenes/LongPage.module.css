@@ -1,0 +1,432 @@
+/*
+ * Four sections, each as tall as the scene, except for the first on a phone. One stop to a section.
+ * --from-* is where the bag stands in the shop, and has to agree with Shop.module.css.
+ */
+
+.scene {
+  --scale: clamp(0.8px, min(100cqi / 1240, 100cqb / 690), 1.2px);
+  --top: 100cqb;
+  --long: calc(var(--top) + 300cqb);
+  --stop: 0px;
+
+  /* In the shop. */
+  --shop: clamp(0.84px, min(100cqi / 1240, 100cqb / 722), 1.2px);
+  --room: calc(100cqb - 98 * var(--shop));
+  --from-k: calc(var(--room) * 0.000895);
+  --from-x: calc((418 * var(--shop) + 100cqi) / 2 - 6 * var(--shop));
+  --from-y: calc(98 * var(--shop) + var(--room) * 0.868);
+
+  /* In the section below, at the same size. */
+  --k: var(--from-k);
+  --base-x: 29cqi;
+  --base-y: calc(100cqb - 78 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: #ffffff;
+}
+
+.scene[data-stop="1"] {
+  --stop: var(--top);
+}
+
+.scene[data-stop="2"] {
+  --stop: calc(var(--top) + 100cqb);
+}
+
+.scene[data-stop="3"] {
+  --stop: calc(var(--top) + 200cqb);
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--page) * -1 * var(--long) - var(--stop)));
+  transition: transform 1.35s cubic-bezier(0.6, 0.02, 0.14, 1);
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--page) * var(--long)) 0 auto;
+  height: var(--long);
+}
+
+.page > section {
+  position: relative;
+  height: 100cqb;
+}
+
+.page > .coffee {
+  height: var(--top);
+}
+
+.coffee [hidden] {
+  display: none;
+}
+
+/* What's in it ------------------------------------------------------------------ */
+
+.page > .microlot {
+  z-index: 1;
+  background: var(--cream);
+}
+
+.about {
+  position: absolute;
+  top: calc(50% + 62 * var(--px));
+  right: max(8cqi, 50cqi - 520 * var(--px));
+  width: 43cqi;
+  max-width: calc(520 * var(--px));
+  translate: 0 -50%;
+}
+
+.about h3,
+.story h3 {
+  font-size: calc(30 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+}
+
+.about hr {
+  width: calc(46 * var(--px));
+  margin: calc(20 * var(--px)) 0 calc(24 * var(--px));
+  border: 0;
+  border-top: calc(1.5 * var(--px)) solid var(--purple-rule);
+  transform-origin: 0 0;
+}
+
+.about p {
+  font-size: calc(15.5 * var(--px));
+  line-height: 1.52;
+  color: var(--grey);
+  text-wrap: pretty;
+}
+
+.about p + p {
+  margin-top: calc(18 * var(--px));
+}
+
+.about > *,
+.story > * {
+  opacity: 0;
+  transform: translateY(calc(26 * var(--px)));
+  transition:
+    opacity 0.7s,
+    transform 1s var(--spring-glide);
+}
+
+.about > hr {
+  transform: scaleX(0);
+}
+
+[data-seen] > .about > *,
+[data-seen] > .story > * {
+  opacity: 1;
+  transform: none;
+}
+
+[data-seen] > :is(.about, .story) > :nth-child(1) {
+  transition-delay: 0.6s;
+}
+
+[data-seen] > :is(.about, .story) > :nth-child(2) {
+  transition-delay: 0.7s;
+}
+
+[data-seen] > :is(.about, .story) > :nth-child(3) {
+  transition-delay: 0.8s;
+}
+
+[data-seen] > :is(.about, .story) > :nth-child(4) {
+  transition-delay: 0.9s;
+}
+
+.microlot > dl > div {
+  margin-top: 0;
+}
+
+/*
+ * Sideways and downwards ease differently, so it swings down rather than sliding. Until it's
+ * needed it waits, unseen, where the shop's own bag is standing.
+ */
+.across {
+  position: absolute;
+  top: var(--base-y);
+  left: var(--base-x);
+  transform: translateX(calc(var(--from-x) - var(--base-x)));
+  visibility: hidden;
+}
+
+.down {
+  transform: translateY(calc(var(--from-y) - var(--base-y) - var(--top)));
+}
+
+[data-seen] > .across {
+  transform: none;
+  visibility: visible;
+  transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+[data-seen] > .across > .down {
+  transform: none;
+  transition: transform 1.42s cubic-bezier(0.62, 0.02, 0.16, 1);
+}
+
+.bag {
+  position: absolute;
+  bottom: 0;
+  left: calc(-246 * var(--k));
+  width: calc(492 * var(--k));
+  transform-origin: 50% 100%;
+}
+
+[data-seen] > .across .bag {
+  animation: swing 1.55s both;
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  34% {
+    transform: rotate(5deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  76% {
+    transform: rotate(-2.5deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* The farm ------------------------------------------------------------------------ */
+
+.farm {
+  overflow: clip;
+  background: #17110d;
+  color: #ffffff;
+}
+
+/* Falls behind the page as it scrolls. */
+.photo {
+  position: absolute;
+  inset: 0 -26% 0 0;
+  transform: translateY(-22%) scale(1.06);
+  transform-origin: 40% 30%;
+  transition: transform 1.9s cubic-bezier(0.4, 0.02, 0.14, 1);
+}
+
+[data-seen] > .photo {
+  transform: none;
+}
+
+.farm::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(18 12 8 / 0.9) 4%, transparent 46%),
+    linear-gradient(to right, rgb(18 12 8 / 0.9) 22%, rgb(18 12 8 / 0.5) 44%, transparent 66%);
+}
+
+.story {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: max(6cqi, 50cqi - 560 * var(--px));
+  width: calc(400 * var(--px));
+  translate: 0 -50%;
+}
+
+.story h3 {
+  font-size: calc(40 * var(--px));
+}
+
+.story small {
+  display: block;
+  margin: calc(12 * var(--px)) 0 calc(24 * var(--px));
+  font-size: calc(12.5 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.story p {
+  text-wrap: pretty;
+}
+
+.story > p {
+  font-size: calc(16 * var(--px));
+  line-height: 1.52;
+}
+
+.links {
+  display: flex;
+  gap: calc(44 * var(--px));
+  margin-top: calc(44 * var(--px));
+}
+
+/* What to try next ------------------------------------------------------------------ */
+
+.more {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(28 * var(--px));
+  padding-top: calc(50cqb - 292 * var(--px));
+  overflow: clip;
+  background: var(--sand);
+}
+
+.more > div {
+  flex: none;
+  width: calc(330 * var(--px));
+  transform: translateY(calc((90 + var(--index) * 70) * var(--px)));
+}
+
+.more[data-seen] > div {
+  transform: none;
+  transition: transform 1.4s calc(0.1s + var(--index) * 70ms) var(--spring-glide);
+}
+
+/* Medium ----------------------------------------------------------------------------- */
+
+@container (width < 1080px) {
+  .scene {
+    --scale: clamp(0.8px, min(100cqi / 860, 100cqb / 690), 1.1px);
+
+    --shop: clamp(0.84px, min(100cqi / 780, 100cqb / 722), 1.1px);
+    --from-k: min(var(--room) * 0.000895, (100cqi - 370 * var(--shop)) / 640);
+    --from-x: calc((370 * var(--shop) + 100cqi) / 2 - 6 * var(--shop));
+    --base-x: 25cqi;
+  }
+
+  .photo {
+    right: -70%;
+  }
+
+  .story {
+    width: calc(330 * var(--px));
+  }
+
+  .more {
+    gap: calc(18 * var(--px));
+  }
+
+  .more > div {
+    width: calc(264 * var(--px));
+  }
+}
+
+/* Narrow ------------------------------------------------------------------------------- */
+
+@container (width < 640px) {
+  .scene {
+    --scale: clamp(0.84px, 100cqi / 343, 1.15px);
+    --top: calc(100cqb + 130 * var(--px));
+
+    --shop: clamp(0.84px, min(100cqi / 343, var(--top) / 620), 1.15px);
+    --room: calc(var(--top) - 474 * var(--shop));
+    --from-k: calc(var(--room) * 0.00093);
+    --from-x: 50cqi;
+    --from-y: calc(82 * var(--shop) + var(--room) * 0.9);
+    --base-x: 50cqi;
+    --base-y: calc(356 * var(--px));
+  }
+
+  .microlot > dl {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(12 * var(--px)) 0;
+    padding: calc(16 * var(--px)) calc(16 * var(--px)) calc(10 * var(--px));
+  }
+
+  .about {
+    top: calc(396 * var(--px));
+    right: calc(22 * var(--px));
+    width: auto;
+    max-width: none;
+    left: calc(22 * var(--px));
+    translate: none;
+  }
+
+  .about h3 {
+    font-size: calc(22 * var(--px));
+  }
+
+  .about hr {
+    margin: calc(12 * var(--px)) 0 calc(13 * var(--px));
+  }
+
+  .about p {
+    font-size: calc(14 * var(--px));
+    line-height: 1.45;
+  }
+
+  .about p + p {
+    display: none;
+  }
+
+  .photo {
+    --farm-position: 46% 0;
+
+    right: 0;
+  }
+
+  .farm::before {
+    background: linear-gradient(to top, rgb(18 12 8 / 0.92) 34%, transparent 74%);
+  }
+
+  .story {
+    top: auto;
+    right: calc(22 * var(--px));
+    bottom: calc(30 * var(--px));
+    left: calc(22 * var(--px));
+    width: auto;
+    translate: none;
+  }
+
+  /* It's painted on the farm. */
+  .story h3 {
+    display: none;
+  }
+
+  .story small {
+    margin: calc(8 * var(--px)) 0 calc(14 * var(--px));
+  }
+
+  .story > p {
+    font-size: calc(14.5 * var(--px));
+  }
+
+  .links {
+    gap: calc(20 * var(--px));
+    justify-content: space-between;
+    margin-top: calc(26 * var(--px));
+  }
+
+  .links small {
+    letter-spacing: 0.06em;
+  }
+
+  .links b {
+    font-size: calc(17 * var(--px));
+  }
+
+  .more {
+    gap: calc(14 * var(--px));
+    padding-top: calc(50cqb - 246 * var(--px));
+  }
+
+  .more > div {
+    width: calc(258 * var(--px));
+  }
+}

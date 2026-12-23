@@ -1,0 +1,202 @@
+.scene {
+  --inset: clamp(20px, 4cqi, 56px);
+  /* A step darker than Canvas's blue: it has to stand out from the grey card. */
+  --bar: var(--blue-10);
+  --bar-quiet: var(--blue-6);
+
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 80% at 88% 100%, rgb(0 144 255 / 0.1), transparent 70%);
+}
+
+.reading {
+  position: absolute;
+  z-index: 1;
+  top: var(--inset);
+  left: var(--inset);
+  display: grid;
+  gap: clamp(4px, 0.7cqi, 10px);
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+
+.reading[data-hidden] {
+  opacity: 0;
+}
+
+.reading strong {
+  margin-left: -0.05em;
+  font-size: clamp(52px, 7.6cqi, 112px);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.reading span {
+  font-size: clamp(13px, 1.15cqi, 16px);
+  letter-spacing: -0.012em;
+  color: var(--text-quiet);
+}
+
+/* Slots are weeks, so the one drupal.org skipped leaves its gap. */
+.chart {
+  --slot-width: calc(100% / var(--slots));
+
+  position: absolute;
+  inset: calc(var(--inset) + clamp(96px, 5cqi, 104px)) var(--inset) calc(var(--inset) + 26px);
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+/* Round the week being read, as a slider's is round its knob. */
+.scene .bars:focus-visible {
+  outline: none;
+}
+
+.bars:focus-visible i[data-read] {
+  z-index: 1;
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.bars i {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--slot) * var(--slot-width));
+  width: var(--slot-width);
+  height: calc(var(--value) * 100%);
+  padding: 0 clamp(0.75px, 0.13cqi, 2.5px);
+  overflow: clip;
+  /* Room for the bar to spring past its height. */
+  overflow-clip-margin: 0;
+}
+
+/* Where a week will stand. */
+.bars i::before {
+  content: "";
+  position: absolute;
+  inset: auto clamp(0.75px, 0.13cqi, 2.5px) 0;
+  height: 2px;
+  background: rgb(0 0 51 / 0.12);
+}
+
+.bars b {
+  position: absolute;
+  inset: 0 clamp(0.75px, 0.13cqi, 2.5px);
+  border-radius: clamp(1.5px, 0.28cqi, 4px) clamp(1.5px, 0.28cqi, 4px) 0 0;
+  background: var(--bar);
+  translate: 0 101%;
+  transition:
+    translate 0.7s var(--ease-out-soft),
+    background-color var(--hover);
+}
+
+.bars i[data-up] b {
+  translate: 0;
+}
+
+.bars[data-reading] b {
+  background: var(--bar-quiet);
+}
+
+@media (hover: hover) {
+  .bars:hover b {
+    background: var(--bar-quiet);
+  }
+}
+
+/* Held down, the one being read and the rest both go a step darker. */
+.bars:active {
+  --bar: var(--blue-11);
+  --bar-quiet: var(--blue-7);
+}
+
+.bars i[data-read] b {
+  background: var(--bar);
+}
+
+.tick {
+  position: absolute;
+  inset: auto 0 calc(var(--at) * 100%);
+  height: 1px;
+  background: rgb(0 0 51 / 0.07);
+}
+
+.tick span {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+}
+
+.release {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--slot) * var(--slot-width));
+  width: 1px;
+  height: 22%;
+  background: linear-gradient(rgb(0 0 51 / 0.32), rgb(0 0 51 / 0.1));
+}
+
+.release span {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.tick span,
+.release span,
+.months span {
+  font-size: clamp(11px, 0.92cqi, 13px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tick span,
+.months span {
+  color: var(--text-quiet);
+}
+
+.months {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+}
+
+.months span {
+  position: absolute;
+  left: calc((var(--slot) + 0.12) * var(--slot-width));
+  white-space: nowrap;
+}
+
+.months em {
+  font-style: normal;
+}
+
+@container (width < 900px) {
+  .months span:not([data-keep]) {
+    display: none;
+  }
+
+  /* On the side where the bars are short. */
+  .release span {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* The last week can't spill over the edge. */
+@container (width < 480px) {
+  .months span:last-child {
+    right: 0;
+    left: auto;
+  }
+}

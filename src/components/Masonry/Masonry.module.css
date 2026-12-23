@@ -1,0 +1,80 @@
+.root {
+  container-type: inline-size;
+}
+
+.grid {
+  --n: 1;
+  --gap: var(--spacing-gutter);
+  --column: calc((100cqi - (var(--n) - 1) * var(--gap)) / var(--n));
+
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  /* Two rows and the gap between them are one column wide. */
+  grid-auto-rows: calc((var(--column) - var(--gap)) / 2);
+  /* Cards can sit out of order; where supported, tab order follows what you see. */
+  reading-flow: grid-rows;
+  gap: var(--gap);
+}
+
+/* Placed by arrange(), which works out a cell for every column count. --span is how many columns the
+   card ends up covering, and --height how tall it is, for anything inside that needs to know. */
+.item {
+  --span: 1;
+  --rows: var(--h1);
+  --height: calc(var(--rows) * (var(--column) + var(--gap)) / 2 - var(--gap));
+
+  grid-column: var(--c1);
+  grid-row: var(--r1);
+  min-width: 0;
+}
+
+@container (width >= 640px) {
+  .grid:not([data-columns="1"]) {
+    --n: 2;
+
+    > .item {
+      --span: var(--w2);
+      --rows: var(--h2);
+
+      grid-column: var(--c2);
+      grid-row: var(--r2);
+    }
+  }
+}
+
+@container (width >= 860px) {
+  .grid[data-columns="3"] {
+    --n: 3;
+
+    > .item {
+      --span: var(--w3);
+      --rows: var(--h3);
+
+      grid-column: var(--c3);
+      grid-row: var(--r3);
+    }
+  }
+}
+
+/* Straight from 2 to 4: halving keeps every shape a whole number of columns. */
+@container (width >= 1080px) {
+  .grid[data-columns="4"] {
+    --n: 4;
+
+    > .item {
+      --span: var(--w4);
+      --rows: var(--h4);
+
+      grid-column: var(--c4);
+      grid-row: var(--r4);
+    }
+  }
+}
+
+/* By the window, not the container, so that the cards themselves can ask the same question. */
+@media (width < 672px) {
+  .grid[data-fit] {
+    display: flex;
+    flex-direction: column;
+  }
+}

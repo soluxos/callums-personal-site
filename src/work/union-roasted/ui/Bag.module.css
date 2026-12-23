@@ -1,0 +1,146 @@
+/* Everything on the bag is placed in hundredths of it, so it only ever needs a width. */
+
+.bag {
+  position: relative;
+  aspect-ratio: 492 / 782;
+  color: #2b1226;
+}
+
+.bag > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo {
+  position: absolute;
+  top: calc(281.6 / 782 * 100%);
+  left: calc(146.7 / 492 * 100%);
+  width: calc(198.8 / 492 * 100%);
+}
+
+.print {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.caps {
+  font-family: var(--union-body), sans-serif;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.boxes {
+  font-family: var(--union-name), sans-serif;
+  font-size: 9.2px;
+  letter-spacing: 0.095em;
+  fill: #33201c;
+}
+
+/* Marked by hand, in the box for how it was ground. */
+.tick {
+  fill: none;
+  stroke: #1d1430;
+  stroke-width: 2.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: tick 0.42s 0.12s var(--ease-out-soft) backwards;
+}
+
+@keyframes tick {
+  from {
+    clip-path: inset(-20% 100% -20% -10%);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+.sticker {
+  position: absolute;
+  top: calc(411.5 / 782 * 100%);
+  left: calc(64.7 / 492 * 100%);
+  width: calc(367.4 / 492 * 100%);
+  aspect-ratio: 367 / 250;
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow:
+    0 0.5px 0 rgb(80 40 10 / 0.45),
+    0 1px 3px rgb(80 40 10 / 0.24);
+}
+
+.name {
+  font-family: var(--union-name), sans-serif;
+  letter-spacing: 0.115em;
+  text-anchor: middle;
+  text-transform: uppercase;
+  fill: #ffffff;
+}
+
+.origin,
+.notes,
+.roast {
+  font-family: var(--union-body), sans-serif;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-anchor: middle;
+  text-transform: uppercase;
+  fill: #ffffff;
+}
+
+.notes {
+  fill: #2a2030;
+}
+
+.roast {
+  font-size: 7.4px;
+  font-weight: 700;
+  fill: #2a2030;
+}
+
+.notesOf {
+  font-family: var(--union-notes), serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: #2a2030;
+}
+
+.row {
+  font-family: var(--union-body), sans-serif;
+  font-size: 9.3px;
+  font-weight: 450;
+  letter-spacing: 0.02em;
+  fill: #3b3440;
+}
+
+.ring {
+  font-family: var(--union-body), sans-serif;
+  font-weight: 650;
+}
+
+.stamp {
+  font-family: var(--union-name), sans-serif;
+  font-size: 7.8px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  fill: #3a1406;
+}
+
+.corp {
+  font-family: Arial, sans-serif;
+  font-size: 6.3px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #1d1a1f;
+}
