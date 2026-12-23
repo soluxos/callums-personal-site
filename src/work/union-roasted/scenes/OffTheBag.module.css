@@ -1,18 +1,20 @@
 /*
  * The bag and the page's card are both placed in design pixels, so that what flies between them
  * knows where it's from. --bag is the size of the bag's own coordinates (492 by 782), and --card is
- * how wide the card is. The label starts at 64.7, 411.5 on the bag.
+ * how wide the card is. The label starts at 64.7, 411.5 on the bag. The two bands are level and
+ * nearly the same width, so a name only has to slide across.
  */
 
 .scene {
-  --scale: min(100cqi / 1100, 100cqb / 580);
-  --bag: 0.84;
-  --bag-x: -400;
-  --bag-y: 236;
-  --card: 300;
-  --card-x: -52;
-  --card-y: -246;
-  --photo: 299;
+  --least: 11px;
+  --scale: min(100cqi / 696, 100cqb / 520);
+  --bag: 0.8;
+  --bag-x: -171;
+  --bag-y: 277;
+  --card: 290;
+  --card-x: 40;
+  --card-y: -236;
+  --photo: 216;
 
   --k: calc(var(--bag) * var(--px));
   --label-x: calc(var(--bag-x) + (64.7 - 246) * var(--bag));
@@ -44,8 +46,8 @@
   top: calc(50% + var(--card-y) * var(--px));
   left: calc(50% + var(--card-x) * var(--px));
   width: calc(var(--card) * var(--px));
-  height: calc((var(--photo) + 193) * var(--px));
-  transform: translateX(calc(var(--place) * (var(--card) + 24) * var(--px)));
+  height: calc((var(--photo) + 236) * var(--px));
+  transform: translateX(calc(var(--place) * (var(--card) + var(--gap, 24)) * var(--px)));
   transition: transform 0.85s var(--spring-glide);
 }
 
@@ -60,7 +62,7 @@
 }
 
 .photo {
-  --px: calc(100cqi / 330);
+  --type-caps-small: 12.8;
 
   container-type: inline-size;
   position: absolute;
@@ -83,14 +85,14 @@
 }
 
 .banner > * {
-  --name-size: 22.5;
+  --name-size: 21.8;
 
   height: 100%;
   gap: calc(2 * var(--px));
 }
 
 .banner small {
-  font-size: calc(10 * var(--px));
+  font-size: max(var(--least), 11.5 * var(--px));
 }
 
 .notes {
@@ -101,25 +103,45 @@
   transform-origin: 50% 0;
 }
 
+.notes b {
+  font-size: max(var(--least), 11.5 * var(--px));
+  letter-spacing: 0.08em;
+}
+
+.says {
+  position: absolute;
+  top: calc((var(--photo) + 142) * var(--px));
+  right: calc(24 * var(--px));
+  left: calc(24 * var(--px));
+  display: grid;
+  place-items: center;
+  height: calc(36 * var(--px));
+  font-size: max(var(--least), 14 * var(--px));
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--rust);
+}
+
 .score {
   position: absolute;
-  top: calc((var(--photo) + 154) * var(--px));
-  left: calc(126 * var(--px));
+  top: calc((var(--photo) + 202) * var(--px));
+  left: calc(115 * var(--px));
   color: var(--purple);
 }
 
 .facts {
   position: absolute;
-  right: calc(20 * var(--px));
-  bottom: calc(18 * var(--px));
-  left: calc(20 * var(--px));
+  right: calc(16 * var(--px));
+  bottom: calc(16 * var(--px));
+  left: calc(16 * var(--px));
   display: flex;
   justify-content: space-between;
   padding-top: calc(13 * var(--px));
   border-top: calc(1.1 * var(--px)) solid var(--purple);
-  font-size: calc(10.5 * var(--px));
+  font-size: max(var(--least), 11.5 * var(--px));
   font-weight: 650;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
   line-height: calc(14 * var(--px));
   text-transform: uppercase;
 }
@@ -143,7 +165,7 @@
   }
 }
 
-.card[data-new] > .facts {
+.card[data-new] > :is(.facts, .says) {
   animation: show 0.4s 0.6s backwards;
 }
 
@@ -203,33 +225,50 @@
 
 .score {
   --wait: 0.3s;
-  --from-x: calc(var(--label-x) + 128 * var(--bag) - var(--card-x) - 126);
-  --from-y: calc(var(--label-y) + 152 * var(--bag) - var(--card-y) - var(--photo) - 154);
+  --from-x: calc(var(--label-x) + 128 * var(--bag) - var(--card-x) - 115);
+  --from-y: calc(var(--label-y) + 152 * var(--bag) - var(--card-y) - var(--photo) - 202);
   --from: calc(0.7 * var(--bag));
 
   z-index: 2;
 }
 
-/* Narrow: the label above, and the card below without its photograph --------------- */
+/* Smaller: the type is as big as ever, so it's closer together. */
 
-@container (width < 1000px) {
-  .scene {
-    --scale: min(100cqi / 900, 100cqb / 580);
-    --bag-x: -232;
-    --card-x: 86;
+@container (max-width: 640px) {
+  .notes b,
+  .facts {
+    letter-spacing: 0.03em;
+  }
+
+  .facts span {
+    gap: calc(6 * var(--px));
   }
 }
 
-@container (width < 640px) {
+/* And smaller again: as tall as there's room for, with more of the bag off the side. */
+
+@container (max-width: 580px) {
   .scene {
-    --scale: min(100cqi / 343, 100cqb / 560);
+    --scale: calc(100cqb / 520);
+    --bag-x: -206;
+    --card-x: 3;
+  }
+}
+
+/* Upright: the label above, and the card below without its photograph --------------- */
+
+@container (aspect-ratio < 1) {
+  .scene {
+    --least: 10px;
+    --scale: min(100cqi / 343, 100cqb / 520);
     --bag: 0.5;
     --bag-x: 0;
-    --bag-y: 14;
-    --card: 295;
-    --card-x: -147.5;
-    --card-y: 62;
+    --bag-y: -8;
+    --card: 303;
+    --card-x: -151.5;
+    --card-y: 8;
     --photo: 0;
+    --gap: 60;
   }
 
   .photo {

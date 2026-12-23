@@ -25,6 +25,10 @@
 .stand {
   /* The grind styles always fit. */
   --scale: min(1.1px, (100cqi - 2 * var(--spacing-inset)) / 304);
+  /* Everything here is there to be read. */
+  --least: 11px;
+  --type-caps: 12.4;
+  --type-caps-small: 12.2;
 
   position: absolute;
   inset: 0 0 42px;
@@ -35,13 +39,8 @@
   padding: 8px var(--spacing-inset) 0;
 }
 
-.stand > .button {
-  min-width: calc(168 * var(--px));
-}
-
-.stand > [role="radiogroup"],
-.stand > fieldset {
-  width: calc(304 * var(--px));
+.grinds {
+  width: min(100cqi - 2 * var(--spacing-inset), max(350 * var(--px), 322px));
 }
 
 /* Bag ---------------------------------------------------------------------- */
@@ -111,55 +110,11 @@
 }
 
 .roast > p {
-  font-size: calc(12.5 * var(--px));
+  font-size: max(var(--least), 12.5 * var(--px));
   font-weight: 650;
   letter-spacing: 0.115em;
   text-transform: uppercase;
   color: var(--purple);
-}
-
-/* Pictures ------------------------------------------------------------------ */
-
-.pictures {
-  position: absolute;
-  inset: 14px 14px 2px;
-  overflow: clip;
-  border-radius: 3px;
-}
-
-.pictures > [data-shown],
-.pictures > div:has(> img) {
-  position: absolute;
-  inset: 0;
-}
-
-/* The next one opens from the side, over the last. */
-.pictures > div:has(> img) {
-  clip-path: inset(0 0 0 100%);
-  transition: clip-path 0s 0.8s;
-}
-
-.pictures > div:has(> img) > img {
-  scale: calc(var(--closer) * 1.12);
-  transform-origin: 62% 0;
-  transition: scale 1.1s var(--ease-out-soft);
-}
-
-.pictures > div[data-shown]:has(> img) {
-  z-index: 1;
-  clip-path: inset(0);
-  transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.15, 1);
-}
-
-.pictures > div[data-shown] > img {
-  scale: var(--closer);
-}
-
-.pictures > .arrows {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
 }
 
 /* Navigation: the whole top of the page, edge to edge -------------------------------- */
@@ -192,58 +147,14 @@
   }
 }
 
-/* Type ------------------------------------------------------------------------- */
-
-.type {
-  display: grid;
-  justify-items: center;
-  gap: calc(17 * var(--px));
-  text-align: center;
-}
-
-.type b {
-  margin-bottom: calc(6 * var(--px));
-  font-family: var(--union-name), sans-serif;
-  font-size: min(124px, 38cqi);
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  line-height: 0.95;
-}
-
-.type p {
-  font-size: calc(18.5 * var(--px));
-  font-weight: 650;
-}
-
-.type em {
-  font-family: var(--union-notes), serif;
-  font-size: calc(24 * var(--px));
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--rust);
-}
-
-.type > :last-child {
-  font-size: calc(33 * var(--px));
-}
-
-/* Icon -------------------------------------------------------------------------- */
-
-.icons {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, calc(82 * var(--px))));
-  gap: calc(6 * var(--px));
-}
-
-.icons > * {
-  --give: 0.86;
-
-  display: grid;
-  place-items: center;
-  height: calc(66 * var(--px));
-}
-
 /* The rest --------------------------------------------------------------------------- */
+
+/* Twice as wide, so its icons can be drawn large enough to see what they are. */
+@container (width >= 480px) {
+  .stand:has(> .grinds) {
+    --scale: min(2px, (100cqi - 4 * var(--spacing-inset)) / 304, (100cqb - 58px) / 74);
+  }
+}
 
 .stand:has(> .product) {
   --scale: min((100cqi - 2 * var(--spacing-inset)) / 330, (100cqb - 84px) / 590);
@@ -264,44 +175,6 @@
 
 .tasting b {
   white-space: nowrap;
-}
-
-/* What's inside these fills them. */
-.name,
-.details {
-  --fill-hover: transparent;
-  --fill-press: transparent;
-
-  position: absolute;
-  inset: 0;
-}
-
-.name > * {
-  --name-size: 29;
-
-  gap: calc(6 * var(--px));
-  height: 100%;
-}
-
-@container (width >= 480px) {
-  .stand:has(> .details) {
-    --scale: min(1.1px, 100cqi / 640, (100cqb - 42px) / 100);
-  }
-}
-
-.details dl {
-  align-content: center;
-  height: 100%;
-  padding: 0 calc(20 * var(--px));
-  pointer-events: none;
-}
-
-@container (width < 480px) {
-  .details dl {
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 0;
-    padding: 0 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -343,34 +216,11 @@
     object-position: 50% 0;
   }
 
-  .icons {
-    grid-template-columns: repeat(4, minmax(0, calc(76 * var(--px))));
-  }
-
-  /* These fill their tiles, so they need a height of their own. */
-  .stand:has(> :is(.navigation, .pictures, .name, .details)) {
-    padding: 0;
-  }
-
+  /* Fills its tile, so it needs a height of its own. */
   .stand:has(> .navigation) {
     --scale: min(1.15px, 100cqi / 300);
 
     height: calc(112 * var(--px));
-  }
-
-  .stand:has(> .pictures) {
-    aspect-ratio: 5 / 4;
-  }
-
-  .stand:has(> .name) {
-    height: calc(132 * var(--px));
-  }
-
-  .stand .name > * {
-    height: 100%;
-  }
-
-  .stand:has(> .details) {
-    height: calc(164 * var(--px));
+    padding: 0;
   }
 }

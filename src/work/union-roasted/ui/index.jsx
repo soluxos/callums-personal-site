@@ -265,26 +265,6 @@ export function Roast({ level, onChange, className }) {
 /** Written by hand, as if by whoever tasted it. */
 export const Score = ({ children }) => <span className={styles.score}>{children}</span>;
 
-/** The band of facts under a coffee. `shown` brings them in one after another. */
-export function Facts({ coffee, shown = true }) {
-  const facts = [
-    ["Roast", <Roast key="roast" level={coffee.roast} />],
-    ["Quality score", <Score key="score">{coffee.score}</Score>],
-    ["Best brewed as", ["pot", "espresso", "kettle"].map(name => <Icon key={name} name={name} />)],
-    ["Processing method", <Icon key="honey" name="honey" size={17} />],
-  ];
-  return (
-    <dl className={cx(styles.shade, styles.facts)} data-shown={shown || undefined}>
-      {facts.map(([name, value], index) => (
-        <div key={name} style={{ "--index": index }}>
-          <dt>{name}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 export const Ribbon = ({ children }) => <span className={styles.ribbon}>{children}</span>;
 
 export const Price = ({ children }) => <span className={styles.price}>{children}</span>;
@@ -449,19 +429,6 @@ export function Header({ count, onBasket, links = LINKS.length }) {
         <Mug count={count} onClick={onBasket} />
       </div>
     </div>
-  );
-}
-
-/** Where the site points you on to more. */
-export function MoreLink({ title, children, ...props }) {
-  return (
-    <Control className={cx(styles.link, styles.moreLink)} {...props}>
-      <small>{title}</small>
-      <b>
-        <Underlined>{children}</Underlined>
-        <Icon name="right" size={13} />
-      </b>
-    </Control>
   );
 }
 

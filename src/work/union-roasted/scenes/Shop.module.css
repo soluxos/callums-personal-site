@@ -4,10 +4,14 @@
  */
 
 .scene {
+  --least: 11px;
   --scale: clamp(0.84px, min(100cqi / 1240, 100cqb / 722), 1.2px);
   --head: calc(98 * var(--px));
   --edge: calc(26 * var(--px));
-  --panel: calc(392 * var(--px));
+  --panel: calc(404 * var(--px));
+  /* The small capitals are drawn bigger than on the site, so they're never under 11 pixels here. */
+  --type-caps: 13.2;
+  --type-caps-small: 13.2;
 
   position: absolute;
   inset: 0;
@@ -166,14 +170,14 @@
 .story small {
   display: block;
   margin: calc(12 * var(--px)) 0 calc(22 * var(--px));
-  font-size: calc(var(--type-title) * var(--px));
+  font-size: max(var(--least), var(--type-title) * var(--px));
   font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .story p {
-  font-size: calc(var(--type-body) * var(--px));
+  font-size: max(var(--least), var(--type-body) * var(--px));
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -200,12 +204,18 @@
 }
 
 .panel > :first-child {
-  height: calc(104 * var(--px));
+  height: calc(98 * var(--px));
+}
+
+/* And closer together, to fit in the same room. */
+.panel small,
+.top > :last-child {
+  letter-spacing: 0.07em;
 }
 
 .panel section {
-  margin: 0 calc(38 * var(--px));
-  padding: calc(18 * var(--px)) 0 calc(14 * var(--px));
+  margin: 0 calc(30 * var(--px));
+  padding: calc(17 * var(--px)) 0 calc(13 * var(--px));
 }
 
 .panel section + section {
@@ -218,7 +228,7 @@
 
 .panel h4 {
   margin-bottom: calc(12 * var(--px));
-  font-size: calc(var(--type-title) * var(--px));
+  font-size: max(var(--least), var(--type-title) * var(--px));
   font-weight: 650;
   letter-spacing: 0.12em;
   line-height: 1.2;
@@ -227,12 +237,12 @@
 }
 
 .about {
-  margin-top: calc(20 * var(--px));
+  margin-top: calc(17 * var(--px));
 }
 
 .about h5 {
   margin-bottom: calc(5 * var(--px));
-  font-size: calc(var(--type-lead) * var(--px));
+  font-size: max(var(--least), var(--type-lead) * var(--px));
   font-weight: 650;
 }
 
@@ -271,7 +281,11 @@
   }
 
   .panel section {
-    margin: 0 calc(28 * var(--px));
+    margin: 0 calc(22 * var(--px));
+  }
+
+  .panel small {
+    letter-spacing: 0.04em;
   }
 
   .view {
@@ -301,14 +315,45 @@
   }
 }
 
+/* Short: the type can't get any smaller, so the space around it does. */
+
+@container (min-width: 640px) and (max-height: 611px) {
+  .scene {
+    --edge: calc(20 * var(--px));
+  }
+
+  .panel > :first-child {
+    height: calc(84 * var(--px));
+  }
+
+  .panel section {
+    padding: calc(13 * var(--px)) 0 calc(9 * var(--px));
+  }
+
+  .panel section:last-child {
+    padding-top: calc(17 * var(--px));
+  }
+
+  .panel h4 {
+    margin-bottom: calc(8 * var(--px));
+  }
+
+  .about {
+    margin-top: calc(13 * var(--px));
+  }
+}
+
 /* Narrow: the photograph, then the panel ------------------------------------ */
 
 @container (width < 640px) {
   .scene {
+    --least: 10px;
     /* Not so big that there's no room for the photograph. */
     --scale: clamp(0.84px, min(100cqi / 343, 100cqb / 620), 1.15px);
     --head: calc(82 * var(--px));
     --control: 48;
+    --type-caps: 12;
+    --type-caps-small: 12;
     --lower: calc(392 * var(--px));
   }
 

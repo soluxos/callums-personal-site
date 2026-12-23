@@ -1,0 +1,284 @@
+/* A cup from above, large enough to run off the top and the bottom. */
+
+.scene {
+  --scale: min(100cqi / 696, 100cqb / 520);
+  --cup: calc(588 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--purple);
+}
+
+.cup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cup);
+  height: var(--cup);
+  margin: calc(var(--cup) / -2);
+  border-radius: 50%;
+  /* Glazed white: a rolled rim that's lit from the top left. */
+  background:
+    radial-gradient(
+      circle,
+      transparent 62%,
+      rgb(255 255 255 / 0.95) 65%,
+      rgb(255 255 255 / 0) 67.5%,
+      rgb(100 80 90 / 0.2) 70.7%
+    ),
+    linear-gradient(135deg, #ffffff 18%, #efebe5 60%, #cbc3bd 94%);
+  translate: calc(var(--pointer-x, 0) * -4px) calc(var(--pointer-y, 0) * -4px);
+}
+
+/* The wall, dropping into shade. */
+.inside {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 56%, rgb(255 255 255 / 0.35) 71%),
+    linear-gradient(135deg, #a89e92 10%, #ddd6cb 52%, #fbf9f6 88%);
+}
+
+.coffee {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  overflow: clip;
+  background:
+    radial-gradient(circle at 32% 24%, rgb(255 214 160 / 0.26), transparent 44%),
+    radial-gradient(
+      circle,
+      #3b1a0b 0,
+      #3f1d0c 46%,
+      #54290f 58%,
+      #8a4d1e 64.5%,
+      #c58a45 68%,
+      #7a4219 69.8%,
+      #361808 71%
+    );
+  transition: transform 1.2s var(--spring-glide);
+}
+
+.coffee[data-low] {
+  transform: scale(0.93);
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.turning,
+.swirl {
+  position: absolute;
+  inset: 0;
+}
+
+.turning {
+  transform: rotate(calc(var(--turns) * 160deg));
+  transition: transform 3s cubic-bezier(0.2, 0.5, 0.2, 1);
+}
+
+.swirl {
+  fill: none;
+  stroke: #a5622a;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.34;
+  animation: turn 60s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ripples i {
+  position: absolute;
+  inset: 0;
+  border: calc(2.5 * var(--px)) solid rgb(255 214 160 / 0.6);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 1.5s ease-out;
+}
+
+.ripples i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.ripples i:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.04);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* What rises to the top ------------------------------------------------------------ */
+
+.words {
+  position: absolute;
+  inset: 3% 6% 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #ffe9d0;
+}
+
+.words em {
+  font-family: var(--union-notes), serif;
+  font-size: calc(33 * var(--px));
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.words b {
+  margin: calc(13 * var(--px)) -0.115em calc(8 * var(--px)) 0;
+  font-size: calc(19 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.115em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.words span > span {
+  font-size: calc(150 * var(--px));
+  line-height: 1.02;
+}
+
+/* Up from the middle of the ripple, and away with the next sip. */
+.words > * {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.35s,
+    transform 0.6s ease-in;
+}
+
+.words > [data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s,
+    transform 1s var(--spring-glide);
+}
+
+.words > b[data-shown] {
+  transition-delay: 0.14s;
+}
+
+/* Written, from left to right. */
+.words > span {
+  clip-path: inset(-10% 100% -10% -6%);
+}
+
+.words > span[data-shown] {
+  clip-path: inset(-10% -6% -10% -6%);
+  transition:
+    opacity 0.1s,
+    clip-path 1s cubic-bezier(0.4, 0, 0.35, 1);
+}
+
+/* A few beans that missed the grinder ------------------------------------------------ */
+
+.beans i {
+  --long: calc(76 * var(--px));
+
+  position: absolute;
+  top: calc(50% + var(--y) * var(--px));
+  left: calc(50% + var(--x) * var(--px));
+  width: var(--long);
+  height: var(--long);
+  margin: calc(var(--long) / -2);
+  background: url("/images/work/union-roasted/beans.webp") calc(var(--kind) * -1 * var(--long))
+    calc(-3 * var(--long)) / calc(12 * var(--long)) calc(5 * var(--long));
+  rotate: var(--lean);
+  translate: calc(var(--pointer-x, 0) * -2px) calc(var(--pointer-y, 0) * -2px);
+}
+
+.beans i:nth-child(1) {
+  --x: -312;
+  --y: -214;
+  --kind: 1;
+  --lean: 24deg;
+}
+
+.beans i:nth-child(2) {
+  --x: -262;
+  --y: -238;
+  --kind: 6;
+  --lean: 80deg;
+}
+
+.beans i:nth-child(3) {
+  --x: 306;
+  --y: 208;
+  --kind: 3;
+  --lean: -30deg;
+}
+
+.beans i:nth-child(4) {
+  --x: 326;
+  --y: 148;
+  --kind: 8;
+  --lean: 12deg;
+}
+
+.beans i:nth-child(5) {
+  --x: 258;
+  --y: 236;
+  --kind: 10;
+  --lean: 60deg;
+}
+
+.beans i:nth-child(6) {
+  --x: 318;
+  --y: -212;
+  --kind: 5;
+  --lean: 140deg;
+}
+
+.beans i:nth-child(7) {
+  --x: -304;
+  --y: 226;
+  --kind: 2;
+  --lean: 200deg;
+}
+
+/* Upright ---------------------------------------------------------------------------- */
+
+@container (aspect-ratio < 1) {
+  .scene {
+    --scale: min(100cqi / 358, 100cqb / 520);
+    --cup: calc(420 * var(--px));
+  }
+
+  .words em {
+    font-size: calc(24 * var(--px));
+  }
+
+  .words b {
+    max-width: calc(280 * var(--px));
+    font-size: calc(14 * var(--px));
+  }
+
+  .words span > span {
+    font-size: calc(108 * var(--px));
+  }
+
+  .beans i {
+    --long: calc(58 * var(--px));
+
+    translate: calc(var(--x) * -0.5 * var(--px)) calc(var(--y) * 0.02 * var(--px));
+  }
+}

@@ -5,7 +5,8 @@
  * something smaller, set --scale on the root: --scale: calc(100cqi / 1440).
  */
 
-.root {
+/* In :where(), so that whichever scene it's put on can change any of these. */
+:where(.root) {
   --px: var(--scale, 1px);
 
   /* What's pressed is a step on from what's hovered. Purple gets lighter, and the rest roast. */
@@ -37,6 +38,9 @@
   --control: 50;
   --control-icon: 40;
 
+  /* However small a scene gets, nothing meant to be read gets smaller than this. */
+  --least: 0px;
+
   --type-name: 35;
   --type-price: 23;
   --type-lead: 17;
@@ -48,7 +52,7 @@
   --ring: var(--purple);
 
   font-family: var(--union-body), system-ui, sans-serif;
-  font-size: calc(var(--type-body) * var(--px));
+  font-size: max(var(--least), var(--type-body) * var(--px));
   font-weight: 450;
   line-height: 1.4;
   letter-spacing: 0.02em;
@@ -60,14 +64,12 @@
 .sizes small,
 .grinds small,
 .banner small,
-.facts dt,
 .notes b,
 .productFacts,
 .links,
 .announcement,
-.ribbon,
-.moreLink small {
-  font-size: calc(var(--type-caps) * var(--px));
+.ribbon {
+  font-size: max(var(--least), var(--type-caps) * var(--px));
   font-weight: 650;
   letter-spacing: 0.115em;
   line-height: 1.2;
@@ -477,7 +479,7 @@
 
 :is(.sizes, .grinds) small {
   margin-right: -0.115em;
-  font-size: calc(var(--type-caps-small) * var(--px));
+  font-size: max(var(--least), var(--type-caps-small) * var(--px));
 }
 
 :is(.sizes, .grinds, .roast) input {
@@ -520,7 +522,7 @@
   gap: calc(8 * var(--px));
   height: calc(var(--control) * var(--px));
   padding: 0 calc(10 * var(--px)) 0 calc(15 * var(--px));
-  font-size: calc(var(--type-lead) * var(--px));
+  font-size: max(var(--least), var(--type-lead) * var(--px));
   font-weight: 500;
 }
 
@@ -565,8 +567,7 @@
 
 /* A coffee ---------------------------------------------------------------- */
 
-.banner,
-.facts {
+.banner {
   --fill: var(--rust);
   --fill-hover: var(--rust-hover);
   --fill-press: var(--rust-press);
@@ -645,51 +646,16 @@
   translate: 0 0.16em;
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: calc(34 * var(--px)) calc(40 * var(--px)) calc(26 * var(--px));
-}
-
-.facts dd {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(16 * var(--px));
-  height: calc(32 * var(--px));
-  color: #f3dccb;
-}
-
-.facts dd svg {
-  height: calc(19 * var(--px));
-}
-
-.facts dd .score {
-  font-size: calc(22 * var(--px));
-}
-
-.facts > div {
-  opacity: 0;
-  translate: 0 calc(14 * var(--px));
-  transition:
-    opacity 0.5s,
-    translate 0.9s var(--spring-glide);
-  transition-delay: calc(var(--index) * 110ms);
-}
-
-.facts[data-shown] > div {
-  opacity: 1;
-  translate: 0;
-}
-
+/* Covers the one that's in the photograph. */
 .ribbon {
   position: absolute;
-  top: calc(40 * var(--px));
-  left: calc(-51 * var(--px));
+  top: calc(33.3 * var(--px));
+  left: calc(-53.7 * var(--px));
   width: calc(184 * var(--px));
-  padding: calc(7.5 * var(--px)) 0;
+  padding: calc(11.5 * var(--px)) 0;
   background: var(--rust);
-  font-size: calc(var(--type-caps-small) * var(--px));
+  font-size: max(var(--least), var(--type-caps-small) * var(--px));
+  letter-spacing: 0.06em;
   line-height: calc(14 * var(--px));
   text-align: center;
   color: #ffffff;
@@ -706,7 +672,7 @@
   height: calc(59 * var(--px));
   border-radius: 50%;
   background: #ffffff;
-  font-size: calc(var(--type-lead) * var(--px));
+  font-size: max(var(--least), var(--type-lead) * var(--px));
   font-weight: 650;
   letter-spacing: 0;
   color: var(--rust);
@@ -722,7 +688,7 @@
 
 .notes em {
   font-family: var(--union-notes), serif;
-  font-size: calc(var(--type-lead) * var(--px));
+  font-size: max(var(--least), var(--type-lead) * var(--px));
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1;
@@ -730,7 +696,7 @@
 }
 
 .notes b {
-  font-size: calc(var(--type-caps-small) * var(--px));
+  font-size: max(var(--least), var(--type-caps-small) * var(--px));
 }
 
 /* A thing rather than a surface, so all of it gives. */
@@ -765,7 +731,7 @@
 }
 
 .product .banner small {
-  font-size: calc(var(--type-caps-small) * var(--px));
+  font-size: max(var(--least), var(--type-caps-small) * var(--px));
 }
 
 .productText {
@@ -787,7 +753,7 @@
   grid-template-columns: 1fr 1fr;
   width: 100%;
   margin-top: calc(4 * var(--px));
-  font-size: calc(var(--type-caps-small) * var(--px));
+  font-size: max(var(--least), var(--type-caps-small) * var(--px));
   letter-spacing: 0.09em;
   color: var(--purple);
 }
@@ -825,6 +791,33 @@
 .productFacts .roast svg {
   width: calc(9.5 * var(--px));
   height: calc(12 * var(--px));
+}
+
+/* On a small card the type is as big as ever, so it's closer together and the ribbon's wider. */
+@container (width < 310px) {
+  .product :is(.banner small, .notes b, .productFacts) {
+    margin-right: 0;
+    letter-spacing: 0.03em;
+  }
+
+  .productFacts {
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+
+  .productFacts > span {
+    gap: calc(6 * var(--px));
+    padding: 0 calc(8 * var(--px));
+  }
+}
+
+@container (width < 270px) {
+  .ribbon {
+    top: calc(31.4 * var(--px));
+    left: calc(-49.1 * var(--px));
+    padding: calc(18 * var(--px)) 0;
+    letter-spacing: 0.02em;
+  }
 }
 
 /* Around the page --------------------------------------------------------- */
@@ -911,22 +904,26 @@
 
 /* Set into the corner, with a line round it in whatever it's on, which stops where that does. */
 .mug > b {
-  --badge: 14;
+  --badge: 16.5;
+  --round: max(var(--badge) * var(--px), var(--least) * 1.47);
+  /* Any bigger than it's meant to be, and it grows away from the mug. */
+  --out: calc((var(--round) - var(--badge) * var(--px)) * 0.7);
 
   position: absolute;
   top: calc(1 * var(--px));
   right: calc(1 * var(--px));
   display: grid;
   place-items: center;
-  width: calc(var(--badge) * var(--px));
-  height: calc(var(--badge) * var(--px));
+  width: var(--round);
+  height: var(--round);
+  translate: var(--out) calc(var(--out) * -1);
   border-radius: 50%;
   background: var(--rust);
   box-shadow: 0 0 0 calc(1.5 * var(--px)) var(--fill-now);
   clip-path: inset(
     calc(-1 * var(--px)) calc(-1 * var(--px)) calc(-2 * var(--px)) calc(-2 * var(--px))
   );
-  font-size: calc(var(--badge) * 0.68 * var(--px));
+  font-size: calc(var(--round) * 0.68);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
@@ -966,38 +963,6 @@
   }
 }
 
-.moreLink {
-  display: grid;
-  justify-items: start;
-  gap: calc(9 * var(--px));
-  text-align: left;
-}
-
-.moreLink small {
-  font-size: calc(var(--type-caps-small) * var(--px));
-  letter-spacing: 0.18em;
-}
-
-.moreLink b {
-  display: flex;
-  align-items: center;
-  gap: calc(11 * var(--px));
-  font-size: calc(21 * var(--px));
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.moreLink svg {
-  translate: calc((var(--hovered) + var(--pressed)) * 3 * var(--px));
-  transition: translate 0.4s var(--spring-snap);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .moreLink svg {
-    translate: none;
-  }
-}
-
 .cursor {
   position: absolute;
   top: -2px;
@@ -1027,7 +992,7 @@
 
 /* There's less to look at on a phone, so the smallest type can be bigger. */
 @media (width < 640px) {
-  .root {
+  :where(.root) {
     --type-caps: 12;
     --type-caps-small: 12;
   }

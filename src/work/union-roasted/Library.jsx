@@ -1,32 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Swatches from "@/components/CaseStudy/Swatches";
+import { useState } from "react";
 import { arrange, Masonry } from "@/components/Masonry/Masonry";
-import { picture } from "@/components/Stage/picture";
 import styles from "./Library.module.css";
 import Sticker from "./scenes/Sticker";
 import {
   AddToBasket,
   Announcement,
-  Arrows,
   Bag,
-  Button,
   COFFEES,
   Control,
-  Facts,
   GrindPicker,
   Header,
-  Icon,
   MORE_COFFEES,
-  MoreLink,
   Mug,
-  NameBanner,
   Notes,
-  Photo,
   ProductCard,
   Roast,
-  Score,
   SizePicker,
   Swap,
   UnionUI,
@@ -41,17 +31,10 @@ function Sizes() {
 
 function Grinds() {
   const [active, setActive] = useState("cafetiere");
-  return <GrindPicker active={active} onChange={setActive} />;
-}
-
-const LABELS = ["Learn more", "Sign up", "Add to basket"];
-
-function Buttons() {
-  const [index, setIndex] = useState(0);
   return (
-    <Button className={styles.button} onClick={() => setIndex((index + 1) % LABELS.length)}>
-      <Swap on={index}>{LABELS[index]}</Swap>
-    </Button>
+    <div className={styles.grinds}>
+      <GrindPicker active={active} onChange={setActive} />
+    </div>
   );
 }
 
@@ -115,77 +98,6 @@ function Roasts() {
   );
 }
 
-const PICTURES = [
-  // Closer in, on the farm's own sign.
-  ["farm", "46% 0", 1.36],
-  ["picker", "64% 0", 1],
-];
-
-function Pictures() {
-  const [index, setIndex] = useState(0);
-  const shown = ((index % PICTURES.length) + PICTURES.length) % PICTURES.length;
-  return (
-    <div className={styles.pictures}>
-      {PICTURES.map(([name, position, closer], at) => (
-        <div key={name} data-shown={at === shown || undefined} style={{ "--closer": closer }}>
-          <Photo name={name} width={900} position={position} />
-        </div>
-      ))}
-      <Arrows
-        className={styles.arrows}
-        shown={`${shown + 1} of ${PICTURES.length}`}
-        onBack={() => setIndex(index - 1)}
-        onNext={() => setIndex(index + 1)}
-      />
-    </div>
-  );
-}
-
-function Navigation() {
-  const [count, setCount] = useState(3);
-  return (
-    <div className={styles.navigation}>
-      <Announcement />
-      <Header links={5} count={count} onBasket={() => setCount(count ? 0 : 3)} />
-    </div>
-  );
-}
-
-const COLOURS = [
-  ["Purple", "#2c104e"],
-  ["Rust", "#a24711"],
-  ["Lilac", "#b9b3c6"],
-  ["Sand", "#eceadb"],
-  ["Cream", "#f8f7f3"],
-];
-
-const Colours = () => <Swatches colours={COLOURS} radius="0px" />;
-
-const Type = () => (
-  <div className={styles.type}>
-    <b>Aa</b>
-    <p>A creamy and luxurious cup</p>
-    <em>Notes of</em>
-    <Score>85.5</Score>
-  </div>
-);
-
-const ICONS = [
-  ...["wholebean", "cafetiere", "filter", "espresso"],
-  ...["pot", "kettle", "honey", "search"],
-  ...["person", "left", "right", "down"],
-];
-
-const Icons = () => (
-  <div className={styles.icons}>
-    {ICONS.map(name => (
-      <Control key={name} {...picture}>
-        <Icon name={name} size={27} />
-      </Control>
-    ))}
-  </div>
-);
-
 function Tasting() {
   const [index, setIndex] = useState(0);
   const coffee = COFFEES[index % COFFEES.length];
@@ -198,32 +110,6 @@ function Tasting() {
       <Notes coffee={coffee} />
     </Control>
   );
-}
-
-function Details() {
-  const [round, setRound] = useState(0);
-  return (
-    <Control
-      inside
-      className={styles.details}
-      aria-label="A coffee’s details. Play them in again"
-      onClick={() => setRound(round + 1)}
-    >
-      <Entering key={round}>
-        {shown => <Facts coffee={VERDE_ALTO} shown={round === 0 || shown} />}
-      </Entering>
-    </Control>
-  );
-}
-
-/** Passes true once it has been on the page for a frame, so there's something to move from. */
-function Entering({ children }) {
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const request = requestAnimationFrame(() => setEntered(true));
-    return () => cancelAnimationFrame(request);
-  }, []);
-  return children(entered);
 }
 
 // The other one has more to say, which would change the size of the card.
@@ -243,45 +129,26 @@ function Cards() {
   );
 }
 
-const Links = () => (
-  <MoreLink title="Our sourcing principle" {...picture}>
-    Click to view
-  </MoreLink>
-);
-
-function Name() {
-  const [index, setIndex] = useState(1);
-  const coffee = COFFEES[index % COFFEES.length];
+function Navigation() {
+  const [count, setCount] = useState(3);
   return (
-    <Control
-      inside
-      className={styles.name}
-      aria-label={`${coffee.name}, ${coffee.origin}. Show the next coffee`}
-      onClick={() => setIndex(index + 1)}
-    >
-      <NameBanner coffee={coffee} as="span" />
-    </Control>
+    <div className={styles.navigation}>
+      <Announcement />
+      <Header links={5} count={count} onBasket={() => setCount(count ? 0 : 3)} />
+    </div>
   );
 }
 
 /** Sizes are columns by rows, as on the homepage. They fill four columns, or two, exactly. */
 const PIECES = [
-  ["Bag", "Click it for the next coffee", "1x2", Bags],
-  ["Grind style", "By how you brew", "1x1", Grinds],
-  ["Navigation", "The basket is a mug", { 4: "2x1", 1: "1x1" }, Navigation],
-  ["Size", "The price is the button", "1x1", Sizes],
-  ["Pictures", "Where the coffee comes from", { 4: "2x2", 1: "1x2" }, Pictures],
+  ["Bag", "Press it for the next coffee", { 4: "1x3", 1: "1x2" }, Bags],
+  ["Grind style", "By how you brew", { 4: "2x1", 1: "1x1" }, Grinds],
+  ["Product card", "Like the label", "1x4", Cards],
   ["Basket", "Add a few and it fills up", "1x2", Basket],
-  ["Product card", "Like the label", { 4: "1x3", 1: "1x4" }, Cards],
   ["Roast", "Light to dark, in beans", "1x1", Roasts],
-  ["Colour", "Click one to copy it", { 4: "2x1", 1: "1x1" }, Colours],
-  ["Type", "Close to Union’s own", "1x2", Type],
   ["Notes", "What each one tastes of", "1x1", Tasting],
-  ["Icon", "For brewing, mostly", "1x2", Icons],
-  ["Name", "The bag’s own band", "1x1", Name],
-  ["Button", "Square, and spaced out", "1x1", Buttons],
-  ["Details", "Read at a glance", { 4: "2x1", 1: "1x1" }, Details],
-  ["Link", "On to the next story", "1x1", Links],
+  ["Size", "The price is the button", "1x1", Sizes],
+  ["Navigation", "The basket is a mug", { 4: "2x1", 1: "1x1" }, Navigation],
 ];
 
 export default function Library() {

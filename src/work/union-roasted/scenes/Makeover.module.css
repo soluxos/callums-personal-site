@@ -4,9 +4,12 @@
  */
 
 .scene {
+  --least: 11px;
   --scale: calc(100cqb / 636);
   --wide: calc(100cqi - 56 * var(--px));
   --stock-panel: calc(var(--wide) - 424 * var(--px));
+  --type-caps: 12;
+  --type-caps-small: 11.8;
 
   position: absolute;
   inset: 0;
@@ -14,6 +17,11 @@
   place-items: center;
   overflow: clip;
   background: #f3f3f5;
+}
+
+/* Closer together than on the site, since it's bigger too. */
+.page small {
+  letter-spacing: 0.07em;
 }
 
 .page {
@@ -189,7 +197,7 @@
   display: flex;
   align-items: center;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: calc(14 * var(--px));
+  font-size: max(var(--least), 14 * var(--px));
   font-weight: 400;
   letter-spacing: 0;
   color: #1c1c1e;
@@ -346,7 +354,7 @@
 
 .options span {
   width: 100%;
-  font-size: calc(13 * var(--px));
+  font-size: max(var(--least), 13 * var(--px));
   color: #6c6c74;
 }
 
@@ -414,7 +422,7 @@
 }
 
 .about {
-  font-size: calc(17 * var(--px));
+  font-size: max(var(--least), 17 * var(--px));
   font-weight: 650;
   line-height: calc(34 * var(--px));
 }
@@ -504,12 +512,17 @@
   .piece[data-piece="header"] .union > * > :nth-child(2) {
     display: none;
   }
+
+  .page small {
+    letter-spacing: 0.03em;
+  }
 }
 
 /* Narrow: the picture, then the panel ----------------------------------------------- */
 
 @container (width < 640px) {
   .scene {
+    --least: 10px;
     --scale: min(100cqi / 343, 100cqb / 560);
     --wide: calc(311 * var(--px));
   }
@@ -621,7 +634,7 @@
   }
 
   .price {
-    font-size: calc(16 * var(--px));
+    font-size: max(var(--least), 16 * var(--px));
   }
 
   .piece[data-piece="grind"] {

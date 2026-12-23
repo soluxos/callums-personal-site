@@ -45,7 +45,7 @@ export default function OffTheBag({ mode }) {
             </Bag>
           </div>
         </div>
-        {[3, 2, 1, 0].map(place => {
+        {[1, 0].map(place => {
           const number = landed - place;
           const coffee = nth(number);
           return (
@@ -57,7 +57,7 @@ export default function OffTheBag({ mode }) {
             >
               <div className={styles.paper} />
               <div className={styles.photo}>
-                <Photo name={coffee.id} width={330} loading="eager" />
+                <Photo name={coffee.id} width={330} position="50% 0" loading="eager" />
                 <Ribbon>Limited parcel</Ribbon>
                 <Price>{coffee.price}</Price>
               </div>
@@ -73,6 +73,7 @@ export default function OffTheBag({ mode }) {
               <div className={styles.notes}>
                 <Notes coffee={coffee} />
               </div>
+              <p className={styles.says}>{coffee.line}</p>
               <div className={styles.score}>
                 <Score>{coffee.score}</Score>
               </div>
