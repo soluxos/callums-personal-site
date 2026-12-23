@@ -1,11 +1,14 @@
-/* The part of it that's lit, from one edge to the other. */
-@property --from {
+/*
+ * The part of it that’s lit, from one edge to the other. Registering a name does it for every page of the
+ * finished site, so it can’t be one that anything else uses.
+ */
+@property --lit-from {
   syntax: "<percentage>";
   inherits: true;
   initial-value: 0%;
 }
 
-@property --to {
+@property --lit-to {
   syntax: "<percentage>";
   inherits: true;
   initial-value: 100%;
@@ -68,11 +71,11 @@
   --engineering: #000000;
 
   background: #ffffff;
-  clip-path: inset(0 calc(100% - var(--to)) 0 var(--from));
+  clip-path: inset(0 calc(100% - var(--lit-to)) 0 var(--lit-from));
   color: #ffffff;
   transition:
-    --from 0.6s var(--ease-out-soft),
-    --to 0.6s var(--ease-out-soft);
+    --lit-from 0.6s var(--ease-out-soft),
+    --lit-to 0.6s var(--ease-out-soft);
 }
 
 .quiet {

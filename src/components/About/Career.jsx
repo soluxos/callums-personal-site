@@ -144,7 +144,7 @@ export default function Career({ now }) {
             </div>
             <div
               className={styles.lit}
-              style={{ "--from": `${(from / now) * 100}%`, "--to": `${(to / now) * 100}%` }}
+              style={{ "--lit-from": `${(from / now) * 100}%`, "--lit-to": `${(to / now) * 100}%` }}
             >
               <Bands now={now} />
             </div>
