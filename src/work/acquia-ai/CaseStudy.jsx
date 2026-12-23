@@ -15,6 +15,7 @@ import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
 import styles from "./CaseStudy.module.css";
 import Library from "./Library";
+import { FirstRefusal, SourceRefusal } from "./Refusals";
 import Allowed from "./scenes/Allowed";
 import Chat from "./scenes/Chat";
 import Gate from "./scenes/Gate";
@@ -41,6 +42,7 @@ const REFUSALS = [
   {
     version: "The first version",
     said: "Perhaps another teammate has access to Acquia Cloud.",
+    small: <FirstRefusal />,
     shot: {
       src: `${PICTURES}/first-version-decline.webp`,
       alt: "The first version. Asked to check Acquia Cloud applications, Annie, the marketing specialist, says she has no access to them, and suggests another teammate or being given access.",
@@ -49,12 +51,12 @@ const REFUSALS = [
       density: 1,
       from: [395, 448],
       zoom: 0.93,
-      phone: { zoom: 0.8 },
     },
   },
   {
     version: "Inside Source",
     said: "Grant it on the project’s Agent access page, or use a project that has it, like Signal BAU.",
+    small: <SourceRefusal />,
     shot: {
       src: `${PICTURES}/chat-declined.webp`,
       alt: "Inside Source. Asked to publish Signal UK, the agent declines because Signal Relaunch has no permission to, and says where to grant it and which project already has it.",
@@ -62,7 +64,6 @@ const REFUSALS = [
       height: 1500,
       from: [388, 341],
       zoom: 1.3,
-      phone: { zoom: 1 },
     },
   },
 ];
@@ -164,12 +165,13 @@ export default function AcquiaAI() {
           {Allowed}
         </Scene>
         <div className={styles.refusals}>
-          {REFUSALS.map(({ version, said, shot }) => (
+          {REFUSALS.map(({ version, said, small, shot }) => (
             <div key={version}>
               <div>
                 <h3>{version}</h3>
                 <blockquote>“{said}”</blockquote>
               </div>
+              {small}
               <Shot className={styles.shot} {...shot} />
             </div>
           ))}

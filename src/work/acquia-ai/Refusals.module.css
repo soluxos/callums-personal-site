@@ -1,0 +1,32 @@
+.first.first,
+.source.source {
+  --scale: 1.14px;
+
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.first.first {
+  display: grid;
+  gap: 4px;
+  padding: 6px 8px 8px;
+}
+
+.source.source {
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px 18px;
+}
+
+.first p,
+.source p {
+  text-wrap: pretty;
+}
+
+/* From here up there's room for the pictures. */
+@media (width >= 672px) {
+  .first.first,
+  .source.source {
+    display: none;
+  }
+}

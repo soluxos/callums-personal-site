@@ -36,25 +36,15 @@
   color: var(--color-muted);
 }
 
-/* On a phone they run off the side of the screen: there's more of each than there's room for. */
-.shot {
-  --shot-radius: var(--radius-card) 0 0 var(--radius-card);
-
-  height: 250px;
-  margin-right: calc(-1 * var(--spacing-gutter));
-}
-
-.refusals > :last-child > .shot {
-  height: 188px;
+/* There isn't room for all of either on a phone, so what's in them is put together there instead. */
+.refusals .shot {
+  display: none;
 }
 
 @media (width >= 672px) {
-  .shot,
-  .refusals > :last-child > .shot {
-    --shot-radius: var(--radius-card);
-
+  .refusals .shot {
+    display: flex;
     height: 290px;
-    margin-right: 0;
   }
 }
 

@@ -264,6 +264,15 @@
   color: var(--green-text);
 }
 
+.message[data-tone="pink"] {
+  background: #fffcfe;
+  box-shadow: 0 0 0 var(--hairline) #f3d3e8;
+}
+
+.message[data-tone="pink"] strong {
+  color: #c2298a;
+}
+
 .body {
   flex: 1;
   min-width: 0;
@@ -427,6 +436,14 @@
 .thought svg {
   width: calc(11 * var(--px));
   height: calc(11 * var(--px));
+}
+
+.message[data-tone="pink"] .thought {
+  color: #a8307c;
+}
+
+.message[data-tone="pink"] .thought::before {
+  background: #fdeaf5;
 }
 
 /* As wide as what it ends up saying, with only the start of it showing until then. */
