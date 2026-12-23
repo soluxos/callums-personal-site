@@ -2,17 +2,21 @@ import { createContext } from "react";
 
 /**
  * On the homepage, cards perform one at a time, in reading order, so there's always something going on
- * and never two things at once. After scrolling somewhere new, the largest one in view goes first. A turn is one whole loop, however long that takes. It all waits while
- * someone is busy with a card of their own.
+ * and never two things at once. Any that haven't had a turn yet go first, the largest of them
+ * before the rest. A turn is one whole loop, however long that takes. It all waits while someone is
+ * busy with a card of their own.
  */
 const FIRST = 2000;
 const BETWEEN = 500;
 // For anything that never says it has finished.
 const LONGEST = 14000;
+// How long the greeting is left whole for, once its cursor is back.
+const WHOLE = 6400;
 
 const cards = new Map();
 let current = null;
 let last = null;
+const seen = new WeakSet();
 let quiet = null;
 let busy = false;
 let timer = 0;
@@ -42,14 +46,16 @@ function next() {
   const waiting = inOrder();
   if (busy || !waiting.length) return wait(600);
   const area = node => node.offsetWidth * node.offsetHeight;
-  const node =
-    last && !waiting.includes(last)
-      ? waiting.reduce((largest, node) => (area(node) > area(largest) ? node : largest))
-      : waiting[(waiting.indexOf(last) + 1) % waiting.length];
+  const unseen = last ? waiting.filter(node => !seen.has(node)) : [];
+  const node = unseen.length
+    ? unseen.reduce((largest, node) => (area(node) > area(largest) ? node : largest))
+    : waiting[(waiting.indexOf(last) + 1) % waiting.length];
   last = node;
+  seen.add(node);
   if (node === quiet) {
     quiet = null;
-    return wait(3200);
+    // With nothing else to watch, it would only set off again.
+    return wait(waiting.length > 2 ? BETWEEN : WHOLE);
   }
   current = node;
   cards.get(node)(true);

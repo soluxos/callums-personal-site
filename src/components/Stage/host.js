@@ -13,15 +13,20 @@ import { useEffect, useRef } from "react";
 let host = null;
 let guest = null;
 
-/** The cursor's side of it: `come` sets it off, and returns whether it's coming. */
-export function beGuest(come) {
-  guest = come;
+/**
+ * The cursor's side of it. `come` sets it off, and returns whether it's coming. `isInView` returns
+ * whether it's somewhere it can be seen.
+ */
+export function beGuest(me) {
+  guest = me;
   return () => {
-    if (guest === come) guest = null;
+    if (guest === me) guest = null;
   };
 }
 
-export const invite = () => Boolean(guest?.());
+export const invite = () => Boolean(guest?.come());
+
+export const isGuestInView = () => Boolean(guest?.isInView());
 
 export const findHost = () => host;
 

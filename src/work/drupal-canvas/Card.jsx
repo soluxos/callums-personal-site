@@ -1,7 +1,9 @@
 "use client";
 
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { invite, isGuestInView, useHost } from "@/components/Stage/host";
+import NameCursor from "@/components/Stage/NameCursor";
 import Stage from "@/components/Stage/Stage";
-import { invite, useHost } from "@/components/Stage/host";
 import { useLoop, useTyping } from "@/components/Stage/useSequence";
 import styles from "./Card.module.css";
 import Photo from "./scenes/Photo";
@@ -35,13 +37,51 @@ const VISIT = {
 const OUTLINED = ["selected", "grab", "open", "close"];
 const AT = Object.fromEntries(STEPS.map(([name], index) => [name, index]));
 
+// How long the hand takes to get here.
+const ARRIVES = 620;
+
+/**
+ * A hand of the card's own, for when the intro card's is out of view: on a phone it nearly always is.
+ * `ask` is for before a loop starts, and holds it up until whoever is doing it gets here.
+ */
+function useHand() {
+  const [here, setHere] = useState(false);
+  const since = useRef(0);
+
+  const leave = useCallback(() => {
+    since.current = 0;
+    setHere(false);
+  }, []);
+  const ask = useCallback(() => {
+    if (invite()) {
+      leave();
+      return true;
+    }
+    if (isGuestInView()) return false;
+    if (!since.current) {
+      since.current = performance.now();
+      setHere(true);
+    }
+    return performance.now() - since.current < ARRIVES;
+  }, [leave]);
+
+  return { here, ask, leave };
+}
+
 /**
  * One component, selected in the editor. A corner of it is dragged out until it's the whole page, it
  * changes, and it goes back. If it's in view, the cursor in the intro card comes and does it, whether
- * it's that card's turn or someone is pointing at this one.
+ * it's that card's turn or someone is pointing at this one. If it isn't, another hand does.
  */
 export default function Card({ mode }) {
-  const { step, index, lap, start } = useLoop(STEPS, { mode, rest: "selected", invite });
+  const { here, ask, leave } = useHand();
+  const { step, index, lap, start } = useLoop(STEPS, { mode, rest: "selected", invite: ask });
+  const over = index >= AT.look || (index < 0 && mode !== "play");
+  const hand = here && !over;
+  useEffect(() => {
+    if (over) leave();
+  }, [over, leave]);
+
   const at = lap + (index >= AT.swap ? 1 : 0);
   const open = index >= AT.open && index < AT.close;
 
@@ -60,8 +100,19 @@ export default function Card({ mode }) {
   const ending =
     step === "swap" ? old : step === "select" ? <Selected>{old}</Selected> : pageOn(at).ending;
 
+  // The hand stays at the end of whatever's written.
+  const scene = useRef(null);
+  const writing = VISIT.writes.includes(step) || step === VISIT.leaves;
+  useLayoutEffect(() => {
+    if (!hand || !writing) return;
+    const from = scene.current.getBoundingClientRect();
+    const { right, bottom, height } = words.current.getBoundingClientRect();
+    scene.current.style.setProperty("--end-x", `${right + 5 - from.left}px`);
+    scene.current.style.setProperty("--end-y", `${bottom - 0.3 * height - from.top}px`);
+  }, [hand, writing, typed, step, words]);
+
   return (
-    <Stage mode={mode}>
+    <Stage mode={mode} ref={scene}>
       <CanvasUI
         className={styles.scene}
         data-open={open || undefined}
@@ -84,6 +135,15 @@ export default function Card({ mode }) {
         </p>
         <div ref={corner} className={styles.outline}>
           <SelectionOutline label="Hero" visible={OUTLINED.includes(step)} />
+        </div>
+        <div
+          className={styles.hand}
+          data-here={hand || undefined}
+          data-writing={writing || undefined}
+          data-down={VISIT.drags.includes(step) || undefined}
+          data-click={VISIT.clicks.includes(step) || undefined}
+        >
+          <NameCursor name="Callum" />
         </div>
       </CanvasUI>
     </Stage>

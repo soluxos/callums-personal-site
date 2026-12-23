@@ -1,10 +1,9 @@
 "use client";
 
+import NameCursor from "@/components/Stage/NameCursor";
 import { useStage } from "@/components/Stage/useStage";
 import styles from "./Greeting.module.css";
 import { useCursor } from "./useCursor";
-
-const ARROW = "M1.5 1.5 7.9 17.4 10.6 10.6 17.4 7.9Z";
 
 /**
  * A few very large letters, and a name on a cursor, the way a designer's is in the tools they work in.
@@ -33,15 +32,7 @@ export default function Greeting({ lines, route, name, shape = "card", turns, ch
             </div>
           ))}
         </div>
-        <div className={styles.cursor} data-part="cursor">
-          <svg viewBox="0 0 19 19" className={styles.arrow}>
-            <path d={ARROW} className={styles.rim} />
-            <path d={ARROW} />
-          </svg>
-          <span className={styles.name} data-part="name">
-            {name}
-          </span>
-        </div>
+        <NameCursor name={name} className={styles.cursor} />
       </div>
       <div className={styles.about} data-part="about">
         {children}

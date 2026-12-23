@@ -385,7 +385,11 @@ export function useCursor(ref, { mode, route, onLap }) {
         wake();
       },
     };
-    const leave = beGuest(come);
+    const isInView = () => {
+      const { top, bottom } = cursor.getBoundingClientRect();
+      return bottom > 64 && top < innerHeight;
+    };
+    const leave = beGuest({ come, isInView });
     return () => {
       leave();
       live.current = null;

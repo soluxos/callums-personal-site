@@ -5,6 +5,19 @@
   initial-value: 0;
 }
 
+/* Whether the card's own hand is out of sight (1) or here (0), and dragging (0) or writing (1). */
+@property --hand-away {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --hand-writes {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .scene {
   --scale: min(100cqi / 1056, 100cqb / 696);
   --shut: calc(1 - var(--canvas-open));
@@ -123,8 +136,85 @@
   --px: 1.25px;
 }
 
+/* The hand ---------------------------------------------------------------- */
+
+/* It has hold of the corner until the edge of the card gets there first. */
+.hand {
+  --hand-away: 1;
+  --hand-writes: 0;
+  --x: calc(100cqi - max(var(--side), var(--short-x)));
+  --y: calc(100cqb - max(var(--foot), var(--short-y)));
+  --short-x: 60px;
+  --short-y: 72px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 26px;
+  transform: translate(
+    calc(
+      var(--x) * (1 - var(--hand-writes)) + var(--end-x, 0px) * var(--hand-writes) + 160px *
+        var(--hand-away)
+    ),
+    calc(
+      var(--y) * (1 - var(--hand-writes)) + var(--end-y, 0px) * var(--hand-writes) - 44px *
+        var(--hand-away)
+    )
+  );
+  visibility: hidden;
+  transition:
+    --hand-away 0.5s cubic-bezier(0.5, 0, 0.9, 0.5),
+    --hand-writes 0.42s cubic-bezier(0.5, 0, 0.2, 1),
+    visibility 0s 0.5s;
+}
+
+.hand[data-here] {
+  --hand-away: 0;
+
+  visibility: visible;
+  transition:
+    --hand-away 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    --hand-writes 0.42s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.hand[data-writing] {
+  --hand-writes: 1;
+}
+
+.hand > div {
+  transition: scale 0.16s ease-out;
+}
+
+.hand[data-down] > div {
+  scale: 0.9;
+}
+
+.hand[data-click] > div {
+  animation: click 0.22s;
+}
+
+@keyframes click {
+  50% {
+    scale: 0.88;
+  }
+}
+
+/* The label hangs under the arrow, so that there's room for it beside the edge. */
+.hand span {
+  top: 1.5em;
+  right: 0.4em;
+  left: auto;
+}
+
 /* Square, on a phone. */
 @container (aspect-ratio < 1.15) {
+  .hand {
+    --short-x: 25px;
+    --short-y: 60px;
+
+    font-size: 18px;
+  }
+
   .scene {
     --scale: min(100cqi / 760, 100cqb / 696);
     --side: calc(6.6cqi * var(--shut));
@@ -136,7 +226,9 @@
     left: calc(
       var(--side) + 34 * var(--px) * var(--shut) + (var(--spacing-inset) - 2px) * var(--canvas-open)
     );
-    font-size: calc(86 * var(--px));
+    /* The longest of them, "Stay for the harbour", fits with the page wide open. */
+    font-size: calc(72 * var(--px));
+    transform: scale(calc(0.86 + 0.14 * var(--canvas-open)));
   }
 
   .outline > div {

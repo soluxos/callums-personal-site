@@ -54,48 +54,10 @@
   justify-content: center;
 }
 
-/* Its top left corner is the tip, and the label sits in the arrow's notch. */
 .cursor {
-  position: absolute;
   top: calc(var(--spacing-inset) + 1.98 * var(--hello));
   left: var(--spacing-inset);
   font-size: var(--name);
-  transform-origin: 0 0;
-  will-change: transform;
-  pointer-events: none;
-}
-
-.arrow {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 1.44em;
-  overflow: visible;
-  fill: var(--color-focus);
-  stroke: var(--color-focus);
-  stroke-linejoin: round;
-  stroke-width: 3;
-}
-
-/* A rim of the card's grey keeps the arrow, the label and the letters apart as they cross. */
-.arrow .rim {
-  stroke: var(--color-card);
-  stroke-width: 4.6;
-}
-
-.name {
-  position: absolute;
-  top: 1.02em;
-  left: 0.98em;
-  padding: 0.13em 0.33em 0.2em;
-  border-radius: 0.2em;
-  background: var(--color-focus);
-  box-shadow: 0 0 0 0.06em var(--color-card);
-  color: #ffffff;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  will-change: transform;
 }
 
 /* The same size as the titles on the other cards, and level with them. */
@@ -130,11 +92,11 @@
 
 @media (width >= 1600px) {
   .about {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .scene {
-    --text: 92px;
+    --text: 103px;
   }
 }
 
