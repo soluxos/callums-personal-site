@@ -168,7 +168,9 @@ export default function Career({ now }) {
                       aria-current={index === reading || undefined}
                       onPointerEnter={event => event.pointerType === "mouse" && point(index)}
                       onPointerLeave={() => point(-1)}
-                      onFocus={event => event.target.matches(":focus-visible") && point(index)}
+                      onFocus={event =>
+                        event.target.matches(":focus-visible") && point(index, true)
+                      }
                       onBlur={() => point(-1)}
                     />
                   </li>

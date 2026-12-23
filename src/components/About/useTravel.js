@@ -20,16 +20,16 @@ export function useTravel({ band, list, spans, now }) {
   const [current, setCurrent] = useState(-1);
   const [over, setOver] = useState(-1);
   const visit = useRef(null);
-  const point = useCallback(index => {
+  const point = useCallback((index, tabbed) => {
     setOver(index);
-    visit.current?.(index);
+    visit.current?.(index, tabbed);
   }, []);
 
   useEffect(() => {
     const node = band.current;
     const jobs = [...list.current.children];
     const still = matchMedia("(prefers-reduced-motion: reduce)");
-    const state = { at: 1, to: 1, read: 1, over: -1, drawing: 0, seen: false };
+    const state = { at: 1, to: 1, read: 1, over: -1, tabbed: 0, drawing: 0, seen: false };
     let frame = 0;
     let last = 0;
     let size = null;
@@ -94,12 +94,16 @@ export function useTravel({ band, list, spans, now }) {
       if (state.seen) wake();
     };
     const scrolled = () => {
-      // Whatever the pointer was left on isn't what's being read any more.
-      if (state.over >= 0) point(-1);
+      // Tabbing to a job can move the page to show it, and it's still the one that's pointed at. After
+      // that, whatever the pointer was left on isn't what's being read any more.
+      const time = performance.now();
+      if (time - state.tabbed < 150) state.tabbed = time;
+      else if (state.over >= 0) point(-1);
       read();
     };
-    visit.current = index => {
+    visit.current = (index, tabbed) => {
       state.over = index;
+      state.tabbed = tabbed ? performance.now() : 0;
       if (index >= 0) state.drawing = 0;
       aim();
     };
