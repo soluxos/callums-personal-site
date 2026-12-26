@@ -80,7 +80,7 @@
   align-items: center;
   height: calc(44 * var(--px));
   font-family: var(--canvas-font-page), serif;
-  font-size: calc(39 * var(--px));
+  font-size: calc(30 * var(--px));
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: pre;

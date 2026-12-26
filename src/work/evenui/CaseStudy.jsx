@@ -6,13 +6,13 @@ import {
   CaseStudy,
   Chapter,
   Facts,
+  Frame,
   Opening,
   Problem,
   Role,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
-import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import Agent from "./scenes/Agent";
 import Devices from "./scenes/Devices";
@@ -82,7 +82,10 @@ export default function EvenUI() {
         title="Scan once, switch devices"
         text="The scan box used to ask which device first, but that’s something you change once you’ve seen the result. So the switch lives on the result now, and a size you’ve already scanned swaps in straight away."
       >
-        <Scene label="One page stays where it is while its device is switched. It narrows from desktop to tablet to mobile, and different issues are outlined at each size.">
+        <Scene
+          window
+          label="One page stays where it is while its device is switched. It narrows from desktop to tablet to mobile, and different issues are outlined at each size."
+        >
           {Devices}
         </Scene>
       </Chapter>
@@ -94,6 +97,7 @@ export default function EvenUI() {
         text="I wanted agents like Claude Code to check their own work while they build prototypes. So as well as a desktop app, EvenUI is a command line tool and an MCP server with 14 tools. An agent can scan a page, fix what’s wrong, then compare before and after."
       >
         <Scene
+          window
           phone={600}
           label="Claude Code scans a checkout page it has built and scores 86. It fixes the four issues EvenUI found, scans again and scores 100."
         >
@@ -106,7 +110,9 @@ export default function EvenUI() {
         text="Buttons are black in light mode and white in dark, which leaves colour for severity and scores. This is a real report, from version 1.0.2 on a demo site I made. Drag the line to turn it dark."
         act
       >
-        <Themes />
+        <Frame size={1000}>
+          <Themes />
+        </Frame>
       </Chapter>
 
       <Chapter
@@ -121,11 +127,13 @@ export default function EvenUI() {
         text="The first ones were violet with a glowing orange dot. I wanted something minimal in a single colour, so there were six more, and a frame around a single element became the icon."
         act
       >
-        <div className={styles.band}>
-          <Scene label="Six black icons in a row. The sixth grows, and is shown smaller, on its own and beside the EvenUI name.">
-            {Icons}
-          </Scene>
-        </div>
+        <Scene
+          box={[2.93, "38%"]}
+          phone={500}
+          label="Six black icons in a row. The sixth grows, and is shown smaller, on its own and beside the EvenUI name."
+        >
+          {Icons}
+        </Scene>
       </Chapter>
 
       <Role

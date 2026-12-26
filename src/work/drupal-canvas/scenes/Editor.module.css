@@ -93,46 +93,6 @@
   inset: calc(4 * var(--px)) calc(6 * var(--px)) auto;
 }
 
-/* The light the photo throws on the card around it. */
-.glow {
-  position: absolute;
-  top: calc(130 * var(--px));
-  left: calc(50% - var(--page) * 0.72);
-  width: calc(var(--page) * 1.44);
-  height: calc(430 * var(--px));
-  filter: blur(calc(56 * var(--px)));
-  opacity: 0.32;
-}
-
-.glow > div {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.2s;
-}
-
-.glow > div[data-shown] {
-  opacity: 1;
-}
-
-.glow [data-photo="sunset"] {
-  background:
-    radial-gradient(closest-side, #ff9a62, transparent) 100% 60% / 55% 90% no-repeat,
-    radial-gradient(closest-side, #7fb0e8, transparent) 0 20% / 55% 100% no-repeat;
-}
-
-.glow [data-photo="drinks"] {
-  background:
-    radial-gradient(closest-side, #ffcf5c, transparent) 0 60% / 55% 90% no-repeat,
-    radial-gradient(closest-side, #e0567f, transparent) 100% 50% / 55% 100% no-repeat;
-}
-
-.glow [data-photo="marina"] {
-  background:
-    radial-gradient(closest-side, #6fc3e0, transparent) 0 50% / 55% 100% no-repeat,
-    radial-gradient(closest-side, #a9b8d8, transparent) 100% 40% / 55% 90% no-repeat;
-}
-
 /* Floating interface ------------------------------------------------------ */
 
 .palette,
@@ -277,11 +237,6 @@
     left: 24px;
   }
 
-  .glow {
-    left: 0;
-    width: 100%;
-  }
-
   .settings {
     left: calc(24px + var(--page) - 18px);
   }
@@ -358,11 +313,6 @@
   /* A smaller label, clear of the headings. */
   .block > button + div {
     --px: 0.76px;
-  }
-
-  .glow {
-    top: 60px;
-    height: 300px;
   }
 
   .palette {

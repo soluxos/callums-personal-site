@@ -1,95 +1,77 @@
 /*
- * 20 months, then 56, drawn to the same scale: one of the page's columns and then three, or one above
- * the other on a phone. The colours are the two that Site Studio gives its own elements.
+ * 20 months, then 56, drawn to the same scale. The colours are the two that Site Studio gives its own
+ * elements.
  */
 
 .years {
   display: grid;
-  grid-template-rows: 20fr 56fr;
-  gap: var(--half);
-  height: 632px;
-}
-
-.years > section {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: 16px var(--spacing-inset) 20px;
+  grid-template-rows: 1fr auto;
+  gap: 72px;
+  padding: 72px var(--spacing-inset) var(--spacing-inset);
   border-radius: var(--radius-card);
+  background: var(--color-card);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: 20fr 56fr;
+  gap: 4px;
+  align-self: center;
+}
+
+.jobs > section {
+  min-width: 0;
+}
+
+.jobs > section::before {
+  content: "";
+  display: block;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 4px;
   background: #fec231;
-  font-size: 17px;
-  letter-spacing: -0.014em;
-  line-height: 1.4;
-  color: #1f2027;
 }
 
-.years > section + section {
+.jobs > section + section::before {
   background: #0e68a7;
-  color: #ffffff;
-}
-
-.years p {
-  text-wrap: balance;
 }
 
 .years h3 {
-  font-size: inherit;
   font-weight: 500;
+}
+
+.jobs p,
+.years dt {
+  max-width: 24em;
+  font-size: 12px;
+  text-wrap: balance;
+  color: var(--color-muted);
 }
 
 .years dl {
   display: grid;
-  gap: 28px var(--wide);
-  align-items: start;
-}
-
-.years p:last-of-type:not(:first-of-type) {
-  margin-top: auto;
-  padding-bottom: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--wide);
 }
 
 .years dl > div {
   display: flex;
   flex-direction: column-reverse;
-  gap: 12px;
-}
-
-.years dt {
-  max-width: 17em;
-  text-wrap: balance;
+  justify-content: flex-end;
+  gap: 2px;
 }
 
 .years dd {
-  padding-bottom: 0.07em;
-  margin-left: -0.05em;
-  font-size: 88px;
+  font-size: 28px;
   font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
-@container (width >= 640px) {
-  .years {
-    grid-template-rows: none;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    height: 440px;
-  }
-
-  .years > section + section {
-    grid-column: span 3;
-  }
-
+@container (width >= 1000px) {
   .years dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .years dd {
-    font-size: clamp(76px, 10.4cqi, 200px);
-  }
-}
-
-@container (width >= 1080px) {
-  .years {
-    height: clamp(440px, 37cqi, 620px);
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
   }
 }

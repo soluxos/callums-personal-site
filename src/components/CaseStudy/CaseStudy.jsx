@@ -147,57 +147,56 @@ export function Arrives({ slug, children }) {
   );
 }
 
+/** Frames next to each other, on the page's columns. `wide` ones take two. */
+export function Frames({ children }) {
+  return <div className={styles.frames}>{children}</div>;
+}
+
 /**
- * A real screenshot, or part of one. What's round it decides how large it is, through `className`.
+ * Something real, small, in the middle of a card: part of a screenshot, or whatever's inside it. Its
+ * caption is where a title is on the homepage.
  *
  * width, height  the file's own, in pixels, with `density` of them to one of the screen's
- * from           the point that goes in the top left corner, in the screenshot's own (screen) pixels:
- *                always the corner of something, so that nothing's cut off on that side
- * zoom           1 is the size it really is. It never shows less than the space it has to fill
- * whole          all of it, as wide as there's room for, instead
- * phone          a `from`, `zoom` or `whole` of its own
+ * part           [left, top, across, down], in the screenshot's own (screen) pixels. Always the corner of
+ *                something, so that nothing's cut off on that side. Leave it out for all of it
+ * size           how wide it is, in pixels, when there's room
  */
-export function Shot({
+export function Frame({
   src,
   alt,
   width,
   height,
   density = 2,
-  from = [0, 0],
-  zoom = 1,
-  whole,
-  phone,
+  part = [0, 0, width / density, height / density],
+  size,
+  wide,
   caption,
-  className = "",
   children,
 }) {
-  const real = width / density;
-  const small = { from, zoom, whole, ...phone };
-  const wide = shown => (shown.whole ? "100vw" : `max(${Math.round(real * shown.zoom)}px, 100vw)`);
+  const [left, top, across, down] = part;
   return (
-    <figure className={`${styles.shot} ${className}`}>
-      <div
-        data-whole={whole || undefined}
-        data-phone-whole={small.whole || undefined}
-        style={{
-          "--real": real,
-          "--ratio": `${width} / ${height}`,
-          "--from-x": from[0],
-          "--from-y": from[1],
-          "--zoom": zoom,
-          "--phone-x": small.from[0],
-          "--phone-y": small.from[1],
-          "--phone-zoom": small.zoom,
-        }}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes={`(width < 672px) ${wide(small)}, ${wide({ zoom, whole })}`}
-        />
-        {children}
+    <figure className={styles.frame} data-wide={wide || undefined}>
+      <div style={{ "--size": `${size}px` }}>
+        {children ?? (
+          <div
+            className={styles.part}
+            style={{
+              "--left": left,
+              "--top": top,
+              "--across": across,
+              "--real": width / density,
+              aspectRatio: `${across} / ${down}`,
+            }}
+          >
+            <Image
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              sizes={`${Math.round((width / density / across) * size)}px`}
+            />
+          </div>
+        )}
       </div>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>

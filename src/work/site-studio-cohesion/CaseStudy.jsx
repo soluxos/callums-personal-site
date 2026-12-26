@@ -9,11 +9,10 @@ import {
   Outcome,
   Problem,
   Role,
-  Shot,
+  Frame,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
-import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import Years from "./Years";
 import Builder from "./scenes/Builder";
@@ -31,14 +30,6 @@ const FACTS = [
     "Designed by the product’s original designer. I built it in React with one other engineer",
   ],
 ];
-
-/** Site Studio's layout canvas, as it is in the product. Both parts of it come from one picture. */
-const REAL = {
-  src: "/images/case-studies/site-studio-cohesion/hero-1.png",
-  width: 1728,
-  height: 918,
-  density: 1,
-};
 
 export default function SiteStudio() {
   return (
@@ -62,7 +53,10 @@ export default function SiteStudio() {
         title="The weekend that won Bayer"
         text="A director at Acquia had brought us Bayer as a lead. On a Friday evening we heard they were close to buying, and that we had until Monday morning to show them the value. Our Product Design Director and I spent the weekend designing and building a prototype in Site Studio with their brand, and we landed the deal."
       >
-        <Scene label="One web page and one headline, cut into the days of a weekend: boxes on Friday evening, plain text on Saturday, the customer’s brand on Sunday, and a finished page on Monday morning.">
+        <Scene
+          window
+          label="One web page and one headline, cut into the days of a weekend: boxes on Friday evening, plain text on Saturday, the customer’s brand on Sunday, and a finished page on Monday morning."
+        >
           {Weekend}
         </Scene>
       </Chapter>
@@ -72,7 +66,10 @@ export default function SiteStudio() {
         title="Then over 1,000 websites"
         text="Bayer had over 1,000 websites to move onto Site Studio over the following year, and we helped them do that too."
       >
-        <Scene label="An old website turns into boxes, then into a rebuilt site. The view pulls back until there are hundreds, all changing the same way.">
+        <Scene
+          window
+          label="An old website turns into boxes, then into a rebuilt site. The view pulls back until there are hundreds, all changing the same way."
+        >
           {Migration}
         </Scene>
       </Chapter>
@@ -99,6 +96,7 @@ export default function SiteStudio() {
         text="After Acquia bought us I moved into engineering, as a Senior Software Engineer. Two of us replaced more than 100,000 lines of AngularJS, redesigned the architecture as we went, and built the visual page builder at the centre of it from scratch."
       >
         <Scene
+          window
           phone={560}
           label="100,000 lines of code, too small to read, with one white panel in the middle. The lines are deleted until there are none, and the panel that’s left opens and gets to work."
         >
@@ -110,18 +108,15 @@ export default function SiteStudio() {
         title="The real layout canvas"
         text="The product’s original designer designed it, and the other front-end engineer and I built it. This is a picture of it. Everything that moves on this page is redrawn in code, and the brands in it are invented."
       >
-        <div className={styles.product}>
-          <Shot
-            {...REAL}
-            alt="Site Studio’s sidebar, listing the elements a page can be built from"
-            from={[0, 80]}
-          />
-          <Shot
-            {...REAL}
-            alt="The layout canvas of a hero component: containers inside containers, with one of them selected"
-            from={[368, 365]}
-          />
-        </div>
+        <Frame
+          size={760}
+          src="/images/case-studies/site-studio-cohesion/hero-1.png"
+          width={1728}
+          height={918}
+          density={1}
+          part={[368, 365, 1312, 552]}
+          alt="The layout canvas of a hero component: containers inside containers, with one of them selected"
+        />
       </Chapter>
 
       <Chapter

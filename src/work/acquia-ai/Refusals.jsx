@@ -3,8 +3,7 @@ import { FirstUI, Message, Thought } from "./ui/first";
 import styles from "./Refusals.module.css";
 
 /*
- * What's in the two pictures of an agent saying no, for a screen with no room for the pictures. The
- * words are the ones in them.
+ * An agent saying no, in each version. The words are the ones in the product.
  */
 
 export const FirstRefusal = () => (

@@ -159,11 +159,6 @@ export default function Chat({ mode }) {
   return (
     <Stage mode={mode}>
       <AcquiaUI className={styles.scene} ref={stage} {...demo.handlers}>
-        <div
-          className={styles.glow}
-          data-tone={request ? (request.danger ? "danger" : "waiting") : undefined}
-        />
-
         <div className={styles.projects} role="radiogroup" aria-label="Project">
           {PROJECTS.map(each => (
             <ProjectCard

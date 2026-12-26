@@ -9,7 +9,8 @@ import {
   Opening,
   Outcome,
   Problem,
-  Shot,
+  Frame,
+  Pair,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -35,37 +36,10 @@ const FACTS = [
   ],
 ];
 
-const PICTURES = "/images/case-studies/acquia-ai";
-
 // The same moment in both versions: asked for something it can't do, and what it says to do instead.
 const REFUSALS = [
-  {
-    version: "The first version",
-    said: "Perhaps another teammate has access to Acquia Cloud.",
-    small: <FirstRefusal />,
-    shot: {
-      src: `${PICTURES}/first-version-decline.webp`,
-      alt: "The first version. Asked to check Acquia Cloud applications, Annie, the marketing specialist, says she has no access to them, and suggests another teammate or being given access.",
-      width: 1440,
-      height: 760,
-      density: 1,
-      from: [395, 448],
-      zoom: 0.93,
-    },
-  },
-  {
-    version: "Inside Source",
-    said: "Grant it on the project’s Agent access page, or use a project that has it, like Signal BAU.",
-    small: <SourceRefusal />,
-    shot: {
-      src: `${PICTURES}/chat-declined.webp`,
-      alt: "Inside Source. Asked to publish Signal UK, the agent declines because Signal Relaunch has no permission to, and says where to grant it and which project already has it.",
-      width: 2400,
-      height: 1500,
-      from: [388, 341],
-      zoom: 1.3,
-    },
-  },
+  ["The first version", FirstRefusal],
+  ["Inside Source", SourceRefusal],
 ];
 
 const ROLE = [
@@ -118,7 +92,7 @@ export default function AcquiaAI() {
       </Arrives>
       <Facts items={FACTS} />
 
-      <Outcome figure={<span className={styles.figure}>A few hundred customers</span>}>
+      <Outcome figure="A few hundred customers">
         have Acquia AI as of October 2026, with both versions live. The first shipped as an MVP in
         December 2025, four months after I joined.
       </Outcome>
@@ -150,7 +124,10 @@ export default function AcquiaAI() {
           "Inside Source, the Acquia AI team made each project the agent. It holds the permissions and the context, and anyone added to it can ask. I worked through the alternatives and designed the experience.",
         ]}
       >
-        <Scene label="A team of AI teammates to choose from. A line comes down past them, and behind it one project’s chat box gets the same job done.">
+        <Scene
+          window
+          label="A team of AI teammates to choose from. A line comes down past them, and behind it one project’s chat box gets the same job done."
+        >
           {OneAgent}
         </Scene>
       </Chapter>
@@ -161,21 +138,19 @@ export default function AcquiaAI() {
         title="Agents only do what they’re allowed to"
         text="A project’s permissions are separate from the person asking. Cloud Platform has 79, and the agent role starts with 19. If one’s missing, the agent declines, says why, and points to where it could be granted. That idea came straight from the first version."
       >
-        <Scene label="Nineteen of 79 boxes are ticked. Clearing the caches on staging is one of them, so it’s done. Clearing them on production isn’t, so the agent declines.">
+        <Scene
+          box={[1.64, "56%"]}
+          label="Nineteen of 79 boxes are ticked. Clearing the caches on staging is one of them, so it’s done. Clearing them on production isn’t, so the agent declines."
+        >
           {Allowed}
         </Scene>
-        <div className={styles.refusals}>
-          {REFUSALS.map(({ version, said, small, shot }) => (
-            <div key={version}>
-              <div>
-                <h3>{version}</h3>
-                <blockquote>“{said}”</blockquote>
-              </div>
-              {small}
-              <Shot className={styles.shot} {...shot} />
-            </div>
+        <Pair>
+          {REFUSALS.map(([version, Refusal]) => (
+            <Frame key={version} size={360} caption={version}>
+              <Refusal />
+            </Frame>
           ))}
-        </div>
+        </Pair>
       </Chapter>
 
       <Chapter
@@ -183,7 +158,10 @@ export default function AcquiaAI() {
         title="Destructive actions always ask"
         text="Nothing is published, deployed or deleted until you approve it. Which actions stop was my design. A colleague built the confirmation."
       >
-        <Scene label="Small edits cross a line one after another and come out done. Then a request to delete a site runs into it. Everything turns red, and it’s held there until someone cancels it.">
+        <Scene
+          window
+          label="Small edits cross a line one after another and come out done. Then a request to delete a site runs into it. Everything turns red, and it’s held there until someone cancels it."
+        >
           {Gate}
         </Scene>
       </Chapter>

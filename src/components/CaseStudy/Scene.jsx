@@ -17,11 +17,13 @@ const Picture = memo(function Picture({ of: Animation, mode }) {
  *
  * shape  "hero" for the first one, which fits the screen. Leave it out for the rest: the chapter's
  *        layout decides how large they are.
+ * box    [width over height, how much of the card's height it takes], for a picture that's a shape of its
+ *        own, once there's room.
  * phone  how tall it is on a phone, in pixels, when what it shows needs less (or more) than usual.
  * window for a scene with a colour of its own behind it, which would otherwise run on past its edges.
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
-export default function Scene({ shape, phone, label, window, children: Animation, ...props }) {
+export default function Scene({ shape, phone, label, window, box, children: Animation, ...props }) {
   const { ref, mode, near, onLap, handlers } = useStage({ autoplay: true });
   return (
     <LoadContext value={whenToLoad(near, shape === "hero")}>
@@ -33,7 +35,10 @@ export default function Scene({ shape, phone, label, window, children: Animation
           className={styles.scene}
           data-shape={shape}
           data-window={window || shape === "hero" || undefined}
-          style={phone ? { "--phone": `${phone}px` } : undefined}
+          style={{
+            ...(phone && { "--phone": `${phone}px` }),
+            ...(box && { "--shape": box[0], "--fill": box[1] }),
+          }}
           role={label ? "img" : undefined}
           aria-label={label}
         >

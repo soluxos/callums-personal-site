@@ -10,11 +10,10 @@ import {
   Pair,
   Problem,
   Role,
-  Shot,
+  Frame,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
-import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import Makeover from "./scenes/Makeover";
 import OffTheBag from "./scenes/OffTheBag";
@@ -57,7 +56,10 @@ export default function UnionRoasted() {
         title="We went to the roastery to see how everything was made"
         text="I’d bought Union coffee in shops myself, which made this a fun one. Union wanted to show off their process, their beans and their partnerships with farmers, which gave me plenty to design with."
       >
-        <Scene label="Green coffee beans pour in from the farm, go brown as they tumble in the roaster, and leap out into a Union bag, which gets its label.">
+        <Scene
+          window
+          label="Green coffee beans pour in from the farm, go brown as they tumble in the roaster, and leap out into a Union bag, which gets its label."
+        >
           {Roastery}
         </Scene>
       </Chapter>
@@ -71,6 +73,7 @@ export default function UnionRoasted() {
         ]}
       >
         <Scene
+          box={[1.64, "82%"]}
           phone={560}
           label="A plain, made-up shop theme turns over piece by piece and becomes Union’s product page."
         >
@@ -83,7 +86,10 @@ export default function UnionRoasted() {
           title="Straight off the bag"
           text="A coffee on the site looks like the bag it comes in. Its name sits in the same band of colour as on the label, with its notes and score underneath."
         >
-          <Scene label="A new label is pressed onto a bag of coffee. Its name, tasting notes and score lift off and land on a product card.">
+          <Scene
+            window
+            label="A new label is pressed onto a bag of coffee. Its name, tasting notes and score lift off and land on a product card."
+          >
             {OffTheBag}
           </Scene>
         </Chapter>
@@ -91,7 +97,10 @@ export default function UnionRoasted() {
           title="Notes and a score"
           text="Union wanted to show off the quality of their beans. Every coffee has its tasting notes, and a quality score in handwriting."
         >
-          <Scene label="A cup of coffee from above. Its tasting notes rise to the surface, and then its quality score is written on it.">
+          <Scene
+            window
+            label="A cup of coffee from above. Its tasting notes rise to the surface, and then its quality score is written on it."
+          >
             {Tasting}
           </Scene>
         </Chapter>
@@ -102,7 +111,10 @@ export default function UnionRoasted() {
         title="All the way to the farm"
         text="A product page is one long story, from the coffee’s details down to the farm it came from."
       >
-        <Scene label="Union’s product page scrolls down from a coffee’s details, past its bag, to the farm that grew it, where its name is painted on a sign.">
+        <Scene
+          window
+          label="Union’s product page scrolls down from a coffee’s details, past its bag, to the farm that grew it, where its name is painted on a sign."
+        >
           {ToTheFarm}
         </Scene>
       </Chapter>
@@ -112,10 +124,8 @@ export default function UnionRoasted() {
         title="They expected a generic Shopify site"
         text="They got one that looked like them, and they were very happy with it. This is their home page in 2025. Union have added pages since, but these are still my designs."
       >
-        <Shot
-          whole
-          phone={{ whole: false, from: [133, 0] }}
-          className={styles.home}
+        <Frame
+          size={760}
           src="/images/case-studies/union-roasted/hero.webp"
           alt="The Union Roasted home page: a full-width photo of coffee plants under the navigation, and new arrivals below it"
           width={2400}

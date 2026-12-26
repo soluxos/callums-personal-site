@@ -4,25 +4,26 @@ import styles from "./Years.module.css";
 export default function Years() {
   return (
     <div className={styles.years}>
-      <section>
-        <h3>Senior Frontend Designer</h3>
-        <p>Sep 2018 to May 2020</p>
-      </section>
-      <section>
-        <h3>Senior Software Engineer</h3>
-        <p>May 2020 to Jan 2025</p>
-        <p>Over those years, Site Studio grew to</p>
-        <dl>
-          <div>
-            <dt>customers</dt>
-            <dd>1,000+</dd>
-          </div>
-          <div>
-            <dt>in attached revenue, from hosting deals that included it</dt>
-            <dd>$45m</dd>
-          </div>
-        </dl>
-      </section>
+      <div className={styles.jobs}>
+        <section>
+          <h3>Senior Frontend Designer</h3>
+          <p>Sep 2018 to May 2020</p>
+        </section>
+        <section>
+          <h3>Senior Software Engineer</h3>
+          <p>May 2020 to Jan 2025</p>
+        </section>
+      </div>
+      <dl>
+        <div>
+          <dt>customers by the end of those years</dt>
+          <dd>1,000+</dd>
+        </div>
+        <div>
+          <dt>in attached revenue, from hosting deals that included it</dt>
+          <dd>$45m</dd>
+        </div>
+      </dl>
     </div>
   );
 }

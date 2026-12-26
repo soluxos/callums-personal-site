@@ -9,7 +9,10 @@
 .beans {
   position: absolute;
   inset: -34cqb -76cqi -24cqb;
-  mask-image: linear-gradient(transparent, #000 22%, #000 76%, transparent);
+  mask-image:
+    linear-gradient(transparent, #000 22%, #000 76%, transparent),
+    linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
 }
 
 .bag {

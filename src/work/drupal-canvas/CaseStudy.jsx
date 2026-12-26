@@ -9,11 +9,11 @@ import {
   Opening,
   Problem,
   Role,
-  Shot,
+  Frame,
+  Frames,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
-import styles from "./CaseStudy.module.css";
 import Library from "./Library";
 import AskFor from "./scenes/AskFor";
 import Editor from "./scenes/Editor";
@@ -32,13 +32,6 @@ const FACTS = [
 const FOLDER = "/images/case-studies/drupal-canvas";
 
 // Six pages in a row. The first three are shown above the other three.
-const PAGES = {
-  src: `${FOLDER}/case-study-documented.png`,
-  width: 2720,
-  height: 1178,
-  density: 1.5,
-};
-
 export default function DrupalCanvas() {
   return (
     <CaseStudy>
@@ -75,33 +68,34 @@ export default function DrupalCanvas() {
         title="First I pulled the design work into one system"
         text="Nobody had yet. I audited what we had, consolidated it, and took out every option we weren’t going to use, so a designer couldn’t make an incorrect UI any more."
       >
-        <Scene label="A wall of Publish buttons, no two the same. They become one, which drops into the Canvas toolbar and gets pressed.">
+        <Scene
+          window
+          label="A wall of Publish buttons, no two the same. They become one, which drops into the Canvas toolbar and gets pressed."
+        >
           {OnePublish}
         </Scene>
-        <div className={styles.files}>
-          <Shot
-            className={`${styles.file} ${styles.field}`}
+        <Frames>
+          <Frame
             src={`${FOLDER}/case-study-components.png`}
-            alt="The Canvas file upload field in two states: empty, and with two images added"
+            alt="The Canvas file upload field, with two images added"
             width={1340}
             height={1178}
-            caption="One of the redesigned fields: file upload, empty and with files added."
+            part={[203, 268, 260, 273]}
+            size={240}
+            caption="One of the redesigned fields: file upload."
           />
-          <div className={styles.pages}>
-            <Shot
-              {...PAGES}
-              alt="Three pages of the design system: field widget variable, plain text and long plain text"
-              from={[0, 190]}
-            />
-            <Shot
-              {...PAGES}
-              alt="Three more: formatted text, long formatted text and number"
-              from={[893.5, 190]}
-              phone={{ from: [905, 190] }}
-              caption="Pages from the design system. Every field has its states, and a line on when to use it."
-            />
-          </div>
-        </div>
+          <Frame
+            wide
+            src={`${FOLDER}/case-study-documented.png`}
+            alt="Three pages of the design system: field widget variable, plain text and long plain text"
+            width={2720}
+            height={1178}
+            density={1.5}
+            part={[0, 190, 906.7, 343]}
+            size={640}
+            caption="Pages from the design system. Every field has its states, and a line on when to use it."
+          />
+        </Frames>
       </Chapter>
 
       <Chapter
@@ -120,15 +114,13 @@ export default function DrupalCanvas() {
         <Scene label="A tangled flow chart becomes four steps: open templates, add one, choose its content type, design it.">
           {Flow}
         </Scene>
-        <Shot
-          className={styles.editor}
+        <Frame
           src={`${FOLDER}/drupal-canvas-hero.png`}
           alt="Drupal Canvas editing a travel site’s home page, with the templates panel on the left, the page in the middle and page settings on the right"
           width={2880}
           height={2080}
-          from={[0, 86]}
-          zoom={0.75}
-          phone={{ zoom: 1 }}
+          part={[0, 86, 1440, 708]}
+          size={960}
           caption="The page editor, with templates open. The shell stays as small as it can, and only grows when a task needs more. I designed it, and the Canvas engineers built it."
         />
       </Chapter>
@@ -144,15 +136,13 @@ export default function DrupalCanvas() {
         >
           {WriteCode}
         </Scene>
-        <Shot
-          className={styles.code}
+        <Frame
           src={`${FOLDER}/code-editor.png`}
           alt="The Canvas code editor, with a list of components, the code for one of them, and its preview and props alongside"
           width={2880}
           height={2080}
-          from={[40, 126]}
-          zoom={0.85}
-          phone={{ from: [340, 166], zoom: 1 }}
+          part={[40, 126, 1400, 512]}
+          size={960}
           caption="The code editor itself, which I also designed."
         />
       </Chapter>

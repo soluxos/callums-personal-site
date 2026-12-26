@@ -328,8 +328,6 @@ export default function Editor({ mode }) {
     window.addEventListener("pointercancel", onCancel);
   };
 
-  const heroPhoto = sections.find(({ type }) => type === "Hero")?.props.photo;
-
   return (
     <Stage mode={mode} data-away={away || undefined}>
       <CanvasUI
@@ -338,12 +336,6 @@ export default function Editor({ mode }) {
         ref={stage}
         {...demo.handlers}
       >
-        <div className={styles.glow}>
-          {HERO_PHOTOS.map((name, index) => (
-            <div key={name} data-photo={name} data-shown={index === heroPhoto || undefined} />
-          ))}
-        </div>
-
         <div className={styles.toolbar}>
           <Toolbar
             title="Homepage"

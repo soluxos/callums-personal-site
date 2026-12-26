@@ -1,53 +1,3 @@
-/* A phrase and a noun, on two lines. */
-.figure {
-  display: block;
-  font-size: clamp(46px, 14.2cqi, 0.72em);
-  letter-spacing: -0.055em;
-  line-height: 0.94;
-}
-
-/* The same no, twice --------------------------------------------------------- */
-
-.refusals {
-  display: grid;
-  gap: 48px var(--half);
-  padding-top: 40px;
-}
-
-.refusals > div {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 20px;
-}
-
-.refusals blockquote {
-  padding: 0 var(--spacing-inset);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.refusals h3 {
-  padding: 0 var(--spacing-inset) 6px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-muted);
-}
-
-/* There isn't room for all of either on a phone, so what's in them is put together there instead. */
-.refusals .shot {
-  display: none;
-}
-
-@media (width >= 672px) {
-  .refusals .shot {
-    display: flex;
-    height: 290px;
-  }
-}
-
 /* My role, as permissions ------------------------------------------------------ */
 
 .record {
@@ -98,26 +48,22 @@
 }
 
 .record h3 {
-  font-size: 17px;
-  letter-spacing: -0.014em;
-  line-height: 1.47;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
 }
 
 .record p {
   grid-column: 2;
   max-width: 40em;
-  font-size: 17px;
-  letter-spacing: -0.014em;
-  line-height: 1.47;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
   text-wrap: pretty;
   color: var(--body);
 }
 
 @container (width >= 640px) {
-  .refusals blockquote {
-    font-size: 24px;
-  }
-
   .record > div {
     grid-template-columns: 20px minmax(0, 1fr) minmax(0, 3fr);
     column-gap: 12px;
@@ -128,46 +74,19 @@
   }
 }
 
-@container (width >= 1080px) {
-  .figure {
-    font-size: 0.66em;
-  }
-
-  .refusals {
-    grid-column: 1 / -1;
-    padding-top: 72px;
-  }
-
-  .refusals > div {
-    gap: 28px;
-  }
-
-  .refusals blockquote {
-    max-width: 21em;
-    font-size: 32px;
-    line-height: 1.12;
-  }
-
+@container (width >= 1000px) {
   .record {
     grid-row: 1;
-    grid-column: 2 / span 3;
+    grid-column: 2 / span 2;
   }
 
   /* Each sentence starts with the page's third column. */
   .record > div {
-    grid-template-columns: 20px minmax(0, 1fr) calc((200% - var(--wide)) / 3);
-    column-gap: 12px;
+    grid-template-columns: 20px minmax(0, 1fr) calc((100% - var(--wide)) / 2);
   }
 
   .record > div:first-child {
-    padding-top: 4px;
+    padding-top: 14px;
     border-top: 0;
-  }
-}
-
-/* Next to each other once there's room for a whole message in each. */
-@container (width >= 1200px) {
-  .refusals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

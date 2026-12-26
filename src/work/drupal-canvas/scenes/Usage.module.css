@@ -6,7 +6,6 @@
 
   position: absolute;
   inset: 0;
-  background: radial-gradient(90% 80% at 88% 100%, rgb(0 144 255 / 0.1), transparent 70%);
 }
 
 .reading {

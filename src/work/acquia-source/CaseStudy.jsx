@@ -9,7 +9,8 @@ import {
   Opening,
   Problem,
   Role,
-  Shot,
+  Frame,
+  Frames,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -42,40 +43,16 @@ const file = name => ({
   height: 1500,
 });
 
-/**
- * The real screens, as pieces. The menu is cut out along its own edges, so that it's the menu you see
- * and not the dashboard behind it. The others each start at the corner of a panel: the first leaves
- * out its count of components, which goes up and down as that page changes. Their sizes are in the
- * stylesheet; `zoom` is only the largest each gets, so that a sharp enough file is asked for.
- */
-const Pieces = () => (
-  <div className={styles.pieces}>
-    <figure className={styles.menu}>
-      <div>
-        <Shot
-          {...file("nav-popout")}
-          zoom={1.33}
-          alt="The navigation, with Dashboard open as a nested list and the pages in Digital assets popped out beside it"
-        />
-        <Shot {...file("nav-popout")} zoom={1.33} alt="" />
-      </div>
-      <figcaption>
-        The section you’re in opens as a list. Point at another and its pages pop out.
-      </figcaption>
-    </figure>
-    <Shot
-      className={styles.tools}
-      {...file("designer-tools")}
-      zoom={1.2}
-      alt="Part of the AI Activity page with designer tools on. The filters and the table are outlined in orange, and the menus and tags in them in blue"
-      caption="The designer tools, on the AI Activity page."
+/** The menu's two panels, exactly where they are in the picture, with nothing behind them. */
+const Menu = () => (
+  <div className={styles.menu}>
+    <Frame
+      {...file("nav-popout")}
+      part={[0, 0, 239, 745]}
+      size={239}
+      alt="The navigation, with Dashboard open as a nested list and the pages in Digital assets popped out beside it"
     />
-    <Shot
-      className={styles.patterns}
-      {...file("patterns")}
-      alt="The pattern library: how to use it, then the first patterns for laying out a page"
-      caption="The pattern library, with a working example of each."
-    />
+    <Frame {...file("nav-popout")} part={[244, 296.5, 198, 240.5]} size={198} alt="" />
   </div>
 );
 
@@ -103,7 +80,10 @@ export default function AcquiaSource() {
         title="Where it started"
         text="I designed the first version, Command Center, to test whether one shell could hold sites, insights, assets and AI. Its AI panel could already build a site from a prompt."
       >
-        <Scene label="Someone asks Command Center’s AI panel for a Valentine’s Day site. It appears at the front of their list of sites, then opens.">
+        <Scene
+          window
+          label="Someone asks Command Center’s AI panel for a Valentine’s Day site. It appears at the front of their list of sites, then opens."
+        >
           {FirstVersion}
         </Scene>
       </Chapter>
@@ -113,7 +93,10 @@ export default function AcquiaSource() {
         title="One navigation for every product"
         text="Its one job was to stop customers noticing that Source is several products, so I organised it by what people do. The four older menus here are stand-ins."
       >
-        <Scene label="Four products’ menus, side by side. One navigation opens between them, and everything in them moves into it, until all four Users become one. It pushes them off the side and opens the whole product.">
+        <Scene
+          window
+          label="Four products’ menus, side by side. One navigation opens between them, and everything in them moves into it, until all four Users become one. It pushes them off the side and opens the whole product."
+        >
           {OneMenu}
         </Scene>
       </Chapter>
@@ -160,7 +143,28 @@ export default function AcquiaSource() {
         title="The menu, up close"
         text="This is from the prototype. Source is live with this navigation, but many of the features I designed were cut for time before release."
       >
-        <Pieces />
+        <Frames>
+          <Frame
+            size={290}
+            caption="The section you’re in opens as a list. Point at another and its pages pop out."
+          >
+            <Menu />
+          </Frame>
+          <Frame
+            {...file("designer-tools")}
+            part={[240, 287, 358, 254]}
+            size={300}
+            alt="Part of the AI Activity page with designer tools on. The table is outlined in orange, and the tags in it in blue"
+            caption="The designer tools, on the AI Activity page."
+          />
+          <Frame
+            {...file("patterns")}
+            part={[299, 506, 273, 231]}
+            size={260}
+            alt="The first pattern in the pattern library, for the structure of a page"
+            caption="The pattern library, with a working example of each."
+          />
+        </Frames>
       </Chapter>
 
       <Role

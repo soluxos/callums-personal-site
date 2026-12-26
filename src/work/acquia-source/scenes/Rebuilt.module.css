@@ -3,7 +3,7 @@
   /* One pixel of the scene, and one of the page in it. */
   --fit: min(100cqi / 696, 100cqb / 900);
   --scale: calc(1.22 * var(--fit));
-  --size: 250;
+  --size: 155;
 
   position: absolute;
   inset: 0;
@@ -235,7 +235,7 @@
     --fit: min(100cqi / 358, 100cqb / 580);
     --scale: var(--fit);
     --control-small: calc(24 * var(--fit));
-    --size: 150;
+    --size: 93;
   }
 
   .tally {

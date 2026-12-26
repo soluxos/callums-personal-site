@@ -19,44 +19,6 @@
   overflow: clip;
 }
 
-/* Light from the thing that wants attention. */
-.glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.glow::before,
-.glow::after {
-  content: "";
-  position: absolute;
-  bottom: calc(-60 * var(--px));
-  left: calc(50% - 470 * var(--px));
-  width: calc(940 * var(--px));
-  height: calc(620 * var(--px));
-  background: radial-gradient(closest-side, rgb(118 190 232 / 0.42), rgb(118 190 232 / 0));
-  opacity: 0.35;
-  transform: translateY(18%) scale(0.86);
-  transition:
-    opacity 0.9s,
-    transform 1.4s var(--spring-glide);
-}
-
-.glow::after {
-  background: radial-gradient(closest-side, rgb(240 120 112 / 0.32), rgb(240 120 112 / 0));
-  opacity: 0;
-}
-
-.glow[data-tone="waiting"]::before,
-.glow[data-tone="danger"]::after {
-  opacity: 1;
-  transform: none;
-}
-
-.glow[data-tone="danger"]::before {
-  opacity: 0;
-}
-
 /* Projects ---------------------------------------------------------------- */
 
 .projects {
@@ -234,11 +196,6 @@
   .projects {
     display: none;
   }
-
-  .glow::before,
-  .glow::after {
-    left: calc(38% - 470 * var(--px));
-  }
 }
 
 @container (width < 640px) {
@@ -252,11 +209,6 @@
 
   .log {
     display: none;
-  }
-
-  .glow::before,
-  .glow::after {
-    left: calc(50% - 470 * var(--px));
   }
 
   /* The two rows are far enough apart for a thumb. */
