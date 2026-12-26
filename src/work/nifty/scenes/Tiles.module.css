@@ -1,18 +1,16 @@
 /*
- * Drawn on 340 design pixels of width, in the space above the title. `--tile` is how big a piece is,
+ * Drawn on 340 design pixels of width. `--tile` is how big a piece is,
  * and `--reach` how far its middle is from the middle of the mark.
  */
 
 .scene {
-  --space: calc(100cqb - 58px);
-  --scale: calc(min(100cqi, var(--space) * 1.21) / 340);
+  --scale: calc(min(100cqi, 100cqb * 1.21) / 340);
   --tile: 102;
   --reach: 54;
 
   position: absolute;
   inset: 0;
   perspective: calc(900 * var(--px));
-  perspective-origin: 50% calc(var(--space) / 2);
 }
 
 .scene[data-party] {
@@ -22,7 +20,7 @@
 .tilt,
 .confetti {
   position: absolute;
-  top: calc(var(--space) / 2 + 2px);
+  top: 50%;
   left: 50%;
 }
 

@@ -1,3 +1,5 @@
+import { ArrowRightIcon } from "@radix-ui/react-icons";
+import { picture } from "@/components/Stage/picture";
 import ScenePhoto from "@/components/Stage/ScenePhoto";
 import { fontVariables } from "./fonts";
 import styles from "./ui.module.css";
@@ -38,16 +40,42 @@ export function NavBar({ links, current }) {
   );
 }
 
-/** The menu, afloat over everything. The line under it slides to wherever you are. */
-export function FloatingNav({ links, current, className }) {
+/** The menu, afloat over everything. `onPick` makes it work. */
+export function FloatingNav({ links, current, onPick, className }) {
+  const Item = onPick ? "button" : "span";
   return (
-    <nav className={cx(styles.floating, className)}>
+    <div className={cx(styles.floating, className)}>
       {links.map(link => (
-        <span key={link} data-current={link === current || undefined}>
+        <Item
+          key={link}
+          data-current={link === current || undefined}
+          {...(onPick && {
+            type: "button",
+            "aria-pressed": link === current,
+            onClick: () => onPick(link),
+          })}
+        >
           {link}
-        </span>
+        </Item>
       ))}
-    </nav>
+    </div>
+  );
+}
+
+/** The latest from the blog, a line each. */
+export function Posts({ title, posts, className }) {
+  return (
+    <div className={cx(styles.posts, className)}>
+      <p>{title}</p>
+      {posts.map(post => (
+        <button key={post} type="button" {...picture}>
+          {post}
+          <span>
+            <ArrowRightIcon />
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 

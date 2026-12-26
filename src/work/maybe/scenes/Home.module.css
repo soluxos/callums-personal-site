@@ -1,0 +1,99 @@
+/* On a phone the page is a sheet with the card showing round it, and runs on past the bottom. */
+
+.scene {
+  --scale: calc((100cqi - 28px) / 340);
+  --heading: 31;
+  --text: 13.5;
+  /* Grey cards on a white page, as they are on the site. */
+  --page: #e8e8eb;
+  --surface: #f3f3f5;
+
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(12 * var(--px));
+  overflow: clip;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.nav {
+  flex: none;
+  padding: calc(20 * var(--px)) calc(6 * var(--px));
+}
+
+.hello {
+  flex: none;
+  padding: calc(34 * var(--px)) calc(5 * var(--px)) calc(30 * var(--px));
+}
+
+.hello p + p {
+  max-width: 24em;
+  margin-top: 1em;
+  color: #6f6f75;
+  line-height: 1.45;
+}
+
+.products {
+  display: grid;
+  gap: calc(10 * var(--px));
+}
+
+.products > * {
+  height: calc(300 * var(--px));
+}
+
+/* The picture takes whatever its card has left. */
+.products > :not(:last-child) {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* So that a whole poster fits. */
+.smaller {
+  --px: calc(var(--scale) * 0.72);
+
+  position: absolute;
+  inset: 0;
+}
+
+@container (width >= 560px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
+    --heading: 38;
+    --text: 13;
+
+    inset: 0;
+    padding: 0 calc((100% - 900 * var(--px)) / 2);
+    border-radius: 0;
+  }
+
+  .nav {
+    padding: calc(28 * var(--px)) 0 0;
+  }
+
+  .hello {
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    align-items: end;
+    padding: calc(72 * var(--px)) 0 calc(52 * var(--px));
+  }
+
+  .hello > :first-child {
+    width: calc(470 * var(--px));
+  }
+
+  .hello p + p {
+    margin-bottom: 0.5em;
+  }
+
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(12 * var(--px));
+  }
+
+  .products > * {
+    height: calc(336 * var(--px));
+  }
+}

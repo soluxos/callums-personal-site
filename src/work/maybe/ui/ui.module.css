@@ -64,6 +64,50 @@
   font-weight: 500;
 }
 
+/* A card that can be pressed: its picture leans in for a pointer, and all of it gives. */
+:is(.card, .post):has(> .press) {
+  position: relative;
+  transition: scale var(--up);
+}
+
+.press {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+:is(.card, .post):has(> .press:active) {
+  scale: 0.98;
+  transition: scale var(--down);
+}
+
+.card:has(> .press) .picture > *,
+.post:has(> .press) img {
+  transition: scale 0.6s var(--ease-out-soft);
+}
+
+.card:has(> .press) footer {
+  transition: color var(--hover);
+}
+
+@media (hover: hover) {
+  .card:has(> .press:hover) .picture > *,
+  .post:has(> .press:hover) img {
+    scale: 1.035;
+  }
+
+  .card:has(> .press:hover) footer {
+    color: var(--ink);
+  }
+}
+
 .pill {
   display: flex;
   align-items: center;

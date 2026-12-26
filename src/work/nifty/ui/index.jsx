@@ -1,7 +1,11 @@
+import { picture } from "@/components/Stage/picture";
 import { DOODLES } from "./doodles";
 import { fontVariables } from "./fonts";
+import { LAYOUTS, PARTS } from "./layouts";
 import { PATTERNS } from "./patterns";
 import styles from "./ui.module.css";
+
+export { LAYOUTS };
 
 const cx = (...names) => names.filter(Boolean).join(" ");
 
@@ -28,13 +32,44 @@ const Basket = () => (
   </svg>
 );
 
-/** The template's one button. */
-export function Button({ children, pressed }) {
+/** The template's one button. `small` is how it is in the menu. */
+export function Button({ children, pressed, small, ...props }) {
   return (
-    <span className={styles.button} data-pressed={pressed || undefined}>
+    <button
+      type="button"
+      className={styles.button}
+      data-pressed={pressed || undefined}
+      data-small={small || undefined}
+      {...props}
+    >
       <Basket />
       {children}
-    </span>
+    </button>
+  );
+}
+
+export function NavBar({ links, current, className, children }) {
+  return (
+    <div className={cx(styles.nav, className)}>
+      <span>
+        <Logo />
+        Nifty
+      </span>
+      <div>
+        {links.map(link => (
+          <button
+            key={link}
+            type="button"
+            className={styles.link}
+            data-current={link === current || undefined}
+            {...picture}
+          >
+            {link}
+          </button>
+        ))}
+      </div>
+      {children}
+    </div>
   );
 }
 
@@ -56,6 +91,40 @@ export function Doodle({ name, width }) {
 /** The logo's four pieces, clockwise from the top left. */
 export function LogoPiece({ place }) {
   return <span className={styles.piece} data-place={place} />;
+}
+
+export function Logo() {
+  return (
+    <span className={styles.logo}>
+      {[0, 1, 3, 2].map(place => (
+        <span key={place}>
+          <LogoPiece place={place} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * A page with one of the layouts on it, by number. Give it another and everything moves to its new
+ * place. `plain` is for a small one, in grey.
+ */
+export function Layout({ number, plain }) {
+  const layout = LAYOUTS[number];
+  return (
+    <span className={styles.layout} data-plain={plain || undefined}>
+      {PARTS.map((part, index) => {
+        const [x, y, w, h] = layout[part] ?? [48, 40, 0, 0];
+        return (
+          <span
+            key={part}
+            data-part={part}
+            style={{ "--x": x, "--y": y, "--w": w, "--h": h, "--order": index }}
+          />
+        );
+      })}
+    </span>
+  );
 }
 
 /** Bold shapes on coloured paper. The ink draws itself on when `drawn`. */

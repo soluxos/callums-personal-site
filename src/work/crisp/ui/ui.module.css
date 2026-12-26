@@ -65,7 +65,7 @@
   letter-spacing: -0.01em;
 }
 
-.floating span {
+.floating > * {
   display: flex;
   align-items: center;
   height: calc(28 * var(--px));
@@ -73,12 +73,96 @@
   border-radius: calc(14 * var(--px));
   transition:
     background-color 0.5s,
-    color 0.5s;
+    color 0.5s,
+    scale var(--up);
 }
 
-.floating span[data-current] {
+.floating > button {
+  transition:
+    background-color var(--hover),
+    color var(--hover),
+    scale var(--up);
+}
+
+@media (hover: hover) {
+  .floating > button:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: #ffffff;
+  }
+}
+
+.floating > [data-current] {
   background: rgb(255 255 255 / 0.14);
   color: #ffffff;
+}
+
+.floating > button:active {
+  background: rgb(255 255 255 / 0.22);
+  color: #ffffff;
+  scale: 0.94;
+  transition:
+    background-color var(--down),
+    color var(--down),
+    scale var(--down);
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.posts > p {
+  margin-bottom: calc(18 * var(--px));
+  color: #ffffff;
+  font-size: calc(24 * var(--px));
+  letter-spacing: -0.03em;
+}
+
+.posts > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(52 * var(--px));
+  border-top: 1px solid rgb(255 255 255 / 0.13);
+  color: rgb(255 255 255 / 0.66);
+  text-align: left;
+  transition:
+    color var(--hover),
+    padding 0.4s var(--ease-out-soft);
+}
+
+.posts > button > span {
+  display: grid;
+  place-items: center;
+  width: calc(22 * var(--px));
+  height: calc(22 * var(--px));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34);
+  transition:
+    background-color var(--hover),
+    color var(--hover);
+}
+
+.posts svg {
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+}
+
+@media (hover: hover) {
+  .posts > button:hover {
+    padding-left: calc(8 * var(--px));
+    color: #ffffff;
+  }
+
+  .posts > button:hover > span {
+    background: #ffffff;
+    color: var(--night);
+  }
+}
+
+.posts > button:active {
+  color: var(--text);
 }
 
 .project {

@@ -50,13 +50,10 @@
   font-size: calc(12 * var(--px));
 }
 
+/* It says where you are once you're there. */
 .scene .nav > span {
   height: calc(26 * var(--px));
   padding: 0 calc(9 * var(--px));
-}
-
-/* It says where you are once you're there. */
-.scene .nav > span {
   transition-delay: 0.55s;
 }
 

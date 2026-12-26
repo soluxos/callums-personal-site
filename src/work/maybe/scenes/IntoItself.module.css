@@ -1,6 +1,6 @@
 /*
- * A page is as wide as the card and stops above the title. Its middle product's picture is the same
- * page again, exactly --times smaller, so once that picture has grown to fill the card we are back
+ * A page is as large as the window onto it. Its middle product's picture is the same
+ * page again, exactly --times smaller, so once that picture has grown to fill the window we are back
  * where we started.
  *
  * Sizes are in design pixels, on a page 1052 × 458.
@@ -8,26 +8,28 @@
 
 .scene {
   --times: 2.4;
-  --page-h: calc(100cqb - 60px);
+  --page-h: 100cqb;
   --scale: min(100cqi / 1052, var(--page-h) / 458);
   --text: 13;
   --heading: 41;
   --margin: 20px;
   --nav-y: 21;
-  --heading-y: 63;
-  --products-y: 138;
+  --heading-y: 84;
+  --products-y: 176;
   --gap: 14;
   /* From a page's corner to its picture's. Whole pixels, or its text is drawn a touch out of place. */
   --picture-x: round(50cqi * (1 - 1 / var(--times)), 1px);
   --picture-y: round((var(--products-y) + var(--text) * 3.4) * var(--px), 1px);
-  /* Lands on the corners of the card itself. */
+  /* Lands on the corners of the window itself. */
   --picture-radius: calc(var(--radius-card) / var(--times));
+  /* Grey cards on a white page, so that a page in one of its own pictures matches the page it's on. */
+  --page: #ffffff;
+  --surface: #f3f3f5;
 
   position: absolute;
   inset: 0;
   overflow: clip;
-  /* Hides where a page ends, and keeps the title clear. */
-  mask-image: linear-gradient(#000 calc(100% - 92px), transparent calc(100% - 61px));
+  background: var(--page);
 }
 
 /* The one point that stays put, all the way in. */

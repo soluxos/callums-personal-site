@@ -1,0 +1,195 @@
+/*
+ * A window onto the page. Each stop is a screen of its own, apart from the first, which leaves the top of
+ * the first photo showing.
+ */
+
+.scene {
+  --scale: calc(100cqi / 343);
+  --edge: 0px;
+  --gap: calc(8 * var(--px));
+  --hello: 62cqb;
+  --posts: calc(100cqb - 2 * var(--gap));
+  --page: calc(var(--hello) + 200cqb + var(--posts) + 3 * var(--gap));
+  --greeting: 76;
+  --title-size: 22;
+  --scroll: 1.5s cubic-bezier(0.72, 0, 0.16, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--page-number) * var(--page) * -1 - var(--at, 0px)));
+  transition: transform var(--scroll);
+  will-change: transform;
+}
+
+.strip[data-stop="1"] {
+  --at: var(--hello);
+}
+
+.strip[data-stop="2"] {
+  --at: calc(var(--hello) + 100cqb + var(--gap));
+}
+
+.strip[data-stop="3"] {
+  --at: calc(var(--hello) + 200cqb + 2 * var(--gap));
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--place) * var(--page)) var(--edge) auto;
+  display: grid;
+  gap: var(--gap);
+}
+
+.logo {
+  position: absolute;
+  top: calc(16 * var(--px));
+  left: calc(18 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  height: calc(40 * var(--px));
+  font-size: calc(16 * var(--px));
+  font-weight: 500;
+}
+
+.scene .nav {
+  position: absolute;
+  top: calc(16 * var(--px));
+  right: calc(12 * var(--px));
+  height: calc(40 * var(--px));
+  padding: 0 calc(6 * var(--px));
+  font-size: calc(13 * var(--px));
+}
+
+.scene .nav > * {
+  padding: 0 calc(12 * var(--px));
+}
+
+/* Hello ------------------------------------------------------------------- */
+
+.hello {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: calc(16 * var(--px));
+  height: calc(var(--hello) - var(--gap));
+  padding: 0 calc(20 * var(--px)) calc(32 * var(--px));
+}
+
+.hello .greeting {
+  margin-left: -0.07em;
+  color: #ffffff;
+  font-weight: 330;
+  line-height: 0.95;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hello p + p {
+  width: calc(270 * var(--px));
+  color: rgb(255 255 255 / 0.66);
+  font-size: calc(15 * var(--px));
+}
+
+/* Work -------------------------------------------------------------------- */
+
+.shop,
+.pair {
+  height: 100cqb;
+}
+
+.pair {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap);
+}
+
+/* Photos lag a little behind the page: --shift goes from below to above as each goes by. */
+.page figure > div {
+  --shift: -7;
+
+  transition: transform var(--scroll);
+}
+
+.page:is([data-stop="1"], [data-stop="2"], [data-stop="3"], [data-stop="4"]) .shop > div {
+  --shift: 0;
+}
+
+.page:is([data-stop="2"], [data-stop="3"], [data-stop="4"]) .shop > div {
+  --shift: 7;
+}
+
+.page:is([data-stop="2"], [data-stop="3"], [data-stop="4"]) .pair figure > div {
+  --shift: 0;
+}
+
+.page:is([data-stop="3"], [data-stop="4"]) .pair figure > div {
+  --shift: 7;
+}
+
+.scene .page figcaption {
+  --title: var(--title-size);
+
+  top: auto;
+  bottom: calc(22 * var(--px));
+  left: calc(20 * var(--px));
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--posts);
+  padding: calc(40 * var(--px)) calc(20 * var(--px)) 0;
+  font-size: calc(14 * var(--px));
+}
+
+@container (width >= 560px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
+    --edge: calc(8 * var(--px));
+    --greeting: 104;
+    --title-size: 28;
+  }
+
+  .logo {
+    top: calc(20 * var(--px));
+    left: calc(28 * var(--px));
+  }
+
+  .scene .nav {
+    top: calc(20 * var(--px));
+    right: calc(24 * var(--px));
+  }
+
+  .hello {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+    padding: 0 calc(20 * var(--px)) calc(44 * var(--px));
+  }
+
+  .hello p + p {
+    width: calc(250 * var(--px));
+  }
+
+  .pair {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scene .page .project {
+    border-radius: calc(4 * var(--px));
+  }
+
+  .posts {
+    padding: calc(40 * var(--px)) calc(20 * var(--px)) 0;
+    font-size: calc(15 * var(--px));
+  }
+}

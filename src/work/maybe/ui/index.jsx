@@ -30,8 +30,8 @@ export function Heading({ children }) {
   return <p className={styles.heading}>{children}</p>;
 }
 
-/** Something for sale. `children` is its picture. */
-export function ProductCard({ name, price, children }) {
+/** Something for sale. `children` is its picture, and `press` is for a button over the whole of it. */
+export function ProductCard({ name, price, press, children }) {
   return (
     <article className={styles.card}>
       <header>
@@ -40,12 +40,13 @@ export function ProductCard({ name, price, children }) {
       </header>
       <div className={styles.picture}>{children}</div>
       <footer>{name} – Framer Portfolio Theme</footer>
+      {press ? <button type="button" className={styles.press} {...press} /> : null}
     </article>
   );
 }
 
 /** Something to read: its photo is the whole card. */
-export function PostCard({ title, src, focus }) {
+export function PostCard({ title, src, focus, press }) {
   return (
     <article className={styles.post}>
       <div>
@@ -58,6 +59,7 @@ export function PostCard({ title, src, focus }) {
       </div>
       <span className={styles.pill}>Blog post</span>
       <p>{title}</p>
+      {press ? <button type="button" className={styles.press} {...press} /> : null}
     </article>
   );
 }

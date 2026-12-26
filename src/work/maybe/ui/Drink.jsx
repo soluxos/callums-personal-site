@@ -20,8 +20,8 @@ const DROPS = [
 
 /**
  * Something cold being poured over ice. The whole width of the glass always fits: the space it's in
- * decides how much wall there is around it, and how far down it goes. `state` is "empty", "pouring" or
- * "full". Each one on a page needs an `id` of its own.
+ * decides how much wall there is around it, and how far down it goes. `state` is "empty", "pouring",
+ * "full" or "draining". Each one on a page needs an `id` of its own.
  */
 export default function Drink({ state, id = "drink" }) {
   const url = name => `url(#${id}-${name})`;

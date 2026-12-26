@@ -1,0 +1,171 @@
+/* Everything is placed from the middle of the button, which is where it all comes out of. */
+
+.scene {
+  --scale: calc((100cqi - 28px) / 340);
+  --headline: 36;
+
+  position: absolute;
+  inset: 14px;
+  overflow: clip;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.scene .nav {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  background: #ffffff;
+}
+
+.scene .nav > div {
+  display: none;
+}
+
+.middle {
+  position: absolute;
+  top: calc(50% + 136 * var(--px));
+  left: 50%;
+}
+
+.words {
+  position: absolute;
+  bottom: calc(46 * var(--px));
+  left: 0;
+  width: calc(300 * var(--px));
+  translate: -50% 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.words p + p {
+  margin-top: calc(12 * var(--px));
+  color: #67676e;
+  font-size: calc(15 * var(--px));
+  letter-spacing: -0.015em;
+}
+
+.button {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+/* Shapes ------------------------------------------------------------------ */
+
+.doodles {
+  pointer-events: none;
+}
+
+.doodle {
+  --x: var(--phone-x);
+  --y: var(--phone-y);
+  --w: var(--phone-w);
+  --wait: calc(var(--order) * 24ms);
+
+  position: absolute;
+  top: calc(var(--y) * var(--px));
+  left: calc(var(--x) * var(--px));
+  translate: -50% -50%;
+  animation:
+    out-of-the-button 1s var(--wait) var(--spring-snap) backwards,
+    open-up 0.9s var(--wait) var(--spring-snap) backwards;
+}
+
+.doodle[data-wide] {
+  display: none;
+}
+
+/* Always slightly on the move, each at its own pace. */
+.doodle > div {
+  rotate: calc(var(--turn) * 1deg);
+  animation: sway calc(2.6s + var(--order) * 0.37s) calc(var(--order) * -0.8s) ease-in-out infinite
+    alternate;
+}
+
+@keyframes out-of-the-button {
+  from {
+    transform: translate(calc(var(--x) * -1 * var(--px)), calc(var(--y) * -1 * var(--px)))
+      rotate(-140deg);
+  }
+}
+
+/* Out of sight until it's past the words. */
+@keyframes open-up {
+  from,
+  24% {
+    scale: 0.07;
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(calc(-2 * var(--px))) rotate(-3.5deg);
+  }
+  to {
+    transform: translateY(calc(2 * var(--px))) rotate(3.5deg);
+  }
+}
+
+/* The last handful carries on the way it was going, and is gone. */
+.doodles[data-leaving] .doodle {
+  animation: away 0.42s calc(var(--order) * 12ms) cubic-bezier(0.4, 0, 1, 0.6) forwards;
+}
+
+@keyframes away {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--x) * 0.3 * var(--px)), calc(var(--y) * 0.3 * var(--px)))
+      rotate(40deg) scale(0.6);
+  }
+}
+
+.doodles[data-first]:not([data-leaving]) .doodle,
+[data-mode="still"] .doodle > div {
+  animation: none;
+}
+
+[data-mode="still"] .doodles[data-leaving] {
+  display: none;
+}
+
+@container (width >= 560px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
+    --headline: 58;
+
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .scene .nav > div {
+    display: flex;
+  }
+
+  .middle {
+    top: calc(50% + 128 * var(--px));
+  }
+
+  .words {
+    bottom: calc(54 * var(--px));
+    width: calc(520 * var(--px));
+  }
+
+  .words p + p {
+    margin-top: calc(16 * var(--px));
+    font-size: calc(17 * var(--px));
+  }
+
+  .doodle {
+    --x: var(--wide-x);
+    --y: var(--wide-y);
+    --w: var(--wide-w);
+  }
+
+  .doodle[data-wide] {
+    display: block;
+  }
+}
