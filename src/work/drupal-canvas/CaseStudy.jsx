@@ -92,7 +92,7 @@ export default function DrupalCanvas() {
             height={1178}
             density={1.5}
             part={[0, 190, 906.7, 343]}
-            phone={[0, 190, 500, 343]}
+            phone={[32, 224, 252, 202]}
             size={640}
             caption="Pages from the design system. Every field has its states, and a line on when to use it."
           />

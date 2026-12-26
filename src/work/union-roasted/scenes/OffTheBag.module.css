@@ -15,6 +15,7 @@
   --card-x: 40;
   --card-y: -236;
   --photo: 216;
+  --score-x: 115;
 
   --k: calc(var(--bag) * var(--px));
   --label-x: calc(var(--bag-x) + (64.7 - 246) * var(--bag));
@@ -126,7 +127,7 @@
 .score {
   position: absolute;
   top: calc((var(--photo) + 202) * var(--px));
-  left: calc(115 * var(--px));
+  left: calc(var(--score-x) * var(--px));
   color: var(--purple);
 }
 
@@ -225,7 +226,7 @@
 
 .score {
   --wait: 0.3s;
-  --from-x: calc(var(--label-x) + 128 * var(--bag) - var(--card-x) - 115);
+  --from-x: calc(var(--label-x) + 128 * var(--bag) - var(--card-x) - var(--score-x));
   --from-y: calc(var(--label-y) + 152 * var(--bag) - var(--card-y) - var(--photo) - 202);
   --from: calc(0.7 * var(--bag));
 
@@ -245,13 +246,19 @@
   }
 }
 
-/* And smaller again: as tall as there's room for, with more of the bag off the side. */
+/* And smaller again: closer up, on less of the photograph, so that there's room for the words. */
 
-@container (max-width: 580px) {
+@container (max-width: 620px) {
   .scene {
-    --scale: calc(100cqb / 520);
-    --bag-x: -206;
-    --card-x: 3;
+    --least: 9px;
+    --scale: calc(100cqb / 400);
+    --bag: 0.68;
+    --bag-x: -186;
+    --bag-y: 194;
+    --card-x: -46;
+    --card-y: -178;
+    --photo: 120;
+    --score-x: 122;
   }
 }
 
@@ -268,6 +275,7 @@
     --card-x: -151.5;
     --card-y: 8;
     --photo: 0;
+    --score-x: 134;
     --gap: 60;
   }
 
