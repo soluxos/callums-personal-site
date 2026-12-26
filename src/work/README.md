@@ -21,12 +21,26 @@ Incredibly animation rich, yet minimal. White page, quiet grey cards, Satoshi fo
 text, and nothing decorative around the work. All the richness is inside the cards, where the real
 product is rebuilt small and does its job. Few words, each one earning its place.
 
+Nothing is large. A small, beautifully made thing in the middle of a quiet card, with room all round it,
+is what makes the page easy to look at.
+
+| Type | Where                                    |
+| ---- | ---------------------------------------- |
+| 28px | A page's title, the greeting, an outcome |
+| 20px | Headings                                 |
+| 15px | Anything to read                         |
+| 14px | Navigation, titles on cards, facts       |
+| 12px | Labels and captions                      |
+
+There are no other sizes. Weight and grey do the rest.
+
 What Callum has asked for along the way:
 
-- The homepage sits between two failures. Cards that each showed a whole interface were "absolute
-  chaos". Small, still objects in identical boxes were "too boring". One idea per card, very large.
+- The homepage sits between three failures. Cards that each showed a whole interface were "absolute
+  chaos". Still objects in identical boxes were "too boring". One idea filling each card was "way too
+  big" and "in your face". So: one idea per card, small, finely made, and moving.
 - The first card is the hello. It follows the same recipe as the rest: the card's grey, Satoshi, the
-  site's blue and one very large thing that moves, a designer's cursor with the name on it. The name
+  site's blue and one thing that moves, a designer's cursor with the name on it. The name
   always sits on one line. See `src/components/Catalogue/Intro.jsx`.
 - It has to look absolutely stunning up close. Detail is the point: real icons, real spacing,
   believable content.
@@ -42,19 +56,20 @@ What Callum has asked for along the way:
 
 ## The homepage card
 
-One idea, as large as the card will take. Someone glancing at the whole page should get every card in
+One idea, small, in the middle of its card. Someone glancing at the whole page should get every card in
 about a second, and want to look at each one for longer.
 
 - One thing. A bag of coffee, a book, two buttons, the top of a page. If it needs a second panel to
   make sense, pick a different thing. Never a whole app.
-- Fill the card with it. An object takes up most of the space above the title, or runs off the edges.
-  Nothing small in the middle of empty grey.
-- Show the thing itself, large enough to read. Someone who has never heard of it should know what it is
+- Leave most of the card empty. An object is about half as wide as its column, whatever the card's shape:
+  `object: [how many columns wide, its ratio]` in the registry. It never runs off the edges, and anything
+  that comes or goes fades within a short way of it.
+- Show the thing itself, clearly enough to recognise. Someone who has never heard of it should know what it is
   before anything moves. A logo, a score or a clever metaphor about it was "too abstract, vague".
 - Then make it do what only it does. Coffee roasts as it falls. The odd button out gets pinned, fixed
   and put back in line. A template is its own home page at true size, using its own words and pictures.
-- Give it a shape that suits it (`size` in the registry), and keep the rhythm of the page: wide next
-  to tall next to square, two or three cards to a row. Nothing goes right across: a full-width card at
+- Cards are a little taller than they're wide, in three columns, or four on a very wide screen
+  (`Masonry upright`). A few take two columns. Nothing goes right across: a full-width card at
   the end, a dark one above all, looks like the site's footer.
 - At rest it's either still or moving very slowly. When it plays it tells one short story, in two to
   five beats, that ends where it began.
@@ -83,7 +98,7 @@ have the same floor plan.
 2. `Arrives` around a `Scene shape="hero"`: the product, working. Visitors can really use it. It demos
    itself until they do. All of it fits on the first screen, so check it at 1440 by 900 and 1280 by 720.
 3. `Facts`: Role, Team, When, and one more.
-4. The outcome, large: `Outcome figure="…"`, or a `Chapter` with a scene that shows it. Only something
+4. The outcome: `Outcome figure="…"`, or a `Chapter` with a scene that shows it. Only something
    that's already true and already on the live page. Leave it out if there isn't one.
 5. `Problem question="…"`: the question the project answered.
 6. Three to five chapters, each one decision and why. At least one shows what was rejected or replaced, if
@@ -91,9 +106,10 @@ have the same floor plan.
 7. `Role`: three lines. What I owned, what I shared, what others did, in one sentence each and three
    lines at most on a desktop. Say who did what and stop: the chapters have already told the story.
 8. The real screens, in a form that belongs to this project and no other. Never "one large, two small".
-   Use `Shot`, and put them where they prove something, which needn't be near the end. A crop starts at a
-   panel's own corner, never through a word, and its text is at least 11px on a phone. Nothing is shown
-   larger than the file can carry: a pixel and a half to each of the screen's, at the least.
+   Use `Frame`, and put them where they prove something, which needn't be near the end. A crop starts at a
+   panel's own corner, never through a word. `phone` is a closer crop, for one that would be too small to
+   read there. Nothing is shown larger than the file can carry: a pixel and a half to each of the
+   screen's, at the least.
 9. The library: six to eight pieces, playable. Each could only belong to this product: no Aa, colour,
    icon or plain button tiles. Somewhere on the page, once, it says that things were rebuilt in code for
    it. On a phone, small pieces go two to a row: `data-half` on their cells, in pairs.
@@ -106,16 +122,21 @@ different on every page: if two could be swapped without anyone noticing, one of
 
 ### Layouts
 
-`Chapter` takes a `layout`, which sets how large its scene is. Never the same one twice running.
+Everything is on the homepage's columns: three from 1000px wide, four from 1680. A scene is a grey card
+with a much smaller picture in the middle of it. `Chapter` takes a `layout`, which sets the shape of that
+picture and where the words go. Never the same one twice running.
 
-- `statement`: once a page, for its best moment. A large heading, then edge to edge. 1440 × 760.
-- `side`: words in one column that follow along beside a scene three columns wide. 1052 × 640.
-- `tall`: half and half, for anything that runs down. 696 × 900.
-- `<Pair>` around two chapters: two halves next to each other. 696 × 520 each.
-- `plain`: words above, then the scene right across. 1408 × 640. For charts and very wide things.
+- `statement`: words above, then a card right across with a wide picture in it. Once a page.
+- `side`: words in the first column that follow along beside a card on the rest.
+- `tall`: the same, with an upright picture in a taller card, for anything that runs down.
+- `<Pair>` around two chapters: two halves next to each other. Upright pictures on a tablet.
+- `plain`: words above, then a card right across. For charts and very wide things.
 
 `flip` puts the scene on the other side. `act` starts a new part of the page, with more room above it.
-Under 1112px wide they all stack, and on a phone a scene is about 358 × 520.
+Under 1000px wide they all stack. On a phone a picture is as wide as there's room for, about 310px.
+
+A scene can ask for a picture of its own with `box={[shape, height]}`, such as `box={[1.64, "82%"]}`.
+`window` clips and rounds the ones that have a ground of their own.
 
 ## Words
 
@@ -134,8 +155,11 @@ Under 1112px wide they all stack, and on a phone a scene is about 358 × 520.
 
 ## Shared pieces (don't edit these while making a case study)
 
-- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Shot, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
-Screens, Arrives, Away`. `More` is in a file of its own, `@/components/CaseStudy/More`.
+- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
+Frame, Frames, Arrives, Away`. `More` is in a file of its own, `@/components/CaseStudy/More`.
+- `Frame` is a real screen, or anything else that isn't a scene, small in a grey card with a caption at the
+  bottom left. `part` is which part of the picture to show, in its own pixels. `Frames` puts several next
+  to each other on the page's columns, or `halves`.
 - `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape="hero"`
   for the first; the layout sizes the rest. `label` describes what happens and makes it a picture; leave
   it out only when visitors can use what's inside. `phone` is its height on a phone, if the usual is wrong.
@@ -248,7 +272,7 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
   a piece can't take its height from its tile there.
 - A finger needs 40 pixels for anything that stands alone and 32 for rows in a list. Make the area
   larger with `@media (pointer: coarse)`, not the control.
-- A `Shot` takes a `from`, `zoom` or `whole` of its own under `phone`.
+- A `Frame` takes a `part` of its own as `phone`.
 
 ## Before calling it done
 
