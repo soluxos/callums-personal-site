@@ -6,7 +6,7 @@ import styles from "./Greeting.module.css";
 import { useCursor } from "./useCursor";
 
 /**
- * A few very large letters, and a name on a cursor, the way a designer's is in the tools they work in.
+ * A few words, and a name on a cursor, the way a designer's is in the tools they work in.
  * The letters get heavier near it, and it becomes yours when you point at the card.
  *
  * lines   the letters, a word to a line
@@ -26,7 +26,7 @@ export default function Greeting({ lines, route, name, shape = "card", turns, ch
             <div key={word}>
               {[...word].map((letter, index) => (
                 <span key={index} data-part="letter">
-                  {letter}
+                  {letter === " " ? "\u00a0" : letter}
                 </span>
               ))}
             </div>

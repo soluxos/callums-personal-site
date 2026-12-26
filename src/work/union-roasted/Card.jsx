@@ -13,7 +13,7 @@ const STEPS = [
   ["here", 1900],
 ];
 
-/** Coffee roasts as it falls, green at the top and dark by the bottom. A bag hangs in the middle. */
+/** One bag, and then another. A few beans fall past it, roasting on the way down. */
 export default function Card({ mode }) {
   const { index, lap } = useLoop(STEPS, { mode, rest: "here" });
   // A loop ends on the bag it brought in, so counting carries straight on into the next.
@@ -22,7 +22,9 @@ export default function Card({ mode }) {
   return (
     <Stage mode={mode}>
       <UnionUI className={styles.scene}>
-        <Rain mode={mode} seed={5} />
+        <div className={styles.beans}>
+          <Rain mode={mode} seed={5} few />
+        </div>
         {[at - 1, at, at + 1].map(place => (
           <div key={place} className={styles.bag} style={{ "--from": place - at }}>
             <div>
@@ -30,7 +32,6 @@ export default function Card({ mode }) {
             </div>
           </div>
         ))}
-        <Rain mode={mode} seed={9} near />
       </UnionUI>
     </Stage>
   );

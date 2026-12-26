@@ -11,11 +11,10 @@ import styles from "./WorkCard.module.css";
  * A grey card. The link covers the whole card and the animation behind it is inert, so real UI
  * components can be used on the stage without nesting buttons in a link.
  *
+ * `object` is how large the one thing on it is. See the registry.
  * `first` is for the card the page opens on: its picture loads before anything else.
- *
- * A scene that has gone dark to its edges says so with `data-dark`, and the label turns white.
  */
-export default function WorkCard({ slug, title, meta, href, Card, first }) {
+export default function WorkCard({ slug, title, meta, href, object, Card, first }) {
   const { ref, mode, near, handlers, onLap } = useStage({ turns: true });
   const external = href.startsWith("http");
 
@@ -38,7 +37,11 @@ export default function WorkCard({ slug, title, meta, href, Card, first }) {
       <ViewTransition name={`stage-${slug}`} share="stage" default="none">
         <div inert className={styles.stage}>
           <LoadContext value={whenToLoad(near, first)}>
-            <LapContext value={onLap}>{Card ? <Card mode={mode} /> : null}</LapContext>
+            <LapContext value={onLap}>
+              <div className={styles.object} style={{ "--wide": object[0], "--shape": object[1] }}>
+                {Card ? <Card mode={mode} /> : null}
+              </div>
+            </LapContext>
           </LoadContext>
         </div>
       </ViewTransition>

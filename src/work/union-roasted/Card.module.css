@@ -1,47 +1,42 @@
+/* The bag is as wide as the scene. The beans have the rest of the card to fall through. */
 .scene {
-  --scale: min(100cqi / 348, 100cqb / 640);
+  --scale: calc(100cqi / 250);
 
   position: absolute;
   inset: 0;
-  overflow: clip;
-  /* Clear of the title. */
-  mask-image: linear-gradient(#000 calc(100% - 128px), transparent calc(100% - 58px));
+}
+
+.beans {
+  position: absolute;
+  inset: -34cqb -76cqi -24cqb;
+  mask-image: linear-gradient(transparent, #000 22%, #000 76%, transparent);
 }
 
 .bag {
   position: absolute;
-  inset: 0 0 48px;
-  display: grid;
-  place-items: center;
-  transform: translate(
-      calc(var(--pointer-x, 0) * -5 * var(--px)),
-      calc(var(--from) * -112cqb + var(--pointer-y, 0) * -5 * var(--px))
-    )
-    rotate(calc(var(--from) * -16deg));
-  transition: transform 1.3s cubic-bezier(0.62, 0, 0.12, 1);
+  inset: 0;
+  /* The next one comes down as the last one goes, and neither gets as far as the edge of the card. */
+  opacity: calc(1 - var(--from) * var(--from));
+  transform: translateY(calc(var(--from) * -34cqb)) rotate(calc(var(--from) * -5deg));
+  transition:
+    opacity 0.7s,
+    transform 1.2s cubic-bezier(0.62, 0, 0.12, 1);
 }
 
 .bag > div {
-  width: calc(250 * var(--px));
   animation: hang 7s ease-in-out infinite alternate;
 }
 
 @keyframes hang {
   from {
-    transform: translateY(1%) rotate(-1.6deg);
+    transform: translateY(0.8%) rotate(-1deg);
   }
   to {
-    transform: translateY(-1%) rotate(1.6deg);
+    transform: translateY(-0.8%) rotate(1deg);
   }
 }
 
 [data-mode="paused"] .bag > div,
 [data-mode="still"] .bag > div {
   animation-play-state: paused;
-}
-
-@container (aspect-ratio > 0.6) {
-  .bag > div {
-    width: calc(262 * var(--px));
-  }
 }

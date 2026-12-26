@@ -6,11 +6,11 @@
 }
 
 /*
- * Set out by hand on a page 712 wide, so that the blocks and the finished page have everything in the
+ * Set out by hand on a page 712 by 324, so that the blocks and the finished page have everything in the
  * same place, and the words carry on across the line.
  */
 .scene {
-  --scale: min(100cqi / 712, (100cqb - 68px) / 278);
+  --scale: calc(100cqi / 712);
 
   position: absolute;
   inset: 0;
@@ -20,7 +20,7 @@
   --studio-line: var(--rest, 0.5);
 
   position: absolute;
-  inset: 0 0 68px;
+  inset: 0;
   overflow: clip;
   transition: --studio-line 1.5s cubic-bezier(0.65, 0, 0.12, 1);
 }
@@ -50,13 +50,13 @@
 }
 
 .heading {
-  top: calc(74 * var(--px));
+  top: calc(154 * var(--px));
   left: calc(94 * var(--px));
   font-family: var(--inspace-font), system-ui, sans-serif;
-  font-size: calc(92 * var(--px));
+  font-size: calc(52 * var(--px));
   font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: calc(104 * var(--px));
+  letter-spacing: -0.035em;
+  line-height: calc(72 * var(--px));
 }
 
 .heading br {
@@ -65,10 +65,10 @@
 
 .paragraph,
 .button {
-  top: calc(194 * var(--px));
+  top: calc(240 * var(--px));
   height: calc(56 * var(--px));
   font-family: var(--inspace-font), system-ui, sans-serif;
-  font-size: calc(23 * var(--px));
+  font-size: calc(20 * var(--px));
   letter-spacing: -0.02em;
   line-height: calc(56 * var(--px));
 }
@@ -86,8 +86,8 @@
 
 /* As blocks ------------------------------------------------------------------ */
 
-/* White blocks on the card's own grey, so the card keeps its edges. */
 .blocks {
+  background: #ffffff;
   color: var(--text);
 }
 
@@ -99,7 +99,7 @@
 }
 
 .container {
-  inset: calc(14 * var(--px)) calc(14 * var(--px)) calc(14 * var(--px));
+  inset: 0;
   padding-left: calc(58 * var(--px));
   font-size: calc(18 * var(--px));
   font-weight: 500;
@@ -139,19 +139,19 @@
 }
 
 .block[data-is="heading"] {
-  top: calc(70 * var(--px));
+  top: calc(154 * var(--px));
   right: calc(28 * var(--px));
-  height: calc(112 * var(--px));
+  height: calc(72 * var(--px));
 }
 
 .block[data-is="paragraph"] {
-  top: calc(194 * var(--px));
+  top: calc(240 * var(--px));
   right: calc(230 * var(--px));
   height: calc(56 * var(--px));
 }
 
 .block[data-is="button"] {
-  top: calc(194 * var(--px));
+  top: calc(240 * var(--px));
   right: calc(28 * var(--px));
   left: auto;
   width: calc(190 * var(--px));
@@ -229,43 +229,5 @@
     --studio-line: clamp(0, 0.5 + var(--pointer-x, 0) * 0.54, 1);
 
     transition: --studio-line 0.18s linear;
-  }
-}
-
-/* Square, on a phone: the heading takes two lines, and there's no room for the paragraph. */
-@container (aspect-ratio < 1.4) {
-  .scene {
-    --scale: min(100cqi / 440, (100cqb - 68px) / 340);
-  }
-
-  .heading {
-    top: calc(74 * var(--px));
-    font-size: calc(80 * var(--px));
-    line-height: calc(78 * var(--px));
-  }
-
-  .heading br {
-    display: inline;
-  }
-
-  .paragraph,
-  .block[data-is="paragraph"] {
-    display: none;
-  }
-
-  .block[data-is="heading"] {
-    height: calc(170 * var(--px));
-  }
-
-  .button,
-  .block[data-is="button"] {
-    top: calc(254 * var(--px));
-    right: calc(28 * var(--px));
-    left: calc(28 * var(--px));
-    width: auto;
-  }
-
-  .blocks .button {
-    padding-left: 0;
   }
 }

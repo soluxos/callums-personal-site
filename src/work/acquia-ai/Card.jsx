@@ -39,7 +39,7 @@ const DECISION = [
 const STEPS = [...DECISION, ...DECISION];
 const TYPE = 3;
 
-/** A conversation, very large. Someone asks, and nothing happens until a person has said so. */
+/** One request at a time. Someone asks, and nothing happens until a person has said so. */
 export default function Card({ mode }) {
   const { step, index, lap } = useLoop(STEPS, { mode, rest: "choose" });
   const decisions = Math.floor((index + DECISION.length - TYPE) / DECISION.length);
@@ -96,7 +96,7 @@ export default function Card({ mode }) {
                   data-hidden={!done || undefined}
                   data-stopped={stops || undefined}
                 >
-                  <Icon name={stops ? "stopped" : "done"} size={60} />
+                  <Icon name={stops ? "stopped" : "done"} size={18} />
                   {result}
                 </p>
               </div>

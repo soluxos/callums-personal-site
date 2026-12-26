@@ -22,7 +22,7 @@ const STEPS = [
   ["land", 1000],
   ["next", 1300],
 ];
-const ROWS = 8;
+const ROWS = 7;
 
 /**
  * One navigation, made out of four. Each thing arrives dressed as the product it came from, and by the

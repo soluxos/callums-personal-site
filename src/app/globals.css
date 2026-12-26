@@ -41,8 +41,8 @@
   --radius-card: 10px;
   --spacing-gutter: 16px;
   /* From a card's edge to its text. */
-  --spacing-inset: 20px;
-  --spacing-nav: 64px;
+  --spacing-inset: 16px;
+  --spacing-nav: 56px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -1,7 +1,7 @@
 /*
- * Everything stands on the plinth, where the card's title is, and is measured up from there. The book in
- * hand is a second, solid copy: it takes its place on the shelf exactly, then comes out. It's built at
- * the size it is held and shrunk to stand on the shelf, so it is sharpest when it is closest.
+ * Everything stands on the shelf, and is measured up from it. The book in hand is a second, solid copy:
+ * it takes its place on the shelf exactly, then comes out. It's built at the size it is held and shrunk
+ * to stand on the shelf, so it is sharpest when it is closest.
  */
 
 /* How much the book in hand is being held, from 0 to 1. Registered so that it can ease. */
@@ -12,128 +12,68 @@
 }
 
 .scene {
-  --scale: min(100cqi / 696, 100cqb / 696);
-  --plinth: 68px;
-  --row: 232;
-  --board: 14;
-  /* A book on the shelf, from the library's 76 x 114, and in the hand, from there. */
-  --life: 1.63;
-  --held: 2.24;
-  --drift-x: calc(var(--pointer-x, 0) * -5 * var(--px));
-  --drift-y: calc(var(--pointer-y, 0) * -3 * var(--px));
+  --scale: calc(100cqi / 790);
+  /* How far up the shelf is, and how much larger a book is in the hand than on it. */
+  --stand: 74;
+  --held: 1.72;
 
   position: absolute;
   inset: 0;
-  overflow: clip;
 }
 
-/* The bookcase ------------------------------------------------------------ */
+/* The shelf --------------------------------------------------------------- */
 
-.case {
-  position: absolute;
-  inset: 0 0 var(--plinth);
-  overflow: clip;
-}
-
-/* Steps back a little to make room for the book in hand. */
-.camera {
+.shelf {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 100%;
-  transition: transform 0.8s cubic-bezier(0.5, 0, 0.15, 1);
-}
-
-[data-step="pull"] .camera,
-[data-step="read"] .camera {
-  transform: scale(0.965);
-  transition: transform 1.3s var(--ease-out-soft);
-}
-
-.back,
-.board {
-  position: absolute;
-  right: -5%;
-  left: -5%;
-  bottom: calc(var(--shelf) * var(--row) * var(--px));
-}
-
-/* All flat: two greys and white, so the covers have the colour to themselves. */
-.back {
-  height: calc((var(--row) + 1) * var(--px));
-  background: #dfdfe6;
-}
-
-.board {
-  height: calc(var(--board) * var(--px));
-  background: #ffffff;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
 }
 
 .books {
   position: absolute;
-  bottom: 0;
+  bottom: calc(var(--stand) * var(--px));
   left: 50%;
-  translate: var(--drift-x) 0;
   transform: translateX(calc(var(--middle) * -1 * var(--px)));
   transition: transform 1.2s cubic-bezier(0.62, 0, 0.12, 1);
   will-change: transform;
 }
 
-.column {
+.slot {
   position: absolute;
   bottom: 0;
   left: calc(var(--x) * var(--px));
-}
-
-.slot {
-  position: absolute;
-  bottom: calc((var(--shelf) * var(--row) + var(--board)) * var(--px));
   translate: -50% 0;
+  transition: opacity 0.7s;
 }
 
 .slot[data-taken] {
   visibility: hidden;
 }
 
-/* Between this column and the one before it. */
-.upright {
+/* They step back while there's one to look at. */
+[data-step="pull"] .slot,
+[data-step="read"] .slot {
+  opacity: 0.4;
+}
+
+.board {
   position: absolute;
-  bottom: 0;
-  left: calc(-96 * var(--px));
-  width: calc(14 * var(--px));
-  height: calc(var(--row) * 3 * var(--px));
+  right: 0;
+  bottom: calc((var(--stand) - 5) * var(--px));
+  left: 0;
+  height: calc(5 * var(--px));
   background: #ffffff;
-}
-
-.veil {
-  position: absolute;
-  inset: 0;
-  background: var(--card-surface, var(--color-card));
-  opacity: 0;
-  transition: opacity 0.7s;
-}
-
-[data-step="pull"] .veil,
-[data-step="read"] .veil {
-  opacity: 0.46;
-}
-
-/* The foot of the bookcase, with the card's title on it. */
-.plinth {
-  position: absolute;
-  inset: auto 0 0;
-  height: var(--plinth);
-  background: var(--card-surface, var(--color-card));
 }
 
 /* The book in hand -------------------------------------------------------- */
 
 .held {
-  --size: calc(var(--life) * var(--held) * var(--px));
+  --size: calc(var(--held) * var(--px));
 
   position: absolute;
-  top: calc((100% - var(--plinth)) / 2);
+  top: 50%;
   left: 50%;
-  perspective: calc(1700 * var(--px));
+  perspective: calc(1100 * var(--px));
   transition: --hold 0.7s ease-in-out;
 }
 
@@ -153,20 +93,16 @@
 }
 
 .turn {
-  /* From the middle of the case down to the middle of its place on the shelf. */
-  --from-y: calc(
-    (100cqb - var(--plinth)) / 2 -
-      (var(--shelf) * var(--row) + var(--board) + 57 * var(--life) * var(--fit)) * var(--px)
-  );
+  /* From the middle of the scene down to the middle of its place on the shelf. */
+  --from-y: calc(50cqb - (var(--stand) + 57 * var(--fit)) * var(--px));
   --small: calc(var(--fit) / var(--held));
 
   width: calc(76 * var(--size));
   height: calc(114 * var(--size));
   margin: calc(-57 * var(--size)) 0 0 calc(-38 * var(--size));
   /* Set back by half its thickness, so its cover starts level with the others. */
-  transform: translate3d(calc(var(--from-x) * var(--px) + var(--drift-x)), var(--from-y), 0)
-    rotateY(0deg) scale3d(var(--small), var(--small), var(--small))
-    translateZ(calc(-7 * var(--size)));
+  transform: translate3d(calc(var(--from-x) * var(--px)), var(--from-y), 0) rotateY(0deg)
+    scale3d(var(--small), var(--small), var(--small)) translateZ(calc(-7 * var(--size)));
 }
 
 [data-step="pull"] .turn,
@@ -177,9 +113,8 @@
 
 /* On round to where it began. */
 [data-step="return"] .turn {
-  transform: translate3d(calc(var(--from-x) * var(--px) + var(--drift-x)), var(--from-y), 0)
-    rotateY(360deg) scale3d(var(--small), var(--small), var(--small))
-    translateZ(calc(-7 * var(--size)));
+  transform: translate3d(calc(var(--from-x) * var(--px)), var(--from-y), 0) rotateY(360deg)
+    scale3d(var(--small), var(--small), var(--small)) translateZ(calc(-7 * var(--size)));
   transition: transform 0.74s cubic-bezier(0.5, 0, 0.15, 1);
 }
 
@@ -192,27 +127,18 @@
 @keyframes sway {
   from {
     rotate: y calc(var(--hold) * 5deg);
-    translate: 0 calc(var(--hold) * 2 * var(--px));
+    translate: 0 calc(var(--hold) * 1.5 * var(--px));
   }
 
   to {
     rotate: y calc(var(--hold) * -9deg);
-    translate: 0 calc(var(--hold) * -4 * var(--px));
+    translate: 0 calc(var(--hold) * -2.5 * var(--px));
   }
 }
 
-/* Shallow: a tablet, or right across. */
-@container (aspect-ratio > 1.15) {
+/* On one column there's room for fewer of them. */
+@container (width < 400px) {
   .scene {
-    --scale: min(100cqi / 760, 100cqb / 610);
-    --held: 2.05;
-  }
-}
-
-/* Upright, on a phone. */
-@container (aspect-ratio < 0.85) {
-  .scene {
-    --scale: min(100cqi / 372, 100cqb / 560);
-    --held: 2;
+    --scale: calc(100cqi / 400);
   }
 }

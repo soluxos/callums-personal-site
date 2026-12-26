@@ -13,9 +13,10 @@ const PACE = { rest: 0.034, play: 0.3 };
 
 /**
  * Beans falling for ever: each one leaves by the bottom as it comes in at the top. How roasted one
- * looks depends only on how far it has fallen. `near` ones are few and large, and keep to the sides.
+ * looks depends only on how far it has fallen. `near` ones are few and large, and keep to the sides, and
+ * `few` is a handful, for when there's something else to look at.
  */
-export default function Rain({ mode, seed, near }) {
+export default function Rain({ mode, seed, near, few }) {
   const canvas = useRef(null);
   const state = useRef({ mode, pace: PACE.rest, fallen: 0 });
 
@@ -35,7 +36,7 @@ export default function Rain({ mode, seed, near }) {
 
     const scatterBeans = () => {
       const random = scatter(seed);
-      const count = near ? 6 : 24;
+      const count = few ? 7 : near ? 6 : 24;
       beans = Array.from({ length: count }, (_, at) => {
         const side = at % 2 ? 1 : -1;
         const depth = random();
@@ -124,7 +125,7 @@ export default function Rain({ mode, seed, near }) {
       resize.disconnect();
       rain.wake = undefined;
     };
-  }, [seed, near]);
+  }, [seed, near, few]);
 
   return <canvas ref={canvas} className={styles.rain} aria-hidden="true" />;
 }

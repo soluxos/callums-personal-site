@@ -1,7 +1,6 @@
 /*
- * Everything is sized by the card, whatever shape it is: --hello is the greeting's type size and
- * --name the cursor's, which its arrow and label are drawn in ems of. In an upright card the two of
- * them stack to three times --hello, in the room that --text, the height of the text, leaves.
+ * --hello is the greeting's type size and --name the cursor's, which its arrow and label are drawn in
+ * ems of. The name finishes the sentence.
  */
 .card {
   container-type: size;
@@ -22,11 +21,8 @@
 }
 
 .scene {
-  --text: 83px;
-  /* What's left between the name and the text. */
-  --room: 88px;
-  --hello: min(46cqi, (100cqb - var(--text) - var(--room)) / 3);
-  --name: min(19.2cqi, 0.434 * var(--hello));
+  --hello: 28px;
+  --name: 19px;
 
   position: absolute;
   inset: 0;
@@ -40,12 +36,12 @@
 
 /* The H starts on the same edges as the text below it, not where its own box does. */
 .hello {
-  padding: calc(var(--spacing-inset) - 0.076em) 0 0 calc(var(--spacing-inset) - 0.074em);
+  padding: calc(var(--spacing-inset) - 0.2em) 0 0 calc(var(--spacing-inset) - 0.06em);
   font-size: var(--hello);
   font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 0.86;
-  white-space: nowrap;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  white-space: pre;
 }
 
 /* Each is held to its own width, so that a heavier one doesn't push the next one along. */
@@ -55,8 +51,8 @@
 }
 
 .cursor {
-  top: calc(var(--spacing-inset) + 1.98 * var(--hello));
-  left: var(--spacing-inset);
+  top: calc(var(--spacing-inset) + 0.1 * var(--hello));
+  left: calc(var(--spacing-inset) + 4.15 * var(--hello));
   font-size: var(--name);
 }
 
@@ -64,11 +60,12 @@
 .about {
   position: absolute;
   right: var(--spacing-inset);
-  bottom: calc(var(--spacing-inset) - 1px);
+  bottom: calc(var(--spacing-inset) - 2px);
   left: var(--spacing-inset);
   display: grid;
   gap: 0.5em;
-  line-height: 1.35;
+  max-width: 300px;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -76,62 +73,13 @@
   color: var(--color-muted);
 }
 
-/* Its text takes six lines rather than four. */
-@container (width < 336px) {
-  .scene {
-    --text: 121px;
-  }
-}
-
-/* As large as the titles on the other cards. */
-@media (width < 640px) {
-  .scene {
-    --room: 60px;
-  }
-}
-
-@media (width >= 1600px) {
-  .about {
-    font-size: 18px;
-  }
-
-  .scene {
-    --text: 103px;
-  }
-}
-
-/* Two columns wide: the greeting on one, the cursor on the other, and the text on both. */
-@container (aspect-ratio >= 1.4) {
-  .scene {
-    --hello: min(20cqi, 39cqb);
-    --name: min(9.7cqi, 24cqb);
-  }
-
-  .cursor {
-    top: calc(var(--spacing-inset) + 0.38 * var(--hello));
-    left: calc(50% + var(--spacing-gutter) / 2 + var(--spacing-inset));
-  }
-
-  .about {
-    grid-template-columns: 1fr 1fr;
-    gap: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
-  }
-}
-
-/* The whole page: one line of letters, as large as it goes, and the cursor just off the end of it. */
+/* The whole page: a shorter line. */
 .card[data-shape="page"] {
-  .scene {
-    --hello: min(50cqi, 64cqb);
-    --name: min(17cqi, 0.21 * var(--hello));
-  }
-
   .cursor {
-    top: calc(var(--spacing-inset) + 0.9 * var(--hello));
-    left: min(0.86 * var(--hello), 100cqi - var(--spacing-inset) - 4.7 * var(--name));
+    left: calc(var(--spacing-inset) + 2.2 * var(--hello));
   }
 
   .about {
     display: block;
-    font-size: 16px;
   }
 }

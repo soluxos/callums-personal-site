@@ -1,27 +1,19 @@
-/* The part of the page being checked is 340 x 280, in the middle of whatever is above the title. */
-
 .scene {
-  --title: 60px;
-  --scale: min(100cqi / 340, (100cqb - var(--title)) / 280);
-  --row: 68;
-  --gap: 14;
-  --top: 32;
+  /* The part of the page being checked is 340 wide. */
+  --scale: calc(100cqi / 340);
+  --row: 60;
+  --gap: 16;
+  --top: 48;
   /* The old and the new move as one list. */
   --scroll: 0.85s cubic-bezier(0.6, 0, 0.12, 1);
 
   position: absolute;
-  inset: 0 0 var(--title);
-  display: grid;
-  place-content: center;
-  overflow: clip;
-  /* Things come and go from behind the title, not over it. */
-  mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+  inset: 0;
 }
 
 .page {
-  position: relative;
-  width: calc(340 * var(--px));
-  height: calc(280 * var(--px));
+  position: absolute;
+  inset: 0;
   font-family: var(--evenui-font-page), system-ui, sans-serif;
 }
 
@@ -44,7 +36,8 @@
 
 @keyframes arrive {
   from {
-    transform: translateY(100cqb);
+    opacity: 0;
+    transform: translateY(calc(70 * var(--px)));
   }
 }
 
@@ -54,7 +47,8 @@
 
 @keyframes go {
   to {
-    transform: translateY(-100cqb);
+    opacity: 0;
+    transform: translateY(calc(-70 * var(--px)));
   }
 }
 
@@ -67,9 +61,9 @@
   align-items: center;
   height: 100%;
   border-radius: calc(10 * var(--px));
-  font-size: calc(20 * var(--px));
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: calc(19 * var(--px));
+  font-weight: 550;
+  letter-spacing: -0.015em;
 }
 
 .button {
@@ -117,7 +111,7 @@
 
 /* The odd one out is always the second, until it's fixed. */
 .item:nth-child(2) .button {
-  border-radius: calc(34 * var(--px));
+  border-radius: calc(30 * var(--px));
   transition: border-radius 0.6s var(--spring-snap);
 }
 
@@ -157,9 +151,9 @@
 .finding {
   --colour: var(--e-high);
   --x: 30;
-  --y: 114;
+  --y: 124;
   --w: 280;
-  --h: 68;
+  --h: 60;
   --around: 5;
   --corner: 15;
 
@@ -173,12 +167,12 @@
 }
 
 .set[data-kind="buttons"] .finding {
-  --corner: 39;
+  --corner: 35;
 }
 
 .set[data-kind="switches"] .finding {
   --x: 230;
-  --y: 130;
+  --y: 136;
   --w: 62;
   --h: 36;
   --corner: 23;
@@ -189,7 +183,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: calc(2.5 * var(--px)) solid var(--colour);
+  border: calc(2 * var(--px)) solid var(--colour);
   border-radius: calc(var(--corner) * var(--px));
   background: color-mix(in srgb, var(--colour), transparent 100%);
   transition:
@@ -200,12 +194,12 @@
 
 .finding > b {
   position: absolute;
-  top: calc(-13 * var(--px));
-  left: calc(-13 * var(--px));
+  top: calc(-12 * var(--px));
+  left: calc(-10 * var(--px));
   display: grid;
   place-items: center;
-  width: calc(32 * var(--px));
-  height: calc(32 * var(--px));
+  width: calc(28 * var(--px));
+  height: calc(28 * var(--px));
   border: calc(2.5 * var(--px)) solid #ffffff;
   border-radius: 50%;
   background: var(--colour);
@@ -319,11 +313,9 @@
 .scan {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(120 * var(--px));
-  border-bottom: calc(1.5 * var(--px)) solid rgb(9 9 11 / 0.55);
-  background: linear-gradient(transparent, rgb(9 9 11 / 0.06));
+  height: 1px;
+  background: rgb(9 9 11 / 0.5);
   opacity: 0;
-  transform: translateY(-101%);
 }
 
 .scan[data-active] {
@@ -339,13 +331,6 @@
   }
   100% {
     opacity: 0;
-    transform: translateY(calc(100cqb - var(--title) - 100%));
-  }
-}
-
-/* A phone's card is all but square, so what's said about it needs more air underneath. */
-@media (width < 640px) {
-  .scene {
-    --title: 76px;
+    transform: translateY(calc(100cqb - 100%));
   }
 }

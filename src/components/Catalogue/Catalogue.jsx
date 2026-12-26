@@ -7,7 +7,7 @@ import { registry } from "@/work/registry";
 import styles from "./Catalogue.module.css";
 import Intro from "./Intro";
 
-const INTRO_SIZE = { 4: "1x4", 2: "2x2", 1: "1x3" };
+const INTRO_SIZE = "1x1";
 
 // Cards rise in on the first page someone opens. Coming back to it later, they are just there.
 let arrived = false;
@@ -21,20 +21,20 @@ export default function Catalogue() {
   }, []);
 
   return (
-    <Masonry>
+    <Masonry upright>
       <div {...introCell} className={`${introCell.className} ${styles.intro}`}>
         <div className={styles.card} data-arriving={arriving} style={{ "--turn": 0 }}>
           <Intro />
         </div>
       </div>
-      {registry.map(({ slug, title, meta, href, Card }, index) => (
+      {registry.map(({ slug, title, meta, href, object, Card }, index) => (
         <div key={slug} {...cells[index]}>
           <div
             className={styles.card}
             data-arriving={arriving}
             style={{ "--turn": Math.min(index + 1, 6) }}
           >
-            <WorkCard {...{ slug, title, meta, href, Card }} first={!index} />
+            <WorkCard {...{ slug, title, meta, href, object, Card }} first={!index} />
           </div>
         </div>
       ))}

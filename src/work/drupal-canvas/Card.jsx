@@ -34,7 +34,7 @@ const VISIT = {
   clicks: ["select"],
   leaves: "look",
 };
-const OUTLINED = ["selected", "grab", "open", "close"];
+const OUTLINED = STEPS.map(([name]) => name);
 const AT = Object.fromEntries(STEPS.map(([name], index) => [name, index]));
 
 // How long the hand takes to get here.
@@ -69,8 +69,8 @@ function useHand() {
 }
 
 /**
- * One component, selected in the editor. A corner of it is dragged out until it's the whole page, it
- * changes, and it goes back. If it's in view, the cursor in the intro card comes and does it, whether
+ * One component, selected in the editor. A corner of it is dragged out to make it larger, it changes, and
+ * it goes back. If it's in view, the cursor in the intro card comes and does it, whether
  * it's that card's turn or someone is pointing at this one. If it isn't, another hand does.
  */
 export default function Card({ mode }) {
@@ -113,17 +113,12 @@ export default function Card({ mode }) {
 
   return (
     <Stage mode={mode} ref={scene}>
-      <CanvasUI
-        className={styles.scene}
-        data-open={open || undefined}
-        data-dark={open || undefined}
-        data-dark-opens={step === "close" ? "closing" : ""}
-      >
+      <CanvasUI className={styles.scene} data-open={open || undefined}>
         <div className={styles.window}>
           {[at - 1, at].map(place => (
             <div key={place} className={styles.photo} data-new={place > 0 || undefined}>
               <div>
-                <Photo name={pageOn(place).photo} width={1100} priority={place === 0} />
+                <Photo name={pageOn(place).photo} width={760} priority={place === 0} />
               </div>
             </div>
           ))}

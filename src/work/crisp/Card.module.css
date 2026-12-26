@@ -1,18 +1,19 @@
 /*
  * The page is laid out in card heights: a hello that leaves the top of the first photo showing, then
- * two screens of photos, edge to edge.
+ * two screens of photos.
  */
 
 .scene {
-  --scale: min(100cqi / 696, 100cqb / 696);
-  --hello: 52cqb;
+  --scale: calc(100cqi / 343);
+  --hello: 54cqb;
   --page: calc(var(--hello) + 200cqb);
-  --greeting: 178;
+  --greeting: 72;
   --scroll: 1.5s cubic-bezier(0.72, 0, 0.16, 1);
 
   position: absolute;
   inset: 0;
   overflow: clip;
+  border-radius: calc(12 * var(--px));
 }
 
 .strip {
@@ -31,15 +32,6 @@
   --at: calc(var(--hello) + 100cqb);
 }
 
-/* Shade for the card's title, whatever is going by behind it. */
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 210px;
-  background: linear-gradient(transparent, rgb(8 7 7 / 0.62) 45%, rgb(8 7 7 / 0.94));
-}
-
 .page {
   position: absolute;
   inset: calc(var(--place) * var(--page)) 0 auto;
@@ -47,8 +39,20 @@
 
 .nav {
   position: absolute;
-  top: calc(20 * var(--px));
-  right: calc(20 * var(--px));
+  top: calc(14 * var(--px));
+  right: 50%;
+  translate: 50% 0;
+}
+
+.scene .nav {
+  height: calc(36 * var(--px));
+  padding: 0 calc(5 * var(--px));
+  font-size: calc(12 * var(--px));
+}
+
+.scene .nav > span {
+  height: calc(26 * var(--px));
+  padding: 0 calc(9 * var(--px));
 }
 
 /* It says where you are once you're there. */
@@ -64,7 +68,7 @@
   justify-content: end;
   gap: calc(var(--greeting) * 0.2 * var(--px));
   height: var(--hello);
-  padding: 0 var(--spacing-inset) calc(26 * var(--px));
+  padding: 0 calc(20 * var(--px)) calc(26 * var(--px));
 }
 
 /* The H starts on the same line as the title below it. */
@@ -78,9 +82,9 @@
 }
 
 .hello p + p {
-  width: calc(400 * var(--px));
+  width: calc(270 * var(--px));
   color: rgb(255 255 255 / 0.62);
-  font-size: calc(16 * var(--px));
+  font-size: calc(14 * var(--px));
 }
 
 /* Work -------------------------------------------------------------------- */
@@ -112,82 +116,9 @@
 }
 
 .scene .page figcaption {
-  left: var(--spacing-inset);
-}
+  --title: 22;
 
-/* The names of what's still to come don't cross the card's own title. */
-.page figcaption {
-  transition: opacity 0.4s;
-}
-
-[data-step="shop"] .pair figcaption,
-[data-step="home"] .shop figcaption {
-  opacity: 0;
-}
-
-/* A tablet, across both columns. */
-@container (aspect-ratio > 1.15) {
-  .scene {
-    --scale: min(100cqi / 768, 100cqb / 572);
-    --greeting: 150;
-  }
-}
-
-/* A phone. */
-@container (aspect-ratio < 0.85) {
-  .scene {
-    --scale: min(100cqi / 343, 100cqb / 522);
-    --greeting: 83;
-    --hello: 54cqb;
-  }
-
-  .scene .nav {
-    top: calc(14 * var(--px));
-    right: 50%;
-    height: calc(36 * var(--px));
-    padding: 0 calc(5 * var(--px));
-    font-size: calc(12 * var(--px));
-    translate: 50% 0;
-  }
-
-  .scene .nav > span {
-    height: calc(26 * var(--px));
-    padding: 0 calc(9 * var(--px));
-  }
-
-  .hello p + p {
-    width: calc(270 * var(--px));
-    font-size: calc(14 * var(--px));
-  }
-
-  .scene .page figcaption {
-    --title: 28;
-
-    top: calc(76 * var(--px));
-  }
-
-  .scene .pair figure + figure figcaption {
-    top: calc(18 * var(--px));
-  }
-}
-
-/* A tall card has the room for a hello that fills it, a word to a line. */
-@container (aspect-ratio < 0.58) {
-  .scene {
-    --greeting: 152;
-    --hello: 61cqb;
-  }
-
-  .hello {
-    gap: calc(38 * var(--px));
-  }
-
-  .hello .greeting {
-    line-height: 0.86;
-  }
-
-  .hello .greeting span {
-    display: block;
-    margin-left: 0.045em;
-  }
+  top: auto;
+  bottom: calc(24 * var(--px));
+  left: calc(20 * var(--px));
 }

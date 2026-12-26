@@ -1,12 +1,12 @@
 import Greeting from "./Greeting";
 
-const HELLO = ["Hey,", "I’m"];
-// Along the bottom of one word, back through the other, and home.
+const HELLO = ["Hey, I’m"];
+// Along under the words, back through them, and home.
 const ROUTE = [
-  [4, 0.1, 0.5],
-  [6, 0.1, 0.16],
-  [2, 0.2, 0.12],
-  [0, 0, 0.1],
+  [7, 0.3, 0.7],
+  [4, 0, 0.9],
+  [1, 0, 0.8],
+  [2, 0.2, 0.3],
 ];
 
 /**

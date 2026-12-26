@@ -1,20 +1,16 @@
 .scene {
-  /* Its lowest shapes stay clear of the title, however small the card gets. */
-  --scale: min(100cqi / 340, (100cqb - 60px) / 280);
+  --scale: calc(100cqi / 340);
+  --headline: 30;
 
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: calc(340 * var(--px));
-  height: calc(340 * var(--px));
-  translate: -50% 0;
+  inset: 0;
 }
 
 .headline {
   position: absolute;
   top: calc(116 * var(--px));
   left: 50%;
-  width: calc(310 * var(--px));
+  width: calc(280 * var(--px));
   translate: -50% 0;
   text-wrap: balance;
 }
@@ -80,18 +76,19 @@
   }
 }
 
-/* The last handful carries on the way it was going, off the card. */
+/* The last handful carries on the way it was going, and is gone. */
 .doodles[data-leaving] .doodle {
-  animation: off-the-card 0.5s calc(var(--order) * 14ms) cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  animation: away 0.42s calc(var(--order) * 14ms) cubic-bezier(0.4, 0, 1, 0.6) forwards;
 }
 
-@keyframes off-the-card {
+@keyframes away {
   to {
+    opacity: 0;
     transform: translate(
-        calc(var(--from-x) * 1.7 * var(--px)),
-        calc(var(--from-y) * 1.4 * var(--px))
+        calc(var(--from-x) * 0.45 * var(--px)),
+        calc(var(--from-y) * 0.4 * var(--px))
       )
-      rotate(70deg) scale(0.8);
+      rotate(40deg) scale(0.6);
   }
 }
 

@@ -6,8 +6,8 @@ const LAP = 4000;
 // How long it takes to get anywhere: across to the other card or back, and about on it.
 const FLIGHT = { corner: 560, home: 620, words: 420 };
 // How large it is once it gets there, and while it goes round the letters.
-const AWAY = 0.44;
-const ROAMING = 0.7;
+const AWAY = 0.74;
+const ROAMING = 0.88;
 // How far inside the other card it lets go of what it's dragging, and how long it stays home after.
 const SHORT = 58;
 const HOME = 1600;

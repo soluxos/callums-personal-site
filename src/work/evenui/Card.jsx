@@ -10,7 +10,7 @@ const BUTTONS = {
   kind: "buttons",
   items: ["Start free", "Book a demo"],
   what: "radius",
-  was: "34px",
+  was: "30px",
   now: "10px",
 };
 const PLANS = {

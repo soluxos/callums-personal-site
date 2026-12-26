@@ -9,9 +9,8 @@
   top: 0;
   /* Stops just short, so the focus ring on the first row of cards isn't cut off. */
   background: linear-gradient(#ffffff, #ffffff) top / 100% calc(100% - 6px) no-repeat;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.018em;
+  font-size: 14px;
+  letter-spacing: -0.008em;
 }
 
 .bar {
@@ -35,7 +34,7 @@
  */
 .name,
 .pages a {
-  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 9px) / 0 1px no-repeat;
+  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 8px) / 0 1px no-repeat;
   transition:
     color var(--hover),
     opacity var(--hover),
@@ -107,8 +106,8 @@
 }
 
 .elsewhere svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   transition: scale var(--up);
 }
 
@@ -117,7 +116,7 @@
   transition: scale var(--down);
 }
 
-/* Two columns, then four: the same widths at which the grid changes. */
+/* Two columns, then three, then four: the same widths at which the grid changes. */
 @container (width >= 672px) {
   .bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -129,7 +128,17 @@
   }
 }
 
-@container (width >= 1112px) {
+@container (width >= 1032px) {
+  .bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bar .links {
+    grid-column: span 2;
+  }
+}
+
+@container (width >= 1712px) {
   .bar {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -240,14 +249,13 @@
     flex-direction: column;
     align-self: stretch;
     gap: 0;
-    font-size: 36px;
-    letter-spacing: -0.038em;
-    line-height: 1.1;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   .menu .pages a {
-    padding: 7px 0;
-    background-position: 0 calc(100% - 6px);
+    padding: 10px 0;
   }
 
   .menu .studies {
@@ -255,8 +263,8 @@
     margin: 20px 0 auto;
     padding-top: 14px;
     border-top: 1px solid rgb(0 0 0 / 0.1);
-    font-size: 20px;
-    letter-spacing: -0.024em;
+    font-size: 16px;
+    letter-spacing: -0.012em;
   }
 
   .menu .studies a {

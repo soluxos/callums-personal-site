@@ -27,28 +27,18 @@ function Page({ place }) {
         title="The bookshop"
         src="/images/work/crisp/the-bookshop.webp"
         focus="50% 40%"
-        sizes="(min-width: 1112px) 75vw, (min-width: 640px) 110vw, 210vw"
+        sizes="480px"
       />
       <div className={styles.pair}>
-        <Project
-          title="Plant life"
-          src="/images/about/image-4.jpg"
-          focus="52% 50%"
-          sizes="(min-width: 1112px) 40vw, (min-width: 640px) 60vw, 110vw"
-        />
-        <Project
-          title="House cat"
-          src="/images/about/image-5.jpg"
-          focus="58% 50%"
-          sizes="(min-width: 1112px) 40vw, (min-width: 640px) 60vw, 110vw"
-        />
+        <Project title="Plant life" src="/images/about/image-4.jpg" focus="52% 50%" sizes="360px" />
+        <Project title="House cat" src="/images/about/image-5.jpg" focus="58% 50%" sizes="360px" />
       </div>
     </div>
   );
 }
 
 /**
- * The template's home page: a hello, then the work, edge to edge. It waits on the work. Pages follow on
+ * The template's home page, as it is on a phone: a hello, then the work. It waits on the work. Pages follow on
  * from each other, so scrolling past the end is the start again.
  */
 export default function Card({ mode }) {
@@ -58,7 +48,7 @@ export default function Card({ mode }) {
 
   return (
     <Stage mode={mode}>
-      <CrispUI className={styles.scene} data-step={step} data-dark>
+      <CrispUI className={styles.scene} data-step={step}>
         <div className={styles.strip} style={{ "--lap": top }}>
           {[lap, lap + 1].map(place => (
             <Page key={place} place={place} />

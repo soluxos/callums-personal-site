@@ -1,15 +1,13 @@
 /*
- * The page is 340 wide, a phone's width, and set out by hand from the top so the scroll knows where
- * everything is. Each tile is as tall as the card has room for, so there's one to look at at a time.
+ * The page is 324 wide, and set out by hand from the top so the scroll knows where everything is. A tile
+ * is as tall as the window onto it, so there's one to look at at a time.
  */
 
 .scene {
-  --scale: calc(100cqi / 340);
+  --scale: calc(100cqi / 324);
   --heading: 34;
-  /* Tiles sit this far in, which puts what's in them on the same line as the text and the title. */
-  --edge: calc(8 * var(--px));
-  /* The title gets as much room above it as there is below. */
-  --tile: calc(100cqb - 80px - var(--edge));
+  --edge: 0px;
+  --tile: 100cqb;
   --first: calc(202 * var(--px));
   --second: calc(var(--first) + var(--tile) + 12 * var(--px));
   --third: calc(var(--second) + var(--tile) + 12 * var(--px));
@@ -19,14 +17,7 @@
   position: absolute;
   inset: 0;
   overflow: clip;
-}
-
-/* Under the tile it has stopped at there's only the title. */
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--edge) + var(--tile)) 0 0;
-  background: linear-gradient(transparent, var(--page) 10px);
+  border-radius: calc(12 * var(--px));
 }
 
 .strip {

@@ -1,55 +1,36 @@
-/* In design pixels, on a card 712 square. Everything in a task hangs from its top. */
+/* A panel 336 by 120, at the size it would be in the product. One request fills it, and the next follows. */
 .scene {
-  --unit: min(100cqi / 712, 100cqb / 712);
-  --scale: var(--unit);
-  --type: 78;
-  --choices: 204;
-  --result: 372;
-  --task: 660;
-  /* Where the task in hand sits on the card, and how far it moves up to make room for the answer. */
-  --start: 176;
-  --shift: 176;
+  --scale: calc(100cqi / 336);
+  --task: 120;
 
   position: absolute;
   inset: 0;
   overflow: clip;
-  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent calc(100% - 44px));
+  border-radius: calc(8 * var(--px));
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(15 40 60 / 0.06);
 }
 
 .roll {
   position: absolute;
-  inset: 0 calc(44 * var(--px));
-  transform: translateY(calc((var(--start) - var(--now) * var(--task)) * var(--px)));
-  transition: transform 1.1s var(--spring-glide);
-}
-
-.roll[data-step="result"] {
-  transform: translateY(calc((var(--start) - var(--shift) - var(--now) * var(--task)) * var(--px)));
+  inset: 0 calc(20 * var(--px));
+  transform: translateY(calc(var(--now) * var(--task) * -1 * var(--px)));
+  transition: transform 1s var(--spring-glide);
 }
 
 .task {
   position: absolute;
   inset: calc(var(--at) * var(--task) * var(--px)) 0 auto;
-}
-
-.ask,
-.result {
-  color: var(--text-strong);
-  font-size: calc(var(--type) * var(--px));
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-  text-wrap: balance;
+  height: calc(var(--task) * var(--px));
 }
 
 .ask {
-  max-width: 8.2em;
-  transition: color 0.5s;
-}
-
-/* Decided: what came of it matters more. */
-.ask[data-answered] {
-  color: #a9b4bd;
+  padding-top: calc(20 * var(--px));
+  color: var(--text-strong);
+  font-size: calc(16 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
 }
 
 .ask span {
@@ -59,49 +40,48 @@
 /* Takes no room, so the words after it stay where they're going to be. */
 .ask i {
   display: inline-block;
-  width: calc(4 * var(--px));
-  height: 0.86em;
-  margin: 0 calc(-4 * var(--px) - 0.03em) 0 0.03em;
+  width: 1.5px;
+  height: 1em;
+  margin: 0 calc(-1.5px - 0.03em) 0 0.03em;
   background: var(--primary);
-  vertical-align: -0.1em;
+  vertical-align: -0.14em;
 }
 
-/* The library's own buttons, this many times their size. */
-.choices {
-  --times: 3.625;
-  --scale: calc(var(--times) * var(--unit));
-
+/* What a person decides, and what came of it, in the same place. */
+.choices,
+.result {
   position: absolute;
-  top: calc(var(--choices) * var(--unit));
+  bottom: calc(20 * var(--px));
   display: flex;
-  gap: calc(4 * var(--px));
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(32 * var(--px));
   transition:
     opacity 0.3s,
-    transform 0.8s var(--spring-snap);
+    transform 0.7s var(--spring-snap);
+}
+
+.choices {
+  --scale: calc(100cqi / 336);
 }
 
 .choices[data-hidden],
 .result[data-hidden] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(6px);
 }
 
-.choices > button {
-  font-weight: 600;
-  letter-spacing: -0.03em;
+/* Once there's a result, there's nothing left to decide. */
+.choices:has(+ .result:not([data-hidden])) {
+  opacity: 0;
+  transition-duration: 0.15s;
 }
 
 .result {
-  position: absolute;
-  top: calc(var(--result) * var(--px));
-  display: flex;
-  align-items: center;
-  gap: calc(16 * var(--px));
-  font-size: calc(66 * var(--px));
+  color: var(--text-strong);
+  font-size: calc(14 * var(--px));
+  font-weight: 500;
   white-space: nowrap;
-  transition:
-    opacity 0.35s 0.1s,
-    transform 0.9s 0.05s var(--spring-snap);
 }
 
 .result svg {
@@ -111,67 +91,4 @@
 
 .result[data-stopped] svg {
   color: var(--text-faint);
-}
-
-/* Upright, on a phone: larger for its width. */
-@container (aspect-ratio < 0.85) {
-  .scene {
-    --unit: min(100cqi / 520, 100cqb / 780);
-    --type: 70;
-    --choices: 240;
-    --result: 400;
-    --task: 700;
-    --start: 200;
-    --shift: 190;
-  }
-
-  .roll {
-    inset: 0 calc(30 * var(--px));
-  }
-
-  .choices {
-    --times: 2.9;
-  }
-
-  .result {
-    font-size: calc(50 * var(--px));
-  }
-}
-
-/* Across: all of it fits, so the question only takes one line and nothing has to move out of the way. */
-@container (aspect-ratio > 1.4) {
-  .scene {
-    --unit: min(100cqi / 696, 100cqb / 340);
-    --type: 57;
-    --choices: 84;
-    --result: 176;
-    --task: 420;
-    --start: 58;
-    --shift: 42;
-
-    mask-image: linear-gradient(transparent, #000 6%, #000 74%, transparent calc(100% - 52px));
-  }
-
-  /* On the same edge as the title. */
-  .roll {
-    inset: 0 var(--spacing-inset);
-  }
-
-  .ask {
-    max-width: none;
-    white-space: nowrap;
-  }
-
-  .choices {
-    --times: 2;
-  }
-
-  .result {
-    font-size: calc(48 * var(--px));
-  }
-
-  .result svg {
-    width: calc(46 * var(--px));
-    height: calc(46 * var(--px));
-  }
 }

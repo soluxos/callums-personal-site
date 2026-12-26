@@ -1,41 +1,34 @@
 /*
- * The navigation, at about three times its real size, running off the top of the card. Rows
- * are counted from the bottom one, which is where everything arrives.
+ * The navigation, at its real size: seven rows. They're counted from the bottom one, which is where
+ * everything arrives.
  */
 .scene {
-  --scale: min(100cqi / 696, 100cqb / 696);
-  --panel: 606;
+  --scale: calc(100cqi / 720);
   --row: 88;
   /* How far to the side something waits before it goes in. */
-  --aside: 58;
+  --aside: 90;
   --gap: 6;
-  --inset: 10;
-  /* The room the card's title needs. */
-  --foot: 84px;
+  --inset: 14;
   --move: 1s cubic-bezier(0.6, 0, 0.12, 1);
 
   position: absolute;
   inset: 0;
-  overflow: clip;
-}
-
-.panel,
-.list {
-  position: absolute;
-  bottom: var(--foot);
-  left: var(--spacing-inset);
-  width: calc(var(--panel) * var(--px));
 }
 
 .panel {
-  top: calc(-20 * var(--px));
-  border-radius: calc(10 * var(--px));
+  position: absolute;
+  inset: 0;
+  border-radius: calc(20 * var(--px));
   background: #ffffff;
   box-shadow: 0 0 0 1px var(--chrome-150);
 }
 
 .list {
-  bottom: calc(var(--foot) + var(--inset) * var(--px));
+  position: absolute;
+  right: 50%;
+  bottom: calc(var(--inset) * var(--px));
+  left: 50%;
+  margin: 0 -50cqi;
   transform: translateY(calc(var(--now) * (var(--row) + var(--gap)) * -1 * var(--px)));
   transition: transform var(--move);
 }
@@ -58,7 +51,7 @@
   --back: rgb(255 255 255 / 0);
   --ink: var(--chrome-800);
   --mark: var(--chrome-500);
-  --corner: 6;
+  --corner: 12;
 
   display: flex;
   align-items: center;
@@ -93,7 +86,7 @@
     --back: #5b35b5;
     --ink: #ffffff;
     --mark: #cdb8ff;
-    --corner: 12;
+    --corner: 20;
   }
 
   &[data-from="dam"] {
@@ -120,17 +113,20 @@
 
 .item[data-state="arriving"] {
   transform: translate(calc(var(--aside) * var(--px)), calc(-26 * var(--px))) rotate(-4deg);
-  transition: transform 1.2s var(--spring-glide);
+  transition:
+    opacity 0.3s,
+    transform 1.1s var(--spring-glide);
 }
 
 .item[data-state="waiting"] {
-  transform: translate(100cqi, calc(-60 * var(--px))) rotate(9deg);
+  opacity: 0;
+  transform: translate(calc(260 * var(--px)), calc(-50 * var(--px))) rotate(7deg);
   transition: none;
 }
 
 /* The row that's selected, and the one that's still to be filled. */
 .current {
-  border-radius: calc(6 * var(--px));
+  border-radius: calc(12 * var(--px));
   background: var(--chrome-nav);
   transition: transform 0.7s var(--spring-glide);
 }
@@ -140,15 +136,15 @@
   position: absolute;
   top: calc(28 * var(--px));
   left: 0;
-  width: calc(5 * var(--px));
+  width: calc(6 * var(--px));
   height: calc(32 * var(--px));
   border-radius: calc(2.5 * var(--px));
   background: var(--nav-accent);
 }
 
 .space {
-  border: max(1px, calc(1.5 * var(--px))) dashed var(--chrome-250);
-  border-radius: calc(6 * var(--px));
+  border: 1px dashed var(--chrome-250);
+  border-radius: calc(12 * var(--px));
   opacity: 0;
   transition: opacity 0.12s;
 }
@@ -159,36 +155,9 @@
   transition: opacity 0.35s 0.68s;
 }
 
-/*
- * Rows go out of sight at the top, rather than being cut through. `--over` is what's left up there once
- * as many whole rows as there's room for have been counted, and nothing shows in it.
- */
+/* Rows go out of sight under the top of the panel. There's room at the sides for the one on its way in. */
 .rows {
-  --pitch: calc((var(--row) + var(--gap)) * var(--px));
-  --over: mod(100cqb - var(--foot) - var(--inset) * var(--px), var(--pitch));
-
   position: absolute;
-  inset: 0;
-  mask-image: linear-gradient(transparent, #000 calc(104 * var(--px)));
-  mask-image: linear-gradient(transparent var(--over), #000 calc(var(--over) + var(--pitch)));
-}
-
-/*
- * Upright, on a phone or at the end of a case study. Large enough that there's only room for seven, or
- * the one on its way in would already be in the list.
- */
-@container (aspect-ratio < 0.85) {
-  .scene {
-    --scale: calc(100cqi / 600);
-    --panel: 536;
-    --aside: 34;
-  }
-}
-
-/* Across, on a tablet: fewer rows. */
-@container (aspect-ratio > 1.15) {
-  .scene {
-    --scale: min(100cqi / 760, 100cqb / 520);
-    --panel: 664;
-  }
+  inset: 0 -60cqi;
+  mask-image: linear-gradient(transparent calc(4 * var(--px)), #000 calc(90 * var(--px)));
 }

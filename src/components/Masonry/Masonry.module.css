@@ -58,7 +58,46 @@
 
 /* Straight from 2 to 4: halving keeps every shape a whole number of columns. */
 @container (width >= 1080px) {
-  .grid[data-columns="4"] {
+  .grid[data-columns="4"]:not([data-upright]) {
+    --n: 4;
+
+    > .item {
+      --span: var(--w4);
+      --rows: var(--h4);
+
+      grid-column: var(--c4);
+      grid-row: var(--r4);
+    }
+  }
+}
+
+/* Upright: every card the same height, with as much room around what's on it as it takes up. */
+.grid[data-upright] {
+  --row: calc(var(--column) * 1.135);
+
+  grid-auto-rows: var(--row);
+
+  > .item {
+    --height: calc(var(--rows) * (var(--row) + var(--gap)) - var(--gap));
+  }
+}
+
+@container (width >= 1000px) {
+  .grid[data-upright] {
+    --n: 3;
+
+    > .item {
+      --span: var(--w3);
+      --rows: var(--h3);
+
+      grid-column: var(--c3);
+      grid-row: var(--r3);
+    }
+  }
+}
+
+@container (width >= 1680px) {
+  .grid[data-upright] {
     --n: 4;
 
     > .item {

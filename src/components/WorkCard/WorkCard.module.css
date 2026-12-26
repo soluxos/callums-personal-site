@@ -34,12 +34,36 @@
   user-select: none;
 }
 
+/*
+ * The one thing on the card. It's as wide as the registry says, in columns, and sits in the middle with
+ * space all round it. Whatever's drawn in here sizes itself by it.
+ */
+.object {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  /* Never much more than half the card's height either, or it's on top of its own title. */
+  width: min(
+    var(--wide) * var(--column) * var(--grow, 1),
+    0.57 * var(--height) * var(--shape),
+    100% - 4 * var(--spacing-inset)
+  );
+  aspect-ratio: var(--shape);
+  translate: -50% -50%;
+}
+
+/* A phone is held closer, but its cards are smaller. */
+@media (width < 640px) {
+  .object {
+    --grow: 1.16;
+  }
+}
+
 .title {
   order: 2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: color 0.5s;
 }
 
 /* The whole card is the link. */
@@ -62,7 +86,6 @@
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: color 0.5s;
 }
 
 /* Where it goes: always shown when that is another site, otherwise only once you reach for it. */
@@ -119,77 +142,11 @@
     scale 0.12s ease-out;
 }
 
-/* On a scene that has gone dark to its edges */
-.card:has([data-dark]) .title,
-.card:has([data-dark]):is(:hover, :has(:focus-visible)) .arrow {
-  color: #ffffff;
-}
-
-.card:has([data-dark]) :is(.meta, .arrow) {
-  color: rgb(255 255 255 / 0.62);
-}
-
-/*
- * One that opens out to the edges and closes again: the edge goes straight through the title, so the
- * title steps aside for it, and comes back in the other colour.
- */
-.card:has([data-dark-opens]) {
-  .title,
-  .meta {
-    transition: color 0s 0.4s;
-  }
-
-  .arrow {
-    transition:
-      color 0s 0.4s,
-      opacity 0.25s,
-      transform 0.5s var(--spring-glide);
-  }
-}
-
-.card:has([data-dark-opens][data-dark]) :is(.title, .meta) {
-  animation: step-aside 1.15s;
-}
-
-.card:has([data-dark-opens="closing"]) :is(.title, .meta) {
-  animation: step-aside-again 1.1s;
-}
-
-@keyframes step-aside {
-  14%,
-  72% {
-    opacity: 0;
-  }
-}
-
-@keyframes step-aside-again {
-  14%,
-  66% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card:active,
   .arrow {
     scale: none;
     transition: none;
-  }
-
-  .title,
-  .meta {
-    animation: none !important;
-  }
-}
-
-/* Cards get larger on a wide screen, and so do their labels. */
-@media (width >= 1600px) {
-  .title {
-    font-size: 18px;
-  }
-
-  .meta {
-    font-size: 14px;
   }
 }

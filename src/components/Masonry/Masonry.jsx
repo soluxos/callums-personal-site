@@ -11,13 +11,21 @@ export { arrange } from "./arrange";
  *   const cells = arrange(items.map(item => item.size));
  *   <Masonry>{items.map((item, i) => <div key={item.id} {...cells[i]} />)}</Masonry>
  *
+ * With `upright`, a row is a whole card instead, a little taller than it is wide, so "1x1" is a card and
+ * "2x1" two of them side by side. There are three columns on a laptop, and four with room to spare.
+ *
  * With `fit`, a phone ignores the heights: each card is as tall as what's in it. Those with `data-half`
  * sit two to a row there, so give it to them in pairs.
  */
-export function Masonry({ columns = 4, fit, children }) {
+export function Masonry({ columns = 4, upright, fit, children }) {
   return (
     <div className={styles.root}>
-      <div className={styles.grid} data-columns={columns} data-fit={fit || undefined}>
+      <div
+        className={styles.grid}
+        data-columns={columns}
+        data-upright={upright || undefined}
+        data-fit={fit || undefined}
+      >
         {children}
       </div>
     </div>

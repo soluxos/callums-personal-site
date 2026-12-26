@@ -1,4 +1,4 @@
-/* How far open it is, from the block in the editor (0) to the whole card (1). */
+/* How large it has been made, from as it was (0) to all the room it has (1). */
 @property --canvas-open {
   syntax: "<number>";
   inherits: true;
@@ -19,12 +19,11 @@
 }
 
 .scene {
-  --scale: min(100cqi / 1056, 100cqb / 696);
+  --scale: calc(100cqi / 480);
   --shut: calc(1 - var(--canvas-open));
-  /* The space around the block. The bottom has the title to clear. */
-  --side: calc(8.6cqi * var(--shut));
-  --top: calc(8.4cqb * var(--shut));
-  --foot: calc((3.4cqb + 68px) * var(--shut));
+  --side: calc(7cqi * var(--shut));
+  --top: calc(7cqb * var(--shut));
+  --foot: var(--top);
 
   position: absolute;
   inset: 0;
@@ -42,9 +41,7 @@
   inset: 0;
   /* Until the photo has loaded. */
   background: #1b2733;
-  clip-path: inset(
-    var(--top) var(--side) var(--foot) round calc(var(--radius-card) * var(--canvas-open))
-  );
+  clip-path: inset(var(--top) var(--side) var(--foot));
 }
 
 .photo {
@@ -98,20 +95,16 @@
   background: linear-gradient(transparent, rgb(8 12 24 / 0.62));
 }
 
-/* Set for the open page, and brought down to fit the block. */
 .heading {
   position: absolute;
-  /* Open, its tails stay clear of the card's title. */
-  bottom: calc(
-    var(--foot) + 30 * var(--px) * var(--shut) + max(88 * var(--px), 78px) * var(--canvas-open)
-  );
-  left: calc(var(--side) + 34 * var(--px) - 14 * var(--canvas-open) * var(--px));
+  bottom: calc(var(--foot) + 20 * var(--px));
+  left: calc(var(--side) + 20 * var(--px));
   color: #ffffff;
   font-family: var(--canvas-font-page), serif;
-  font-size: calc(104 * var(--px));
-  letter-spacing: -0.025em;
+  font-size: calc(34 * var(--px));
+  letter-spacing: -0.015em;
   line-height: 1;
-  transform: scale(calc(0.74 + 0.26 * var(--canvas-open)));
+  transform: scale(calc(0.86 + 0.14 * var(--canvas-open)));
   transform-origin: 0 100%;
   white-space: pre;
 }
@@ -125,32 +118,28 @@
   vertical-align: -0.1em;
 }
 
-/* Dragged along with it, and gone by the time there's nothing round it to stand out from. */
+/* Dragged along with it. */
 .outline {
   position: absolute;
   inset: var(--top) var(--side) var(--foot);
-  opacity: min(1, var(--shut) * 4);
 }
 
 .outline > div {
-  --px: 1.25px;
+  --px: 0.9px;
 }
 
 /* The hand ---------------------------------------------------------------- */
 
-/* It has hold of the corner until the edge of the card gets there first. */
 .hand {
   --hand-away: 1;
   --hand-writes: 0;
-  --x: calc(100cqi - max(var(--side), var(--short-x)));
-  --y: calc(100cqb - max(var(--foot), var(--short-y)));
-  --short-x: 60px;
-  --short-y: 72px;
+  --x: calc(100cqi - var(--side));
+  --y: calc(100cqb - var(--foot));
 
   position: absolute;
   top: 0;
   left: 0;
-  font-size: 26px;
+  font-size: 14px;
   transform: translate(
     calc(
       var(--x) * (1 - var(--hand-writes)) + var(--end-x, 0px) * var(--hand-writes) + 160px *
@@ -196,42 +185,5 @@
 @keyframes click {
   50% {
     scale: 0.88;
-  }
-}
-
-/* The label hangs under the arrow, so that there's room for it beside the edge. */
-.hand span {
-  top: 1.5em;
-  right: 0.4em;
-  left: auto;
-}
-
-/* Square, on a phone. */
-@container (aspect-ratio < 1.15) {
-  .hand {
-    --short-x: 25px;
-    --short-y: 60px;
-
-    font-size: 18px;
-  }
-
-  .scene {
-    --scale: min(100cqi / 760, 100cqb / 696);
-    --side: calc(6.6cqi * var(--shut));
-  }
-
-  /* Open, it clears the card's title and lines up with it. */
-  .heading {
-    bottom: calc(var(--foot) + 30 * var(--px) * var(--shut) + 82px * var(--canvas-open));
-    left: calc(
-      var(--side) + 34 * var(--px) * var(--shut) + (var(--spacing-inset) - 2px) * var(--canvas-open)
-    );
-    /* The longest of them, "Stay for the harbour", fits with the page wide open. */
-    font-size: calc(72 * var(--px));
-    transform: scale(calc(0.86 + 0.14 * var(--canvas-open)));
-  }
-
-  .outline > div {
-    --px: 0.9px;
   }
 }
