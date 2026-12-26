@@ -7,6 +7,8 @@
   --half: var(--spacing-gutter);
   --wide: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
   --screen: calc(100svh - var(--spacing-nav));
+  /* As tall as a card on the homepage. */
+  --card: calc((100cqi - 2 * var(--spacing-gutter)) / 3 * 1.135);
 
   container-type: inline-size;
   padding: 0 var(--spacing-gutter) var(--spacing-gutter);
@@ -21,27 +23,27 @@
 /* Words --------------------------------------------------------------------- */
 
 .row h1 {
-  margin-left: -0.055em;
-  font-size: clamp(40px, 13.4cqi, 56px);
+  font-size: 28px;
   font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
 .row h2 {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: -0.034em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
-.lead {
+.lead,
+.text,
+.outcome p {
   max-width: 30em;
-  font-size: 20px;
-  font-weight: 450;
-  letter-spacing: -0.022em;
-  line-height: 1.3;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -49,17 +51,12 @@
 .role p,
 .facts dd,
 .outcome p {
-  font-size: 17px;
-  letter-spacing: -0.014em;
-  line-height: 1.47;
-  text-wrap: pretty;
   color: var(--body);
 }
 
 .text {
   display: grid;
-  gap: 1em;
-  max-width: 34em;
+  gap: 0.8em;
 }
 
 /* Only there once there's a scene beside it to follow. */
@@ -105,95 +102,98 @@
 /* The start ----------------------------------------------------------------- */
 
 .opening {
-  padding-top: 24px;
+  gap: 8px var(--wide);
+  padding-top: 16px;
   padding-bottom: 24px;
 }
 
 .facts {
-  gap: 20px var(--wide);
-  padding-top: 24px;
+  gap: 16px var(--wide);
+  padding-top: 20px;
 }
 
 .facts dt,
 .role h3 {
   padding-bottom: 2px;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--color-muted);
 }
 
-.facts dd {
-  font-size: 16px;
-  line-height: 1.4;
+.facts dd,
+.role p {
+  max-width: 28em;
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .outcome {
-  gap: 20px var(--wide);
-  padding-top: 88px;
+  gap: 12px var(--wide);
+  padding-top: 80px;
 }
 
 .outcome strong {
-  margin-left: -0.06em;
-  font-size: clamp(88px, 27cqi, 160px);
+  font-size: 40px;
   font-weight: 500;
-  letter-spacing: -0.065em;
-  line-height: 0.8;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
 }
 
 /* Chapters ------------------------------------------------------------------ */
 
 .chapter {
   display: grid;
-  gap: 24px var(--half);
+  gap: 20px var(--half);
   padding-top: 72px;
 }
 
 .chapter[data-act] {
-  padding-top: 112px;
-}
-
-.chapter[data-layout="statement"] h2,
-.problem h2 {
-  font-size: 30px;
-  letter-spacing: -0.04em;
+  padding-top: 96px;
 }
 
 .role {
-  gap: 24px var(--wide);
-}
-
-/* Out to the edges of the window. */
-.chapter[data-layout="statement"] > .scene {
-  margin-inline: calc(-1 * var(--spacing-gutter));
-  border-radius: 0;
+  gap: 20px var(--wide);
 }
 
 /* Scenes -------------------------------------------------------------------- */
 
-/* Phones first. Never taller than what's left of the screen under the navigation, on any screen. */
+/*
+ * A card, and a much smaller picture in the middle of it. `--shape` is the shape a scene is drawn at and
+ * `--fill` how much of the card's height it takes; everything in it is sized from the picture.
+ * On a phone a picture is as wide as there's room for, and it's the card that fits round it.
+ */
 .scene {
-  --most: calc(var(--screen) - 16px);
-
   position: relative;
   isolation: isolate;
   overflow: clip;
-  height: min(var(--phone, 520px), max(var(--most), 420px));
+  height: min(var(--phone, 460px), max(var(--screen) - 16px, 400px));
   border-radius: var(--radius-card);
   background: var(--color-card);
 }
 
 .picture {
   position: absolute;
-  inset: 0;
+  inset: 32px 24px;
+}
+
+.picture[inert] {
   user-select: none;
 }
 
-.chapter:is([data-layout="tall"], [data-layout="statement"]) > .scene {
-  height: min(var(--phone, 580px), max(var(--most), 480px));
+/* One that has a ground of its own is a window on it. */
+.scene[data-window] .picture {
+  overflow: clip;
+  border-radius: var(--radius-card);
 }
 
 .scene[data-shape="hero"] {
-  height: min(var(--phone, 720px), max(var(--most), 540px));
+  height: min(var(--phone, 640px), max(var(--screen) - 16px, 540px));
+}
+
+.scene[data-shape="hero"] .picture {
+  inset: 0;
+  border-radius: 0;
 }
 
 /* A tablet: words in two columns, with whatever shows them right across. */
@@ -202,36 +202,48 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .row h1 {
-    font-size: 64px;
-  }
-
-  .opening {
-    padding-top: 32px;
-    padding-bottom: 32px;
-  }
-
-  .problem h2,
-  .outcome strong,
   .role h2 {
     grid-column: 1 / -1;
   }
 
-  .problem .text,
-  .outcome p {
-    grid-column: 2;
+  .scene {
+    --shape: 1.64;
+    --fill: 74%;
+
+    height: 440px;
   }
 
-  .chapter > .scene {
-    height: 520px;
+  .scene .picture {
+    inset: 0;
+    height: var(--fill);
+    aspect-ratio: var(--shape);
+    max-width: calc(100% - 48px);
+    margin: auto;
   }
 
-  .chapter:is([data-layout="tall"], [data-layout="statement"]) > .scene {
-    height: 640px;
+  .chapter[data-layout="tall"] > .scene {
+    --shape: 0.773;
+    --fill: 80%;
+
+    height: 600px;
+  }
+
+  .chapter[data-layout="statement"] > .scene {
+    --shape: 1.895;
+    --fill: 70%;
   }
 
   .scene[data-shape="hero"] {
-    height: 720px;
+    height: 640px;
+  }
+
+  .scene[data-shape="hero"] .picture {
+    inset: 40px 40px;
+    height: auto;
+    aspect-ratio: auto;
+    max-width: none;
+    margin: 0;
+    border-radius: var(--radius-card);
   }
 
   .pair {
@@ -243,7 +255,11 @@
   .pair > .chapter {
     grid-template-rows: subgrid;
     grid-row: span 2;
-    padding-top: 72px;
+  }
+
+  .pair .scene {
+    --shape: 1.34;
+    --fill: 66%;
   }
 
   .pair .row {
@@ -252,101 +268,59 @@
   }
 }
 
-/* A phone on its side: as short as each can go before something's cut off. */
-@media (max-height: 499px) and (min-width: 640px) and (max-width: 1111px) {
-  .chapter > .scene {
-    height: 440px;
-  }
-
-  .chapter:is([data-layout="tall"], [data-layout="statement"]) > .scene {
-    height: 500px;
-  }
-
-  .scene[data-shape="hero"] {
-    height: 580px;
-  }
-}
-
-@container (width >= 1080px) {
+/* The homepage's three columns. */
+@container (width >= 1000px) {
   .row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .row h1 {
-    grid-column: span 2;
-    font-size: clamp(64px, 6.25cqi, 104px);
-  }
-
-  .row h2 {
-    grid-column: span 2;
-    font-size: 32px;
-  }
-
-  .row > :is(.lead, .text),
-  .problem .text {
-    grid-column: 3 / span 2;
-  }
-
-  .lead {
-    padding-top: 2px;
-    font-size: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .opening {
-    padding-top: 28px;
-    padding-bottom: 36px;
+    padding-top: 12px;
+    padding-bottom: 32px;
   }
 
-  .outcome {
-    align-items: end;
-    padding-top: 160px;
-  }
-
-  .outcome strong {
-    grid-column: span 3;
-    font-size: clamp(160px, 17cqi, 280px);
-  }
-
-  .outcome p {
-    grid-column: 4;
-  }
-
-  .chapter {
-    padding-top: 112px;
-  }
-
-  .chapter[data-act] {
-    padding-top: 200px;
-  }
-
-  .chapter[data-layout="statement"] h2,
-  .problem h2,
-  .chapter[data-layout="tall"] h2 {
-    font-size: clamp(40px, 3.13cqi, 52px);
-    line-height: 1.06;
-  }
-
-  .chapter[data-layout="statement"] h2,
-  .problem h2 {
-    grid-column: span 3;
-  }
-
-  .chapter[data-layout="statement"] .text {
-    grid-column: 4;
-    align-self: end;
-  }
-
-  .problem {
-    row-gap: 40px;
+  /* Under the text, not the title. */
+  .facts > :nth-child(odd) {
+    grid-column: 2;
   }
 
   .role h2 {
     grid-column: auto;
+    grid-row: 1 / span 3;
+  }
+
+  .role > div {
+    grid-column: 2 / span 2;
+  }
+
+  .role p {
+    max-width: 34em;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .outcome {
+    align-items: end;
+    padding-top: 128px;
+  }
+
+  .outcome strong {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .chapter,
+  .pair > .chapter {
+    padding-top: 96px;
+  }
+
+  .chapter[data-act] {
+    padding-top: 144px;
   }
 
   /* The words keep up with the scene for as long as it's beside them. */
   .chapter:is([data-layout="side"], [data-layout="tall"]) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
 
     > .row {
       grid-template-columns: 1fr;
@@ -358,16 +332,16 @@
     }
 
     > .scene {
-      grid-area: 1 / 2 / auto / span 3;
+      grid-area: 1 / 2 / auto / -1;
     }
 
     &[data-flip] {
       > .row {
-        grid-column: 4;
+        grid-column: -2;
       }
 
       > .scene {
-        grid-column: 1 / span 3;
+        grid-column: 1 / -2;
       }
     }
   }
@@ -375,67 +349,49 @@
   /* It's the row that ends with the scene, so the words can't go on over what's under it. */
   .follows {
     position: sticky;
-    top: calc(var(--spacing-nav) + 24px);
+    top: calc(var(--spacing-nav) + 16px);
     display: grid;
-    gap: 16px;
+    gap: 12px;
     align-self: start;
-  }
-
-  /* The heading starts level with the scene, and the words end level with it. */
-  .chapter[data-layout="tall"] {
-    > .row {
-      grid-column: 1 / span 2;
-      align-content: space-between;
-      padding-block: 4px 8px;
-    }
-
-    > .scene {
-      grid-column: 3 / span 2;
-    }
-
-    &[data-flip] {
-      > .row {
-        grid-column: 3 / span 2;
-      }
-
-      > .scene {
-        grid-column: 1 / span 2;
-      }
-    }
-
-    .text {
-      max-width: 26em;
-    }
-  }
-
-  .pair > .chapter {
-    padding-top: 112px;
+    padding-block: 14px;
   }
 
   .pair .row > * {
-    grid-column: auto;
     max-width: 28em;
   }
 
-  .scene[data-shape="hero"] {
-    /* What's left of the screen under the opening, so that all of it can be seen at once. */
-    height: clamp(560px, 100svh - 268px, 60cqi);
-  }
-
-  .chapter > .scene {
-    height: clamp(480px, min(45cqi, var(--most)), 720px);
-  }
-
+  .scene,
   .pair .scene {
-    height: clamp(440px, min(37cqi, var(--most)), 620px);
+    height: var(--card);
   }
 
   .chapter[data-layout="tall"] > .scene {
-    height: clamp(560px, min(64cqi, var(--most)), 1040px);
+    height: clamp(560px, 1.3 * var(--card), 760px);
   }
 
   .chapter[data-layout="statement"] > .scene {
-    height: clamp(520px, min(54cqi, var(--most)), 920px);
+    height: clamp(480px, 1.15 * var(--card), 680px);
+  }
+
+  /* What's left of the screen under the opening, so that all of it can be seen at once. */
+  .scene[data-shape="hero"] {
+    height: clamp(560px, var(--screen) - 160px, 54cqi);
+  }
+
+  .scene[data-shape="hero"] .picture {
+    inset: 56px max(56px, 50% - 580px);
+  }
+}
+
+/* And its four. */
+@container (width >= 1680px) {
+  .page > * {
+    --card: calc((100cqi - 3 * var(--spacing-gutter)) / 4 * 1.135);
+    --columns: 4;
+  }
+
+  .row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -495,8 +451,8 @@
 
 .shot figcaption {
   max-width: 44em;
-  padding: 12px var(--spacing-inset) 0;
-  font-size: 15px;
+  padding: 8px var(--spacing-inset) 0;
+  font-size: 12px;
   line-height: 1.45;
   text-wrap: pretty;
   color: var(--color-muted);

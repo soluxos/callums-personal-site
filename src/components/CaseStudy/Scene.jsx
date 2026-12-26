@@ -12,15 +12,16 @@ const Picture = memo(function Picture({ of: Animation, mode }) {
 });
 
 /**
- * A grey card holding one animation. The one nearest the middle of the screen plays; the rest wait.
+ * A grey card with one small animation in the middle of it. The one nearest the middle of the screen plays; the rest wait.
  * Two side by side take turns.
  *
  * shape  "hero" for the first one, which fits the screen. Leave it out for the rest: the chapter's
  *        layout decides how large they are.
  * phone  how tall it is on a phone, in pixels, when what it shows needs less (or more) than usual.
+ * window for a scene with a colour of its own behind it, which would otherwise run on past its edges.
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
-export default function Scene({ shape, phone, label, children: Animation, ...props }) {
+export default function Scene({ shape, phone, label, window, children: Animation, ...props }) {
   const { ref, mode, near, onLap, handlers } = useStage({ autoplay: true });
   return (
     <LoadContext value={whenToLoad(near, shape === "hero")}>
@@ -31,17 +32,14 @@ export default function Scene({ shape, phone, label, children: Animation, ...pro
           {...props}
           className={styles.scene}
           data-shape={shape}
+          data-window={window || shape === "hero" || undefined}
           style={phone ? { "--phone": `${phone}px` } : undefined}
           role={label ? "img" : undefined}
           aria-label={label}
         >
-          {label ? (
-            <div inert className={styles.picture}>
-              <Picture of={Animation} mode={mode} />
-            </div>
-          ) : (
+          <div inert={Boolean(label)} className={styles.picture}>
             <Picture of={Animation} mode={mode} />
-          )}
+          </div>
         </div>
       </LapContext>
     </LoadContext>

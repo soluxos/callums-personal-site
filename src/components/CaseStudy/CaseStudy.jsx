@@ -7,7 +7,7 @@ export function CaseStudy(props) {
   return <main className={styles.page} {...props} />;
 }
 
-/** The name, very large, and a sentence or two on what it is. Four lines at most, so the hero fits. */
+/** The name, and a sentence or two on what it is. Four lines at most, so the hero fits. */
 export function Opening({ title, children }) {
   return (
     <header className={`${styles.row} ${styles.opening}`}>
@@ -31,7 +31,7 @@ export function Facts({ items }) {
   );
 }
 
-/** What came of it, as one very large figure and a sentence. */
+/** What came of it, as one figure and a sentence. */
 export function Outcome({ figure, children }) {
   return (
     <section className={`${styles.row} ${styles.outcome}`}>
@@ -75,9 +75,9 @@ export function Problem({ question, children }) {
  * A heading and a few lines of text, and whatever shows it. The layout sets the size of a `Scene`
  * inside it. Never use the same one twice running.
  *
- * layout  "statement"  the page's best moment, once: a large heading, then edge to edge
- *         "side"       words in one column, which follow along beside a scene three columns wide
- *         "tall"       half and half, for something that runs down
+ * layout  "statement"  the page's best moment, once: words, then a scene right across the page
+ *         "side"       words in one column, which follow along beside a scene in the rest
+ *         "tall"       the same, for something that runs down
  *         "plain"      words, then whatever's under them, on the page's own columns
  * flip    puts the scene on the left, for "side" and "tall"
  * text    a paragraph, or an array of them
@@ -98,7 +98,11 @@ export function Chapter({ title, text, layout = "plain", flip, act, children }) 
       data-act={act ? "" : undefined}
     >
       <div className={styles.row}>
-        {layout === "side" ? <div className={styles.follows}>{words}</div> : words}
+        {layout === "side" || layout === "tall" ? (
+          <div className={styles.follows}>{words}</div>
+        ) : (
+          words
+        )}
       </div>
       {children}
     </section>
