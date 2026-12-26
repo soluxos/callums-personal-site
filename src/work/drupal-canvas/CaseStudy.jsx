@@ -156,7 +156,10 @@ export default function DrupalCanvas() {
         title="AI, built in"
         text="AI was a requirement, so it was built in to feel as seamless as possible. Ask for something and it becomes part of the page."
       >
-        <Scene label="A request for a three day plan becomes a new section of the page. Then someone rewrites one of its headings by hand.">
+        <Scene
+          window
+          label="A request for a three day plan becomes a new section of the page. Then someone rewrites one of its headings by hand."
+        >
           {AskFor}
         </Scene>
       </Chapter>
