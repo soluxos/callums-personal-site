@@ -111,7 +111,7 @@
 }
 
 /* What's in a library is drawn a little under its real size, with more room round it. */
-@container (width >= 640px) {
+@media (width >= 672px) {
   .grid[data-fit] > .item > * > :first-child {
     scale: 0.86;
   }

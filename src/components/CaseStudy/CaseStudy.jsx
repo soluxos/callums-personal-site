@@ -147,9 +147,13 @@ export function Arrives({ slug, children }) {
   );
 }
 
-/** Frames next to each other, on the page's columns. `wide` ones take two. */
-export function Frames({ children }) {
-  return <div className={styles.frames}>{children}</div>;
+/** Frames next to each other, on the page's columns, or half the page each. `wide` ones take two. */
+export function Frames({ halves, children }) {
+  return (
+    <div className={styles.frames} data-halves={halves || undefined}>
+      {children}
+    </div>
+  );
 }
 
 /**
@@ -159,6 +163,7 @@ export function Frames({ children }) {
  * width, height  the file's own, in pixels, with `density` of them to one of the screen's
  * part           [left, top, across, down], in the screenshot's own (screen) pixels. Always the corner of
  *                something, so that nothing's cut off on that side. Leave it out for all of it
+ * phone          a `part` of its own, for one that would be too small to read there
  * size           how wide it is, in pixels, when there's room
  */
 export function Frame({
@@ -168,32 +173,33 @@ export function Frame({
   height,
   density = 2,
   part = [0, 0, width / density, height / density],
+  phone = part,
   size,
   wide,
   caption,
   children,
 }) {
-  const [left, top, across, down] = part;
+  const real = width / density;
+  const vars = ([left, top, across, down], on = "") => ({
+    [`--${on}left`]: left,
+    [`--${on}top`]: top,
+    [`--${on}across`]: across,
+    [`--${on}down`]: down,
+  });
   return (
     <figure className={styles.frame} data-wide={wide || undefined}>
       <div style={{ "--size": `${size}px` }}>
         {children ?? (
           <div
             className={styles.part}
-            style={{
-              "--left": left,
-              "--top": top,
-              "--across": across,
-              "--real": width / density,
-              aspectRatio: `${across} / ${down}`,
-            }}
+            style={{ "--real": real, ...vars(part), ...vars(phone, "phone-") }}
           >
             <Image
               src={src}
               alt={alt}
               width={width}
               height={height}
-              sizes={`${Math.round((width / density / across) * size)}px`}
+              sizes={`(width < 672px) ${Math.round((real / phone[2]) * 340)}px, ${Math.round((real / part[2]) * size)}px`}
             />
           </div>
         )}

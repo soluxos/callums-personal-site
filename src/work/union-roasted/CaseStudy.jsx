@@ -130,6 +130,7 @@ export default function UnionRoasted() {
           alt="The Union Roasted home page: a full-width photo of coffee plants under the navigation, and new arrivals below it"
           width={2400}
           height={1735}
+          phone={[133, 0, 844, 867]}
         />
       </Chapter>
 

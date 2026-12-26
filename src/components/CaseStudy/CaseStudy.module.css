@@ -134,10 +134,10 @@
 }
 
 .outcome strong {
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
 /* Chapters ------------------------------------------------------------------ */
@@ -304,11 +304,6 @@
     padding-top: 128px;
   }
 
-  .outcome strong {
-    font-size: 48px;
-    line-height: 1;
-  }
-
   .chapter,
   .pair > .chapter {
     padding-top: 96px;
@@ -430,22 +425,38 @@
 }
 
 .part {
+  --l: var(--phone-left);
+  --t: var(--phone-top);
+  --a: var(--phone-across);
+  --d: var(--phone-down);
+
   container-type: inline-size;
   position: relative;
+  aspect-ratio: var(--a) / var(--d);
   overflow: clip;
   border-radius: var(--radius-card);
   background: #ffffff;
 }
 
 .part img {
-  --by: calc(100cqi / var(--across));
+  --by: calc(100cqi / var(--a));
 
   position: absolute;
-  top: calc(var(--top) * var(--by) * -1);
-  left: calc(var(--left) * var(--by) * -1);
+  top: calc(var(--t) * var(--by) * -1);
+  left: calc(var(--l) * var(--by) * -1);
   width: calc(var(--real) * var(--by));
   max-width: none;
   height: auto;
+}
+
+/* By the window: a frame is a container itself, so it would only be asking how wide it is. */
+@media (width >= 672px) {
+  .part {
+    --l: var(--left);
+    --t: var(--top);
+    --a: var(--across);
+    --d: var(--down);
+  }
 }
 
 @container (width >= 640px) {
@@ -468,7 +479,11 @@
     grid-auto-rows: minmax(var(--card), auto);
   }
 
-  .chapter > :is(.frame, .frames, .pair) {
+  .frames[data-halves] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapter > :is(.frame, .frames) {
     grid-column: 1 / -1;
   }
 

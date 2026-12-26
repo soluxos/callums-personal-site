@@ -92,6 +92,7 @@ export default function DrupalCanvas() {
             height={1178}
             density={1.5}
             part={[0, 190, 906.7, 343]}
+            phone={[0, 190, 500, 343]}
             size={640}
             caption="Pages from the design system. Every field has its states, and a line on when to use it."
           />
@@ -120,6 +121,7 @@ export default function DrupalCanvas() {
           width={2880}
           height={2080}
           part={[0, 86, 1440, 708]}
+          phone={[0, 86, 660, 560]}
           size={960}
           caption="The page editor, with templates open. The shell stays as small as it can, and only grows when a task needs more. I designed it, and the Canvas engineers built it."
         />
@@ -142,6 +144,7 @@ export default function DrupalCanvas() {
           width={2880}
           height={2080}
           part={[40, 126, 1400, 512]}
+          phone={[340, 166, 480, 420]}
           size={960}
           caption="The code editor itself, which I also designed."
         />

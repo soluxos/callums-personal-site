@@ -115,6 +115,7 @@ export default function SiteStudio() {
           height={918}
           density={1}
           part={[368, 365, 1312, 552]}
+          phone={[368, 365, 640, 552]}
           alt="The layout canvas of a hero component: containers inside containers, with one of them selected"
         />
       </Chapter>

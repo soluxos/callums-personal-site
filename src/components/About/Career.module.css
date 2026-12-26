@@ -15,16 +15,16 @@
 }
 
 .career {
-  padding-top: 112px;
+  padding-top: 96px;
 }
 
 .career h2 {
-  max-width: 18em;
+  max-width: 19em;
   padding: 0 var(--spacing-inset);
-  font-size: 30px;
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
@@ -33,15 +33,15 @@
  * fit what's left. So the page never moves.
  */
 .band {
-  --full: 300px;
-  --short: 104px;
-  --years: 30px;
+  --full: 168px;
+  --short: 88px;
+  --years: 26px;
 
   position: sticky;
   z-index: 10;
   top: calc(var(--spacing-nav) - var(--full) + var(--short));
   height: var(--full);
-  margin: 32px calc(-1 * var(--spacing-gutter)) 0;
+  margin: 20px calc(-1 * var(--spacing-gutter)) 0;
   background: #ffffff;
   transition:
     opacity 0.3s,
@@ -134,9 +134,9 @@
 .design span,
 .engineering span {
   position: absolute;
-  font-size: clamp(15px, min(26cqb, max(5.5cqi, 22px)), 88px);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -150,7 +150,7 @@
  */
 .head {
   --color-card: #ffffff;
-  --large: clamp(15px, min(10cqb, 4.4cqi), 34px);
+  --large: 15px;
 
   position: absolute;
   z-index: 2;
@@ -188,8 +188,8 @@
   left: var(--spacing-gutter);
   height: var(--years);
   color: var(--color-muted);
-  font-size: 13px;
-  line-height: 26px;
+  font-size: 12px;
+  line-height: 24px;
 
   /* Half the width of a year, and how close is too close, as parts of the whole. */
   --middle: 0.04;
@@ -218,52 +218,46 @@
 /* The jobs ------------------------------------------------------------------ */
 
 .jobs {
-  padding: 24px var(--spacing-inset) 0;
+  padding: 16px var(--spacing-inset) 0;
 }
 
 .jobs li {
   display: grid;
   gap: 0 calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
-  padding: 40px 0;
-  scroll-margin-top: calc(var(--spacing-nav) + 104px);
+  padding: 20px 0;
+  scroll-margin-top: calc(var(--spacing-nav) + 88px);
 }
 
 .jobs h3 {
-  font-size: 26px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: -0.034em;
-  line-height: 1.12;
-  text-wrap: balance;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
 }
 
 .jobs li > p {
-  padding-top: 6px;
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--color-muted);
 }
 
-.jobs li > p span {
-  display: block;
+.jobs li > p span::before {
+  content: "\2002·\2002";
 }
 
 .jobs div {
   display: grid;
-  gap: 1em;
+  gap: 0.8em;
   max-width: 34em;
-  padding-top: 16px;
-  font-size: 17px;
-  letter-spacing: -0.014em;
-  line-height: 1.47;
+  padding-top: 8px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
   text-wrap: pretty;
   color: var(--body);
 }
 
 @container (width >= 640px) {
-  .band {
-    --full: 400px;
-  }
-
   .years {
     --middle: 0.018;
     --near: 0.05;
@@ -276,59 +270,35 @@
 
   .jobs div {
     grid-area: 1 / 2 / span 2;
-    padding-top: 4px;
+    padding-top: 0;
   }
 }
 
-@container (width >= 1080px) {
+@container (width >= 1000px) {
   .career {
-    padding-top: 180px;
-  }
-
-  .career h2 {
-    font-size: clamp(40px, 3.13cqi, 52px);
-    line-height: 1.06;
+    padding-top: 144px;
   }
 
   .band {
-    --full: clamp(360px, min(36cqi, 100svh - 300px), 640px);
-    --short: 128px;
-
-    margin-top: 48px;
+    --full: 200px;
   }
 
   .years {
     --middle: 0.01;
     --near: 0.03;
-
-    font-size: 14px;
   }
 
   .jobs {
-    padding-top: 40px;
+    padding-top: 24px;
   }
 
   .jobs li {
-    padding: 56px 0 72px;
-    scroll-margin-top: calc(var(--spacing-nav) + 128px);
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+    padding: 28px 0;
   }
 
-  .jobs h3 {
-    font-size: clamp(32px, 2.8cqi, 44px);
-    letter-spacing: -0.04em;
-    line-height: 1.06;
-  }
-
-  .jobs li > p {
-    padding-top: 10px;
-  }
-
-  .jobs li > p span {
-    display: inline;
-  }
-
-  .jobs li > p span::before {
-    content: "\2002·\2002";
+  .jobs div {
+    grid-column: 2 / span 2;
   }
 }
 

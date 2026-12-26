@@ -10,7 +10,7 @@ import {
   Outcome,
   Problem,
   Frame,
-  Pair,
+  Frames,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -144,13 +144,13 @@ export default function AcquiaAI() {
         >
           {Allowed}
         </Scene>
-        <Pair>
+        <Frames halves>
           {REFUSALS.map(([version, Refusal]) => (
             <Frame key={version} size={360} caption={version}>
               <Refusal />
             </Frame>
           ))}
-        </Pair>
+        </Frames>
       </Chapter>
 
       <Chapter

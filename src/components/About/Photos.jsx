@@ -36,7 +36,7 @@ const STRIP = [
   ["photos/lily.webp", "Yellow azaleas", 0.75, "46% 50%"],
 ];
 // How many of them are in the window to begin with.
-const FIRST = 2;
+const FIRST = 4;
 
 function Photo({ of: [file, alt, shape, focus], tall, hidden, eager }) {
   return (
@@ -45,7 +45,7 @@ function Photo({ of: [file, alt, shape, focus], tall, hidden, eager }) {
         src={`/images/${file}`}
         alt={hidden ? "" : alt}
         fill
-        sizes={`${Math.round((tall ? 620 : 310) * Math.max(shape, 1.5))}px`}
+        sizes={`${Math.round((tall ? 360 : 180) * Math.max(shape, 1.5))}px`}
         loading={eager ? "eager" : undefined}
         fetchPriority={eager ? "high" : undefined}
         draggable={false}
