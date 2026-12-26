@@ -89,7 +89,11 @@ export default function Progress({ mode }) {
 
   return (
     <Stage mode={mode}>
-      <TaleUI className={styles.scene} data-new={last !== null || undefined}>
+      <TaleUI
+        className={styles.scene}
+        data-new={last !== null || undefined}
+        onFocusCapture={event => event.target.matches(":focus-visible") && setTaken(true)}
+      >
         <div className={styles.covers}>
           {[last, read.index]
             .filter(index => index !== null)

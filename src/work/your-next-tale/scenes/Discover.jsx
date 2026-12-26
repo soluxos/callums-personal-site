@@ -44,7 +44,10 @@ export default function Discover({ mode }) {
 
   return (
     <Stage mode={mode}>
-      <TaleUI className={styles.scene}>
+      <TaleUI
+        className={styles.scene}
+        onFocusCapture={event => event.target.matches(":focus-visible") && setTaken(true)}
+      >
         {BOOKS.map((name, index) => (
           <article
             key={name}

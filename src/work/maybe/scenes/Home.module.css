@@ -4,9 +4,6 @@
   --scale: calc((100cqi - 28px) / 340);
   --heading: 31;
   --text: 13.5;
-  /* Grey cards on a white page, as they are on the site. */
-  --page: #e8e8eb;
-  --surface: #f3f3f5;
 
   position: absolute;
   inset: 14px;
@@ -16,6 +13,12 @@
   overflow: clip;
   border-radius: 6px;
   background: #ffffff;
+}
+
+/* Grey cards on a white page, as they are on the site. Twice, to outdo the library's own. */
+.scene.scene {
+  --page: #e8e8eb;
+  --surface: #f3f3f5;
 }
 
 .nav {

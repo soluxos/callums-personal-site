@@ -49,7 +49,7 @@
 }
 
 /* The same book twice: what's still to read, and over it what has been. */
-.cover > * {
+.covers .cover > * {
   position: absolute;
   inset: 0;
 }

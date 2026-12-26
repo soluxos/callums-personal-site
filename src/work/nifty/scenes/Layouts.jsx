@@ -24,7 +24,10 @@ export default function Layouts({ mode }) {
 
   return (
     <Stage mode={mode}>
-      <NiftyUI className={styles.scene}>
+      <NiftyUI
+        className={styles.scene}
+        onFocusCapture={event => event.target.matches(":focus-visible") && setTaken(true)}
+      >
         <div className={styles.page}>
           <Layout number={number} />
         </div>

@@ -27,6 +27,9 @@ const ROUND = [
   ["read", "want"],
 ];
 
+// The order they start out in, which is the order the keyboard goes through them.
+const BOOKS = SHELVES.flatMap(([id]) => START[id]);
+
 const shelfOf = (shelves, name) => SHELVES.map(([id]) => id).find(id => shelves[id].includes(name));
 
 const move = (shelves, name, to) => ({
@@ -126,6 +129,7 @@ export default function Bookcase({ mode }) {
         aria-label="A bookcase"
         onPointerDownCapture={() => setTaken(true)}
         onKeyDownCapture={() => setTaken(true)}
+        onFocusCapture={event => event.target.matches(":focus-visible") && setTaken(true)}
       >
         <div className={styles.case}>
           {SHELVES.map(([id, text], row) => (
@@ -134,22 +138,20 @@ export default function Bookcase({ mode }) {
               <span>{shelves[id].length}</span>
             </p>
           ))}
-          {Object.keys(COVERS)
-            .filter(book => shelfOf(shelves, book))
-            .map(book => (
-              <button
-                key={book}
-                type="button"
-                className={styles.slot}
-                style={where(book)}
-                aria-label={`${COVERS[book].title}, ${COVERS[book].author}`}
-                aria-pressed={book === name}
-                data-out={book === name || book === last || undefined}
-                onClick={() => take(book)}
-              >
-                <Book name={book} scale="var(--small)" />
-              </button>
-            ))}
+          {BOOKS.map(book => (
+            <button
+              key={book}
+              type="button"
+              className={styles.slot}
+              style={where(book)}
+              aria-label={`${COVERS[book].title}, ${COVERS[book].author}`}
+              aria-pressed={book === name}
+              data-out={book === name || book === last || undefined}
+              onClick={() => take(book)}
+            >
+              <Book name={book} scale="var(--small)" />
+            </button>
+          ))}
         </div>
 
         <div className={styles.hand}>

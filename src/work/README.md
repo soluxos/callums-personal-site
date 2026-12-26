@@ -12,8 +12,9 @@ src/work/<slug>/
   scenes/           animations, built only from ui/
 ```
 
-`registry.js` lists everything on the homepage. `src/app/case-studies/<slug>/page.jsx` holds the
-page's title and description. Images are in `public/images/case-studies/<slug>/`.
+`registry.js` lists everything on the homepage. Every card goes to a page on this site, never straight to
+somewhere else: a link out belongs in that page's facts. `src/app/case-studies/<slug>/page.jsx` holds the
+page's title and description, and `public/images/social/<slug>.jpg` is its picture for sharing, 1200 × 630. Images are in `public/images/case-studies/<slug>/`.
 
 ## The idea
 
@@ -94,9 +95,13 @@ A visitor should know what it is and what came of it within thirty seconds, then
 moment they'd describe to someone else. Every page has the same parts and the same voice, but no two
 have the same floor plan.
 
-1. `Opening`: the name and about 30 words on what it is and what Callum did. Four lines at most.
+1. `Opening`: the name and about 30 words on what it is and what Callum did. Four lines at most, with as
+   much empty page above and below as there is round anything on the homepage. An intro that starts right
+   under the menu and stops right above the picture was "cramped", with "no beautiful spacing".
 2. `Arrives` around a `Scene shape="hero"`: the product, working. Visitors can really use it. It demos
-   itself until they do. All of it fits on the first screen, so check it at 1440 by 900 and 1280 by 720.
+   itself until they do. It's never taller than a screen, and the top half or more of it shows before
+   anyone scrolls, so check it at 1440 by 900 and 1280 by 720. A white page needs the card's grey round it
+   on a phone too, or it's lost against the site.
 3. `Facts`: Role, Team, When, and one more.
 4. The outcome: `Outcome figure="…"`, or a `Chapter` with a scene that shows it. Only something
    that's already true and already on the live page. Leave it out if there isn't one.
@@ -119,6 +124,12 @@ have the same floor plan.
 
 Only 1 to 5 and `More` have a fixed place. From there on, the order, the headings and the shapes are
 different on every page: if two could be swapped without anyone noticing, one of them is wrong.
+
+### Short pages
+
+Side projects have less to say, so they say less: `Opening`, the hero, `Facts` with a link to the real
+thing, one or two chapters, and `More`. No problem, role or library. See `nifty/`, `crisp/`, `maybe/` and
+`your-next-tale/`. Short isn't an excuse for a still picture: the hero still works.
 
 ### Layouts
 

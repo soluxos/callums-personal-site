@@ -22,14 +22,17 @@
   --picture-y: round((var(--products-y) + var(--text) * 3.4) * var(--px), 1px);
   /* Lands on the corners of the window itself. */
   --picture-radius: calc(var(--radius-card) / var(--times));
-  /* Grey cards on a white page, so that a page in one of its own pictures matches the page it's on. */
-  --page: #ffffff;
-  --surface: #f3f3f5;
 
   position: absolute;
   inset: 0;
   overflow: clip;
   background: var(--page);
+}
+
+/* Grey cards on a white page, so that a page in one of its own pictures matches the page it's on. */
+.scene.scene {
+  --page: #ffffff;
+  --surface: #f3f3f5;
 }
 
 /* The one point that stays put, all the way in. */
