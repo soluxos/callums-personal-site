@@ -1,0 +1,108 @@
+.scene {
+  --scale: calc(100cqi / 326);
+  --large: 1.9;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(28 * var(--px));
+}
+
+.covers {
+  position: relative;
+  flex: none;
+  width: calc(76 * var(--large) * var(--px));
+  height: calc(114 * var(--large) * var(--px));
+  perspective: calc(900 * var(--px));
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+}
+
+.scene[data-new] .cover {
+  animation: arrive 0.8s var(--ease-out-soft);
+}
+
+.scene[data-new] .cover[data-gone] {
+  opacity: 0;
+  animation: leave 0.6s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(calc(34 * var(--px))) rotateY(-38deg);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-34 * var(--px))) rotateY(38deg);
+  }
+}
+
+/* The same book twice: what's still to read, and over it what has been. */
+.cover > * {
+  position: absolute;
+  inset: 0;
+}
+
+.cover > :first-child {
+  filter: grayscale(1) contrast(0.7) brightness(1.3);
+  opacity: 0.26;
+}
+
+.cover > :last-child {
+  clip-path: inset(calc((1 - var(--done)) * 100%) 0 0 0);
+}
+
+.details {
+  display: grid;
+  gap: calc(20 * var(--px));
+  width: calc(250 * var(--px));
+}
+
+.words {
+  --title: 24;
+}
+
+.scene[data-new] .words {
+  animation: words 0.7s var(--ease-out-soft);
+}
+
+@keyframes words {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8 * var(--px)));
+  }
+}
+
+[data-mode="still"] .scene :is(.cover, .words) {
+  animation: none;
+}
+
+@container (width >= 460px) {
+  .scene {
+    --scale: min(100cqi / 560, 100cqb / 340);
+    --large: 2;
+
+    flex-direction: row;
+    gap: calc(52 * var(--px));
+  }
+
+  .details {
+    gap: calc(26 * var(--px));
+    width: calc(248 * var(--px));
+  }
+
+  .words {
+    --title: 27;
+  }
+}

@@ -8,10 +8,19 @@
 .root {
   --px: var(--scale, 1px);
 
-  --ink: #2a12f5;
-  --text: #4b4a63;
+  --ink: #1b1b1c;
+  --text: #5c5b66;
+  --paper: #fafaf9;
+  --line: rgb(20 18 30 / 0.13);
+  --serif: var(--tale-serif), serif;
+  --mono: var(--tale-mono), monospace;
 
   color: var(--text);
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* Books ------------------------------------------------------------------- */
@@ -156,94 +165,225 @@
   transform: rotateY(90deg);
 }
 
-/* A row, standing on its shelf. */
-.shelf {
-  position: relative;
-  display: flex;
-  align-items: end;
-}
+/* Words -------------------------------------------------------------------- */
 
-.shelf::before,
-.shelf::after {
-  content: "";
-  position: absolute;
-  right: -200%;
-  left: -200%;
-}
-
-/* Shade under the shelf above. */
-.shelf::before {
-  bottom: 0;
-  height: calc(132 * var(--px));
-  background: linear-gradient(#cfcfd7, #e4e4ea 22%, #ededf1 70%, #dcdce3);
-}
-
-.shelf::after {
-  top: 100%;
-  height: calc(12 * var(--px));
-  background: linear-gradient(#ffffff, #f6f6f9 60%, #dedee5 62%, #ececf1);
-  box-shadow: 0 calc(0.5 * var(--px)) 0 rgb(20 16 50 / 0.12);
-}
-
-.shelf > * {
-  position: relative;
-  z-index: 1;
-  flex: none;
-}
-
-/* Note -------------------------------------------------------------------- */
-
-.note {
-  padding: calc(12 * var(--px));
-  border-radius: calc(6 * var(--px));
-  background: rgb(250 249 255 / 0.82);
-  box-shadow:
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.9),
-    0 0 0 0.5px rgb(40 20 120 / 0.1);
-  backdrop-filter: blur(calc(14 * var(--px))) saturate(1.6);
-  font-size: calc(10.5 * var(--px));
-  line-height: 1.4;
-}
-
-.note h3 {
+.about h3 {
   color: var(--ink);
-  font-family: var(--tale-serif), serif;
-  font-size: calc(18 * var(--px));
+  font-family: var(--serif);
+  font-size: calc(var(--title, 26) * var(--px));
   font-weight: 400;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
-.note p {
-  margin-top: calc(4 * var(--px));
-  color: var(--ink);
-  font-weight: 500;
+.about p {
+  margin-top: calc(6 * var(--px));
+  font-size: calc(13 * var(--px));
 }
 
-.note blockquote {
-  display: -webkit-box;
-  margin-top: calc(7 * var(--px));
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+.about blockquote {
+  margin-top: calc(14 * var(--px));
+  font-family: var(--serif);
+  font-size: calc(16 * var(--px));
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: pretty;
 }
 
-.note button {
+/* Controls ----------------------------------------------------------------- */
+
+.choice button,
+.add {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: calc(25 * var(--px));
-  margin-top: calc(10 * var(--px));
-  padding: 0 calc(8 * var(--px));
-  border-radius: calc(2 * var(--px));
+  justify-content: center;
+  gap: calc(7 * var(--px));
+  height: calc(34 * var(--px));
+  padding: 0 calc(10 * var(--px));
+  border-radius: calc(5 * var(--px));
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: calc(11 * var(--px));
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--hover),
+    color var(--hover),
+    box-shadow var(--hover),
+    scale var(--up);
+}
+
+@media (hover: hover) {
+  .choice button:hover,
+  .add:hover {
+    background: #efeeec;
+    box-shadow: inset 0 0 0 1px rgb(20 18 30 / 0.26);
+  }
+}
+
+:is(.choice button, .add)[aria-pressed="true"] {
   background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
   color: #ffffff;
-  font-family: var(--tale-mono), monospace;
-  font-size: calc(9.5 * var(--px));
+}
+
+@media (hover: hover) {
+  :is(.choice button, .add)[aria-pressed="true"]:hover {
+    background: #38383b;
+  }
+}
+
+:is(.choice button, .add):is(:active, [data-pressed]) {
+  scale: 0.95;
+  transition:
+    background-color var(--down),
+    color var(--down),
+    box-shadow var(--down),
+    scale var(--down);
+}
+
+:is(.choice button, .add):not([aria-pressed="true"]):is(:active, [data-pressed]) {
+  background: #e3e2df;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(6 * var(--px));
+}
+
+.add svg {
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+}
+
+.slider {
+  display: block;
+}
+
+.slider > span {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: calc(12 * var(--px));
+  font-variant-numeric: tabular-nums;
   text-transform: uppercase;
 }
 
-.note svg {
-  width: calc(11 * var(--px));
-  height: calc(11 * var(--px));
+.slider b {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.slider input {
+  --knob: calc(16 * var(--px));
+  --at: calc(var(--knob) / 2 + var(--done) * (100% - var(--knob)));
+
+  display: block;
+  width: 100%;
+  height: calc(28 * var(--px));
+  margin: calc(4 * var(--px)) 0 0;
+  background: linear-gradient(90deg, var(--ink) var(--at), rgb(20 18 30 / 0.14) var(--at)) center /
+    100% calc(3 * var(--px)) no-repeat;
+  appearance: none;
+  cursor: grab;
+}
+
+.slider input:active {
+  cursor: grabbing;
+}
+
+.slider input:focus-visible {
+  border-radius: calc(5 * var(--px));
+}
+
+.slider input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: calc(1.5 * var(--px)) solid var(--ink);
+  border-radius: 50%;
+  background: #ffffff;
+  appearance: none;
+  transition:
+    scale var(--up),
+    background-color var(--hover);
+}
+
+.slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--knob);
+  height: var(--knob);
+  border: calc(1.5 * var(--px)) solid var(--ink);
+  border-radius: 50%;
+  background: #ffffff;
+  transition:
+    scale var(--up),
+    background-color var(--hover);
+}
+
+@media (hover: hover) {
+  .slider input:hover::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+
+  .slider input:hover::-moz-range-thumb {
+    scale: 1.15;
+  }
+}
+
+.slider:is([data-dragging], :active) input::-webkit-slider-thumb {
+  background: var(--ink);
+  scale: 1.15;
+}
+
+.slider:is([data-dragging], :active) input::-moz-range-thumb {
+  background: var(--ink);
+  scale: 1.15;
+}
+
+.stars {
+  display: flex;
+  margin-left: calc(-5 * var(--px));
+}
+
+.stars button {
+  padding: calc(5 * var(--px));
+  color: rgb(20 18 30 / 0.16);
+  transition:
+    color var(--hover),
+    scale var(--up);
+}
+
+.stars svg {
+  display: block;
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+}
+
+/* They light up from the left, and go out together. */
+.stars button[data-on] {
+  color: var(--ink);
+  transition:
+    color var(--hover) calc(var(--star) * 60ms),
+    scale var(--up);
+}
+
+@media (hover: hover) {
+  .stars button:hover {
+    scale: 1.18;
+  }
+
+  .stars button:not([data-on]):hover,
+  .stars button:not([data-on]):has(~ button:hover) {
+    color: rgb(20 18 30 / 0.36);
+  }
+}
+
+.stars button:active {
+  scale: 0.88;
+  transition: scale var(--down);
 }

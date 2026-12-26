@@ -58,6 +58,16 @@ export default function Home({ mode }) {
             press={picture}
           />
         </div>
+        <div className={styles.about}>
+          <p>
+            I became a designer so that I could make some lovely products, that are a joy to use.
+          </p>
+          <p>
+            I’m a designer & developer based in the South East of the UK. As well as creating
+            products for clients, I also work on side projects for other designers and developers on
+            the web.
+          </p>
+        </div>
       </MaybeUI>
     </Stage>
   );

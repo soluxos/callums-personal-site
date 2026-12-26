@@ -44,6 +44,25 @@
   height: calc(300 * var(--px));
 }
 
+/* There's more of the page wherever there's height for it. */
+.about {
+  display: grid;
+  gap: calc(16 * var(--px));
+  padding: calc(56 * var(--px)) calc(5 * var(--px));
+  line-height: 1.5;
+}
+
+.about p {
+  color: #6f6f75;
+}
+
+.about p:first-child {
+  color: var(--ink);
+  font-size: calc(24 * var(--px));
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
 /* The picture takes whatever its card has left. */
 .products > :not(:last-child) {
   display: grid;
@@ -60,9 +79,9 @@
 
 @container (width >= 560px) {
   .scene {
-    --scale: min(100cqi / 1160, 100cqb / 628);
-    --heading: 38;
-    --text: 13;
+    --scale: calc(100cqi / 980);
+    --heading: 40;
+    --text: 14.5;
 
     inset: 0;
     padding: 0 calc((100% - 900 * var(--px)) / 2);
@@ -95,5 +114,19 @@
 
   .products > * {
     height: calc(336 * var(--px));
+  }
+
+  .about {
+    grid-template-columns: 1.1fr 1fr;
+    gap: calc(60 * var(--px));
+    padding: calc(64 * var(--px)) 0;
+  }
+}
+
+@container (width >= 840px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
+    --heading: 38;
+    --text: 13;
   }
 }

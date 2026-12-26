@@ -134,8 +134,10 @@
 
 @container (width >= 560px) {
   .scene {
-    --scale: min(100cqi / 1160, 100cqb / 628);
-    --headline: 58;
+    /* A tablet's is narrower, so everything comes out less far. */
+    --scale: calc(100cqi / 900);
+    --spread: 0.79;
+    --headline: 46;
 
     inset: 0;
     border-radius: 0;
@@ -160,12 +162,20 @@
   }
 
   .doodle {
-    --x: var(--wide-x);
+    --x: calc(var(--wide-x) * var(--spread));
     --y: var(--wide-y);
-    --w: var(--wide-w);
+    --w: calc(var(--wide-w) * var(--spread));
   }
 
   .doodle[data-wide] {
     display: block;
+  }
+}
+
+@container (width >= 840px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
+    --spread: 1;
+    --headline: 58;
   }
 }

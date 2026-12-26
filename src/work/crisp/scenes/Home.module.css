@@ -152,7 +152,7 @@
 
 @container (width >= 560px) {
   .scene {
-    --scale: min(100cqi / 1160, 100cqb / 628);
+    --scale: calc(100cqi / 860);
     --edge: calc(8 * var(--px));
     --greeting: 104;
     --title-size: 28;
@@ -191,5 +191,11 @@
   .posts {
     padding: calc(40 * var(--px)) calc(20 * var(--px)) 0;
     font-size: calc(15 * var(--px));
+  }
+}
+
+@container (width >= 840px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
   }
 }

@@ -77,7 +77,7 @@ export const registry = [
     slug: "your-next-tale",
     title: "Your Next Tale",
     meta: ["Side project", "Web app"],
-    href: "https://yournexttale.com",
+    href: "/case-studies/your-next-tale",
     size: { 4: "2x1", 2: "2x1", 1: "1x1" },
     object: [1.5, 2.6],
     Card: dynamic(() => import("./your-next-tale/Card")),

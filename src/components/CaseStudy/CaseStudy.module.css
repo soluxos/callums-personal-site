@@ -402,7 +402,7 @@
     height: clamp(480px, 1.15 * var(--card), 680px);
   }
 
-  /* What's left of the screen under the opening, so that all of it can be seen at once. */
+  /* Never taller than a screen, so that all of it can be seen at once. */
   .scene[data-shape="hero"] {
     height: clamp(560px, var(--screen) - 160px, 54cqi);
   }
