@@ -265,6 +265,11 @@ Things that have gone wrong before:
 - Text at small sizes. Anything meant to be read should be at least 10 real pixels on a phone.
 - Anything that measures the DOM has to survive the card resizing.
 
+- Anything that runs later (an observer, a frame, a timer, a listener on the window) uses an element it was
+  given when the effect started: `const node = ref.current`, then `node` from there on. When someone leaves
+  the page React empties the refs at once, but only cleans up effects after the card has finished turning
+  into the next page, so `ref.current` in one of these is `null` for about half a second and crashes.
+
 ## The hero
 
 `drupal-canvas/scenes/Editor.jsx` and `useDemo.js` show how: a demo plays on a drawn cursor, stops
@@ -291,5 +296,6 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
 - The hero used by mouse, keyboard only, and at phone size.
 - Reduced motion: every scene composed and still.
 - Every control hovered, pressed, tabbed to and, where it can be, switched off.
+- Left for another page while each scene is playing, with the console open. See "Building a scene".
 - No console errors. `npx eslint` and `npx prettier --check` pass on the folder.
 - Every sentence traced back to the live page.

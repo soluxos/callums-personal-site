@@ -1,7 +1,7 @@
 .page {
-  height: calc(100svh - var(--spacing-nav));
-  min-height: 440px;
-  padding: 0 var(--spacing-gutter) var(--spacing-gutter);
+  height: 100svh;
+  min-height: 496px;
+  padding: var(--spacing-nav) var(--spacing-gutter) var(--spacing-gutter);
 }
 
 .back {

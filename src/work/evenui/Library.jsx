@@ -163,13 +163,14 @@ function Undo() {
   const byKeyboard = useRef(false);
 
   useEffect(() => {
+    const node = piece.current;
     if (byKeyboard.current) {
-      const [mark, undo] = piece.current.querySelectorAll("button");
+      const [mark, undo] = node.querySelectorAll("button");
       (marked ? undo : mark).focus({ focusVisible: true });
     }
     if (!marked) return;
     const timer = setInterval(() => {
-      if (piece.current.contains(document.activeElement)) return;
+      if (node.contains(document.activeElement)) return;
       byKeyboard.current = false;
       setMarked(false);
     }, 5000);

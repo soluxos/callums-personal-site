@@ -116,7 +116,7 @@ export function useBuilderDemo({ stage, canvas, cursor, mode, tools, now }) {
       typing = null;
     };
     const look = () => {
-      if (holding || !at.current) return;
+      if (holding || !at.current || !stage.current) return;
       const { left, top } = stage.current.getBoundingClientRect();
       const seen = document.elementFromPoint(at.current.x + left, at.current.y + top);
       // A choice is drawn by its label, with the real control laid over it.
@@ -145,7 +145,8 @@ export function useBuilderDemo({ stage, canvas, cursor, mode, tools, now }) {
         const bend = Math.min(26, far * 0.06);
         const begun = performance.now();
         const tick = now => {
-          if (stop.signal.aborted) return reject(stop.signal.reason);
+          // The page can be gone a moment before this is told to stop.
+          if (stop.signal.aborted || !stage.current) return reject(stop.signal.reason);
           const t = Math.min(1, (now - begun) / time);
           const k = ease(t);
           to = place();

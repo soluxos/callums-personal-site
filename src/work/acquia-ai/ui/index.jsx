@@ -492,7 +492,8 @@ export function ProjectPicker({ projects, active, open, onOpen, onChange }) {
 
   useEffect(() => {
     if (!open || !onOpen) return;
-    const away = event => root.current.contains(event.target) || onOpen(false);
+    const node = root.current;
+    const away = event => node.contains(event.target) || onOpen(false);
     window.addEventListener("pointerdown", away);
     return () => window.removeEventListener("pointerdown", away);
   }, [open, onOpen]);

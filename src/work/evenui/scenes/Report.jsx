@@ -191,6 +191,7 @@ export default function Report({ mode }) {
   const timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const scan = useCallback(() => {
+    if (!page.current) return;
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setSelected(null);

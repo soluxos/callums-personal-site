@@ -197,7 +197,8 @@ export default function Migration({ mode }) {
       surface.height = Math.round(height * density);
     }
     const ctx = surface.getContext("2d");
-    const near = front.current.offsetWidth;
+    const nearest = front.current;
+    const near = nearest.offsetWidth;
     const part = SITE.width / CELL.width;
     const far = Math.min(width / 17.4, height / (19.2 * (CELL.height / CELL.width))) * part;
 
@@ -224,8 +225,8 @@ export default function Migration({ mode }) {
       const [edge, core] = still ? [3.9, 2.4] : [spread(since), spread(since - 460)];
       const shown = still || wide < 104 ? null : goal;
 
-      front.current.style.visibility = shown ? "visible" : "hidden";
-      front.current.style.transform = `translate(${shift[0]}px, ${shift[1]}px) scale(${wide / near})`;
+      nearest.style.visibility = shown ? "visible" : "hidden";
+      nearest.style.transform = `translate(${shift[0]}px, ${shift[1]}px) scale(${wide / near})`;
 
       ctx.setTransform(density, 0, 0, density, 0, 0);
       ctx.clearRect(0, 0, width, height);

@@ -261,6 +261,9 @@ export function useCursor(ref, { mode, route, onLap }) {
     };
 
     const tick = time => {
+      frame = 0;
+      // There's no card to be on, because the page has gone. It starts again if there's ever one to measure.
+      if (!size) return;
       const passed = Math.min(time - last, 48);
       last = time;
       if (state.pointer) visit = null;
@@ -362,9 +365,9 @@ export function useCursor(ref, { mode, route, onLap }) {
       if (visit && visit.target !== "home") {
         state.down = false;
         setOff("home", performance.now());
-        wake();
       }
       draw();
+      wake();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(card);

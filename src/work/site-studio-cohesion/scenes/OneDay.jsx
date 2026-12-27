@@ -24,11 +24,12 @@ const STEPS = [
 function Time({ from, running }) {
   const time = useRef(null);
   useEffect(() => {
+    const node = time.current;
     const began = performance.now() - from * LAND;
     const tell = () => {
       const spent = running ? Math.min(from + 1, (performance.now() - began) / LAND) : from;
       const minutes = Math.min(480, Math.floor((spent * 40) / 5) * 5);
-      time.current.textContent = `${9 + Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
+      node.textContent = `${9 + Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
     };
     tell();
     if (!running) return;

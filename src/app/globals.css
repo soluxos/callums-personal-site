@@ -59,6 +59,16 @@
     scroll-padding-top: calc(var(--spacing-nav) + 16px);
   }
 
+  /*
+   * A page starts at the very top, behind the navigation. Next leaves the scroll alone when the top of the
+   * new page is already in view, so if pages started under the navigation, someone who had scrolled less
+   * than its height would arrive part of the way down.
+   */
+  main {
+    margin-top: calc(-1 * var(--spacing-nav));
+    padding-top: var(--spacing-nav);
+  }
+
   body {
     font-family: var(--font-sans);
     font-size: 14px;

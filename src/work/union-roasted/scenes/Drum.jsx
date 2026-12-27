@@ -85,7 +85,7 @@ export default function Drum({ mode, beat, onPlan }) {
   }, [mode, beat]);
 
   useEffect(() => {
-    const [held, air] = [inside.current, flying.current];
+    const [held, air, flames] = [inside.current, flying.current, fire.current];
     const [paint, sky] = [held.getContext("2d"), air.getContext("2d")];
     const state = now.current;
     const [spot, lines] = near ? [shade(), drumLines()] : [];
@@ -192,7 +192,7 @@ export default function Drum({ mode, beat, onPlan }) {
 
       // It flickers, more the hotter it is.
       const flicker = Math.sin(time * 9) * Math.sin(time * 5.3) * 0.14;
-      fire.current.style.opacity = (0.16 + heat * (0.94 + flicker) * 0.84).toFixed(3);
+      flames.style.opacity = (0.16 + heat * (0.94 + flicker) * 0.84).toFixed(3);
     };
 
     const moving = () => state.mode === "play" || state.mode === "rest";

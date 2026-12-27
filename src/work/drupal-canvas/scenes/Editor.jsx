@@ -180,15 +180,16 @@ function useGlide(list, order, still) {
 /** Moves the page so that the selected section is in view. It stays where it is if that already is. */
 function usePan(stage, page, selected, order) {
   useEffect(() => {
+    const node = page.current;
     const aim = () => {
-      const block = page.current.querySelector(`[data-id="${selected}"]`);
-      if (!block) return;
-      const room = page.current.parentElement.clientHeight - page.current.offsetTop;
+      const block = node.querySelector(`[data-id="${selected}"]`);
+      if (!block || !node.parentElement.clientHeight) return;
+      const room = node.parentElement.clientHeight - node.offsetTop;
       const end = block.offsetTop + block.offsetHeight;
       const middle = end - block.offsetHeight / 2;
-      const longest = Math.max(0, page.current.offsetHeight - room);
+      const longest = Math.max(0, node.offsetHeight - room);
       const pan = end < room * 0.94 ? 0 : Math.min(Math.max(0, middle - room * 0.48), longest);
-      page.current.style.setProperty("--pan", `${-Math.round(pan)}px`);
+      node.style.setProperty("--pan", `${-Math.round(pan)}px`);
     };
     aim();
     const observer = new ResizeObserver(aim);
@@ -306,6 +307,7 @@ export default function Editor({ mode }) {
     let place = null;
 
     const onMove = ({ clientX: x, clientY: y }) => {
+      if (!stage.current) return finish(false);
       if (!dragged.current && Math.hypot(x - from.x, y - from.y) < 5) return;
       dragged.current = true;
       const box = stage.current.getBoundingClientRect();

@@ -168,7 +168,7 @@ export function SideNav({
   };
   const mouse = action => event => event.pointerType === "mouse" && action(event);
   const pops = ({ id, pages }) => pages && (collapsed || id !== section);
-  const rowOf = section => root.current.querySelector(`[data-section="${section}"]`);
+  const rowOf = section => root.current?.querySelector(`[data-section="${section}"]`);
 
   /** Choosing from a pop-out closes it, so focus moves to the same page in the navigation. */
   const goFromPopout = (section, page, event) => {
@@ -192,7 +192,7 @@ export function SideNav({
       // It has to be showing before anything in it can be focused.
       requestAnimationFrame(() => {
         root.current
-          .querySelector(`[data-popout="${item.id}"] button`)
+          ?.querySelector(`[data-popout="${item.id}"] button`)
           ?.focus({ focusVisible: true });
       });
     }
@@ -218,7 +218,7 @@ export function SideNav({
             aria-label="Acquia Source"
             className={styles.scroller}
             onScroll={event =>
-              root.current.style.setProperty("--scrolled", `${event.currentTarget.scrollTop}px`)
+              root.current?.style.setProperty("--scrolled", `${event.currentTarget.scrollTop}px`)
             }
           >
             <ul className={styles.list} style={{ "--height": height }}>

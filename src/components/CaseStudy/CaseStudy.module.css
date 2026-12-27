@@ -8,7 +8,7 @@
   --screen: calc(100svh - var(--spacing-nav));
 
   container-type: inline-size;
-  padding: 0 var(--gap) var(--gap);
+  padding: var(--spacing-nav) var(--gap) var(--gap);
 }
 
 .page > * {

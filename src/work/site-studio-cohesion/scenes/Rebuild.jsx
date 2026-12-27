@@ -39,22 +39,24 @@ function useCode(scene) {
   const [width, setWidth] = useState(ROOMY);
 
   useLayoutEffect(() => {
-    const look = () => setWidth(scene.current.clientWidth < 1000 ? NARROW : ROOMY);
+    const node = scene.current;
+    const look = () => setWidth(node.clientWidth < 1000 ? NARROW : ROOMY);
     look();
     const observer = new ResizeObserver(look);
-    observer.observe(scene.current);
+    observer.observe(node);
     return () => observer.disconnect();
   }, [scene]);
 
   useEffect(() => {
     if (!near) return;
+    const node = scene.current;
     let turn = 0;
     const draw = async () => {
       turn += 1;
       const mine = turn;
-      const { clientWidth, clientHeight } = scene.current;
+      const { clientWidth, clientHeight } = node;
       if (!clientWidth) return;
-      const gaps = [...scene.current.querySelectorAll("[data-now] > [data-gap]")].map(
+      const gaps = [...node.querySelectorAll("[data-now] > [data-gap]")].map(
         ({ offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h }) => [x, y, w, h]
       );
       const [[x, y, w, h]] = gaps;
@@ -69,7 +71,7 @@ function useCode(scene) {
       if (written) setCode({ ...written, ...size });
     };
     const observer = new ResizeObserver(draw);
-    observer.observe(scene.current);
+    observer.observe(node);
     return () => {
       turn += 1;
       observer.disconnect();
@@ -94,6 +96,7 @@ function Code({ code, going, moving, count }) {
 
   useEffect(() => {
     if (!going || !moving || !code) return;
+    const number = count.current;
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
       const { current } = work;
@@ -101,7 +104,7 @@ function Code({ code, going, moving, count }) {
       last = now;
       const part = Math.min(1, current.spent / GOING);
       const left = current.take(part * part * (1.7 - 0.7 * part));
-      count.current.firstChild.nodeValue = say(Math.round((left / code.count) * LINES));
+      number.firstChild.nodeValue = say(Math.round((left / code.count) * LINES));
       if (part < 1) frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);

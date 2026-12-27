@@ -98,9 +98,10 @@ export function AutoHeight({ children }) {
   const outer = useRef(null);
   const inner = useRef(null);
   useEffect(() => {
+    const node = outer.current;
     const observer = new ResizeObserver(([entry]) => {
       const box = entry.borderBoxSize[0];
-      outer.current.style.height = `${box.blockSize}px`;
+      node.style.height = `${box.blockSize}px`;
     });
     observer.observe(inner.current);
     return () => observer.disconnect();

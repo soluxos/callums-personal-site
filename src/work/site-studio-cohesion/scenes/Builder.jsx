@@ -49,14 +49,15 @@ const EVERY = GROUPS.flatMap(([, types]) => types);
 function useRoom(canvas) {
   const [width, setWidth] = useState(null);
   useLayoutEffect(() => {
+    const node = canvas.current;
     const look = () => {
-      const { clientWidth, lastElementChild: ruler } = canvas.current;
+      const { clientWidth, lastElementChild: ruler } = node;
       if (!clientWidth) return;
       setWidth(Math.round((clientWidth / ruler.getBoundingClientRect().width) * 100));
     };
     look();
     const observer = new ResizeObserver(look);
-    observer.observe(canvas.current);
+    observer.observe(node);
     return () => observer.disconnect();
   }, [canvas]);
   return width;
@@ -75,6 +76,8 @@ function usePan(sheet, find, watch, cover) {
   useEffect(() => {
     const node = sheet.current;
     const aim = () => {
+      // `find` and `cover` look at other parts of the same scene, which all go when it does.
+      if (!sheet.current) return;
       const { offsetTop, clientHeight } = node.parentElement;
       const over = cover?.();
       const covered = over ? Math.max(0, offsetTop + clientHeight - over.offsetTop) : 0;
@@ -254,6 +257,7 @@ export default function Builder({ mode }) {
     if (event.button !== 0 || (finger && !event.target.closest("[data-grip]"))) return;
     const from = { x: event.clientX, y: event.clientY };
     const onMove = ({ clientX: x, clientY: y }) => {
+      if (!stage.current) return finish(false);
       if (!dragged.current) {
         if (Math.hypot(x - from.x, y - from.y) < 5) return;
         dragged.current = true;
