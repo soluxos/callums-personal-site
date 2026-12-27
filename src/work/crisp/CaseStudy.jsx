@@ -21,7 +21,16 @@ const FACTS = [
 export default function Crisp() {
   return (
     <CaseStudy>
-      <Opening slug="crisp" title="Crisp" facts={FACTS} hero={<Scene shape="hero">{Home}</Scene>}>
+      <Opening
+        slug="crisp"
+        title="Crisp"
+        facts={FACTS}
+        hero={
+          <Scene shape="hero" window>
+            {Home}
+          </Scene>
+        }
+      >
         A dark Framer template for portfolios. The photos are as big as they’ll go, and everything
         else keeps quiet.
       </Opening>

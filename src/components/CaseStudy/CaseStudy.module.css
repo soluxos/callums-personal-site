@@ -249,6 +249,13 @@
   border-radius: 0;
 }
 
+@container (width < 640px) {
+  .scene[data-shape="hero"][data-window="inset"] .picture {
+    inset: clamp(8px, 4cqi, 16px);
+    border-radius: var(--radius-card);
+  }
+}
+
 /* A tablet: words above, and room for two cards next to each other. */
 @container (width >= 640px) {
   .page > * {
@@ -327,6 +334,7 @@
   /* All of it on the first screen. */
   .opening {
     grid-template-rows: auto 1fr;
+    column-gap: var(--gap);
 
     > .scene {
       grid-area: 1 / 2 / span 2 / -1;

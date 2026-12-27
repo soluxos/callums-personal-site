@@ -92,65 +92,61 @@ about a second, and want to look at each one for longer.
 ## The page, in order
 
 A visitor should know what it is and what came of it within thirty seconds, then find at least one
-moment they'd describe to someone else. Every page has the same parts and the same voice, but no two
-have the same floor plan.
+moment they'd describe to someone else. Every page is laid out the same way and tells its story in the same
+order, so that nobody has to work out how to read it. What's different is what's in the cards.
 
-1. `Opening`: the name and about 30 words on what it is and what Callum did. Four lines at most, with as
-   much empty page above and below as there is round anything on the homepage. An intro that starts right
-   under the menu and stops right above the picture was "cramped", with "no beautiful spacing".
-2. `Arrives` around a `Scene shape="hero"`: the product, working. Visitors can really use it. It demos
-   itself until they do. It's never taller than a screen, and the top half or more of it shows before
-   anyone scrolls, so check it at 1440 by 900 and 1280 by 720. A white page needs the card's grey round it
-   on a phone too, or it's lost against the site.
-3. `Facts`: Role, Team, When, and one more.
-4. The outcome: `Outcome figure="…"`, or a `Chapter` with a scene that shows it. Only something
-   that's already true and already on the live page. Leave it out if there isn't one.
-5. `Problem question="…"`: the question the project answered.
-6. Three to five chapters, each one decision and why. At least one shows what was rejected or replaced, if
-   there's real material for it. See the layouts below.
-7. `Role`: three lines. What I owned, what I shared, what others did, in one sentence each and three
-   lines at most on a desktop. Say who did what and stop: the chapters have already told the story.
-8. The real screens, in a form that belongs to this project and no other. Never "one large, two small".
-   Use `Frame`, and put them where they prove something, which needn't be near the end. A crop starts at a
-   panel's own corner, never through a word. `phone` is a closer crop, for one that would be too small to
-   read there. Nothing is shown larger than the file can carry: a pixel and a half to each of the
-   screen's, at the least.
-9. The library: six to eight pieces, playable. Each could only belong to this product: no Aa, colour,
+1. `Opening`: the first screen, all of it at once. On the left, the name, about 30 words on what it is and
+   what Callum did, and the `facts` (Role, Team, When, and one or two more). On the right, the `hero`: a
+   `Scene shape="hero"` with the product working in it. Visitors can really use it, and it demos itself
+   until they do. Its picture has grey all round it, like anything on the homepage, and isn't cut off by the
+   bottom of the screen. Check it at 1440 by 900 and 1280 by 720. A white page needs the grey round it on a
+   phone too, or it's lost against the site.
+2. `Passage label="The problem"`: the question the project answered, and what made it worth asking.
+3. Three to six chapters, in the order things happened, each one decision and why. At least one shows what
+   was rejected or replaced, if there's real material for it.
+4. The real screens, as a `Frame` in the chapter they prove something about. A crop starts at a panel's own
+   corner, never through a word. `phone` is a closer crop, for one that would be too small to read there.
+   Nothing is shown larger than the file can carry: a pixel and a half to each of the screen's, at the least.
+5. The library: six to eight pieces, playable. Each could only belong to this product: no Aa, colour,
    icon or plain button tiles. Somewhere on the page, once, it says that things were rebuilt in code for
-   it. On a phone, small pieces go two to a row: `data-half` on their cells, in pairs.
-10. `Chapter title="Reflection" act`, on finished projects only.
-
-11. `<More slug="…" />`.
-
-Only 1 to 5 and `More` have a fixed place. From there on, the order, the headings and the shapes are
-different on every page: if two could be swapped without anyone noticing, one of them is wrong.
+   it. On a phone, small pieces go two to a row: `data-half` on their cells, in pairs. A piece can have a
+   size of its own for two columns, which is what there's room for: `{ 4: "1x2", 2: "2x1" }`.
+6. What came of it: a chapter, or one of the facts. Only something that's already true and already on the
+   live page. Leave it out if there isn't one.
+7. `Role`: three lines. What I owned, what I shared, what others did, in one sentence each. Say who did what
+   and stop: the chapters have already told the story.
+8. `Passage label="Reflection"`, on finished projects only.
+9. `<More slug="…" />`.
 
 ### Short pages
 
-Side projects have less to say, so they say less: `Opening`, the hero, `Facts` with a link to the real
-thing, one or two chapters, and `More`. No problem, role or library. See `nifty/`, `crisp/`, `maybe/` and
-`your-next-tale/`. Short isn't an excuse for a still picture: the hero still works.
+Side projects have less to say, so they say less: `Opening`, one or two chapters, and `More`. No problem,
+role or library. See `nifty/`, `crisp/`, `maybe/` and `your-next-tale/`. Short isn't an excuse for a still
+picture: the hero still works.
 
-### Layouts
+### Layout
 
-Everything is on the homepage's columns: three from 1000px wide, four from 1680. The navigation, the footer
-and any text on the page start on a column's edge, level with the cards. Only text in a card is inset.
+It's the homepage's grid: three columns from 1000px wide, four from 1680. **Words are always in the first
+column, and cards always in the rest.** Earlier versions moved the words from the left to the middle to the
+right, and put a heading a column away from its own paragraph. That was "off", and hard to read.
 
-A scene is a grey card
-with a much smaller picture in the middle of it. `Chapter` takes a `layout`, which sets the shape of that
-picture and where the words go. Never the same one twice running.
+There are only two kinds of row, so don't add a third:
 
-- `statement`: words above, then a card right across with a wide picture in it. Once a page.
-- `side`: words in the first column that follow along beside a card on the rest.
-- `tall`: the same, with an upright picture in a taller card, for anything that runs down.
-- `<Pair>` around two chapters: two halves next to each other. Upright pictures on a tablet.
-- `plain`: words above, then a card right across. For charts and very wide things.
+- `Chapter`: a heading and its text, which stay beside their cards while those go by. The cards go in as
+  children, two columns of them. A `Scene` or a `Frame` takes both unless it's `half`.
+- `Passage` and `Role`: only words. A quiet label where the heading would be, and the text on the second
+  column, which is where the navigation and the footer have theirs. It's a pause, so there's a lot of room
+  round it.
 
-`flip` puts the scene on the other side. `act` starts a new part of the page, with more room above it.
-Under 1000px wide they all stack. On a phone a picture is as wide as there's room for, about 310px.
+Cards in a chapter are as close as they are on the homepage, and chapters are further apart, so it's clear
+what goes with what. Under 1000px wide the words go above. Text on the page starts on a column's edge, level
+with the cards. Only text in a card is inset.
 
-A scene can ask for a picture of its own with `box={[shape, height]}`, such as `box={[1.64, "82%"]}`.
-`window` clips and rounds the ones that have a ground of their own.
+A scene is a grey card with a much smaller picture in the middle of it, about as tall as a card on the
+homepage. `shape="tall"` is for something that runs down, and `shape="wide"` is for the best moment on the
+page, once. One can ask for a picture of its own with `box={[shape, height]}`, such as
+`box={[1.64, "82%"]}`. `window` clips and rounds the ones that have a ground of their own. On a phone a
+picture is as wide as there's room for, about 310px.
 
 ## Words
 
@@ -169,14 +165,13 @@ A scene can ask for a picture of its own with `box={[shape, height]}`, such as `
 
 ## Shared pieces (don't edit these while making a case study)
 
-- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Facts, Outcome, Problem, Chapter, Pair, Role,
-Frame, Frames, Arrives, Away`. `More` is in a file of its own, `@/components/CaseStudy/More`.
+- `@/components/CaseStudy/CaseStudy`: `CaseStudy, Opening, Facts, Chapter, Passage, Role, Frame, Away`.
+  `More` is in a file of its own, `@/components/CaseStudy/More`.
 - `Frame` is a real screen, or anything else that isn't a scene, small in a grey card with a caption at the
-  bottom left. `part` is which part of the picture to show, in its own pixels. `Frames` puts several next
-  to each other on the page's columns, or `halves`.
-- `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `shape="hero"`
-  for the first; the layout sizes the rest. `label` describes what happens and makes it a picture; leave
-  it out only when visitors can use what's inside. `phone` is its height on a phone, if the usual is wrong.
+  bottom left. `part` is which part of the picture to show, in its own pixels.
+- `@/components/CaseStudy/Scene`: a grey card holding one animation, which it passes `mode`. `label`
+  describes what happens and makes it a picture; leave it out only when visitors can use what's inside.
+  `phone` is its height on a phone, if the usual is wrong.
 - `@/components/CaseStudy/Swatches`: a library's colours, to copy.
 - `@/components/Stage/Stage`: wrap every scene in it. It's a size container, so use `cqi` / `cqb`.
 - `@/components/Stage/useSequence`: `useSequence`, `useLoop`, `useTyping`. Timelines as named beats.

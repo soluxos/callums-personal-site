@@ -38,7 +38,11 @@ export default function UnionRoasted() {
         slug="union-roasted"
         title="Union Roasted"
         facts={FACTS}
-        hero={<Scene shape="hero">{Shop}</Scene>}
+        hero={
+          <Scene shape="hero" window>
+            {Shop}
+          </Scene>
+        }
       >
         A Shopify site for one of the UK’s best-known specialty coffee roasters. I designed every
         page and built the whole site, and Union still use the design today.

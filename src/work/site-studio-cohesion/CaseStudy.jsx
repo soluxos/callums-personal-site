@@ -35,7 +35,11 @@ export default function SiteStudio() {
         slug="site-studio-cohesion"
         title="Site Studio"
         facts={FACTS}
-        hero={<Scene shape="hero">{Builder}</Scene>}
+        hero={
+          <Scene shape="hero" window>
+            {Builder}
+          </Scene>
+        }
       >
         A low-code site builder for Drupal. I helped land a £1m ARR deal with Bayer for it, and
         after Acquia acquired us, I rebuilt the whole app in React with one other engineer.

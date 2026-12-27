@@ -349,7 +349,7 @@
   .scene {
     --least: 10px;
     /* Not so big that there's no room for the photograph. */
-    --scale: clamp(0.84px, min(100cqi / 343, 100cqb / 620), 1.15px);
+    --scale: clamp(0.76px, min(100cqi / 343, 100cqb / 620), 1.15px);
     --head: calc(82 * var(--px));
     --control: 48;
     --type-caps: 12;
