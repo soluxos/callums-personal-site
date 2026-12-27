@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Arrives,
-  Away,
-  CaseStudy,
-  Chapter,
-  Facts,
-  Opening,
-} from "@/components/CaseStudy/CaseStudy";
+import { Away, CaseStudy, Chapter, Opening } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
 import Home from "./scenes/Home";
@@ -28,22 +21,17 @@ const FACTS = [
 export default function Crisp() {
   return (
     <CaseStudy>
-      <Opening title="Crisp">
+      <Opening slug="crisp" title="Crisp" facts={FACTS} hero={<Scene shape="hero">{Home}</Scene>}>
         A dark Framer template for portfolios. The photos are as big as they’ll go, and everything
         else keeps quiet.
       </Opening>
-      <Arrives slug="crisp">
-        <Scene shape="hero">{Home}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
       <Chapter
-        act
-        layout="statement"
         title="Best with the lights off"
         text="It’s nearly black all the way down, so whatever you put on it is the brightest thing in the room. Give the lamp a nudge."
       >
         <Scene
+          shape="wide"
           window
           phone={520}
           label="A lamp swings from its cord in a dark room, lighting up the words “Hey you” on the wall behind it."

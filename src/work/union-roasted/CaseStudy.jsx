@@ -1,16 +1,13 @@
 "use client";
 
 import {
-  Arrives,
   Away,
   CaseStudy,
   Chapter,
-  Facts,
-  Opening,
-  Pair,
-  Problem,
-  Role,
   Frame,
+  Opening,
+  Passage,
+  Role,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -37,26 +34,28 @@ const FACTS = [
 export default function UnionRoasted() {
   return (
     <CaseStudy>
-      <Opening title="Union Roasted">
+      <Opening
+        slug="union-roasted"
+        title="Union Roasted"
+        facts={FACTS}
+        hero={<Scene shape="hero">{Shop}</Scene>}
+      >
         A Shopify site for one of the UK’s best-known specialty coffee roasters. I designed every
         page and built the whole site, and Union still use the design today.
       </Opening>
-      <Arrives slug="union-roasted">
-        <Scene shape="hero">{Shop}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
-      <Problem question="How do you make a Shopify site that doesn’t look like a Shopify site?">
-        At the kick-off, the client made it very clear they didn’t want a typical one. They wanted
-        something that represented their brand.
-      </Problem>
+      <Passage
+        label="The problem"
+        title="How do you make a Shopify site that doesn’t look like a Shopify site?"
+        text="At the kick-off, the client made it very clear they didn’t want a typical one. They wanted something that represented their brand."
+      />
 
       <Chapter
-        layout="statement"
         title="We went to the roastery to see how everything was made"
         text="I’d bought Union coffee in shops myself, which made this a fun one. Union wanted to show off their process, their beans and their partnerships with farmers, which gave me plenty to design with."
       >
         <Scene
+          shape="wide"
           window
           label="Green coffee beans pour in from the farm, go brown as they tumble in the roaster, and leap out into a Union bag, which gets its label."
         >
@@ -65,7 +64,6 @@ export default function UnionRoasted() {
       </Chapter>
 
       <Chapter
-        layout="side"
         title="Nothing like a standard theme"
         text={[
           "That gave me a clear reason for the site to look nothing like a standard Shopify theme.",
@@ -81,37 +79,35 @@ export default function UnionRoasted() {
         </Scene>
       </Chapter>
 
-      <Pair>
-        <Chapter
-          title="Straight off the bag"
-          text="A coffee on the site looks like the bag it comes in. Its name sits in the same band of colour as on the label, with its notes and score underneath."
+      <Chapter
+        title="Straight off the bag"
+        text={[
+          "A coffee on the site looks like the bag it comes in. Its name sits in the same band of colour as on the label, with its notes and score underneath.",
+          "Union wanted to show off the quality of their beans. Every coffee has its tasting notes, and a quality score in handwriting.",
+        ]}
+      >
+        <Scene
+          half
+          window
+          label="A new label is pressed onto a bag of coffee. Its name, tasting notes and score lift off and land on a product card."
         >
-          <Scene
-            window
-            label="A new label is pressed onto a bag of coffee. Its name, tasting notes and score lift off and land on a product card."
-          >
-            {OffTheBag}
-          </Scene>
-        </Chapter>
-        <Chapter
-          title="Notes and a score"
-          text="Union wanted to show off the quality of their beans. Every coffee has its tasting notes, and a quality score in handwriting."
+          {OffTheBag}
+        </Scene>
+        <Scene
+          half
+          window
+          label="A cup of coffee from above. Its tasting notes rise to the surface, and then its quality score is written on it."
         >
-          <Scene
-            window
-            label="A cup of coffee from above. Its tasting notes rise to the surface, and then its quality score is written on it."
-          >
-            {Tasting}
-          </Scene>
-        </Chapter>
-      </Pair>
+          {Tasting}
+        </Scene>
+      </Chapter>
 
       <Chapter
-        layout="tall"
         title="All the way to the farm"
         text="A product page is one long story, from the coffee’s details down to the farm it came from."
       >
         <Scene
+          shape="tall"
           window
           label="Union’s product page scrolls down from a coffee’s details, past its bag, to the farm that grew it, where its name is painted on a sign."
         >
@@ -120,7 +116,13 @@ export default function UnionRoasted() {
       </Chapter>
 
       <Chapter
-        act
+        title="The library"
+        text="Most of these are for choosing a coffee: its roast, its notes and how to brew it. I’ve rebuilt them from the live site in code, along with everything above that moves."
+      >
+        <Library />
+      </Chapter>
+
+      <Chapter
         title="They expected a generic Shopify site"
         text="They got one that looked like them, and they were very happy with it. This is their home page in 2025. Union have added pages since, but these are still my designs."
       >
@@ -134,24 +136,17 @@ export default function UnionRoasted() {
         />
       </Chapter>
 
-      <Problem question="I was named Employee of the Month for it, and I’ve still got the trophy">
-        It’s still one of my favourite projects. If I did it again, I’d keep my working files. The
-        wireframes and early designs didn’t survive, so all I can show here is the finished site.
-      </Problem>
-
       <Role
         owned="The design of every page, from wireframes to high-fidelity, and building the whole site on Shopify."
         shared="The client kick-off and the visit to the roastery, both with the Project Manager."
         others="Project management, by the Project Manager."
       />
 
-      <Chapter
-        act
-        title="The library"
-        text="Most of these are for choosing a coffee: its roast, its notes and how to brew it. I’ve rebuilt them from the live site in code, along with everything above that moves."
-      >
-        <Library />
-      </Chapter>
+      <Passage
+        label="Looking back"
+        title="I was named Employee of the Month for it, and I’ve still got the trophy"
+        text="It’s still one of my favourite projects. If I did it again, I’d keep my working files. The wireframes and early designs didn’t survive, so all I can show here is the finished site."
+      />
 
       <More slug="union-roasted" />
     </CaseStudy>

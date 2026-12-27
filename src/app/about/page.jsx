@@ -2,7 +2,7 @@ import Link from "next/link";
 import Career from "@/components/About/Career";
 import { month } from "@/components/About/career";
 import Photos from "@/components/About/Photos";
-import { Away, CaseStudy, Chapter, Facts, Opening } from "@/components/CaseStudy/CaseStudy";
+import { Away, CaseStudy, Facts, Opening, Passage } from "@/components/CaseStudy/CaseStudy";
 import styles from "@/components/About/About.module.css";
 import { describe } from "@/lib/metadata";
 
@@ -60,13 +60,14 @@ export default function About() {
       <div className={styles.bleed}>
         <Photos />
       </div>
-      <Facts items={FACTS} />
+      <Passage label="In short">
+        <Facts items={FACTS} />
+      </Passage>
 
       <Career now={monthsSoFar} />
 
-      <Chapter
-        act
-        title="Outside of work"
+      <Passage
+        label="Outside of work"
         text="When I’m not making things I’m a huge gamer, and spend far too long playing them. I love fantasy and sci-fi books, and exploring the world with my wife."
       />
     </CaseStudy>

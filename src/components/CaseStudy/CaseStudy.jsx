@@ -2,25 +2,18 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 import styles from "./CaseStudy.module.css";
 
-/** The page. Text is set on the same columns as the navigation and the homepage's cards. */
+/**
+ * The page. It's the homepage's grid: words are always in the first column, and what they're about is
+ * always in the rest.
+ */
 export function CaseStudy(props) {
   return <main className={styles.page} {...props} />;
 }
 
-/** The name, and a sentence or two on what it is. Four lines at most, so the hero fits. */
-export function Opening({ title, children }) {
-  return (
-    <header className={`${styles.row} ${styles.opening}`}>
-      <h1>{title}</h1>
-      <p className={styles.lead}>{children}</p>
-    </header>
-  );
-}
-
-/** Under the hero. `items` are up to four [label, value] pairs; a value can be a link. */
+/** `items` are up to five [label, value] pairs. A value can have a link in it. */
 export function Facts({ items }) {
   return (
-    <dl className={`${styles.row} ${styles.facts}`}>
+    <dl className={styles.facts}>
       {items.map(([label, value]) => (
         <div key={label}>
           <dt>{label}</dt>
@@ -31,13 +24,30 @@ export function Facts({ items }) {
   );
 }
 
-/** What came of it, as one figure and a sentence. */
-export function Outcome({ figure, children }) {
+/**
+ * The first screen, all of it at once: the name, what it is and its `facts`, beside the `hero`. That's a
+ * `Scene`, and it's what the homepage's card turns into. Without one it's just the words.
+ */
+export function Opening({ slug, title, facts, hero, children }) {
+  if (!hero) {
+    return (
+      <header className={styles.plain}>
+        <h1>{title}</h1>
+        <p>{children}</p>
+      </header>
+    );
+  }
   return (
-    <section className={`${styles.row} ${styles.outcome}`}>
-      <strong>{figure}</strong>
-      <p>{children}</p>
-    </section>
+    <header className={styles.opening}>
+      <div className={styles.name}>
+        <h1>{title}</h1>
+        <p>{children}</p>
+      </div>
+      <ViewTransition name={`stage-${slug}`} share="stage" default="none">
+        {hero}
+      </ViewTransition>
+      <Facts items={facts} />
+    </header>
   );
 }
 
@@ -59,59 +69,40 @@ const Paragraphs = ({ children }) => (
   </div>
 );
 
-/** The question the project answered, and what made it worth asking. Starts a new part of the page. */
-export function Problem({ question, children }) {
+/**
+ * A heading and a few lines, which stay beside the cards they're about for as long as those are on the
+ * screen. `children` are the cards, in two columns: a `Scene` or `Frame` takes both unless it's `half`.
+ */
+export function Chapter({ title, text, children }) {
   return (
-    <section className={styles.chapter} data-act="">
-      <div className={`${styles.row} ${styles.problem}`}>
-        <h2>{question}</h2>
-        <Paragraphs>{children}</Paragraphs>
+    <section className={styles.chapter}>
+      <div className={styles.words}>
+        <h2>{title}</h2>
+        {text ? <Paragraphs>{text}</Paragraphs> : null}
       </div>
+      <div className={styles.cards}>{children}</div>
     </section>
   );
 }
 
 /**
- * A heading and a few lines of text, and whatever shows it. The layout sets the size of a `Scene`
- * inside it. Never use the same one twice running.
+ * Only words, with a quiet label where a chapter's heading would be. It's a pause between chapters.
  *
- * layout  "statement"  the page's best moment, once: words, then a scene right across the page
- *         "side"       words in one column, which follow along beside a scene in the rest
- *         "tall"       the same, for something that runs down
- *         "plain"      words, then whatever's under them, on the page's own columns
- * flip    puts the scene on the left, for "side" and "tall"
- * text    a paragraph, or an array of them
- * act     starts a new part of the page, with more room above it
+ * title     a line that says it all, a little larger
+ * text      a paragraph, or an array of them
+ * children  anything else that goes there
  */
-export function Chapter({ title, text, layout = "plain", flip, act, children }) {
-  const words = (
-    <>
-      <h2>{title}</h2>
-      {text ? <Paragraphs>{text}</Paragraphs> : null}
-    </>
-  );
+export function Passage({ label, title, text, children }) {
   return (
-    <section
-      className={styles.chapter}
-      data-layout={layout}
-      data-flip={flip || undefined}
-      data-act={act ? "" : undefined}
-    >
-      <div className={styles.row}>
-        {layout === "side" || layout === "tall" ? (
-          <div className={styles.follows}>{words}</div>
-        ) : (
-          words
-        )}
+    <section className={styles.passage}>
+      {title ? <p className={styles.label}>{label}</p> : <h2 className={styles.label}>{label}</h2>}
+      <div>
+        {title ? <h2>{title}</h2> : null}
+        {text ? <Paragraphs>{text}</Paragraphs> : null}
+        {children}
       </div>
-      {children}
     </section>
   );
-}
-
-/** Two chapters next to each other, each half as wide. */
-export function Pair({ children }) {
-  return <div className={styles.pair}>{children}</div>;
 }
 
 /** Who did what: a sentence each. Leave one out when it's empty. */
@@ -122,37 +113,17 @@ export function Role({ owned, shared, others }) {
     ["Others did", others],
   ].filter(([, line]) => line);
   return (
-    <section className={styles.chapter} data-act="">
-      <div className={`${styles.row} ${styles.role}`}>
-        <h2>My role</h2>
+    <section className={styles.passage}>
+      <h2 className={styles.label}>My role</h2>
+      <div className={styles.role}>
         {lines.map(([label, line]) => (
           <div key={label}>
             <h3>{label}</h3>
-            {[line].flat().map((sentence, index) => (
-              <p key={index}>{sentence}</p>
-            ))}
+            <p>{line}</p>
           </div>
         ))}
       </div>
     </section>
-  );
-}
-
-/** Marks the stage a homepage card turns into. */
-export function Arrives({ slug, children }) {
-  return (
-    <ViewTransition name={`stage-${slug}`} share="stage" default="none">
-      {children}
-    </ViewTransition>
-  );
-}
-
-/** Frames next to each other, on the page's columns, or half the page each. `wide` ones take two. */
-export function Frames({ halves, children }) {
-  return (
-    <div className={styles.frames} data-halves={halves || undefined}>
-      {children}
-    </div>
   );
 }
 
@@ -165,6 +136,7 @@ export function Frames({ halves, children }) {
  *                something, so that nothing's cut off on that side. Leave it out for all of it
  * phone          a `part` of its own, for one that would be too small to read there
  * size           how wide it is, in pixels, when there's room
+ * half           takes one of the chapter's two columns
  */
 export function Frame({
   src,
@@ -175,7 +147,7 @@ export function Frame({
   part = [0, 0, width / density, height / density],
   phone = part,
   size,
-  wide,
+  half,
   caption,
   children,
 }) {
@@ -187,7 +159,7 @@ export function Frame({
     [`--${on}down`]: down,
   });
   return (
-    <figure className={styles.frame} data-wide={wide || undefined}>
+    <figure className={styles.frame} data-half={half || undefined}>
       <div style={{ "--size": `${size}px` }}>
         {children ?? (
           <div

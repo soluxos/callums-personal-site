@@ -15,15 +15,25 @@ const Picture = memo(function Picture({ of: Animation, mode }) {
  * A grey card with one small animation in the middle of it. The one nearest the middle of the screen plays; the rest wait.
  * Two side by side take turns.
  *
- * shape  "hero" for the first one, which fits the screen. Leave it out for the rest: the chapter's
- *        layout decides how large they are.
+ * shape  "hero" for the first one, which is as tall as the screen, "tall" for something that runs
+ *        down, and "wide" for the best moment on the page. Leave it out for the rest.
+ * half   takes one of the chapter's two columns.
  * box    [width over height, how much of the card's height it takes], for a picture that's a shape of its
  *        own, once there's room.
  * phone  how tall it is on a phone, in pixels, when what it shows needs less (or more) than usual.
  * window for a scene with a colour of its own behind it, which would otherwise run on past its edges.
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
-export default function Scene({ shape, phone, label, window, box, children: Animation, ...props }) {
+export default function Scene({
+  shape,
+  half,
+  phone,
+  label,
+  window,
+  box,
+  children: Animation,
+  ...props
+}) {
   const { ref, mode, near, onLap, handlers } = useStage({ autoplay: true });
   return (
     <LoadContext value={whenToLoad(near, shape === "hero")}>
@@ -34,6 +44,7 @@ export default function Scene({ shape, phone, label, window, box, children: Anim
           {...props}
           className={styles.scene}
           data-shape={shape}
+          data-half={half || undefined}
           data-window={window || shape === "hero" || undefined}
           style={{
             ...(phone && { "--phone": `${phone}px` }),

@@ -1,16 +1,13 @@
 "use client";
 
 import {
-  Arrives,
   Away,
   CaseStudy,
   Chapter,
-  Facts,
-  Opening,
-  Problem,
-  Role,
   Frame,
-  Frames,
+  Opening,
+  Passage,
+  Role,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -59,24 +56,24 @@ const Menu = () => (
 export default function AcquiaSource() {
   return (
     <CaseStudy>
-      <Opening title="Acquia Source">
+      <Opening
+        slug="acquia-source"
+        title="Acquia Source"
+        facts={FACTS}
+        hero={<Scene shape="hero">{Shell}</Scene>}
+      >
         One platform for every Acquia product. I lead its design: I designed the navigation they all
         sit in, and built the <span style={{ whiteSpace: "nowrap" }}>104-route</span> prototype the
         product team demos from.
       </Opening>
-      <Arrives slug="acquia-source">
-        <Scene shape="hero">{Shell}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
-      <Problem question="Half a dozen products, each with its own interface. What would make them feel like one platform?">
-        Acquia grew by building and buying products: hosting, site building, a DAM, Web Governance
-        and more. Each came with its own navigation and its own way of managing people, so customers
-        relearn where things live every time they switch.
-      </Problem>
+      <Passage
+        label="The problem"
+        title="Half a dozen products, each with its own interface. What would make them feel like one platform?"
+        text="Acquia grew by building and buying products: hosting, site building, a DAM, Web Governance and more. Each came with its own navigation and its own way of managing people, so customers relearn where things live every time they switch."
+      />
 
       <Chapter
-        layout="side"
         title="Where it started"
         text="I designed the first version, Command Center, to test whether one shell could hold sites, insights, assets and AI. Its AI panel could already build a site from a prompt."
       >
@@ -89,11 +86,11 @@ export default function AcquiaSource() {
       </Chapter>
 
       <Chapter
-        layout="statement"
         title="One navigation for every product"
         text="Its one job was to stop customers noticing that Source is several products, so I organised it by what people do. The four older menus here are stand-ins."
       >
         <Scene
+          shape="wide"
           window
           label="Four products’ menus, side by side. One navigation opens between them, and everything in them moves into it, until all four Users become one. It pushes them off the side and opens the whole product."
         >
@@ -111,8 +108,6 @@ export default function AcquiaSource() {
       </Chapter>
 
       <Chapter
-        layout="side"
-        flip
         title="Making it safe to contribute"
         text="Designers, engineers and product people all add to it, mostly through AI coding sessions. Four lint rules catch what a machine can. The designer tools I built show everyone the rest: blue is the design system, orange is custom."
       >
@@ -122,13 +117,43 @@ export default function AcquiaSource() {
       </Chapter>
 
       <Chapter
-        layout="tall"
         title="Rebuilding it on GEL"
         text="Engineering couldn’t reuse the first prototype’s code, so I’m rebuilding it on GEL, Acquia’s design system. The AI Activity page went from 2 GEL components to 60. So far 35 pages are done."
       >
-        <Scene label="The AI Activity page. One part after another turns from custom to GEL, while a count of its GEL components goes from 2 to 60.">
+        <Scene
+          shape="tall"
+          label="The AI Activity page. One part after another turns from custom to GEL, while a count of its GEL components goes from 2 to 60."
+        >
           {Rebuilt}
         </Scene>
+      </Chapter>
+
+      <Chapter
+        title="The menu, up close"
+        text="This is from the prototype. Source is live with this navigation, but many of the features I designed were cut for time before release."
+      >
+        <Frame
+          size={290}
+          caption="The section you’re in opens as a list. Point at another and its pages pop out."
+        >
+          <Menu />
+        </Frame>
+        <Frame
+          half
+          {...file("designer-tools")}
+          part={[240, 287, 358, 254]}
+          size={300}
+          alt="Part of the AI Activity page with designer tools on. The table is outlined in orange, and the tags in it in blue"
+          caption="The designer tools, on the AI Activity page."
+        />
+        <Frame
+          half
+          {...file("patterns")}
+          part={[299, 506, 273, 231]}
+          size={260}
+          alt="The first pattern in the pattern library, for the structure of a page"
+          caption="The pattern library, with a working example of each."
+        />
       </Chapter>
 
       <Chapter
@@ -136,35 +161,6 @@ export default function AcquiaSource() {
         text="The buttons, tags and cards come from GEL, which is the work of Acquia’s design system team. I designed what they add up to. These are small versions, rebuilt in code for this page like everything above."
       >
         <Library />
-      </Chapter>
-
-      <Chapter
-        act
-        title="The menu, up close"
-        text="This is from the prototype. Source is live with this navigation, but many of the features I designed were cut for time before release."
-      >
-        <Frames>
-          <Frame
-            size={290}
-            caption="The section you’re in opens as a list. Point at another and its pages pop out."
-          >
-            <Menu />
-          </Frame>
-          <Frame
-            {...file("designer-tools")}
-            part={[240, 287, 358, 254]}
-            size={300}
-            alt="Part of the AI Activity page with designer tools on. The table is outlined in orange, and the tags in it in blue"
-            caption="The designer tools, on the AI Activity page."
-          />
-          <Frame
-            {...file("patterns")}
-            part={[299, 506, 273, 231]}
-            size={260}
-            alt="The first pattern in the pattern library, for the structure of a page"
-            caption="The pattern library, with a working example of each."
-          />
-        </Frames>
       </Chapter>
 
       <Role

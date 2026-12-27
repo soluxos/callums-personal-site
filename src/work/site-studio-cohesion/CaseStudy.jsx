@@ -1,15 +1,12 @@
 "use client";
 
 import {
-  Arrives,
   CaseStudy,
   Chapter,
-  Facts,
-  Opening,
-  Outcome,
-  Problem,
-  Role,
   Frame,
+  Opening,
+  Passage,
+  Role,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -34,54 +31,23 @@ const FACTS = [
 export default function SiteStudio() {
   return (
     <CaseStudy>
-      <Opening title="Site Studio">
+      <Opening
+        slug="site-studio-cohesion"
+        title="Site Studio"
+        facts={FACTS}
+        hero={<Scene shape="hero">{Builder}</Scene>}
+      >
         A low-code site builder for Drupal. I helped land a £1m ARR deal with Bayer for it, and
         after Acquia acquired us, I rebuilt the whole app in React with one other engineer.
       </Opening>
-      <Arrives slug="site-studio-cohesion">
-        <Scene shape="hero">{Builder}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
-      <Outcome figure="£1m">
-        ARR deal with Bayer, one of the world’s largest pharmaceutical companies, at a company whose
-        only customer had been our partner agency. Acquia acquired us soon after.
-      </Outcome>
+      <Passage
+        label="The problem"
+        title="How do you get people building good Drupal sites with a low-code tool that’s still technical underneath?"
+        text="Good Drupal developers are hard to find, and good results in Site Studio still took front-end knowledge and a sensible component library. I was hired as a Senior Frontend Designer to teach people, and whole companies, to build with it."
+      />
 
       <Chapter
-        layout="statement"
-        title="The weekend that won Bayer"
-        text="A director at Acquia had brought us Bayer as a lead. On a Friday evening we heard they were close to buying, and that we had until Monday morning to show them the value. Our Product Design Director and I spent the weekend designing and building a prototype in Site Studio with their brand, and we landed the deal."
-      >
-        <Scene
-          window
-          label="One web page and one headline, cut into the days of a weekend: boxes on Friday evening, plain text on Saturday, the customer’s brand on Sunday, and a finished page on Monday morning."
-        >
-          {Weekend}
-        </Scene>
-      </Chapter>
-
-      <Chapter
-        layout="tall"
-        title="Then over 1,000 websites"
-        text="Bayer had over 1,000 websites to move onto Site Studio over the following year, and we helped them do that too."
-      >
-        <Scene
-          window
-          label="An old website turns into boxes, then into a rebuilt site. The view pulls back until there are hundreds, all changing the same way."
-        >
-          {Migration}
-        </Scene>
-      </Chapter>
-
-      <Problem question="How do you get people building good Drupal sites with a low-code tool that’s still technical underneath?">
-        Good Drupal developers are hard to find, and good results in Site Studio still took
-        front-end knowledge and a sensible component library. I was hired as a Senior Frontend
-        Designer to teach people, and whole companies, to build with it.
-      </Problem>
-
-      <Chapter
-        layout="side"
         title="A whole site in a day"
         text="To show prospects how fast Site Studio could be, I built entire websites for them in a single day. We recorded those sessions and sent them over afterwards."
       >
@@ -91,7 +57,35 @@ export default function SiteStudio() {
       </Chapter>
 
       <Chapter
-        act
+        title="The weekend that won Bayer"
+        text={[
+          "A director at Acquia had brought us Bayer as a lead. On a Friday evening we heard they were close to buying, and that we had until Monday morning to show them the value. Our Product Design Director and I spent the weekend designing and building a prototype in Site Studio with their brand, and we landed the deal.",
+          "Bayer is one of the world’s largest pharmaceutical companies, and until then our only customer had been our partner agency. The deal was worth £1m ARR, and Acquia acquired us soon after.",
+        ]}
+      >
+        <Scene
+          shape="wide"
+          window
+          label="One web page and one headline, cut into the days of a weekend: boxes on Friday evening, plain text on Saturday, the customer’s brand on Sunday, and a finished page on Monday morning."
+        >
+          {Weekend}
+        </Scene>
+      </Chapter>
+
+      <Chapter
+        title="Then over 1,000 websites"
+        text="Bayer had over 1,000 websites to move onto Site Studio over the following year, and we helped them do that too."
+      >
+        <Scene
+          shape="tall"
+          window
+          label="An old website turns into boxes, then into a rebuilt site. The view pulls back until there are hundreds, all changing the same way."
+        >
+          {Migration}
+        </Scene>
+      </Chapter>
+
+      <Chapter
         title="Rebuilding it in React"
         text="After Acquia bought us I moved into engineering, as a Senior Software Engineer. Two of us replaced more than 100,000 lines of AngularJS, redesigned the architecture as we went, and built the visual page builder at the centre of it from scratch."
       >
@@ -128,7 +122,6 @@ export default function SiteStudio() {
       </Chapter>
 
       <Chapter
-        act
         title="Six years, two jobs, one product"
         text="The first job was teaching people to build with Site Studio. The second was building Site Studio."
       >
@@ -141,9 +134,8 @@ export default function SiteStudio() {
         others="The original designer designed the interface, and our directors handled the deal and the acquisition."
       />
 
-      <Chapter
-        act
-        title="Reflection"
+      <Passage
+        label="Reflection"
         text={[
           "The Bayer weekend is still how I like to make a case: build it in the real product, with the customer’s brand on it, and show them that. On Acquia Source the product team demos from a coded prototype I set up, for the same reason.",
           "Those years as one of two front-end engineers changed how I design. I was building and maintaining mostly someone else’s designs, so now I think about how mine will be built before I hand them over.",

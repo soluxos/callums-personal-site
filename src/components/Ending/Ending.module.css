@@ -3,11 +3,9 @@
 }
 
 .ending > div {
-  --edge: calc(var(--spacing-gutter) + var(--spacing-inset));
-
   display: grid;
-  gap: 8px calc(2 * var(--edge) - var(--spacing-gutter));
-  padding: 56px var(--edge) 32px;
+  gap: 8px var(--spacing-gutter);
+  padding: 56px var(--spacing-gutter) 32px;
   font-size: 14px;
 }
 
@@ -50,7 +48,7 @@
 }
 
 /* On the grid's columns, as in the navigation. */
-@container (width >= 704px) {
+@container (width >= 672px) {
   .ending > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

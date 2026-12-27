@@ -265,7 +265,7 @@ const PIECES = [
   ["Outline", "The exact element", "1x2", Pointing],
   ["Page", "From far away, a score", "1x2", Page],
   ["Category", "Where the points went", "1x2", Meters],
-  ["Undo", "Never “are you sure?”", "1x2", Undo],
+  ["Undo", "Never “are you sure?”", { 4: "1x2", 2: "2x1", 1: "1x1" }, Undo],
 ];
 
 export default function Library() {

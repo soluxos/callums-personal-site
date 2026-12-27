@@ -177,16 +177,17 @@ function useGlide(list, order, still) {
   });
 }
 
-/** Moves the page so that the selected section is in view. */
+/** Moves the page so that the selected section is in view. It stays where it is if that already is. */
 function usePan(stage, page, selected, order) {
   useEffect(() => {
     const aim = () => {
       const block = page.current.querySelector(`[data-id="${selected}"]`);
       if (!block) return;
       const room = page.current.parentElement.clientHeight - page.current.offsetTop;
-      const middle = block.offsetTop + block.offsetHeight / 2;
+      const end = block.offsetTop + block.offsetHeight;
+      const middle = end - block.offsetHeight / 2;
       const longest = Math.max(0, page.current.offsetHeight - room);
-      const pan = Math.min(Math.max(0, middle - room * 0.48), longest);
+      const pan = end < room * 0.94 ? 0 : Math.min(Math.max(0, middle - room * 0.48), longest);
       page.current.style.setProperty("--pan", `${-Math.round(pan)}px`);
     };
     aim();

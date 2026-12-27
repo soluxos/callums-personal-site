@@ -1,35 +1,35 @@
 /*
- * Everything sits on the homepage's columns. Text is inset, so it lines up with the text inside cards;
- * cards aren't. `--half` is the space between two cards, and `--wide` between two columns of text.
+ * The homepage's grid, a screen at a time. Words are in the first column and cards in the rest, so there's
+ * one edge to read down. Text on the page starts on a column's edge, and only text in a card is inset.
  */
 .page {
-  --body: #48484c;
-  --half: var(--spacing-gutter);
-  --wide: calc(var(--spacing-gutter) + 2 * var(--spacing-inset));
+  --body: #404044;
+  --gap: var(--spacing-gutter);
   --screen: calc(100svh - var(--spacing-nav));
-  /* As tall as a card on the homepage. */
-  --card: calc((100cqi - 2 * var(--spacing-gutter)) / 3 * 1.135);
 
   container-type: inline-size;
-  padding: 0 var(--spacing-gutter) var(--spacing-gutter);
+  padding: 0 var(--gap) var(--gap);
 }
 
-.row {
-  display: grid;
-  gap: 16px var(--wide);
-  padding: 0 var(--spacing-inset);
+.page > * {
+  --columns: 1;
+  --column: calc((100cqi - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  /* As tall as a card on the homepage. */
+  --card: calc(var(--column) * 1.135);
+  --between: 88px;
 }
 
 /* Words --------------------------------------------------------------------- */
 
-.row h1 {
+.page h1 {
   font-size: 28px;
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.2;
 }
 
-.row h2 {
+.words h2,
+.passage h2:not(.label) {
   font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.025em;
@@ -37,31 +37,15 @@
   text-wrap: balance;
 }
 
-.lead,
-.text,
-.outcome p {
-  max-width: 30em;
-  font-size: 15px;
-  letter-spacing: -0.01em;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.text,
-.role p,
-.facts dd,
-.outcome p {
-  color: var(--body);
-}
-
 .text {
   display: grid;
   gap: 0.8em;
-}
-
-/* Only there once there's a scene beside it to follow. */
-.follows {
-  display: contents;
+  max-width: 32em;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--body);
 }
 
 .away {
@@ -99,69 +83,130 @@
   }
 }
 
-/* The start ----------------------------------------------------------------- */
+/* The first screen ---------------------------------------------------------- */
 
-/* As much room above and below it as there is round anything on the homepage. */
 .opening {
-  gap: 20px var(--wide);
-  padding-top: 64px;
-  padding-bottom: 56px;
+  display: grid;
 }
 
-.opening .lead {
+.name,
+.plain {
+  display: grid;
+  gap: 16px var(--gap);
+  align-content: start;
+}
+
+.name {
+  padding: 56px 0 48px;
+}
+
+.name p,
+.plain p {
   max-width: 27em;
   font-size: 18px;
   letter-spacing: -0.02em;
   line-height: 1.45;
-}
-
-.facts {
-  gap: 20px var(--wide);
-  padding-top: 32px;
-}
-
-.facts dt,
-.role h3 {
-  padding-bottom: 2px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--color-muted);
-}
-
-.facts dd,
-.role p {
-  max-width: 28em;
-  font-size: 14px;
-  line-height: 1.45;
   text-wrap: pretty;
 }
 
-.outcome {
-  gap: 12px var(--wide);
-  padding-top: 80px;
+/* With nothing to stand beside, the name has what it is next to it. */
+.plain {
+  padding: 56px 0 48px;
 }
 
-.outcome strong {
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+.facts {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.opening > .facts {
+  padding: 32px 0 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.facts dt,
+.label {
+  color: var(--color-muted);
+}
+
+.facts dd {
+  max-width: 28em;
+  text-wrap: pretty;
 }
 
 /* Chapters ------------------------------------------------------------------ */
 
 .chapter {
   display: grid;
-  gap: 28px var(--half);
-  padding-top: 88px;
+  gap: 28px var(--gap);
+  padding-top: var(--between);
 }
 
-.chapter[data-act] {
-  padding-top: 112px;
+.words {
+  display: grid;
+  gap: 12px;
+  align-content: start;
 }
 
-.role {
-  gap: 20px var(--wide);
+.cards {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* A homepage card, which needs to know how large it is. */
+.next {
+  --height: var(--card);
+
+  height: var(--height);
+}
+
+/* Passages ------------------------------------------------------------------ */
+
+.passage {
+  display: grid;
+  gap: 16px var(--gap);
+  padding: calc(var(--between) + 24px) 0 24px;
+}
+
+.passage + .passage {
+  padding-top: 24px;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.passage > div {
+  display: grid;
+  gap: 16px;
+}
+
+.passage h2:not(.label) {
+  max-width: 21em;
+  font-size: 28px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.passage > .role {
+  gap: 24px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+}
+
+.role p {
+  max-width: 34em;
+  text-wrap: pretty;
+  color: var(--body);
 }
 
 /* Scenes -------------------------------------------------------------------- */
@@ -204,18 +249,17 @@
   border-radius: 0;
 }
 
-/* A tablet: words in two columns, with whatever shows them right across. */
+/* A tablet: words above, and room for two cards next to each other. */
 @container (width >= 640px) {
-  .row {
+  .page > * {
+    --columns: 2;
+  }
+
+  .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* The name and what it is stand on the same line. */
-  .opening {
-    align-items: baseline;
-  }
-
-  .role h2 {
+  .cards > :not([data-half], .next) {
     grid-column: 1 / -1;
   }
 
@@ -234,16 +278,21 @@
     margin: auto;
   }
 
-  .chapter[data-layout="tall"] > .scene {
+  .scene[data-shape="tall"] {
     --shape: 0.773;
     --fill: 80%;
 
     height: 600px;
   }
 
-  .chapter[data-layout="statement"] > .scene {
+  .scene[data-shape="wide"] {
     --shape: 1.895;
-    --fill: 70%;
+    --fill: 76%;
+  }
+
+  .scene[data-half] {
+    --shape: 0.78;
+    --fill: 82%;
   }
 
   .scene[data-shape="hero"] {
@@ -251,191 +300,116 @@
   }
 
   .scene[data-shape="hero"] .picture {
-    inset: 40px 40px;
+    inset: 40px;
     height: auto;
     aspect-ratio: auto;
     max-width: none;
     margin: 0;
     border-radius: var(--radius-card);
   }
-
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--half);
-  }
-
-  .pair > .chapter {
-    grid-template-rows: subgrid;
-    grid-row: span 2;
-  }
-
-  /* Upright, as they are on a phone, until there's room for them not to be. */
-  .pair .scene {
-    --shape: 0.78;
-    --fill: 82%;
-  }
-
-  .pair .row {
-    grid-template-columns: 1fr;
-    align-content: start;
-  }
 }
 
-/* The homepage's three columns. */
+/* The homepage's three columns: one of words, and two of cards. */
 @container (width >= 1000px) {
-  .row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .page > * {
+    --columns: 3;
+    /* What the cards have between them. */
+    --right: calc((var(--columns) - 1) * (var(--column) + var(--gap)) - var(--gap));
+    --between: 80px;
   }
 
-  .chapter {
-    row-gap: 40px;
-  }
-
-  .opening {
-    padding-top: clamp(80px, 14svh, 144px);
-    padding-bottom: clamp(80px, 14svh, 144px);
-  }
-
-  .opening .lead {
-    grid-column: 2 / span 2;
-    font-size: 20px;
-    line-height: 1.4;
-  }
-
-  .facts {
-    row-gap: 32px;
-    padding-top: 40px;
-  }
-
-  /* Under the text, not the title. */
-  .facts > :nth-child(odd) {
-    grid-column: 2;
-  }
-
-  .role h2 {
-    grid-column: auto;
-    grid-row: 1 / span 3;
-  }
-
-  .role > div {
-    grid-column: 2 / span 2;
-  }
-
-  .role p {
-    max-width: 34em;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  .outcome {
-    align-items: baseline;
-    padding-top: 128px;
-  }
-
+  .opening,
   .chapter,
-  .pair > .chapter {
-    padding-top: 128px;
+  .passage {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   }
 
-  .chapter[data-act] {
-    padding-top: 176px;
-  }
-
-  /* The words keep up with the scene for as long as it's beside them. */
-  .chapter:is([data-layout="side"], [data-layout="tall"]) {
-    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
-
-    > .row {
-      grid-template-columns: 1fr;
-      grid-area: 1 / 1;
-
-      > * {
-        grid-column: auto;
-      }
-    }
+  /* All of it on the first screen. */
+  .opening {
+    grid-template-rows: auto 1fr;
 
     > .scene {
-      grid-area: 1 / 2 / auto / -1;
-    }
-
-    &[data-flip] {
-      > .row {
-        grid-column: -2;
-      }
-
-      > .scene {
-        grid-column: 1 / -2;
-      }
+      grid-area: 1 / 2 / span 2 / -1;
     }
   }
 
-  /* It's the row that ends with the scene, so the words can't go on over what's under it. */
-  .follows {
+  .name {
+    padding: 10px var(--spacing-inset) 40px 0;
+  }
+
+  .opening > .facts {
+    align-self: end;
+    padding: 0 var(--spacing-inset) 14px 0;
+  }
+
+  .plain {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    align-items: baseline;
+    padding-block: clamp(80px, 14svh, 144px);
+  }
+
+  /* They keep up with the cards, but stop well short of the next chapter's. */
+  .words {
     position: sticky;
-    top: calc(var(--spacing-nav) + 16px);
-    display: grid;
-    gap: 12px;
+    top: calc(var(--spacing-nav) + var(--gap));
     align-self: start;
-    padding-block: 14px;
+    padding: 12px var(--spacing-inset) 40px 0;
   }
 
-  .pair .row > * {
-    max-width: 28em;
+  .cards {
+    grid-column: 2 / -1;
   }
 
-  .scene,
-  .pair .scene {
+  .passage,
+  .plain {
+    > * {
+      padding-right: var(--spacing-inset);
+    }
+
+    > :last-child {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .passage {
+    padding-block: 144px 64px;
+  }
+
+  .scene {
     height: var(--card);
   }
 
-  .pair .scene {
-    --shape: 1.34;
-    --fill: 78%;
+  .scene[data-half] {
+    --shape: 0.78;
+    --fill: 74%;
   }
 
-  .chapter[data-layout="tall"] > .scene {
+  .scene[data-shape="tall"] {
     height: clamp(560px, 1.3 * var(--card), 760px);
   }
 
-  .chapter[data-layout="statement"] > .scene {
-    height: clamp(480px, 1.15 * var(--card), 680px);
-  }
-
-  /* Never taller than a screen, so that all of it can be seen at once. */
   .scene[data-shape="hero"] {
-    height: clamp(560px, var(--screen) - 160px, 54cqi);
+    height: clamp(560px, var(--screen) - var(--gap), 66cqi);
   }
 
   .scene[data-shape="hero"] .picture {
-    inset: 56px max(56px, 50% - 580px);
+    --across: min(var(--right) - 2 * clamp(40px, 5cqi, 80px), 1180px);
+
+    inset: 0;
+    width: var(--across);
+    height: min(100% - 112px, var(--across) * 0.75, 740px);
+    margin: auto;
   }
 }
 
 /* And its four. */
-@container (width >= 1320px) {
-  .pair .scene {
-    --fill: 66%;
-  }
-}
-
 @container (width >= 1680px) {
   .page > * {
-    --card: calc((100cqi - 3 * var(--spacing-gutter)) / 4 * 1.135);
     --columns: 4;
-  }
-
-  .row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* Real screens -------------------------------------------------------------- */
-
-.frames {
-  display: grid;
-  gap: var(--half);
-}
 
 .frame {
   display: grid;
@@ -500,35 +474,17 @@
 }
 
 @container (width >= 640px) {
-  .frames {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .frame[data-wide] {
-    grid-column: span 2;
-  }
-
   .frame {
-    padding-top: 56px;
+    padding: 56px 48px var(--spacing-inset);
+  }
+
+  .frame > figcaption {
+    margin-inline: calc(var(--spacing-inset) - 48px);
   }
 }
 
 @container (width >= 1000px) {
-  .frames {
-    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
-    grid-auto-rows: minmax(var(--card), auto);
-  }
-
-  .frames[data-halves] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .chapter > :is(.frame, .frames) {
-    grid-column: 1 / -1;
-  }
-
-  .chapter > .frame {
-    padding-top: 72px;
-    gap: 44px;
+  .frame {
+    min-height: var(--card);
   }
 }

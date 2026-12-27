@@ -1,6 +1,6 @@
 /*
- * No background of its own: the white is the page, so cards slide away under it. The links sit on
- * the grid's columns, and all text starts where the text inside the cards starts.
+ * No background of its own: the white is the page, so cards slide away under it. Everything in it
+ * starts on the edge of a column, so it lines up with the cards themselves as they go by.
  */
 .header {
   container-type: inline-size;
@@ -25,7 +25,6 @@
 .name {
   justify-self: start;
   padding: 10px 0;
-  margin-left: var(--spacing-inset);
 }
 
 /*
@@ -53,7 +52,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-inset);
 }
 
 .pages {
@@ -89,8 +87,8 @@
 
 .elsewhere {
   display: flex;
-  /* The icons line up with the inset, not the space around them. */
-  margin: 0 -11px;
+  /* The icons line up with the cards, not the space around them. */
+  margin: 0 -12px;
 }
 
 .elsewhere a {
@@ -160,7 +158,7 @@
     position: relative;
     width: 48px;
     height: 48px;
-    margin-right: calc(var(--spacing-inset) - 14px);
+    margin-right: -14px;
     outline-offset: -4px;
     transition: opacity var(--hover);
   }

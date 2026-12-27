@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Arrives,
-  Away,
-  CaseStudy,
-  Chapter,
-  Facts,
-  Opening,
-} from "@/components/CaseStudy/CaseStudy";
+import { Away, CaseStudy, Chapter, Opening } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
 import Layouts from "./scenes/Layouts";
@@ -29,26 +22,26 @@ const FACTS = [
 export default function Nifty() {
   return (
     <CaseStudy>
-      <Opening title="Nifty">
+      <Opening
+        slug="nifty"
+        title="Nifty"
+        facts={FACTS}
+        hero={<Scene shape="hero">{Shopfront}</Scene>}
+      >
         A free Framer template that makes selling products online easier. Clean, ready to go, and a
         bit more cheerful than most shops.
       </Opening>
-      <Arrives slug="nifty">
-        <Scene shape="hero">{Shopfront}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
       <Chapter
-        act
-        layout="statement"
         title="Over 30 layouts"
         text="Whatever’s for sale, there’s a way to lay it out. I’ve sketched thirty of them here. Pick one, and the page rearranges itself."
       >
-        <Scene phone={560}>{Layouts}</Scene>
+        <Scene shape="wide" phone={560}>
+          {Layouts}
+        </Scene>
       </Chapter>
 
       <Chapter
-        layout="side"
         title="A logo with two sides"
         text="The mark is four plain tiles. For this page I gave each of them something louder on the back."
       >

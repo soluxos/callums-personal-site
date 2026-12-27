@@ -1,16 +1,13 @@
 "use client";
 
 import {
-  Arrives,
   Away,
   CaseStudy,
   Chapter,
-  Facts,
-  Opening,
-  Problem,
-  Role,
   Frame,
-  Frames,
+  Opening,
+  Passage,
+  Role,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
@@ -35,68 +32,54 @@ const FOLDER = "/images/case-studies/drupal-canvas";
 export default function DrupalCanvas() {
   return (
     <CaseStudy>
-      <Opening title="Drupal Canvas">
+      <Opening
+        slug="drupal-canvas"
+        title="Drupal Canvas"
+        facts={FACTS}
+        hero={<Scene shape="hero">{Editor}</Scene>}
+      >
         Drupal’s new page builder, now on over 13,500 sites. I joined as a front-end engineer and
         ended up leading its design, from the design system to a redesign of the whole product.
       </Opening>
-      <Arrives slug="drupal-canvas">
-        <Scene shape="hero">{Editor}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
+
+      <Passage
+        label="The problem"
+        title="How do you make Drupal easier to build with, without losing its power?"
+        text="Drupal is one of the most powerful content management systems around, and it has a long reputation for being hard to use. Canvas was meant to fix that."
+      />
 
       <Chapter
-        title="On 13,604 sites, less than ten months after 1.0"
-        text={
-          <>
-            That’s{" "}
-            <Away href="https://www.drupal.org/project/usage/canvas">drupal.org’s count</Away> for
-            the week of 20 September 2026. It hasn’t dropped below 7,000 in any week since mid-June.
-            The gap is a week with no figure.
-          </>
-        }
-      >
-        <Scene phone={420}>{Usage}</Scene>
-      </Chapter>
-
-      <Problem question="How do you make Drupal easier to build with, without losing its power?">
-        Drupal is one of the most powerful content management systems around, and it has a long
-        reputation for being hard to use. Canvas was meant to fix that.
-      </Problem>
-
-      <Chapter
-        layout="statement"
         title="First I pulled the design work into one system"
         text="Nobody had yet. I audited what we had, consolidated it, and took out every option we weren’t going to use, so a designer couldn’t make an incorrect UI any more."
       >
         <Scene
+          shape="wide"
           window
           label="A wall of Publish buttons, no two the same. They become one, which drops into the Canvas toolbar and gets pressed."
         >
           {OnePublish}
         </Scene>
-        <Frames>
-          <Frame
-            src={`${FOLDER}/case-study-components.png`}
-            alt="The Canvas file upload field, with two images added"
-            width={1340}
-            height={1178}
-            part={[203, 268, 260, 273]}
-            size={240}
-            caption="One of the redesigned fields: file upload."
-          />
-          <Frame
-            wide
-            src={`${FOLDER}/case-study-documented.png`}
-            alt="Three pages of the design system: field widget variable, plain text and long plain text"
-            width={2720}
-            height={1178}
-            density={1.5}
-            part={[0, 190, 906.7, 343]}
-            phone={[32, 224, 252, 202]}
-            size={640}
-            caption="Pages from the design system. Every field has its states, and a line on when to use it."
-          />
-        </Frames>
+        <Frame
+          half
+          src={`${FOLDER}/case-study-components.png`}
+          alt="The Canvas file upload field, with two images added"
+          width={1340}
+          height={1178}
+          part={[203, 268, 260, 273]}
+          size={240}
+          caption="One of the redesigned fields: file upload."
+        />
+        <Frame
+          half
+          src={`${FOLDER}/case-study-documented.png`}
+          alt="A page of the design system, for the field widget variable"
+          width={2720}
+          height={1178}
+          density={1.5}
+          part={[32, 224, 252, 202]}
+          size={300}
+          caption="A page from the design system. Every field has its states, and a line on when to use it."
+        />
       </Chapter>
 
       <Chapter
@@ -107,12 +90,13 @@ export default function DrupalCanvas() {
       </Chapter>
 
       <Chapter
-        act
-        layout="tall"
         title="Complex flows, made simple"
         text="Every feature started as a detailed user flow, so engineers could see how I’d turned something complicated into something simple before anyone built it."
       >
-        <Scene label="A tangled flow chart becomes four steps: open templates, add one, choose its content type, design it.">
+        <Scene
+          shape="tall"
+          label="A tangled flow chart becomes four steps: open templates, add one, choose its content type, design it."
+        >
           {Flow}
         </Scene>
         <Frame
@@ -122,13 +106,12 @@ export default function DrupalCanvas() {
           height={2080}
           part={[0, 86, 1440, 708]}
           phone={[0, 86, 660, 560]}
-          size={960}
+          size={760}
           caption="The page editor, with templates open. The shell stays as small as it can, and only grows when a task needs more. I designed it, and the Canvas engineers built it."
         />
       </Chapter>
 
       <Chapter
-        layout="side"
         title="Code lives here too"
         text="Canvas has its own code editor. Write a component in the browser, see it take shape beside the code, then add it to your components."
       >
@@ -145,23 +128,36 @@ export default function DrupalCanvas() {
           height={2080}
           part={[40, 126, 1400, 512]}
           phone={[340, 166, 480, 420]}
-          size={960}
+          size={760}
           caption="The code editor itself, which I also designed."
         />
       </Chapter>
 
       <Chapter
-        layout="tall"
-        flip
         title="AI, built in"
         text="AI was a requirement, so it was built in to feel as seamless as possible. Ask for something and it becomes part of the page."
       >
         <Scene
+          shape="tall"
           window
           label="A request for a three day plan becomes a new section of the page. Then someone rewrites one of its headings by hand."
         >
           {AskFor}
         </Scene>
+      </Chapter>
+
+      <Chapter
+        title="On 13,604 sites, less than ten months after 1.0"
+        text={
+          <>
+            That’s{" "}
+            <Away href="https://www.drupal.org/project/usage/canvas">drupal.org’s count</Away> for
+            the week of 20 September 2026. It hasn’t dropped below 7,000 in any week since mid-June.
+            The gap is a week with no figure.
+          </>
+        }
+      >
+        <Scene phone={420}>{Usage}</Scene>
       </Chapter>
 
       <Role
@@ -170,8 +166,8 @@ export default function DrupalCanvas() {
         others="Engineers built it, earlier designers made the first UI, and the junior designers took on individual features."
       />
 
-      <Chapter
-        title="Reflection"
+      <Passage
+        label="Reflection"
         text={[
           "Canvas is where I went from the engineer on the team to its design lead, and it started with a job nobody had got round to: pulling the design work into a system. I’d do that part the same way again.",
           "I’ve taken the same idea further on Acquia Source, where the prototype’s pages are being rebuilt on Acquia’s own design system, so engineering can take the code straight from them.",

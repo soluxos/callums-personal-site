@@ -363,7 +363,7 @@ function Pictures() {
  * pixels, so it can shrink to fit. On a phone, the ones that are `half` sit two to a row.
  */
 const PIECES = [
-  ["Style editor", "A size for every screen", { 4: "2x3", 1: "1x4" }, StyleEditor, 400],
+  ["Style editor", "A size for every screen", { 4: "2x3", 2: "2x2", 1: "1x4" }, StyleEditor, 400],
   ["Layout canvas", "Boxes inside boxes", "1x3", Layout, 368],
   ["Settings", "All about one element", "1x3", HeadingSettings, 400],
   ["Element", "Press one to add it", "1x2", Elements, 216],

@@ -225,28 +225,33 @@
   }
 }
 
-/* Medium: the palette docks along the bottom ------------------------------- */
+/* Medium: the palette docks under the page --------------------------------- */
 
 @container (width < 1080px) {
   .scene {
     --scale: 1px;
-    --page-px: min(1.5px, (100cqi - 258px) / 456);
+    --page-px: min(1.5px, (100cqi - 234px) / 456);
+  }
+
+  /* The page stops short of it, so neither covers the other. */
+  .window {
+    bottom: 108px;
   }
 
   .page {
-    left: 24px;
+    left: 12px;
   }
 
   .settings {
-    left: calc(24px + var(--page) - 18px);
+    left: calc(12px + var(--page) - 18px);
   }
 
   .palette {
     top: auto;
     right: auto;
-    bottom: 20px;
+    bottom: 0;
     left: 50%;
-    width: min(100% - 48px, 620px);
+    width: min(100% - 24px, 620px);
     translate: -50%;
   }
 

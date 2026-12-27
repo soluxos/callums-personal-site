@@ -468,7 +468,7 @@
   }
 
   .frame > :last-child {
-    scroll-padding-bottom: calc(356 * var(--px));
+    scroll-padding-bottom: calc(440 * var(--px));
   }
 
   .inspector {
@@ -512,6 +512,24 @@
 
   .toast {
     left: 50%;
+  }
+}
+
+/* In a shorter window it's kept clear of what it's about. */
+@container (min-width: 640px) and (max-width: 999px) and (max-height: 640px) {
+  .meant,
+  .inspector pre {
+    display: none;
+  }
+
+  .frame > :last-child {
+    scroll-padding-bottom: calc(300 * var(--px));
+  }
+}
+
+@container (min-width: 640px) and (max-width: 999px) and (max-height: 560px) {
+  .frame > :last-child {
+    scroll-padding-bottom: calc(390 * var(--px));
   }
 }
 

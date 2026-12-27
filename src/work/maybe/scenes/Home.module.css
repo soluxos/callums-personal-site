@@ -119,10 +119,9 @@
     height: calc(336 * var(--px));
   }
 
+  /* It would only be cut in half. */
   .about {
-    grid-template-columns: 1.1fr 1fr;
-    gap: calc(60 * var(--px));
-    padding: calc(64 * var(--px)) 0;
+    display: none;
   }
 }
 

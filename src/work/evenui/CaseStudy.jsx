@@ -1,14 +1,12 @@
 "use client";
 
 import {
-  Arrives,
   Away,
   CaseStudy,
   Chapter,
-  Facts,
   Frame,
   Opening,
-  Problem,
+  Passage,
   Role,
 } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
@@ -39,33 +37,35 @@ const FACTS = [
 export default function EvenUI() {
   return (
     <CaseStudy>
-      <Opening title="EvenUI">
+      <Opening
+        slug="evenui"
+        title="EvenUI"
+        facts={FACTS}
+        hero={<Scene shape="hero">{Report}</Scene>}
+      >
         A desktop app that checks any web page for inconsistent UI and points to the fix. I came up
         with it, designed and built it, and launched it for Mac and Windows.
       </Opening>
-      <Arrives slug="evenui">
-        <Scene shape="hero">{Report}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
-      <Problem question="Could an extension check a page for inconsistent UI the way a picky designer would?">
-        Most inconsistent UI is small: a 22px gap where everything else uses 24, or a blue one shade
-        off the brand blue. Finding it by hand means inspecting elements one at a time, and AI
-        agents build pages faster than anyone can check them.
-      </Problem>
+      <Passage
+        label="The problem"
+        title="Could an extension check a page for inconsistent UI the way a picky designer would?"
+        text="Most inconsistent UI is small: a 22px gap where everything else uses 24, or a blue one shade off the brand blue. Finding it by hand means inspecting elements one at a time, and AI agents build pages faster than anyone can check them."
+      />
 
       <Chapter
-        layout="statement"
         title="Judging a page by its own rules"
         text="The first version used fixed grids of 4, 5 and 8px, so a team on a 6px grid got values flagged all over the page. People learn to ignore a tool that cries wolf. Now it works out each page’s own system first."
       >
-        <Scene label="Every gap on a page is measured and lined up. Fixed grids of 4, 5 and 8px flag most of them. The page’s own 6px grid flags one.">
+        <Scene
+          shape="wide"
+          label="Every gap on a page is measured and lined up. Fixed grids of 4, 5 and 8px flag most of them. The page’s own 6px grid flags one."
+        >
           {OwnRules}
         </Scene>
       </Chapter>
 
       <Chapter
-        layout="side"
         title="Making the fix impossible to miss"
         text="Early on, everything about an issue sat in one long panel, and the fix was easy to miss. Now it’s in large type, with CSS to paste and the line it came from."
       >
@@ -78,11 +78,11 @@ export default function EvenUI() {
       </Chapter>
 
       <Chapter
-        layout="tall"
         title="Scan once, switch devices"
         text="The scan box used to ask which device first, but that’s something you change once you’ve seen the result. So the switch lives on the result now, and a size you’ve already scanned swaps in straight away."
       >
         <Scene
+          shape="tall"
           window
           label="One page stays where it is while its device is switched. It narrows from desktop to tablet to mobile, and different issues are outlined at each size."
         >
@@ -91,8 +91,6 @@ export default function EvenUI() {
       </Chapter>
 
       <Chapter
-        layout="side"
-        flip
         title="Checking what AI agents build"
         text="I wanted agents like Claude Code to check their own work while they build prototypes. So as well as a desktop app, EvenUI is a command line tool and an MCP server with 14 tools. An agent can scan a page, fix what’s wrong, then compare before and after."
       >
@@ -108,7 +106,6 @@ export default function EvenUI() {
       <Chapter
         title="Black and white, so colour means something"
         text="Buttons are black in light mode and white in dark, which leaves colour for severity and scores. This is a real report, from version 1.0.2 on a demo site I made. Drag the line to turn it dark."
-        act
       >
         <Frame size={1000}>
           <Themes />
@@ -116,16 +113,8 @@ export default function EvenUI() {
       </Chapter>
 
       <Chapter
-        title="The library"
-        text="I’ve rebuilt EvenUI’s pieces in code for this page, along with its scenes and the sites they check. Have a play: Theme turns every one of them dark."
-      >
-        <Library />
-      </Chapter>
-
-      <Chapter
         title="Six icons, one kept"
         text="The first ones were violet with a glowing orange dot. I wanted something minimal in a single colour, so there were six more, and a frame around a single element became the icon."
-        act
       >
         <Scene
           box={[2.93, "38%"]}
@@ -134,6 +123,13 @@ export default function EvenUI() {
         >
           {Icons}
         </Scene>
+      </Chapter>
+
+      <Chapter
+        title="The library"
+        text="I’ve rebuilt EvenUI’s pieces in code for this page, along with its scenes and the sites they check. Have a play: Theme turns every one of them dark."
+      >
+        <Library />
       </Chapter>
 
       <Role

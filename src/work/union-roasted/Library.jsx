@@ -149,8 +149,8 @@ const PIECES = [
   ["Product card", "Like the label", "1x4", Cards],
   ["Basket", "Add a few and it fills up", "1x2", Basket],
   ["Roast", "Light to dark, in beans", "1x1", Roasts, "half"],
-  ["Notes", "What each one tastes of", "1x1", Tasting],
-  ["Size", "The price is the button", "1x1", Sizes, "half"],
+  ["Notes", "What each one tastes of", { 4: "1x1", 2: "1x2", 1: "1x1" }, Tasting],
+  ["Size", "The price is the button", { 4: "1x1", 2: "1x2", 1: "1x1" }, Sizes, "half"],
   ["Navigation", "The basket is a mug", { 4: "2x1", 1: "1x1" }, Navigation],
 ];
 

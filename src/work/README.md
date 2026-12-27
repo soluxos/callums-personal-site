@@ -133,7 +133,10 @@ thing, one or two chapters, and `More`. No problem, role or library. See `nifty/
 
 ### Layouts
 
-Everything is on the homepage's columns: three from 1000px wide, four from 1680. A scene is a grey card
+Everything is on the homepage's columns: three from 1000px wide, four from 1680. The navigation, the footer
+and any text on the page start on a column's edge, level with the cards. Only text in a card is inset.
+
+A scene is a grey card
 with a much smaller picture in the middle of it. `Chapter` takes a `layout`, which sets the shape of that
 picture and where the words go. Never the same one twice running.
 

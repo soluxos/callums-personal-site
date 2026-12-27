@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Arrives,
-  Away,
-  CaseStudy,
-  Chapter,
-  Facts,
-  Opening,
-} from "@/components/CaseStudy/CaseStudy";
+import { Away, CaseStudy, Chapter, Opening } from "@/components/CaseStudy/CaseStudy";
 import More from "@/components/CaseStudy/More";
 import Scene from "@/components/CaseStudy/Scene";
 import Home from "./scenes/Home";
@@ -28,22 +21,17 @@ const FACTS = [
 export default function Maybe() {
   return (
     <CaseStudy>
-      <Opening title="Maybe">
+      <Opening slug="maybe" title="Maybe" facts={FACTS} hero={<Scene shape="hero">{Home}</Scene>}>
         A light Framer template for designers who sell things as well as make them. It’s part
         portfolio, part shop.
       </Opening>
-      <Arrives slug="maybe">
-        <Scene shape="hero">{Home}</Scene>
-      </Arrives>
-      <Facts items={FACTS} />
 
       <Chapter
-        act
-        layout="statement"
         title="It’s for sale on itself"
         text="The demo needed something to sell, and one of the things it sells is Maybe. So there’s a Maybe in the Maybe, and it goes on like that."
       >
         <Scene
+          shape="wide"
           window
           phone={370}
           label="The template’s home page has a picture of itself on it. It zooms into the picture, which has a picture of itself on it, and never gets to the end."
