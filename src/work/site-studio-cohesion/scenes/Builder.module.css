@@ -275,7 +275,7 @@
 
   /* The page stops where the layout begins, though its shadow can still spread sideways. */
   .pageWindow {
-    clip-path: inset(0 -20px -12px);
+    clip-path: inset(var(--top) -20px -12px);
   }
 
   .canvasWindow {
