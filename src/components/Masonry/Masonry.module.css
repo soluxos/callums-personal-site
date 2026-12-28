@@ -83,7 +83,22 @@
 }
 
 @container (width >= 1000px) {
-  .grid[data-upright] {
+  .grid[data-upright]:not([data-beside]) {
+    --n: 3;
+
+    > .item {
+      --span: var(--w3);
+      --rows: var(--h3);
+
+      grid-column: var(--c3);
+      grid-row: var(--r3);
+    }
+  }
+}
+
+/* What the page's other columns come to once there are four. */
+@container (width >= 1180px) {
+  .grid[data-beside] {
     --n: 3;
 
     > .item {
@@ -97,7 +112,7 @@
 }
 
 @container (width >= 1680px) {
-  .grid[data-upright] {
+  .grid[data-upright]:not([data-beside]) {
     --n: 4;
 
     > .item {

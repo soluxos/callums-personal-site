@@ -46,7 +46,7 @@
   width: min(
     var(--wide) * var(--column) * var(--grow, 1),
     0.57 * var(--height) * var(--shape),
-    100% - 4 * var(--spacing-inset)
+    var(--most, 76%)
   );
   aspect-ratio: var(--shape);
   translate: -50% -50%;
@@ -56,6 +56,7 @@
 @media (width < 640px) {
   .object {
     --grow: 1.16;
+    --most: calc(100% - 4 * var(--spacing-inset));
   }
 }
 

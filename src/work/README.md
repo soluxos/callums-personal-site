@@ -1,20 +1,36 @@
 # Work
 
-One folder per piece of work. Each owns its own UI library, its homepage card and, if it has one,
-its case study. `drupal-canvas/` is the finished example: read it before starting another.
+One folder per piece of work. Each owns its own UI library, its card and its case study. `drupal-canvas/` is the finished example: read it before starting another.
 
 ```
 src/work/<slug>/
-  Card.jsx          the homepage card. Default export, gets `mode`
+  Card.jsx          its card, for Home and Work. Default export, gets `mode`
   CaseStudy.jsx     the page
   Library.jsx       the UI library, laid out to be played with
   ui/               the UI library itself: tokens, fonts and components
   scenes/           animations, built only from ui/
 ```
 
-`registry.js` lists everything on the homepage. Every card goes to a page on this site, never straight to
+`registry.js` lists all of it, in the order it's in on the Work page. Every card goes to a page on this site, never straight to
 somewhere else: a link out belongs in that page's facts. `src/app/case-studies/<slug>/page.jsx` holds the
 page's title and description, and `public/images/social/<slug>.jpg` is its picture for sharing, 1200 × 630. Images are in `public/images/case-studies/<slug>/`.
+
+## The rest of the site
+
+| Page       | What's on it                             | To add something                                           |
+| ---------- | ---------------------------------------- | ---------------------------------------------------------- |
+| Home       | A mix: some work, posts, Playground bits | A line in `src/home.js`. The newest posts add themselves   |
+| Work       | Every piece of work                      | A folder here, and an entry in `registry.js`               |
+| Posts      | Every post, newest first                 | A Markdown file in `src/posts`. The draft there shows how  |
+| Playground | Every little thing                       | A folder in `src/playground`, and an entry in its registry |
+
+- No layouts to work out. `share` in `Masonry` decides how many cards are two columns wide, so that every row
+  is full however many there are. `wide: 1` puts a card first in the queue for it.
+- A draft post is only there while the site runs locally, on Home as well as on Posts.
+- A Playground piece has a `Card`, which plays by itself, and a `Toy`, which is the thing to play with. Its page
+  is made from its entry in the registry.
+- Only the card someone opens turns into the next page (`Stage/opened.js`). The same card is on more than one
+  page, and between those everything stays put.
 
 ## The idea
 
@@ -37,6 +53,7 @@ There are no other sizes. Weight and grey do the rest.
 
 What Callum has asked for along the way:
 
+- Home is a mix of work, posts and Playground pieces. All the work has a page of its own.
 - The homepage sits between three failures. Cards that each showed a whole interface were "absolute
   chaos". Still objects in identical boxes were "too boring". One idea filling each card was "way too
   big" and "in your face". So: one idea per card, small, finely made, and moving.
@@ -63,7 +80,7 @@ about a second, and want to look at each one for longer.
 - One thing. A bag of coffee, a book, two buttons, the top of a page. If it needs a second panel to
   make sense, pick a different thing. Never a whole app.
 - Leave most of the card empty. An object is about half as wide as its column, whatever the card's shape:
-  `object: [how many columns wide, its ratio]` in the registry. It never runs off the edges, and anything
+  `object: [how many columns wide, its ratio]` in the registry, and never more than three quarters of its card. It never runs off the edges, and anything
   that comes or goes fades within a short way of it.
 - Show the thing itself, clearly enough to recognise. Someone who has never heard of it should know what it is
   before anything moves. A logo, a score or a clever metaphor about it was "too abstract, vague".

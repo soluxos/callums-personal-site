@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
  * its page and its address all come from this.
  *
  * meta    the small line on its card
- * wide    takes two columns, when there are two of cards
+ * wide    its place in the queue for being two columns wide, 1 first. See `share` in Masonry
  * object  the one thing on its card: how wide it is, in columns, and its width over its height
  * about   a line or two on what it is
  * facts   up to four [label, value] pairs
@@ -19,7 +19,7 @@ export const toys = [
     slug: "daylight",
     title: "Daylight",
     meta: ["three.js", "November 2026"],
-    wide: true,
+    wide: 1,
     object: [0.86, 1.5],
     about:
       "The light from a window, going across a wall as the day goes by. There’s a blind in the way, and an oak tree outside.",

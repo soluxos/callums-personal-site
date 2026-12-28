@@ -86,3 +86,31 @@ export function arrange(sizes) {
   }
   return items;
 }
+
+/**
+ * Lays out cards that are one column each, but for a few that are two. How many of those there are is worked
+ * out for every column count, so that however many cards there are, there's never a gap in the last row.
+ * `wide` on a card is its place in the queue for being one of them, 1 first. Leave it out for never.
+ */
+export function share(cards) {
+  const queue = cards.filter(({ wide }) => wide).sort((a, b) => a.wide - b.wide);
+  const some = cards.length / 3.5;
+  const [two, three, four] = [2, 3, 4].map(count => {
+    const amounts = Array.from({ length: queue.length + 1 }, (_, amount) => amount);
+    const full = amounts.filter(amount => (cards.length + amount) % count === 0);
+    // However many leave nothing over, and of those whichever is nearest to a few.
+    const [amount] = (full.length ? full : amounts).sort(
+      (a, b) => Math.abs(a - some) - Math.abs(b - some)
+    );
+    return new Set(queue.slice(0, amount));
+  });
+  const size = isWide => (isWide ? "2x1" : "1x1");
+  return arrange(
+    cards.map(card => ({
+      4: size(four.has(card)),
+      3: size(three.has(card)),
+      2: size(two.has(card)),
+      1: "1x1",
+    }))
+  );
+}

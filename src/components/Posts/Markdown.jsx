@@ -108,6 +108,30 @@ function typeset(text) {
 const INLINE =
   /\\([\\`*_[\]()#>!.-])|`([^`]+)`|\*\*(.+?)\*\*|(?<![\w*])([*_])(?=\S)(.+?)(?<=\S)\4(?![\w*])|\[([^\]]+)\]\(([^)\s]+)\)|<(https?:[^>\s]+)>/g;
 
+// As much as there's room for on a card.
+const LETTERS = 330;
+
+/** The first few paragraphs of a post, as plain words. It stops part of the way through one, at a word. */
+export function getOpening(body) {
+  const plain = parse(body.split(/\r?\n/))
+    .filter(({ kind }) => kind === "text")
+    .map(({ text }) =>
+      typeset(text).replace(
+        INLINE,
+        (all, escaped, code, bold, mark, italic, label, href, address) =>
+          escaped ?? code ?? bold ?? italic ?? label ?? address
+      )
+    );
+  const opening = [];
+  let left = LETTERS;
+  for (const text of plain) {
+    if (left < 40) break;
+    opening.push(text.length > left ? text.slice(0, text.lastIndexOf(" ", left)) : text);
+    left -= text.length;
+  }
+  return opening;
+}
+
 function inline(text) {
   const parts = [];
   let from = 0;

@@ -4,12 +4,14 @@ import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { arriveAt } from "@/components/Stage/opened";
 import { studies } from "@/work/registry";
 import styles from "./Nav.module.css";
 
 // To add a page to the navigation, add it here. `under` is where the pages that are part of it are.
 const PAGES = [
-  { label: "Work", href: "/", under: "/case-studies/" },
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work", under: "/case-studies/" },
   { label: "Posts", href: "/posts", under: "/posts/" },
   { label: "Playground", href: "/playground", under: "/playground/" },
   { label: "About", href: "/about" },
@@ -79,6 +81,8 @@ export default function Nav() {
   const [openOn, setOpenOn] = useState(null);
   // Tied to the page it was opened on, so following a link closes it.
   const open = openOn === pathname;
+
+  useEffect(() => arriveAt(pathname), [pathname]);
 
   useEffect(() => {
     if (!open) return;

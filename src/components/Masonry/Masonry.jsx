@@ -1,6 +1,6 @@
 import styles from "./Masonry.module.css";
 
-export { arrange } from "./arrange";
+export { arrange, share } from "./arrange";
 
 /**
  * Masonry grid with up to `columns` columns (1 to 4), following the width of its container.
@@ -12,18 +12,20 @@ export { arrange } from "./arrange";
  *   <Masonry>{items.map((item, i) => <div key={item.id} {...cells[i]} />)}</Masonry>
  *
  * With `upright`, a row is a whole card instead, a little taller than it is wide, so "1x1" is a card and
- * "2x1" two of them side by side. There are three columns on a laptop, and four with room to spare.
+ * "2x1" two of them side by side. There are three columns on a laptop, and four with room to spare. With
+ * `beside` as well, the first of those has words in it, so it's one fewer. `share` arranges these.
  *
  * With `fit`, a phone ignores the heights: each card is as tall as what's in it. Those with `data-half`
  * sit two to a row there, so give it to them in pairs.
  */
-export function Masonry({ columns = 4, upright, fit, children }) {
+export function Masonry({ columns = 4, upright, beside, fit, children }) {
   return (
     <div className={styles.root}>
       <div
         className={styles.grid}
         data-columns={columns}
         data-upright={upright || undefined}
+        data-beside={beside || undefined}
         data-fit={fit || undefined}
       >
         {children}
