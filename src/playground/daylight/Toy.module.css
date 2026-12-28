@@ -1,0 +1,141 @@
+/* Straight on the wall, in whichever ink can be read on it at the time. */
+.controls {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  max-width: 420px;
+  color: var(--ink, #3a2519);
+}
+
+.pass {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  outline-color: currentcolor;
+  outline-offset: -4px;
+  transition: opacity var(--hover);
+}
+
+.pass svg {
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+  transition: scale var(--up);
+}
+
+.pass:active {
+  opacity: 0.6;
+}
+
+.pass:active svg {
+  scale: 0.88;
+  transition: scale var(--down);
+}
+
+.clock {
+  flex: none;
+  width: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The line is as easy to get hold of as a button, however thin it looks. */
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0 0 0 8px;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  outline: none;
+  /* Up and down still moves the page. */
+  touch-action: pan-y;
+
+  --line: linear-gradient(currentcolor, currentcolor);
+  --knob: 14px;
+}
+
+.slider:active {
+  cursor: grabbing;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 40px;
+  background:
+    var(--line) 0 50% / calc(var(--at) * (100% - var(--knob)) + var(--knob) / 2) 1.5px no-repeat,
+    linear-gradient(color-mix(in srgb, currentcolor 30%, transparent) 0 0) 0 50% / 100% 1.5px
+      no-repeat;
+}
+
+.slider::-moz-range-track {
+  height: 1.5px;
+  background: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.slider::-moz-range-progress {
+  height: 1.5px;
+  background: currentcolor;
+}
+
+.slider::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: 13px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: currentcolor;
+  transition: scale var(--up);
+}
+
+.slider::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: 0;
+  border-radius: 50%;
+  background: currentcolor;
+  transition: scale var(--up);
+}
+
+.slider:active::-webkit-slider-thumb {
+  scale: 0.86;
+  transition: scale var(--down);
+}
+
+.slider:active::-moz-range-thumb {
+  scale: 0.86;
+  transition: scale var(--down);
+}
+
+.slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.slider:focus-visible::-moz-range-thumb {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pass:hover svg {
+    scale: 1.12;
+  }
+
+  .slider:hover:not(:active)::-webkit-slider-thumb {
+    scale: 1.2;
+  }
+
+  .slider:hover:not(:active)::-moz-range-thumb {
+    scale: 1.2;
+  }
+}

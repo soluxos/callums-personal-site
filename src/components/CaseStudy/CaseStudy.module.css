@@ -141,6 +141,20 @@
   text-wrap: pretty;
 }
 
+/* A post, or a list of things ----------------------------------------------- */
+
+.index {
+  display: grid;
+}
+
+.name > .facts {
+  margin-top: 8px;
+}
+
+.contents {
+  min-width: 0;
+}
+
 /* Chapters ------------------------------------------------------------------ */
 
 .chapter {
@@ -326,6 +340,7 @@
   }
 
   .opening,
+  .index,
   .chapter,
   .passage {
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
@@ -343,6 +358,20 @@
 
   .name {
     padding: 10px var(--spacing-inset) 40px 0;
+  }
+
+  .index {
+    column-gap: var(--gap);
+
+    > .name {
+      position: sticky;
+      top: var(--spacing-nav);
+      align-self: start;
+    }
+  }
+
+  .contents {
+    grid-column: 2 / -1;
   }
 
   .opening > .facts {

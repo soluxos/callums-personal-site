@@ -1,0 +1,74 @@
+/* It stops short of the buttons under it. */
+.water {
+  position: absolute;
+  inset: 0 0 48px;
+}
+
+.shapes {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  translate: -50% 0;
+}
+
+.shapes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  color: var(--color-subtle);
+  transition:
+    color var(--hover),
+    opacity var(--hover);
+}
+
+.shapes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.shapes svg {
+  width: 16px;
+  height: 16px;
+  fill: transparent;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition:
+    fill var(--hover),
+    scale var(--up);
+}
+
+.shapes label:has(:checked) {
+  color: var(--color-ink);
+}
+
+.shapes :checked + svg {
+  fill: currentcolor;
+}
+
+.shapes label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -4px;
+}
+
+.shapes label:active svg {
+  scale: 0.86;
+  transition: scale var(--down);
+}
+
+@media (hover: hover) {
+  .shapes label:hover {
+    color: var(--color-ink);
+  }
+
+  .shapes label:hover:not(:active) svg {
+    scale: 1.12;
+  }
+}

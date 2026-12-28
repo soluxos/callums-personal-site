@@ -1,0 +1,21 @@
+/*
+ * The knife is the pointer, and its handle can hang over the edge. A finger going up or down still moves the
+ * page.
+ */
+.mat {
+  --round: 1.4;
+  --knife: 1.5;
+
+  cursor: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* A phone has less room round it. */
+@container (width < 640px) {
+  .mat {
+    --knife: 1.2;
+
+    inset: clamp(8px, 4cqi, 16px);
+  }
+}

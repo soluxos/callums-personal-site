@@ -69,6 +69,17 @@
     padding-top: var(--spacing-nav);
   }
 
+  /* On a page with little on it, the end of the page is still at the bottom of the screen. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
   body {
     font-family: var(--font-sans);
     font-size: 14px;

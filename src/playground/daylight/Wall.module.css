@@ -1,0 +1,28 @@
+/* The colour of the wall in the shade, late in the day, until the light's on it. */
+.wall {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  background: #c9b3a5;
+}
+
+.wall canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: dawn 0.6s linear;
+}
+
+@keyframes dawn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall canvas {
+    animation: none;
+  }
+}

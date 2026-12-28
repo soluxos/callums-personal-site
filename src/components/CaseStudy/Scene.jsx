@@ -22,7 +22,8 @@ const Picture = memo(function Picture({ of: Animation, mode }) {
  *        own, once there's room.
  * phone  how tall it is on a phone, in pixels, when what it shows needs less (or more) than usual.
  * window for a scene with a colour of its own behind it, which would otherwise run on past its edges.
- *        A hero is always one, so there it's for a scene that doesn't leave any grey round itself on a phone.
+ *        A hero is always one unless it says otherwise, so there it's for a scene that doesn't leave any grey
+ *        round itself on a phone.
  * label  says what the animation shows. Leave it out when the scene is made of real controls.
  */
 export default function Scene({
@@ -46,7 +47,7 @@ export default function Scene({
           className={styles.scene}
           data-shape={shape}
           data-half={half || undefined}
-          data-window={window ? "inset" : shape === "hero" ? "" : undefined}
+          data-window={window ? "inset" : shape === "hero" && window !== false ? "" : undefined}
           style={{
             ...(phone && { "--phone": `${phone}px` }),
             ...(box && { "--shape": box[0], "--fill": box[1] }),

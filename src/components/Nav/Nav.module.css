@@ -56,7 +56,8 @@
 
 .pages {
   display: flex;
-  gap: 24px;
+  /* A little closer on a small tablet, so they stay clear of the icons. */
+  gap: min(24px, 2.6cqi);
 }
 
 .pages a {

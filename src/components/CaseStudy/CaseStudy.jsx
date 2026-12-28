@@ -51,6 +51,23 @@ export function Opening({ slug, title, facts, hero, children }) {
   );
 }
 
+/**
+ * A page that's about what's on it: a post, or a list of things. Its name and a line or two stay beside
+ * that for as long as it takes to go by.
+ */
+export function Index({ as: As = "section", title, text, facts, children }) {
+  return (
+    <As className={styles.index}>
+      <div className={styles.name}>
+        <h1>{title}</h1>
+        {text ? <p>{text}</p> : null}
+        {facts ? <Facts items={facts} /> : null}
+      </div>
+      <div className={styles.contents}>{children}</div>
+    </As>
+  );
+}
+
 /** A link that leaves the site. */
 export function Away({ href, children }) {
   return (

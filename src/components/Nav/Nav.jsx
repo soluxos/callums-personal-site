@@ -7,9 +7,11 @@ import { useEffect, useRef, useState } from "react";
 import { studies } from "@/work/registry";
 import styles from "./Nav.module.css";
 
-// To add a page to the navigation, add it here. `also` lists other paths that count as part of it.
+// To add a page to the navigation, add it here. `under` is where the pages that are part of it are.
 const PAGES = [
-  { label: "Work", href: "/", also: ["/case-studies"] },
+  { label: "Work", href: "/", under: "/case-studies/" },
+  { label: "Posts", href: "/posts", under: "/posts/" },
+  { label: "Playground", href: "/playground", under: "/playground/" },
   { label: "About", href: "/about" },
 ];
 
@@ -22,8 +24,8 @@ const ELSEWHERE = [
   { label: "GitHub", href: "https://github.com/soluxos", Icon: GitHubLogoIcon },
 ];
 
-const isCurrent = ({ href, also = [] }, pathname) =>
-  pathname === href || also.some(path => pathname === path || pathname.startsWith(`${path}/`));
+const isCurrent = ({ href, under }, pathname) =>
+  pathname === href || Boolean(under && pathname.startsWith(under));
 
 /** `all` lists every case study too: on a phone there's a whole screen for it. */
 function Links({ pathname, onFollow, all }) {
