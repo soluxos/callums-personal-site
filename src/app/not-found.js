@@ -17,10 +17,10 @@ export default function NotFound() {
   return (
     <main className={styles.page}>
       <Greeting lines={LINES} route={ROUTE} name="Callum" shape="page">
-        <h1>I haven&rsquo;t made this page.</h1>
+        <h1>Sorry, I haven&rsquo;t made this page.</h1>
         <p>
           <Link href="/" className={styles.back}>
-            See the ones I have
+            Here are the ones I have made
           </Link>
         </p>
       </Greeting>

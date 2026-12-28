@@ -179,10 +179,13 @@ picture is as wide as there's room for, about 310px.
 - Never turn "shared" or "others" into "I". If a scene shows something Callum didn't design or build,
   the text beside it says so.
 - Callum is the only person named. Others are "an engineer", "another designer".
-- First person, British spelling, plain and direct. No em dashes. No "not X but Y", no forced
-  groups of three, no closing one-liners, no inflated words.
+- Everything here is written as Callum, following Callum's own writing rules. Full sentences, captions included, with
+  their reasons joined on by "because", "so" and "but". Headings say what the section covers. British spelling,
+  contractions and a little dry humour, but no swearing. Explain a term the first time it's used. No em dashes, forced
+  groups of three, maxims, closing one-liners or sales words.
+- If a detail is missing, ask for it or leave it out. Never make one up.
 - Sentence case titles. Dates as "Jan 2025 to now". Curly apostrophes in JSX text.
-- One to three sentences per chapter.
+- One or two short paragraphs per chapter. They have to fit on a 720px tall screen beside their cards.
 - A product's own words inside a scene (labels, buttons, messages) match the real product.
 - Never show a state or result the product doesn't have.
 

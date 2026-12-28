@@ -24,14 +24,14 @@ const JOBS = [
     from: month(2025, 1),
     text: [
       <>
-        <Study slug="acquia-source">Acquia Source</Study> brings every Acquia product under one
-        navigation. In <Study slug="acquia-ai">Acquia AI</Study>, agents do work across those
-        products with a person in charge. Two designers work under me across both.
+        I joined <Study slug="drupal-canvas">Drupal Canvas</Study> as a front-end engineer. It
+        didn’t have a design system, so I built one, and then I redesigned the whole product. I led
+        its design until the end of 2025.
       </>,
       <>
-        Before that I led the design of <Study slug="drupal-canvas">Drupal Canvas</Study>. I joined
-        it as a front-end engineer, saw it had no design system, and built one. From there I
-        redesigned the whole product.
+        Now I lead the design of <Study slug="acquia-source">Acquia Source</Study>, which brings
+        every Acquia product under one navigation, and <Study slug="acquia-ai">Acquia AI</Study>,
+        where agents do work across those products for you. Two designers work under me on both.
       </>,
     ],
   },
@@ -43,11 +43,12 @@ const JOBS = [
     from: month(2020, 5),
     text: [
       <>
-        Two of us were responsible for the whole front end of{" "}
-        <Study slug="site-studio-cohesion">Site Studio</Study>. We rebuilt it in React, migrating
-        more than 100,000 lines of AngularJS, and built its visual page builder from scratch.
+        There were two of us on the front end of{" "}
+        <Study slug="site-studio-cohesion">Site Studio</Study>. We rebuilt all of it in React, which
+        meant replacing more than 100,000 lines of AngularJS, and built its page builder from
+        scratch.
       </>,
-      "New features usually started with me in Figma before I built them.",
+      "I didn’t stop designing. New features usually started with me drawing them in Figma, and then I’d build them.",
     ],
   },
   {
@@ -57,7 +58,7 @@ const JOBS = [
     dates: "Sep 2018 to May 2020",
     from: month(2018, 9),
     text: [
-      "A 12-person startup, where the job spanned design, development and customer success. Over one weekend, our Product Design Director and I designed and built a prototype that helped land a £1m deal with Bayer, and that deal led to Acquia acquiring us.",
+      "Cohesion was a 12-person startup, so my job was a mix of design, development and looking after customers. I spent one weekend with our Product Design Director making a prototype for Bayer, which helped us win a £1m deal. That deal led to Acquia buying the company.",
       "I also built a full website live on stage at Acquia Engage.",
     ],
   },
@@ -69,10 +70,10 @@ const JOBS = [
     from: month(2018, 5),
     text: [
       <>
-        I designed and built Shopify sites, including{" "}
-        <Study slug="union-roasted">Union Roasted</Study>, one of my favourite sites I’ve ever
-        worked on. Before leaving I was named employee of the month, and I still have the trophy to
-        prove it.
+        I designed and built Shopify sites. One of them was for{" "}
+        <Study slug="union-roasted">Union Roasted</Study>, and it’s still one of my favourite sites
+        I’ve worked on. I was only there for a few months, but I left with the employee of the month
+        trophy and I’ve still got it.
       </>,
     ],
   },
@@ -83,7 +84,7 @@ const JOBS = [
     dates: "Jun 2016 to May 2018",
     from: month(2016, 6),
     text: [
-      "I joined as a developer making WordPress sites, and moved to the design team after about a year, as I’d been doing design outside my day job. From there I worked with the likes of Sage and Bacardi, including UX work that’s still used on all of Bacardi’s websites.",
+      "I joined as a developer making WordPress sites. I’d been designing outside of my day job, so after about a year I moved over to the design team. I worked with companies like Sage and Bacardi, and some of my UX work is still used on all of Bacardi’s websites.",
     ],
   },
   {
@@ -93,7 +94,7 @@ const JOBS = [
     dates: "Apr 2015 to Jun 2016",
     from: 0,
     text: [
-      "My first job out of university, doing full-stack WordPress development for small and large businesses. It’s where I learned how much good design matters to a brilliant website.",
+      "This was my first job after university. I did full-stack WordPress development for businesses of all sizes, and it’s where I learned how much the design of a website matters.",
     ],
   },
 ];
@@ -134,7 +135,7 @@ export default function Career({ now }) {
 
   return (
     <section className={styles.career}>
-      <h2>For over ten years I’ve been a designer, an engineer, and usually both</h2>
+      <h2>I’ve been a designer or an engineer for over ten years, and usually both</h2>
       <div ref={band} className={styles.band} data-reading={reading >= 0 || undefined}>
         <div className={styles.drawing}>
           <div className={styles.drawn} aria-hidden="true">

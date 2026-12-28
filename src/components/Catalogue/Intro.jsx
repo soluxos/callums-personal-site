@@ -18,12 +18,12 @@ export default function Intro() {
     <Greeting lines={HELLO} route={ROUTE} name="Callum" turns>
       <h1 className="sr-only">Hey, I&rsquo;m Callum.</h1>
       <p>
-        I&rsquo;m a product designer and design engineer, leading design on Acquia&nbsp;AI and
-        Acquia&nbsp;Source.
+        I&rsquo;m a product designer and design engineer. At the moment I&rsquo;m leading the design
+        of Acquia&nbsp;AI and Acquia&nbsp;Source.
       </p>
       <p>
-        I&rsquo;ve spent over ten years designing and building B2B products, mostly tools for
-        building websites.
+        For over ten years I&rsquo;ve designed and built software for businesses, and most of it has
+        been for making websites. This one&rsquo;s mine, and I keep rebuilding it.
       </p>
     </Greeting>
   );

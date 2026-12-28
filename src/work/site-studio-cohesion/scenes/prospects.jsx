@@ -17,7 +17,7 @@ export const PROSPECTS = [
     pages: [
       [
         { is: "cover", h: 240, photo: "tower", title: "Offices, schools and homes" },
-        { is: "words", h: 78, text: "A small practice in Bristol, designing for light." },
+        { is: "words", h: 78, text: "We’re a small architecture practice in Bristol." },
         {
           is: "grid",
           h: 122,
@@ -45,7 +45,12 @@ export const PROSPECTS = [
       ],
       [
         { is: "cover", h: 176, photo: "brick" },
-        { is: "words", h: 124, title: "Studio", text: "Nine of us, in an old printworks." },
+        {
+          is: "words",
+          h: 124,
+          title: "Studio",
+          text: "There are nine of us in an old printworks.",
+        },
         { is: "band", h: 140, title: "Come and see us", text: "14 Wharf Street, Bristol" },
         foot,
       ],
@@ -57,7 +62,7 @@ export const PROSPECTS = [
     nav: ["Plants", "Visit"],
     pages: [
       [
-        { is: "cover", h: 218, photo: "rhododendron", title: "Grown here, sold here" },
+        { is: "cover", h: 218, photo: "rhododendron", title: "We grow everything we sell" },
         {
           is: "grid",
           h: 152,
@@ -67,11 +72,11 @@ export const PROSPECTS = [
             ["hollow", "Climbers"],
           ],
         },
-        { is: "band", h: 70, text: "Open every day but Monday" },
+        { is: "band", h: 70, text: "We’re closed on Mondays" },
         foot,
       ],
       [
-        { is: "words", h: 100, title: "For the shade", text: "Happy under trees and by walls." },
+        { is: "words", h: 100, title: "For the shade", text: "These all grow well under trees." },
         {
           is: "grid",
           h: 170,
@@ -112,7 +117,7 @@ export const PROSPECTS = [
     nav: ["Shop", "Stay"],
     pages: [
       [
-        { is: "band", h: 132, title: "Milk, meadows and a place to stay" },
+        { is: "band", h: 132, title: "Visit the farm, or stay the night" },
         { is: "cover", h: 196, photo: "cows" },
         {
           is: "grid",
@@ -125,7 +130,7 @@ export const PROSPECTS = [
         foot,
       ],
       [
-        { is: "words", h: 104, title: "The shop", text: "Open until it’s all gone." },
+        { is: "words", h: 104, title: "The shop", text: "We close when it’s all gone." },
         {
           is: "rows",
           h: 192,
@@ -141,7 +146,7 @@ export const PROSPECTS = [
       ],
       [
         { is: "cover", h: 232, photo: "field", title: "Sleep in the field" },
-        { is: "words", h: 82, text: "Three pitches, one hut and a good hot shower." },
+        { is: "words", h: 82, text: "We have three pitches and a hut, and there’s a hot shower." },
         {
           is: "grid",
           h: 126,

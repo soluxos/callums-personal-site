@@ -3,7 +3,8 @@ import { describe } from "@/lib/metadata";
 
 export const metadata = describe({
   title: "Crisp",
-  description: "A dark Framer template for portfolios, where the photos are as big as they’ll go.",
+  description:
+    "Crisp is a dark portfolio template for Framer. I made the photos as big as they’d go.",
   image: "crisp",
 });
 

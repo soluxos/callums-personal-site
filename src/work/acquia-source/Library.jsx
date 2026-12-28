@@ -247,15 +247,15 @@ const Answer = () => (
 
 /** Sizes are columns by rows, as on the homepage. The last two are small enough to share a row on a phone. */
 const PIECES = [
-  ["Navigation", "One for every product", { 4: "2x4", 1: "1x3" }, Navigation],
-  ["Insight", "Fix it or dismiss it", "1x2", Insights],
-  ["Site", "Star the ones you use most", "1x2", Site],
-  ["Designer tools", "Blue means it’s GEL", { 4: "2x2", 1: "1x2" }, DesignerTools],
-  ["Answer", "Shows what it used", "1x2", Answer],
-  ["Metrics", "Always with the change", "1x2", Metrics],
-  ["Ask bar", "Acquia AI, from anywhere", { 4: "2x1", 1: "1x1" }, Ask],
-  ["Severity", "How much it matters", "1x1", Levels, true],
-  ["Change", "Down can be good", "1x1", Change, true],
+  ["Navigation", "Every product shares it", { 4: "2x4", 1: "1x3" }, Navigation],
+  ["Insight", "You can fix it or dismiss it", "1x2", Insights],
+  ["Site", "You can star your favourites", "1x2", Site],
+  ["Designer tools", "Blue means it’s from GEL", { 4: "2x2", 1: "1x2" }, DesignerTools],
+  ["Answer", "It shows you what it used", "1x2", Answer],
+  ["Metrics", "You see what’s changed", "1x2", Metrics],
+  ["Ask bar", "You can ask from anywhere", { 4: "2x1", 1: "1x1" }, Ask],
+  ["Severity", "It says how much it matters", "1x1", Levels, true],
+  ["Change", "Going down can be good", "1x1", Change, true],
 ];
 
 export default function Library() {

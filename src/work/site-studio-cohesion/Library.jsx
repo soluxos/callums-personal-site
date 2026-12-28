@@ -363,13 +363,19 @@ function Pictures() {
  * pixels, so it can shrink to fit. On a phone, the ones that are `half` sit two to a row.
  */
 const PIECES = [
-  ["Style editor", "A size for every screen", { 4: "2x3", 2: "2x2", 1: "1x4" }, StyleEditor, 400],
-  ["Layout canvas", "Boxes inside boxes", "1x3", Layout, 368],
-  ["Settings", "All about one element", "1x3", HeadingSettings, 400],
+  [
+    "Style editor",
+    "Each screen can have its own size",
+    { 4: "2x3", 2: "2x2", 1: "1x4" },
+    StyleEditor,
+    400,
+  ],
+  ["Layout canvas", "Boxes go in boxes", "1x3", Layout, 368],
+  ["Settings", "These are for one element", "1x3", HeadingSettings, 400],
   ["Element", "Press one to add it", "1x2", Elements, 216],
-  ["Undo", "One step at a time", { 4: "2x1", 1: "1x1" }, History, 80, "half"],
-  ["Switch", "Green means live", "1x2", Publish, 200],
-  ["Image", "Chosen by looking", { 4: "2x1", 1: "1x1" }, Pictures, 74, "half"],
+  ["Undo", "It goes back one step at a time", { 4: "2x1", 1: "1x1" }, History, 80, "half"],
+  ["Switch", "Green means it’s live", "1x2", Publish, 200],
+  ["Image", "You choose it by looking", { 4: "2x1", 1: "1x1" }, Pictures, 74, "half"],
 ];
 
 export default function Library() {

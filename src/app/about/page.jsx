@@ -9,7 +9,7 @@ import { describe } from "@/lib/metadata";
 export const metadata = describe({
   title: "About",
   description:
-    "Design lead at Acquia and a design engineer. Over ten years of designing and building for the web, from WordPress sites to Drupal’s new page builder.",
+    "I’m a product designer and design engineer in Brighton. I’ve been designing and building for the web for over ten years, starting with WordPress sites.",
 });
 
 const Study = ({ slug, children }) => (
@@ -22,7 +22,7 @@ const FACTS = [
   [
     "What I do",
     <>
-      Product design and design engineering. I lead design on{" "}
+      I design products and I build them. I’m leading the design of{" "}
       <Study slug="acquia-ai">Acquia AI</Study> and{" "}
       <Study slug="acquia-source">Acquia Source</Study>
     </>,
@@ -53,9 +53,8 @@ export default function About() {
   return (
     <CaseStudy>
       <Opening title="About me">
-        I got my first laptop when I was around 10, and very quickly I was messing about trying to
-        make my own applications and websites. I’ve known that I wanted to work with computers ever
-        since.
+        I got my first laptop when I was about 10, and it didn’t take long before I was trying to
+        make my own applications and websites on it. I’ve wanted to work with computers ever since.
       </Opening>
       <div className={styles.bleed}>
         <Photos />
@@ -68,7 +67,7 @@ export default function About() {
 
       <Passage
         label="Outside of work"
-        text="When I’m not making things I’m a huge gamer, and spend far too long playing them. I love fantasy and sci-fi books, and exploring the world with my wife."
+        text="I spend far too long playing video games. I also love fantasy and sci-fi books, and exploring the world with my wife."
       />
     </CaseStudy>
   );

@@ -2,7 +2,8 @@ import { CaseStudy, Index } from "@/components/CaseStudy/CaseStudy";
 import Toys from "@/components/Playground/Toys";
 import { describe } from "@/lib/metadata";
 
-const ABOUT = "Little things made for the fun of it. Have a go on them.";
+const ABOUT =
+  "These are small things I’ve made for fun. They all do something, so have a go on them.";
 
 export const metadata = describe({ title: "Playground", description: ABOUT });
 

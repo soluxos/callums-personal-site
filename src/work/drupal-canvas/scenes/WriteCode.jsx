@@ -106,8 +106,8 @@ export default function WriteCode({ mode }) {
                 <span>Slow boats</span>
               </h4>
               <p>
-                <span>Three islands and no plans.</span>
-                <span>Three islands and no plans.</span>
+                <span>Three islands in one week.</span>
+                <span>Three islands in one week.</span>
               </p>
             </div>
           </div>

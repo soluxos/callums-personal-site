@@ -4,7 +4,7 @@ import { describe } from "@/lib/metadata";
 export const metadata = describe({
   title: "Union Roasted",
   description:
-    "A Shopify site for one of the UK’s best-known specialty coffee roasters. I designed every page and built it.",
+    "Union roast coffee, and they didn’t want a typical Shopify site. I designed every page and built the whole thing.",
   image: "union-roasted",
 });
 

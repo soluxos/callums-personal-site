@@ -145,11 +145,11 @@ function Navigation() {
  */
 const PIECES = [
   ["Bag", "Press it for the next coffee", { 4: "1x3", 1: "1x2" }, Bags],
-  ["Grind style", "By how you brew", { 4: "2x1", 1: "1x1" }, Grinds],
-  ["Product card", "Like the label", "1x4", Cards],
+  ["Grind style", "You choose by how you brew", { 4: "2x1", 1: "1x1" }, Grinds],
+  ["Product card", "It looks like the label", "1x4", Cards],
   ["Basket", "Add a few and it fills up", "1x2", Basket],
-  ["Roast", "Light to dark, in beans", "1x1", Roasts, "half"],
-  ["Notes", "What each one tastes of", { 4: "1x1", 2: "1x2", 1: "1x1" }, Tasting],
+  ["Roast", "You can see how dark it is", "1x1", Roasts, "half"],
+  ["Notes", "This is what it tastes of", { 4: "1x1", 2: "1x2", 1: "1x1" }, Tasting],
   ["Size", "The price is the button", { 4: "1x1", 2: "1x2", 1: "1x1" }, Sizes, "half"],
   ["Navigation", "The basket is a mug", { 4: "2x1", 1: "1x1" }, Navigation],
 ];

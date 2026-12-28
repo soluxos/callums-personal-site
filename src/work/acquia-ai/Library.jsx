@@ -150,14 +150,14 @@ function Handing() {
 
 /** Sizes are columns by rows, as on the homepage. `true` for two to a row on a phone. */
 const PIECES = [
-  ["Permissions", "What it can do", "1x2", Permissions],
-  ["Teammate", "In the first version", "1x2", Person],
-  ["Project", "The one you’re asking", "1x2", Projects],
-  ["Handing over", "In the first version", "1x1", Handing],
-  ["Status", "How an action went", "1x1", Statuses],
-  ["Sources", "What an answer used", { 4: "2x1", 1: "1x1" }, Sources],
-  ["Working", "While the agent’s busy", "1x1", Working, true],
-  ["Usage", "Turns amber, then red", "1x1", Meter, true],
+  ["Permissions", "You tick what’s allowed", "1x2", Permissions],
+  ["Teammate", "Version one had these", "1x2", Person],
+  ["Project", "This is who you’re asking", "1x2", Projects],
+  ["Handing over", "Version one did this", "1x1", Handing],
+  ["Status", "It says how an action went", "1x1", Statuses],
+  ["Sources", "You see what an answer used", { 4: "2x1", 1: "1x1" }, Sources],
+  ["Working", "You see this while it’s busy", "1x1", Working, true],
+  ["Usage", "It turns amber, then red", "1x1", Meter, true],
 ];
 
 export default function Library() {

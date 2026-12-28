@@ -3,7 +3,7 @@ import { describe } from "@/lib/metadata";
 
 export const metadata = describe({
   title: "Nifty",
-  description: "A free Framer template that makes selling products online easier.",
+  description: "Nifty is a free Framer template for people who want to sell things online.",
   image: "nifty",
 });
 

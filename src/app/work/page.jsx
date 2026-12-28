@@ -3,7 +3,8 @@ import { describe } from "@/lib/metadata";
 
 export const metadata = describe({
   title: "Work",
-  description: "Products and websites, for work and for myself.",
+  description:
+    "Products and websites I’ve worked on. Some were for companies and some were for myself.",
 });
 
 /** The homepage's layout, with only work in it. */

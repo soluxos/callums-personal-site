@@ -152,7 +152,7 @@ function Row({ row, stage }) {
       ) : (
         <div className={styles.foot}>
           <p className={styles.intro}>
-            Clear answers about medicines, conditions and looking after yourself.
+            Find out about your medicine, and how to look after yourself.
           </p>
           <span className={styles.first}>Find a medicine</span>
           <span className={styles.second}>Health topics</span>

@@ -14,12 +14,12 @@ export const SITES = [
   ["Hay Fever Map", "What’s in the air today", "azalea"],
   ["Investors", "Results and reports", "facade"],
   ["Pharmacists", "Guides for your counter", "city"],
-  ["Healthy Backs", "Sit, stand, stretch", "lane"],
+  ["Healthy Backs", "Stretches for your back", "lane"],
   ["Our Labs", "Where the work happens", "tower"],
   ["Nurses’ Hub", "Notes for your next shift", "terrace"],
   ["Travel Health", "Before you set off", "marsh"],
   ["Winter Colds", "Stay in and keep warm", "brick"],
-  ["Food First", "Eat well, simply", "cows"],
+  ["Food First", "Easy meals that are good for you", "cows"],
   ["Open Air", "Walks near you", "field"],
   ["Careers", "Come and work with us", "tower"],
   ["Allergy Diary", "Spot the pattern", "flowers"],
@@ -32,7 +32,7 @@ export const SITES = [
 ];
 export const PHOTOS = [...new Set(SITES.map(([, , photo]) => photo))];
 export const LINKS = ["Home", "About us", "Advice", "News", "Contact"];
-export const WORDS = "Read our guides, find help near you and get answers to common questions.";
+export const WORDS = "Read our guides, or find somewhere near you that can help.";
 
 /**
  * Four ideas of what a website looks like. `at` is where each part goes (left, top, width, height);

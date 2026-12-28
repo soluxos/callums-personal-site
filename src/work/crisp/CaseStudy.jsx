@@ -31,13 +31,13 @@ export default function Crisp() {
           </Scene>
         }
       >
-        A dark Framer template for portfolios. The photos are as big as they’ll go, and everything
-        else keeps quiet.
+        Crisp is a dark portfolio template for Framer, which is a tool for building websites. I made
+        the photos as big as they’d go and kept everything else out of their way.
       </Opening>
 
       <Chapter
-        title="Best with the lights off"
-        text="It’s nearly black all the way down, so whatever you put on it is the brightest thing in the room. Give the lamp a nudge."
+        title="How dark it is"
+        text="It’s nearly black from top to bottom, so your work ends up as the brightest thing on the page. You can give the lamp a nudge if you need more light."
       >
         <Scene
           shape="wide"

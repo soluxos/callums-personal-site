@@ -2,7 +2,7 @@ export const SITE = {
   name: "Callum Harrod",
   title: "Callum Harrod, product designer and design engineer",
   description:
-    "I design and build B2B products, mostly tools for building websites. I lead design on Acquia AI and Acquia Source.",
+    "I design and build software for businesses, and most of it is for making websites. At the moment I’m leading the design of Acquia AI and Acquia Source.",
   url: "https://callumharrod.com",
 };
 

@@ -28,13 +28,13 @@ export default function Nifty() {
         facts={FACTS}
         hero={<Scene shape="hero">{Shopfront}</Scene>}
       >
-        A free Framer template that makes selling products online easier. Clean, ready to go, and a
-        bit more cheerful than most shops.
+        Nifty is a free template for people who want to sell things online. It’s made for Framer,
+        which is a tool for building websites, and it’s a bit more cheerful than most shops.
       </Opening>
 
       <Chapter
-        title="Over 30 layouts"
-        text="Whatever’s for sale, there’s a way to lay it out. I’ve sketched thirty of them here. Pick one, and the page rearranges itself."
+        title="More than 30 layouts"
+        text="The template has over 30 layouts, so there should be one that suits whatever you’re selling. There are sketches of thirty of them here. If you pick one, the page rearranges itself."
       >
         <Scene shape="wide" phone={560}>
           {Layouts}
@@ -42,13 +42,13 @@ export default function Nifty() {
       </Chapter>
 
       <Chapter
-        title="A logo with two sides"
-        text="The mark is four plain tiles. For this page I gave each of them something louder on the back."
+        title="The back of the logo"
+        text="Nifty’s logo is made of four plain black and white tiles. I’ve given each of them a back for this page, and the backs are a lot louder."
       >
         <Scene
           phone={380}
           box={[1.21, "70%"]}
-          label="The logo’s four black and white tiles turn over, one after another, to show bright patterns."
+          label="The logo’s four black and white tiles turn over one after another, and there’s a bright pattern on the back of each."
         >
           {Tiles}
         </Scene>

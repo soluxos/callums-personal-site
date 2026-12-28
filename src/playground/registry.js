@@ -22,12 +22,12 @@ export const toys = [
     wide: 1,
     object: [0.86, 1.5],
     about:
-      "The light from a window, going across a wall as the day goes by. There’s a blind in the way, and an oak tree outside.",
+      "This is the light from a window, moving across a wall as the day goes by. There’s a blind in the way, and an oak tree outside.",
     facts: [
-      ["Try", "Dragging the day along, or waving at the leaves"],
-      ["Made with", "three.js. Even the leaves are drawn in code"],
+      ["Try", "Drag the day along, or wave at the leaves"],
+      ["Made with", "three.js. The leaves are drawn in code as well"],
       ["When", "November 2026"],
-      ["Before this", "It was the wall behind my last site"],
+      ["Before this", "I used it as the background of my last site"],
     ],
     window: true,
     Card: dynamic(() => import("./daylight/Card")),
@@ -39,12 +39,15 @@ export const toys = [
     meta: ["Canvas", "October 2026"],
     object: [0.6, 1.4],
     about:
-      "A cutting mat that heals itself. A cut stays open for a moment, then closes up from the ends, and the lines go back to where they were.",
+      "You can cut this mat and it’ll heal itself. A cut stays open for a moment and then closes from both ends, and the printed lines go back to where they were.",
     facts: [
-      ["Try", "Dragging the knife across it"],
-      ["Made with", "A canvas, and a lot of bent lines"],
+      ["Try", "Drag the knife across it"],
+      ["Made with", "An HTML canvas. The lines on the mat bend around each cut"],
       ["When", "October 2026"],
-      ["Before this", "You could cut the background of an older version of this site"],
+      [
+        "Before this",
+        "It was the background of an older version of this site, and you could cut that too",
+      ],
     ],
     window: false,
     Card: dynamic(() => import("./cutting-mat/Card")),
@@ -56,10 +59,13 @@ export const toys = [
     meta: ["WebGL", "February 2026"],
     object: [0.66, 1],
     about:
-      "Drops falling in a pond, drawn in nothing but dots. There are no greys: each dot is either there or it isn’t.",
+      "Drops fall in a pond and make ripples, and all of it is drawn with dots. If a part looks grey, it’s only because the dots there are further apart.",
     facts: [
-      ["Try", "Dipping a finger in, then changing the shape"],
-      ["Made with", "WebGL, and an 8 × 8 Bayer matrix"],
+      ["Try", "Dip a finger in, then change the shape"],
+      [
+        "Made with",
+        "WebGL, and an 8 × 8 Bayer matrix, which is a grid that decides where the dots go",
+      ],
       ["When", "February 2026"],
     ],
     Card: dynamic(() => import("./ripples/Card")),

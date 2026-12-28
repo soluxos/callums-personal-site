@@ -70,7 +70,7 @@ export function Places() {
         title="From the journal"
         items={[
           { name: "A week in the marina", photo: "marina" },
-          { name: "Two drinks, no plans", photo: "drinks" },
+          { name: "Drinks by the sea", photo: "drinks" },
         ]}
       />
     </>

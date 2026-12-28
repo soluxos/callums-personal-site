@@ -12,13 +12,13 @@ import { useDrift } from "./useDrift";
 const STRIP = [
   [
     "about/hero.jpg",
-    "A couple kissing on some steps, with guests holding sparklers all around them",
+    "A couple kissing on some steps while their guests hold up sparklers",
     1.2,
     "46% 50%",
   ],
   [
     ["about/image-12.jpg", "A boat moored on a cobbled quay in Stockholm", 1.3, "60% 50%"],
-    ["about/image-11.jpg", "A glass full of mint, by a lake", 1.3, "70% 50%"],
+    ["about/image-11.jpg", "A glass full of mint on a table by a lake", 1.3, "70% 50%"],
   ],
   ["photos/cows.webp", "Three curious cows in a field", 1.5, "50% 50%"],
   ["photos/lane.webp", "A path through long grass", 1.5, "50% 50%"],
@@ -27,11 +27,11 @@ const STRIP = [
     ["about/image-5.jpg", "A tabby cat stretched out on a sofa", 1.4, "60% 50%"],
     ["about/image-7.jpg", "Two cocktails on a table by the sea", 1.4, "50% 60%"],
   ],
-  ["photos/hollow.webp", "Light on the water, through leaves", 0.8, "50% 50%"],
+  ["photos/hollow.webp", "Sunlight on water, seen through leaves", 0.8, "50% 50%"],
   ["photos/flowers.webp", "Orange azaleas", 0.75, "50% 50%"],
   [
     ["about/image-10.jpg", "Yachts in a marina", 1.5, "50% 50%"],
-    ["about/image-3.jpg", "Shelves in a bookshop", 1.5, "50% 50%"],
+    ["about/image-3.jpg", "Bookshelves in a bookshop", 1.5, "50% 50%"],
   ],
   ["photos/lily.webp", "Yellow azaleas", 0.75, "46% 50%"],
 ];

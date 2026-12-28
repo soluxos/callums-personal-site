@@ -260,13 +260,13 @@ function Pointing() {
 /** Sizes are columns by rows, as on the homepage. `half` ones sit next to each other on a phone. */
 const PIECES = [
   ["Scan box", "Press Scan and watch", { 4: "2x2", 1: "1x3" }, Scan],
-  ["Theme", "For every piece here", "1x1@3", Theme, "half"],
-  ["Severity", "How much it matters", "1x1@3", Levels, "half"],
-  ["Fix", "Points to it, never edits", "1x2", Fix],
-  ["Outline", "The exact element", "1x2", Pointing],
-  ["Page", "From far away, a score", "1x2", Page],
-  ["Category", "Where the points went", "1x2", Meters],
-  ["Undo", "Never “are you sure?”", { 4: "1x2", 2: "2x1", 1: "1x1" }, Undo],
+  ["Theme", "It changes every piece here", "1x1@3", Theme, "half"],
+  ["Severity", "It says how bad it is", "1x1@3", Levels, "half"],
+  ["Fix", "It never edits your code itself", "1x2", Fix],
+  ["Outline", "It shows the exact element", "1x2", Pointing],
+  ["Page", "It zooms out to a score", "1x2", Page],
+  ["Category", "This is where points went", "1x2", Meters],
+  ["Undo", "I prefer it to “are you sure?”", { 4: "1x2", 2: "2x1", 1: "1x1" }, Undo],
 ];
 
 export default function Library() {

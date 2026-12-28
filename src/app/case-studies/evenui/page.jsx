@@ -4,7 +4,7 @@ import { describe } from "@/lib/metadata";
 export const metadata = describe({
   title: "EvenUI",
   description:
-    "A desktop app that checks any web page for inconsistent UI and points to the fix. I designed, built and launched it.",
+    "EvenUI is a desktop app that checks a web page for inconsistent design and shows you where to fix it. I designed, built and released it.",
   image: "evenui",
 });
 

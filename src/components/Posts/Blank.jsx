@@ -36,7 +36,7 @@ export default function Blank() {
           <span />
         </div>
       </Stage>
-      <p>Nothing here yet</p>
+      <p>I haven’t written anything yet</p>
     </div>
   );
 }

@@ -1,40 +1,40 @@
 ---
 title: How to write a post
 date: 2026-12-28
-summary: A post is one text file. This one is a draft, so it only shows up on your own computer.
+summary: Each post is a text file. This one is a draft, so you’ll only see it on your own computer.
 draft: true
 ---
 
-Every post is a file in `src/posts`. To start one, copy this file and give it a new name. The name becomes its address, so `my-first-post.md` ends up at `/posts/my-first-post`.
+Every post is a file in `src/posts`. To start a new one, copy this file and rename it. The file’s name is used as the address, so `my-first-post.md` ends up at `/posts/my-first-post`.
 
-At the top, between the two lines of dashes, go the title, the date and one line about it. That line goes under the title, and it's what people see when somebody shares a link. The card on the Posts page is made from how the post begins. Take out `draft: true` when it's ready, and it goes live the next time the site does.
+The title, the date and a one-line summary go at the top, between the two lines of dashes. The summary appears under the title, and people also see it when somebody shares a link to the post. The card on the Posts page shows the first few lines of the post itself. When it's ready, take out `draft: true` and it'll go live the next time you publish the site.
 
 ## What you can put in one
 
-It's Markdown, so you can write _like this_ or **like this**, link to [another page](/playground) or [another site](https://goods.so), and mention `code` as you go. Straight quotes turn into "proper ones" by themselves.
+Posts are written in Markdown, so you can use _italics_ and **bold**, link to [another page](/playground) or [another site](https://goods.so), and put `code` in a sentence. If you type straight quotes, the site turns them into "curly ones" for you.
 
-- A dash starts a list
-- And another carries it on
-  - Two spaces in front puts one list inside another
+- Start a line with a dash to make a list
+- Each new dash is another item
+  - Put two spaces before the dash to start a list inside this one
 
-1. Numbers work as well
-2. They count themselves
+1. You can use numbers instead
+2. If you get the numbers wrong, the site will still count properly
 
-> A line that starts like this is a quote, for something that deserves a moment to itself.
+> Start a line with this arrow if you're quoting somebody.
 
 ### Pictures
 
-Put pictures in `public/images/posts`, in a folder with the same name as the post. Each one is as wide as the text, and it's never shown larger than it can carry.
+Make a folder in `public/images/posts` with the same name as the post, and put its pictures in there. They'll be as wide as the text unless the file is too small for that.
 
-![A tabby cat looking up at the camera](/images/about/image-5.jpg "What's in quotes goes underneath.")
+![A tabby cat looking up at the camera](/images/about/image-5.jpg "The words in quotes become the caption.")
 
 ### Code
 
-Three backticks on their own line start a block of code, and three more end it.
+Put three backticks on a line of their own to start a block of code, and three more to end it.
 
 ```js
 const posts = getPosts();
 const [latest] = posts;
 ```
 
-That's all of it. This one never leaves your computer, so keep it, change it or delete it.
+This post won't ever go live while it's marked as a draft, so you can delete it once you know how all of this works.

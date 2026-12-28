@@ -81,7 +81,7 @@ function Recipe() {
         Serves 2 · 5 minutes
       </At>
       <At x={146} y={82} w={118} h={45} as="p">
-        Cold, sharp and mostly mint. For the first warm evening.
+        It’s mostly mint, and it’s good on a warm evening.
       </At>
       <At x={146} y={150} w={38} h={20} as="em">
         Easy

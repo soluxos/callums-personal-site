@@ -8,7 +8,7 @@ import IntoItself from "./scenes/IntoItself";
 
 const FACTS = [
   ["What", "Side project, a Framer template"],
-  ["For", "Designers with a portfolio, and something to sell"],
+  ["For", "Designers who have a portfolio and something to sell"],
   ["When", "2023"],
   [
     "See it",
@@ -22,19 +22,19 @@ export default function Maybe() {
   return (
     <CaseStudy>
       <Opening slug="maybe" title="Maybe" facts={FACTS} hero={<Scene shape="hero">{Home}</Scene>}>
-        A light Framer template for designers who sell things as well as make them. It’s part
-        portfolio, part shop.
+        Maybe is a light template for Framer, which is a tool for building websites. It’s for
+        designers who sell things as well as make them, so it’s a portfolio with a shop in it.
       </Opening>
 
       <Chapter
-        title="It’s for sale on itself"
-        text="The demo needed something to sell, and one of the things it sells is Maybe. So there’s a Maybe in the Maybe, and it goes on like that."
+        title="Selling the template in its own demo"
+        text="One of the products in the demo shop is Maybe itself. That means there’s a picture of Maybe inside Maybe, and there’s another one inside that, and you can see where this is going."
       >
         <Scene
           shape="wide"
           window
           phone={370}
-          label="The template’s home page has a picture of itself on it. It zooms into the picture, which has a picture of itself on it, and never gets to the end."
+          label="The template’s home page has a picture of itself on it. The view zooms into that picture, which has a picture of itself on it as well, and it never gets to the end."
         >
           {IntoItself}
         </Scene>

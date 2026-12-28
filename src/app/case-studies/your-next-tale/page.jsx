@@ -4,7 +4,7 @@ import { describe } from "@/lib/metadata";
 export const metadata = describe({
   title: "Your Next Tale",
   description:
-    "A web app that keeps your whole reading life on one bookcase: what you’re reading, what’s next and what you’ve finished.",
+    "Your Next Tale is a web app that keeps track of what you’re reading, what you’ve finished and what you want to read next.",
   image: "your-next-tale",
 });
 

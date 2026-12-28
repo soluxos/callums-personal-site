@@ -29,7 +29,7 @@ const MIX = [
   { work: "evenui" },
   { post: true },
   { toy: "ripples" },
-  { photo: "image-11.jpg", alt: "A glass full of mint, by a lake", focus: "62% 50%" },
+  { photo: "image-11.jpg", alt: "A glass full of mint on a table by a lake", focus: "62% 50%" },
   { work: "acquia-source", wide: 4 },
 ];
 

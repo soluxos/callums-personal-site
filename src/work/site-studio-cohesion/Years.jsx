@@ -16,11 +16,11 @@ export default function Years() {
       </div>
       <dl>
         <div>
-          <dt>customers by the end of those years</dt>
+          <dt>customers by the end of my time there</dt>
           <dd>1,000+</dd>
         </div>
         <div>
-          <dt>in attached revenue, from hosting deals that included it</dt>
+          <dt>in hosting deals that included Site Studio</dt>
           <dd>$45m</dd>
         </div>
       </dl>

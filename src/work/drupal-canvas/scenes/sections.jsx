@@ -22,7 +22,7 @@ function ImageText({ heading, photo, side }) {
       <div className={styles.splitText}>
         <h3>{heading}</h3>
         <p>
-          No plans past breakfast. Follow the water until something smells good, then stay there.
+          We had a late breakfast and walked along the harbour until we found somewhere for lunch.
         </p>
       </div>
     </div>
@@ -93,7 +93,7 @@ export const COMPONENTS = {
     ),
   },
   "Image + text": {
-    starts: { heading: "Slow boats, long lunches", photo: 0, side: 0 },
+    starts: { heading: "A slow boat to lunch", photo: 0, side: 0 },
     fields: [
       ["heading", "text", "Heading", 40],
       ["photo", "placePhoto", "Photo"],
@@ -114,7 +114,7 @@ export const COMPONENTS = {
     ),
   },
   Quote: {
-    starts: { heading: "We missed the last boat and never once minded.", align: 1 },
+    starts: { heading: "We missed the last boat, so we stayed another night.", align: 1 },
     fields: [
       ["heading", "text", "Quote", 90],
       ["align", "align", "Align"],

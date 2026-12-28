@@ -4,7 +4,7 @@ import { describe } from "@/lib/metadata";
 
 export const metadata = describe({
   title: "Posts",
-  description: "Notes on designing and building things for the web.",
+  description: "Posts I’ve written about designing and building things for the web.",
 });
 
 /** The homepage's layout, with only posts in it. */

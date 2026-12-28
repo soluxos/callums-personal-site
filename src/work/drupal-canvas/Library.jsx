@@ -171,14 +171,14 @@ function Selection() {
  * enough to go two to a row on a phone.
  */
 const PIECES = [
-  ["Layers", "Everything on the page, in order", "1x2", Layers],
-  ["Toolbar", "Always above the page", { 4: "2x1", 1: "1x1" }, LiveToolbar],
-  ["Components", "Drawn, so you can pick by looking", "1x2", Tiles],
-  ["Selection", "Purple means component", "1x2", Selection],
-  ["Field", "Changes the page as you type", "1x1", TextField, true],
-  ["Photo picker", "Photos, never file names", "1x1", PhotoPicker, true],
-  ["Status", "How far a page has got", "1x1", Statuses, true],
-  ["Slider", "For amounts judged by eye", "1x1", Amount, true],
+  ["Layers", "These make up the page", "1x2", Layers],
+  ["Toolbar", "It’s always above the page", { 4: "2x1", 1: "1x1" }, LiveToolbar],
+  ["Components", "Pick one by looking", "1x2", Tiles],
+  ["Selection", "Purple is a component", "1x2", Selection],
+  ["Field", "The page changes as you type", "1x1", TextField, true],
+  ["Photo picker", "It hides the file names", "1x1", PhotoPicker, true],
+  ["Status", "It says how far you’ve got", "1x1", Statuses, true],
+  ["Slider", "You judge these by eye", "1x1", Amount, true],
 ];
 
 export default function Library() {

@@ -4,7 +4,7 @@ import { describe } from "@/lib/metadata";
 export const metadata = describe({
   title: "Acquia AI",
   description:
-    "How I designed AI agents that can publish and delete across a company’s sites, with a person always in charge.",
+    "I designed how people work with AI agents that can publish and delete across a company’s websites, and how they stay in charge of them.",
   image: "acquia-ai",
 });
 

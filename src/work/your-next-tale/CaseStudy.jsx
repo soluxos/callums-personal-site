@@ -9,7 +9,7 @@ import Progress from "./scenes/Progress";
 
 const FACTS = [
   ["What", "Side project, a web app"],
-  ["For", "Anyone with a pile of books by the bed"],
+  ["For", "Readers, especially of fantasy and sci-fi"],
   ["Price", "Free"],
   [
     "Try it",
@@ -32,13 +32,17 @@ export default function YourNextTale() {
           </Scene>
         }
       >
-        Your whole reading life, on one bookcase. There’s a shelf for what you’re reading, what’s
-        next, what you’ve finished and what you gave up on.
+        This is a web app for keeping track of what you read. You get a shelf for the books you’re
+        reading, one for what’s next and one for what you’ve finished, plus another for the ones you
+        gave up on.
       </Opening>
 
       <Chapter
-        title="Something to read next"
-        text="Discover ranks the best of fantasy and science fiction. Turn a cover over for the story, or put it straight on a shelf. The app has the real covers. These were drawn for this page, for books old enough to belong to everyone."
+        title="Finding your next book"
+        text={[
+          "The Discover page ranks the best of fantasy and science fiction. You can turn a cover over to read what the book’s about, or put it straight on one of your shelves.",
+          "The app has the real covers. The ones here were drawn for this page, and they’re all for books old enough to be out of copyright.",
+        ]}
       >
         <Scene shape="wide" phone={400}>
           {Discover}
@@ -46,8 +50,8 @@ export default function YourNextTale() {
       </Chapter>
 
       <Chapter
-        title="Page by page"
-        text="Log where you’ve got to, and give it a rating at the end. On here the cover fills in as you go."
+        title="Keeping track of where you are"
+        text="You tell it which page you’ve got to, then give the book a rating when you finish. I’ve made the cover fill in as you go on this page."
       >
         <Scene phone={520}>{Progress}</Scene>
       </Chapter>
