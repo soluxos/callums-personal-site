@@ -1,0 +1,263 @@
+/* Stem's checkout, in its own colours. Each mistake is a transform or a clip, so it's put right smoothly. */
+
+.page {
+  --photo: calc(106 * var(--px));
+  --field: calc(48 * var(--px));
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 calc(36 * var(--px));
+  padding: 0 calc(28 * var(--px));
+  background: #ffffff;
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+  font-size: calc(16 * var(--px));
+  letter-spacing: -0.012em;
+  color: #2a1a1f;
+}
+
+.page > header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(64 * var(--px));
+  font-weight: 550;
+  color: #85707a;
+}
+
+.page > header b {
+  font-size: calc(24 * var(--px));
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: #d5342f;
+}
+
+.page [data-flaw] {
+  position: relative;
+}
+
+/* What's in the basket ------------------------------------------------------------- */
+
+.order {
+  display: grid;
+  align-content: start;
+  gap: calc(16 * var(--px));
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--px));
+  height: var(--photo);
+}
+
+.item > p {
+  display: grid;
+  flex: 1;
+  gap: calc(3 * var(--px));
+  white-space: nowrap;
+}
+
+/* Its outline has some room round what's in it. */
+.item > div:last-child:not(:first-child) {
+  inset: calc(-5 * var(--px)) calc(-8 * var(--px));
+}
+
+.item b,
+.item strong {
+  font-weight: 600;
+}
+
+.item p > span {
+  font-size: max(11px, 13 * var(--px));
+  color: #85707a;
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  width: var(--photo);
+  height: 100%;
+}
+
+.photo > div:first-child {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 round calc(6 * var(--px)));
+  transition: clip-path 0.5s var(--ease-out-soft);
+}
+
+.photo[data-flaw]:not([data-fixed]) > div:first-child {
+  clip-path: inset(0 round calc(26 * var(--px)));
+}
+
+.item[data-flaw] {
+  transition: transform 0.55s var(--spring-snap);
+}
+
+.item[data-flaw]:not([data-fixed]) {
+  transform: translateY(calc(18 * var(--px)));
+}
+
+/* When, and how much ------------------------------------------------------------------ */
+
+.form {
+  display: grid;
+  align-content: start;
+  gap: calc(12 * var(--px));
+}
+
+.form > p {
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(12 * var(--px));
+}
+
+.fields > div,
+.note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--field);
+  padding: 0 calc(14 * var(--px));
+}
+
+.fields > div::before,
+.note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: max(1px, calc(1.25 * var(--px))) solid #dccfd3;
+  border-radius: calc(6 * var(--px));
+}
+
+.note {
+  align-items: flex-start;
+  height: calc(92 * var(--px));
+  padding-top: calc(12 * var(--px));
+}
+
+/* Taller than the one beside it, by as much above as below. */
+.fields > [data-flaw]::before,
+.fields > [data-flaw] > div {
+  transition: inset 0.5s var(--ease-out-soft);
+}
+
+.fields > [data-flaw]:not([data-fixed])::before {
+  inset: calc(-7 * var(--px)) 0;
+}
+
+.fields > [data-flaw]:not([data-fixed]) > div {
+  inset: calc(-9 * var(--px)) calc(-2 * var(--px));
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(52 * var(--px));
+  font-size: calc(20 * var(--px));
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.total strong {
+  font-weight: inherit;
+}
+
+.total strong > span {
+  display: block;
+  transform-origin: 100% 50%;
+  transition: scale 0.5s var(--spring-snap);
+}
+
+.total strong:not([data-fixed]) > span {
+  scale: 1.5;
+}
+
+.total strong > div {
+  right: calc(-6 * var(--px));
+  left: calc(-26 * var(--px));
+  top: calc(-7 * var(--px));
+  bottom: calc(-7 * var(--px));
+}
+
+.total strong[data-fixed] > div {
+  inset: calc(-2 * var(--px)) calc(-6 * var(--px));
+}
+
+.pay {
+  display: grid;
+  place-items: center;
+  height: calc(54 * var(--px));
+  border-radius: calc(6 * var(--px));
+  background: #d5342f;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Upright: the basket, then what's left of the form. */
+@container (max-aspect-ratio: 1 / 1) {
+  .page {
+    --photo: calc(50 * var(--px));
+    --field: calc(38 * var(--px));
+
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 1fr;
+    gap: calc(38 * var(--px)) 0;
+    padding: 0 calc(16 * var(--px));
+    font-size: calc(14 * var(--px));
+  }
+
+  .page > header {
+    height: calc(38 * var(--px));
+    margin-bottom: calc(-38 * var(--px));
+  }
+
+  .page > header b {
+    font-size: calc(19 * var(--px));
+  }
+
+  .order {
+    gap: calc(8 * var(--px));
+  }
+
+  .item[data-flaw]:not([data-fixed]) {
+    transform: translateY(calc(14 * var(--px)));
+  }
+
+  .photo[data-flaw]:not([data-fixed]) > div:first-child {
+    clip-path: inset(0 round calc(16 * var(--px)));
+  }
+
+  .item p > span {
+    font-size: max(10px, 12 * var(--px));
+  }
+
+  .form > p,
+  .note,
+  .pay {
+    display: none;
+  }
+
+  .form {
+    gap: calc(16 * var(--px));
+  }
+
+  .total {
+    height: calc(32 * var(--px));
+    font-size: calc(18 * var(--px));
+  }
+
+  .total strong > div {
+    top: calc(-3 * var(--px));
+    bottom: calc(-3 * var(--px));
+  }
+}

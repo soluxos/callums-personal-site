@@ -1,0 +1,313 @@
+.piece {
+  /* The gap in the swatches' ring. */
+  --color-card: var(--e-chrome);
+
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--e-chrome);
+}
+
+/* The tokens ease from one theme to the other. Anything easing its own colour would trail behind. */
+.piece[data-turning] .stand * {
+  transition-property: transform, translate, scale, opacity, clip-path;
+}
+
+.piece > h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece > h3 > span {
+  margin-left: 6px;
+  color: var(--e-text-3);
+}
+
+/* True size, so every piece is exactly the size it says it is. Smaller only if it has to be. */
+.stand {
+  --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 276);
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  padding: 8px var(--spacing-inset) 0;
+  font-size: var(--type-body);
+}
+
+.stand:has(.scan, .undo, section, .meters) {
+  grid-template-columns: minmax(0, calc(300 * var(--px)));
+}
+
+/* These fill their cards, so they follow the height as well. */
+.stand:has(.scan) {
+  --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 560, (100cqb - 60px) / 222);
+
+  grid-template-columns: minmax(0, calc(560 * var(--px)));
+}
+
+.stand:has(.page) {
+  --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 276, (100cqb - 76px) / 244);
+}
+
+.stand > :is(.scan, .undo, section, .meters) {
+  width: 100%;
+}
+
+/* Scores and severity ---------------------------------------------------------------------- */
+
+.levels {
+  display: flex;
+  gap: calc(6 * var(--px));
+}
+
+.meters {
+  display: grid;
+}
+
+.meters > :first-child {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  margin-bottom: calc(14 * var(--px));
+}
+
+.meters > :first-child > b {
+  flex: 1;
+  font-size: var(--type-title);
+  font-weight: var(--weight-heading);
+}
+
+/* The count of issues behind each isn't known here, so there's no column for it. */
+.meters > :not(:first-child) {
+  grid-template-columns: auto minmax(0, 1fr) calc(112 * var(--px)) calc(28 * var(--px));
+}
+
+.meters > :not(:first-child) > :last-child {
+  display: none;
+}
+
+/* Finding and fixing ------------------------------------------------------------------------ */
+
+.pointing {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(16 * var(--px)) calc(12 * var(--px));
+  width: calc(276 * var(--px));
+  padding: 0 calc(16 * var(--px)) calc(52 * var(--px));
+  border-radius: var(--radius-panel);
+  background: #ffffff;
+  box-shadow: var(--lift-1);
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+  color: #1f2b26;
+}
+
+.pointing > div {
+  position: relative;
+  grid-column: 1 / -1;
+  overflow: clip;
+  height: calc(112 * var(--px));
+  margin: 0 calc(-16 * var(--px));
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+
+.pointing > h4 {
+  grid-column: 1 / -1;
+  font-size: calc(23 * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.pointing > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(37 * var(--px));
+  padding: 0 calc(15 * var(--px));
+  border-radius: calc(5 * var(--px));
+  background: #1f4a3a;
+  font-size: calc(13 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.pointing > span + span {
+  justify-self: start;
+  border-radius: calc(7 * var(--px));
+  background: #e6ede8;
+  color: #1f4a3a;
+}
+
+/* Sites and messages --------------------------------------------------------------------------- */
+
+.page {
+  display: grid;
+  justify-items: center;
+  gap: calc(12 * var(--px));
+}
+
+.page > :first-child {
+  display: grid;
+  place-items: center;
+  height: calc(200 * var(--px));
+}
+
+.page article {
+  scale: 0.42;
+  transition: scale 0.8s var(--spring-glide);
+}
+
+.page[data-near] article {
+  scale: 0.72;
+}
+
+.undo {
+  display: grid;
+  gap: calc(18 * var(--px));
+}
+
+.undo > :first-child {
+  background: var(--e-surface);
+  transition: opacity 0.3s;
+}
+
+/* Left where it was, in case. */
+.undo[data-marked] > :first-child {
+  opacity: 0.4;
+}
+
+.undo > :last-child {
+  display: grid;
+  place-items: center;
+}
+
+.undo > :last-child > * {
+  grid-area: 1 / 1;
+}
+
+.undo > :last-child > :first-child {
+  transition:
+    opacity 0.2s,
+    scale 0.5s var(--spring-snap);
+}
+
+.undo[data-marked] > :last-child > :first-child {
+  opacity: 0;
+  scale: 0.9;
+}
+
+.scan > :last-child {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  justify-content: space-between;
+  gap: calc(8 * var(--px)) calc(16 * var(--px));
+  padding: calc(24 * var(--px)) calc(14 * var(--px)) 0;
+}
+
+/* With less room, the scan box keeps what you scan and the button that does it. */
+@container (width < 480px) {
+  .stand:has(.scan) {
+    --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 300);
+
+    grid-template-columns: minmax(0, calc(300 * var(--px)));
+  }
+
+  .scan :is([data-extra], [data-option] > svg) {
+    display: none;
+  }
+
+  .scan > :last-child {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    justify-content: start;
+    gap: calc(12 * var(--px));
+  }
+}
+
+/* Phones: every tile is as tall as what's in it. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    margin-bottom: 42px;
+    padding-block: 28px 18px;
+  }
+
+  /* Its page is drawn larger than it's shown, so this is the space it really takes. */
+  .page > :first-child {
+    grid-template-rows: 100%;
+    height: calc(166 * var(--px));
+  }
+
+  .stand:has(.page) {
+    --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 276);
+  }
+
+  /* Two to a row, so each is as tall as the one next to it and drawn to half the width. */
+  [data-half] > .piece {
+    display: grid;
+    grid-template-rows: 1fr;
+    height: 100%;
+  }
+
+  [data-half] .stand {
+    --px: min(1px, (100cqi - 2 * var(--spacing-inset)) / 152);
+  }
+
+  [data-half] .stand:has(.levels) {
+    grid-template-columns: minmax(0, calc(152 * var(--px)));
+  }
+
+  [data-half] .levels {
+    display: grid;
+    width: 100%;
+  }
+
+  [data-half] .levels > button > b {
+    margin-left: auto;
+  }
+
+  [data-half] > .piece > h3 > span {
+    display: none;
+  }
+}
+
+/* The smallest phones. Type stops shrinking before the rest does, so it needs the space around it. */
+@media (width < 672px) {
+  @container (max-width: 340px) {
+    .stand > section:only-child {
+      width: calc(100% + 12px);
+      padding: 12px;
+    }
+
+    .stand > section:only-child > pre {
+      padding-inline: 8px;
+    }
+
+    .scan > :last-child {
+      padding-inline: 4px 0;
+    }
+  }
+}

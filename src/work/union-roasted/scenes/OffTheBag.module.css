@@ -1,0 +1,285 @@
+/*
+ * The bag and the page's card are both placed in design pixels, so that what flies between them
+ * knows where it's from. --bag is the size of the bag's own coordinates (492 by 782), and --card is
+ * how wide the card is. The label starts at 64.7, 411.5 on the bag. The two bands are level and
+ * nearly the same width, so a name only has to slide across.
+ */
+
+.scene {
+  --least: 11px;
+  --scale: min(100cqi / 696, 100cqb / 520);
+  --bag: 0.8;
+  --bag-x: -171;
+  --bag-y: 277;
+  --card: 290;
+  --card-x: 40;
+  --card-y: -236;
+  --photo: 216;
+  --score-x: 115;
+
+  --k: calc(var(--bag) * var(--px));
+  --label-x: calc(var(--bag-x) + (64.7 - 246) * var(--bag));
+  --label-y: calc(var(--bag-y) + (411.5 - 782) * var(--bag));
+  --shrunk: calc(367.4 * var(--bag) / var(--card));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: linear-gradient(115deg, #f1efe6, #e4e1d0);
+}
+
+.bag {
+  position: absolute;
+  top: calc(50% + var(--bag-y) * var(--px));
+  left: calc(50% + var(--bag-x) * var(--px));
+  translate: calc(var(--pointer-x, 0) * -4px) 0;
+}
+
+.bag > :last-child {
+  position: absolute;
+  bottom: 0;
+  left: calc(-246 * var(--k));
+  width: calc(492 * var(--k));
+}
+
+.card {
+  position: absolute;
+  top: calc(50% + var(--card-y) * var(--px));
+  left: calc(50% + var(--card-x) * var(--px));
+  width: calc(var(--card) * var(--px));
+  height: calc((var(--photo) + 236) * var(--px));
+  transform: translateX(calc(var(--place) * (var(--card) + var(--gap, 24)) * var(--px)));
+  transition: transform 0.85s var(--spring-glide);
+}
+
+.card[data-new] {
+  z-index: 1;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+}
+
+.photo {
+  --type-caps-small: 12.8;
+
+  container-type: inline-size;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--photo) * var(--scale));
+  overflow: clip;
+}
+
+.photo > * {
+  --px: calc(100cqi / 330);
+}
+
+.banner {
+  position: absolute;
+  top: calc(var(--photo) * var(--px));
+  left: 0;
+  width: 100%;
+  height: calc(var(--card) * 0.2518 * var(--px));
+  transform-origin: 0 0;
+}
+
+.banner > * {
+  --name-size: 21.8;
+
+  height: 100%;
+  gap: calc(2 * var(--px));
+}
+
+.banner small {
+  font-size: max(var(--least), 11.5 * var(--px));
+}
+
+.notes {
+  position: absolute;
+  top: calc((var(--photo) + 89) * var(--px));
+  left: 0;
+  width: 100%;
+  transform-origin: 50% 0;
+}
+
+.notes b {
+  font-size: max(var(--least), 11.5 * var(--px));
+  letter-spacing: 0.08em;
+}
+
+.says {
+  position: absolute;
+  top: calc((var(--photo) + 142) * var(--px));
+  right: calc(24 * var(--px));
+  left: calc(24 * var(--px));
+  display: grid;
+  place-items: center;
+  height: calc(36 * var(--px));
+  font-size: max(var(--least), 14 * var(--px));
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--rust);
+}
+
+.score {
+  position: absolute;
+  top: calc((var(--photo) + 202) * var(--px));
+  left: calc(var(--score-x) * var(--px));
+  color: var(--purple);
+}
+
+.facts {
+  position: absolute;
+  right: calc(16 * var(--px));
+  bottom: calc(16 * var(--px));
+  left: calc(16 * var(--px));
+  display: flex;
+  justify-content: space-between;
+  padding-top: calc(13 * var(--px));
+  border-top: calc(1.1 * var(--px)) solid var(--purple);
+  font-size: max(var(--least), 11.5 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  line-height: calc(14 * var(--px));
+  text-transform: uppercase;
+}
+
+.facts span {
+  display: flex;
+  gap: calc(8 * var(--px));
+  align-items: center;
+}
+
+/* In flight --------------------------------------------------------------------- */
+
+.card[data-new] > .paper {
+  animation: lay 0.65s 0.34s var(--spring-glide) backwards;
+}
+
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(calc(40 * var(--px)));
+  }
+}
+
+.card[data-new] > :is(.facts, .says) {
+  animation: show 0.4s 0.6s backwards;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.card[data-new] > .photo {
+  animation: develop 0.9s 0.55s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+@keyframes develop {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+/* Where each one is on the label, from where it is on the card. */
+.card[data-new] > :is(.banner, .notes, .score) {
+  animation:
+    fly 0.95s var(--wait, 0s) cubic-bezier(0.55, 0, 0.12, 1) backwards,
+    tip 0.95s var(--wait, 0s) ease-in-out;
+}
+
+@keyframes fly {
+  from {
+    transform: translate(calc(var(--from-x) * var(--px)), calc(var(--from-y) * var(--px)))
+      scale(var(--from));
+  }
+}
+
+@keyframes tip {
+  42% {
+    rotate: -5deg;
+    scale: 1.05;
+  }
+}
+
+.banner {
+  --from-x: calc(var(--label-x) - var(--card-x));
+  --from-y: calc(var(--label-y) - var(--card-y) - var(--photo));
+  --from: var(--shrunk);
+
+  z-index: 3;
+}
+
+.notes {
+  --wait: 0.16s;
+  --from-x: calc(var(--label-x) + 187 * var(--bag) - var(--card-x) - var(--card) / 2);
+  --from-y: calc(var(--label-y) + 98 * var(--bag) - var(--card-y) - var(--photo) - 89);
+  --from: calc(1.02 * var(--bag));
+
+  z-index: 2;
+}
+
+.score {
+  --wait: 0.3s;
+  --from-x: calc(var(--label-x) + 128 * var(--bag) - var(--card-x) - var(--score-x));
+  --from-y: calc(var(--label-y) + 152 * var(--bag) - var(--card-y) - var(--photo) - 202);
+  --from: calc(0.7 * var(--bag));
+
+  z-index: 2;
+}
+
+/* Smaller: the type is as big as ever, so it's closer together. */
+
+@container (max-width: 640px) {
+  .notes b,
+  .facts {
+    letter-spacing: 0.03em;
+  }
+
+  .facts span {
+    gap: calc(6 * var(--px));
+  }
+}
+
+/* And smaller again: closer up, on less of the photograph, so that there's room for the words. */
+
+@container (max-width: 620px) {
+  .scene {
+    --least: 9px;
+    --scale: calc(100cqb / 400);
+    --bag: 0.68;
+    --bag-x: -186;
+    --bag-y: 194;
+    --card-x: -46;
+    --card-y: -178;
+    --photo: 120;
+    --score-x: 122;
+  }
+}
+
+/* Upright: the label above, and the card below without its photograph --------------- */
+
+@container (aspect-ratio < 1) {
+  .scene {
+    --least: 10px;
+    --scale: min(100cqi / 343, 100cqb / 520);
+    --bag: 0.5;
+    --bag-x: 0;
+    --bag-y: -8;
+    --card: 303;
+    --card-x: -151.5;
+    --card-y: 8;
+    --photo: 0;
+    --score-x: 134;
+    --gap: 60;
+  }
+
+  .photo {
+    display: none;
+  }
+}

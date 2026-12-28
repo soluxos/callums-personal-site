@@ -1,0 +1,21 @@
+/* The part of the picture the two panels are in is 442 wide and 745 tall. */
+.menu {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 442 / 745;
+}
+
+.menu > figure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc(100% * 239 / 442);
+  padding: 0;
+}
+
+.menu > figure + figure {
+  top: calc(100% * 296.5 / 745);
+  left: calc(100% * 244 / 442);
+  width: calc(100% * 198 / 442);
+}

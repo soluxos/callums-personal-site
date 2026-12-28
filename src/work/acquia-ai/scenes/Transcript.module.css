@@ -1,0 +1,331 @@
+/*
+ * The log runs down the whole scene. One row lights up and unrolls, pushing everything under it out
+ * of the way, until it's the conversation. Then it rolls back up, and having looked is the next row.
+ */
+
+.scene {
+  --u: min(100cqi / 696, 100cqb / 900);
+  --scale: calc(1.44 * var(--u));
+  --side: calc(16 * var(--u));
+  --pad: calc(20 * var(--u));
+  --top: calc(88 * var(--u));
+  --row: calc(90 * var(--u));
+  --open: calc(100cqb - var(--top) - var(--side));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.scene > header {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: var(--top);
+  padding: 0 calc(var(--side) + var(--pad));
+  color: var(--text-strong);
+}
+
+.scene > header > b {
+  margin-right: auto;
+  font-size: calc(30 * var(--u));
+  letter-spacing: -0.02em;
+}
+
+/* Rows ---------------------------------------------------------------------- */
+
+.scene > ol {
+  position: absolute;
+  inset: var(--top) 0 0;
+  overflow: clip;
+}
+
+.scene li {
+  position: absolute;
+  inset: 0 var(--side) auto;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  height: var(--row);
+  padding: 0 var(--pad);
+  transform: translateY(calc(var(--place) * var(--row)));
+  transition: transform 0.8s var(--spring-glide);
+}
+
+/* Pushed by exactly as much as the one on top has grown. */
+.scene > ol[data-open] > li:not([data-open]) {
+  transform: translateY(calc((var(--place) - 1) * var(--row) + var(--open) + var(--side)));
+}
+
+.scene li::before {
+  content: "";
+  position: absolute;
+  inset: auto var(--pad) 0;
+  height: var(--hairline);
+  background: #d9dfe4;
+}
+
+.scene li > :not(.sheet) {
+  position: relative;
+}
+
+.scene li > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene li p {
+  font-size: calc(20.5 * var(--u));
+  line-height: 1.35;
+}
+
+.scene li small {
+  font-size: calc(16 * var(--u));
+  line-height: 1.35;
+}
+
+/* The row's own ground, as much of it as there's row. */
+.sheet {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--open);
+  background: var(--surface);
+  clip-path: inset(0 0 calc(var(--open) - var(--row)) round var(--radius-window));
+  opacity: 0;
+  transition:
+    clip-path 0.8s var(--spring-glide),
+    opacity 0.6s 0.7s;
+}
+
+[data-fresh] > .sheet {
+  opacity: 1;
+  transition:
+    clip-path 0.8s var(--spring-glide),
+    opacity 0.2s;
+}
+
+[data-open] > .sheet {
+  clip-path: inset(0 round var(--radius-window));
+  opacity: 1;
+}
+
+.look {
+  display: grid;
+  flex: none;
+  justify-items: end;
+}
+
+.look.look > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s,
+    background var(--hover),
+    box-shadow var(--hover),
+    color var(--hover),
+    scale var(--up);
+}
+
+.look > :nth-child(2),
+[data-open] > .look > :first-child {
+  opacity: 0;
+}
+
+[data-open] > .look > :nth-child(2) {
+  opacity: 1;
+}
+
+/* The conversation ------------------------------------------------------------- */
+
+.conversation {
+  --scale: calc(1.6 * var(--u));
+
+  position: absolute;
+  inset: var(--row) var(--pad) var(--pad);
+  display: grid;
+  align-content: space-between;
+  color: var(--text-strong);
+}
+
+.scene .conversation p {
+  font-size: calc(22 * var(--u));
+  line-height: 1.45;
+}
+
+.scene .conversation > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  padding: calc(9 * var(--u)) calc(14 * var(--u));
+  border-radius: var(--radius-small);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: calc(17.5 * var(--u));
+}
+
+.conversation > div:not([class]) {
+  display: grid;
+  gap: calc(9 * var(--u));
+}
+
+[data-step="open"] [data-moving] .conversation > * {
+  animation: arrive 0.8s calc(var(--nth, 0) * 0.07s + 0.05s) var(--spring-glide) backwards;
+}
+
+.conversation > :nth-child(2) {
+  --nth: 1;
+}
+
+.conversation > :nth-child(3) {
+  --nth: 2;
+}
+
+.conversation > :nth-child(4) {
+  --nth: 3;
+}
+
+.conversation > :nth-child(5) {
+  --nth: 4;
+}
+
+.conversation > :nth-child(n + 6) {
+  --nth: 5;
+}
+
+/* It's on white here, so it needs a ground of its own. */
+.conversation > p[class] {
+  background: var(--quiet);
+  box-shadow: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-34 * var(--u)));
+  }
+}
+
+/* The cursor --------------------------------------------------------------------- */
+
+.pointer.pointer {
+  top: calc(var(--top) + var(--row) / 2 + 6 * var(--u));
+  right: calc(var(--side) + var(--pad) + 26 * var(--u));
+  left: auto;
+}
+
+:is([data-step="close"], [data-step="logged"], [data-step="later"]) .pointer.pointer {
+  transform: translate(calc(-60 * var(--u)), calc(250 * var(--u)));
+}
+
+[data-step="close"] .pointer.pointer {
+  transition-delay: 0.2s;
+}
+
+/* Wider than it's tall ------------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) {
+  .scene {
+    --u: min(100cqi / 768, 100cqb / 640);
+    --scale: calc(1.3 * var(--u));
+    --top: calc(64 * var(--u));
+    --row: calc(70 * var(--u));
+  }
+
+  .scene > header > b {
+    font-size: calc(26 * var(--u));
+  }
+
+  .scene li p {
+    font-size: calc(18.5 * var(--u));
+  }
+
+  .scene li small {
+    font-size: calc(14.5 * var(--u));
+  }
+
+  .conversation {
+    --scale: calc(1.24 * var(--u));
+
+    bottom: calc(16 * var(--u));
+  }
+
+  .scene .conversation p {
+    font-size: calc(17.5 * var(--u));
+  }
+
+  .scene .conversation > p:first-child {
+    padding-block: calc(5 * var(--u));
+    font-size: calc(15 * var(--u));
+  }
+
+  .conversation > div:not([class]) {
+    gap: calc(4 * var(--u));
+  }
+}
+
+/* A phone: only the eye on each button. ----------------------------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) and (max-width: 520px) {
+  .scene {
+    --u: min(100cqi / 358, 100cqb / 580);
+    --scale: calc(1 * var(--u));
+    --side: calc(8 * var(--u));
+    --pad: calc(12 * var(--u));
+    --top: calc(48 * var(--u));
+    --row: calc(58 * var(--u));
+  }
+
+  .scene > header > b {
+    font-size: calc(19 * var(--u));
+  }
+
+  .scene > header > span:last-child {
+    display: none;
+  }
+
+  .scene li {
+    gap: calc(8 * var(--u));
+  }
+
+  .scene li p {
+    font-size: calc(14.5 * var(--u));
+  }
+
+  .scene li small {
+    font-size: calc(12.6 * var(--u));
+  }
+
+  .look.look > button {
+    gap: 0;
+    width: var(--control);
+    padding: 0;
+    font-size: 0;
+  }
+
+  .conversation {
+    --scale: calc(1.05 * var(--u));
+
+    bottom: calc(12 * var(--u));
+  }
+
+  .scene .conversation p {
+    font-size: calc(14.5 * var(--u));
+    line-height: 1.4;
+  }
+
+  .scene .conversation > p:first-child {
+    padding: calc(5 * var(--u)) calc(10 * var(--u));
+    font-size: calc(12.5 * var(--u));
+  }
+
+  .conversation > div:not([class]) {
+    gap: calc(4 * var(--u));
+  }
+
+  .pointer.pointer {
+    right: calc(var(--side) + var(--pad) - 4 * var(--u));
+  }
+
+  :is([data-step="close"], [data-step="logged"], [data-step="later"]) .pointer.pointer {
+    transform: translate(calc(-40 * var(--u)), calc(200 * var(--u)));
+  }
+}

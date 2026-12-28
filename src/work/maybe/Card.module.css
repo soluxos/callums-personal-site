@@ -1,0 +1,96 @@
+/*
+ * The page is 324 wide, and set out by hand from the top so the scroll knows where everything is. A tile
+ * is as tall as the window onto it, so there's one to look at at a time.
+ */
+
+.scene {
+  --scale: calc(100cqi / 324);
+  --heading: 34;
+  --edge: 0px;
+  --tile: 100cqb;
+  --first: calc(202 * var(--px));
+  --second: calc(var(--first) + var(--tile) + 12 * var(--px));
+  --third: calc(var(--second) + var(--tile) + 12 * var(--px));
+  --page-length: calc(var(--third) + var(--tile) + 34 * var(--px));
+  --scroll: 1.15s cubic-bezier(0.62, 0, 0.18, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(12 * var(--px));
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--lap) * var(--page-length) * -1 + var(--at, 0px)));
+  transition: transform var(--scroll);
+  will-change: transform;
+}
+
+/* Each stop is one whole tile. */
+[data-step="pour"] .strip {
+  --at: calc(var(--edge) - var(--first));
+}
+
+[data-step="agency"] .strip {
+  --at: calc(var(--edge) - var(--second));
+}
+
+[data-step="post"] .strip {
+  --at: calc(var(--edge) - var(--third));
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--place) * var(--page-length)) var(--edge) auto;
+}
+
+.page > * {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.page > nav {
+  top: calc(20 * var(--px));
+  right: calc(12 * var(--px));
+  left: calc(12 * var(--px));
+}
+
+.page > p {
+  top: calc(60 * var(--px));
+  left: calc(11 * var(--px));
+}
+
+.page > article {
+  height: var(--tile);
+}
+
+.page > p + article {
+  top: var(--first);
+}
+
+.page > article + article {
+  top: var(--second);
+}
+
+.page > article:last-child {
+  top: var(--third);
+}
+
+/* The picture takes whatever its card has left. */
+.page > article:not(:last-child) {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* The photo lags a little behind the page. */
+.page > article:last-child > div {
+  inset: -7% 0;
+  transform: translateY(-6%);
+  transition: transform var(--scroll);
+}
+
+[data-step="post"] .page > article:last-child > div {
+  transform: none;
+}

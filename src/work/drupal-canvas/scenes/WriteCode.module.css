@@ -1,0 +1,223 @@
+/* Code on the left, right down the scene, and the component it makes at the size it really is. */
+.scene {
+  --scale: min(100cqi / 1052, 100cqb / 640);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 47% 1fr;
+}
+
+.editor {
+  position: relative;
+  margin: calc(20 * var(--px)) 0 calc(20 * var(--px)) calc(20 * var(--px));
+  border-radius: var(--radius-panel);
+  background: #ffffff;
+  box-shadow: var(--lift-1);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(52 * var(--px));
+  padding-right: calc(12 * var(--px));
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tabs {
+  width: calc(190 * var(--px));
+  align-self: end;
+  margin-bottom: -1px;
+}
+
+.add {
+  display: grid;
+  justify-items: end;
+}
+
+.add > button {
+  grid-area: 1 / 1;
+  transition:
+    background var(--hover),
+    opacity 0.3s,
+    scale var(--up);
+}
+
+.add > button:last-child,
+.add[data-added] > button:first-child {
+  opacity: 0;
+}
+
+.add[data-added] > button:last-child {
+  opacity: 1;
+}
+
+.code {
+  --px: calc(1.66 * var(--scale));
+
+  padding: calc(14 * var(--px)) calc(6 * var(--px)) 0;
+}
+
+/* What's in the rules selected, about to go. The rules stay. */
+.code > div > div > span:not(:first-child) {
+  transition: background-color 0.2s;
+}
+
+.code[data-selected] > div > div:has([data-kind="name"]) > span:not(:first-child) {
+  background: rgb(0 144 255 / 0.22);
+}
+
+/* What it makes ------------------------------------------------------------ */
+
+.preview {
+  display: grid;
+  place-items: center;
+}
+
+.trip {
+  --move: 0.7s var(--ease-out-soft);
+
+  position: relative;
+  width: calc(384 * var(--px));
+  height: calc(532 * var(--px));
+  background: #ffffff;
+  color: #000000;
+  transition:
+    background 0.5s,
+    color 0.5s,
+    border-radius var(--move);
+}
+
+.photo {
+  position: absolute;
+  inset: 0 0 calc(144 * var(--px));
+  clip-path: inset(0 round 0);
+  transition: clip-path var(--move);
+}
+
+.words {
+  position: absolute;
+  inset: auto 0 calc(24 * var(--px));
+  transition: transform var(--move);
+}
+
+/* A browser's own idea of type, and then the site's, in the same place. */
+.words :is(h4, p) {
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  white-space: nowrap;
+}
+
+.words span {
+  grid-area: 1 / 1;
+  font-family: "Times New Roman", Times, serif;
+  letter-spacing: 0;
+  line-height: 1.15;
+  transition:
+    opacity 0.3s,
+    transform var(--move);
+}
+
+.words span:last-child {
+  font-family: var(--canvas-font-page), serif;
+  opacity: 0;
+}
+
+.words h4 span {
+  font-size: calc(30 * var(--px));
+  font-weight: 700;
+}
+
+.words h4 span:last-child {
+  font-size: calc(48 * var(--px));
+  font-weight: 400;
+  transform: scale(0.62);
+  transform-origin: 0 82%;
+}
+
+.words p {
+  margin-top: calc(6 * var(--px));
+  font-size: calc(18 * var(--px));
+}
+
+.trip[data-background] {
+  background: #26406f;
+}
+
+.trip[data-colour] {
+  color: #ffffff;
+}
+
+.trip[data-padding] {
+  .photo {
+    clip-path: inset(calc(24 * var(--px)) calc(24 * var(--px)) 0 round 0);
+  }
+
+  .words {
+    transform: translateX(calc(24 * var(--px)));
+  }
+}
+
+.trip[data-round] {
+  border-radius: calc(10 * var(--px));
+}
+
+.trip[data-arch] .photo {
+  clip-path: inset(
+    calc(24 * var(--px)) calc(24 * var(--px)) 0 round calc(168 * var(--px)) calc(168 * var(--px)) 0
+      0
+  );
+}
+
+.trip[data-font] .words {
+  span:first-child {
+    opacity: 0;
+  }
+
+  span:last-child {
+    opacity: 1;
+  }
+}
+
+.trip[data-size] h4 span:last-child {
+  transform: none;
+}
+
+/* Upright: what it makes above, the code below. */
+@container (aspect-ratio < 1) {
+  .scene {
+    --scale: min(100cqi / 358, 100cqb / 560);
+
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    --px: calc(0.48 * var(--scale));
+
+    order: -1;
+  }
+
+  .editor {
+    margin: 0 calc(12 * var(--px)) calc(12 * var(--px));
+  }
+
+  .bar {
+    height: calc(40 * var(--px));
+    padding-right: calc(8 * var(--px));
+  }
+
+  .tabs {
+    width: calc(160 * var(--px));
+  }
+
+  /* As tall as all of it, so nothing moves while it's written. */
+  .code {
+    --px: calc(0.9 * var(--scale));
+
+    height: calc(262 * var(--px));
+    padding-top: calc(7 * var(--px));
+  }
+}

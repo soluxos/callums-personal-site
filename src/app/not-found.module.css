@@ -1,0 +1,26 @@
+.page {
+  height: 100svh;
+  min-height: 496px;
+  padding: var(--spacing-nav) var(--spacing-gutter) var(--spacing-gutter);
+}
+
+.back {
+  padding: 12px 0;
+  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 10px) / 100% 1px no-repeat;
+  color: var(--color-ink);
+  transition:
+    opacity var(--hover),
+    background-size 0.45s var(--ease-out-soft);
+}
+
+@media (hover: hover) {
+  .back:hover {
+    background-size: 0 1px;
+    background-position-x: 100%;
+  }
+}
+
+.back:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}

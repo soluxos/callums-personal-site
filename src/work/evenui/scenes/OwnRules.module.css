@@ -1,0 +1,446 @@
+/*
+ * The page on one side, its spacing lined up on the other. A bar is the same element in both places:
+ * it leaves the page at the page's scale and grows as it goes. Across and down ease on their own, so
+ * it travels in an arc.
+ *
+ * Everything is placed from these, and each arrangement sets its own.
+ */
+
+.scene {
+  --scale: min(100cqi / 1440, 100cqb / 760);
+
+  /* The page: where its top left is, how wide, and how many of our pixels one of its is. */
+  --frame-x: calc(56 * var(--px));
+  --frame-y: calc(56 * var(--px));
+  --frame-w: calc(100cqi - 840 * var(--px));
+  --frame-h: calc(100cqb - var(--frame-y) + 40 * var(--px));
+  --zoom: 2;
+
+  /* The chart: where it starts, how long the longest bar is, and how much of the full height a bar is. */
+  --span: 640;
+  --chart-x: calc(100cqi - (56 + var(--span)) * var(--px));
+  --chart-y: calc(226 * var(--px));
+  --thin: 1;
+  --below: calc(56 * var(--px));
+
+  --bar: calc(var(--thick) * var(--thin) * var(--px));
+  --pitch: calc((100cqb - var(--chart-y) - var(--below) - var(--bar)) / (var(--rows) - 1));
+  --k: calc(var(--zoom) * var(--px));
+  --head: var(--control);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* The page ------------------------------------------------------------------- */
+
+.frame {
+  position: absolute;
+  top: var(--frame-y);
+  left: var(--frame-x);
+  width: var(--frame-w);
+  height: var(--frame-h);
+  transition: transform 0.95s var(--spring-glide);
+}
+
+.frame[data-at="gone"] {
+  transform: translateY(calc(-100% - var(--frame-y) - 40px));
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.75, 0.3);
+}
+
+/* It gets here from the other side while nobody can see it. */
+.frame[data-at="next"] {
+  transform: translateY(calc(100% + 40px));
+  transition: none;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+/* What a bar leaves behind. It turns red along with the bar. */
+.ghost {
+  --stroke: calc(4 * var(--px));
+
+  position: absolute;
+  top: calc(var(--y) * var(--k));
+  left: calc(var(--x) * var(--k));
+  width: max(var(--stroke), calc(var(--w) * var(--k)));
+  height: max(var(--stroke), calc(var(--h) * var(--k)));
+  margin: calc(min(var(--w), 1) * var(--stroke) / -2) 0 0
+    calc(min(var(--h), 1) * var(--stroke) / -2);
+  background: color-mix(in srgb, var(--page-ink), transparent 72%);
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    background 0.3s calc(var(--row) * 35ms);
+}
+
+.ghost[data-shown] {
+  opacity: 1;
+}
+
+.ghost[data-wrong] {
+  background: var(--e-high);
+}
+
+.odd {
+  position: absolute;
+  top: calc(var(--y) * var(--k));
+  left: calc(var(--x) * var(--k));
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+}
+
+/* Its name, large enough to read from here. */
+.odd > div {
+  font-size: calc(15 * var(--px));
+}
+
+/* The grid. It's over the bars, so they're cut into the pieces it would give them. ------ */
+
+.lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.lines[data-shown] {
+  opacity: 1;
+}
+
+.lines > i {
+  position: absolute;
+  top: calc(var(--chart-y) - 16 * var(--px));
+  bottom: calc(var(--below) - 16 * var(--px));
+  left: var(--chart-x);
+  width: calc(2 * var(--px));
+  background: #d8d8dd;
+  transform: translateX(calc(var(--at) / var(--most) * var(--span) * var(--px)));
+  transition: transform 0.7s var(--spring-snap) calc(var(--line) * 8ms);
+}
+
+/* What it says ------------------------------------------------------------------- */
+
+.verdict {
+  position: absolute;
+  top: calc(50 * var(--px));
+  right: calc(56 * var(--px));
+  left: var(--chart-x);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.verdict p {
+  font-size: calc(20 * var(--px));
+  letter-spacing: -0.012em;
+  color: var(--e-text-2);
+}
+
+.verdict h4 {
+  font-size: calc(54 * var(--px));
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.verdict > h4 {
+  color: var(--e-high);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.verdict > h4[data-shown] {
+  opacity: 1;
+}
+
+.verdict b {
+  display: inline-block;
+  font-weight: inherit;
+}
+
+.verdict b[data-rolls] {
+  animation: count 0.45s var(--spring-snap);
+}
+
+@keyframes count {
+  from {
+    opacity: 0;
+    translate: 0 28%;
+  }
+}
+
+/* Rows ---------------------------------------------------------------------------- */
+
+.row,
+.label,
+.fix {
+  --top: calc(var(--chart-y) + var(--row) * var(--pitch));
+  --lag: calc(var(--row) * 50ms);
+}
+
+.row {
+  position: absolute;
+  inset: 0;
+}
+
+.across,
+.down {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.across {
+  transform: translateX(var(--chart-x));
+  transition: transform 0.95s cubic-bezier(0.6, 0, 0.15, 1) var(--lag);
+}
+
+.down {
+  transform: translateY(calc(var(--top) + var(--bar) / 2));
+  transition: transform 0.85s cubic-bezier(0.3, 0, 0.1, 1) var(--lag);
+}
+
+/* As long as it should be in the chart. On the page it's shrunk to the page's own scale. */
+.bar {
+  --small: calc(var(--zoom) * var(--most) / var(--span));
+  --line: calc(5 / var(--thick) / var(--thin));
+
+  position: absolute;
+  top: calc(var(--bar) / -2);
+  left: 0;
+  width: calc(var(--value) / var(--most) * var(--span) * var(--px));
+  height: var(--bar);
+  background: #a1a1a8;
+  transform-origin: 0 50%;
+  transition:
+    transform 0.9s cubic-bezier(0.45, 0, 0.1, 1) var(--lag),
+    background 0.3s calc(var(--row) * 35ms);
+}
+
+.bar[data-fits] {
+  background: var(--e-text);
+}
+
+.bar[data-wrong] {
+  background: var(--e-high);
+}
+
+/* Closing: each bar runs back into the axis. */
+.scene[data-step="clear"] .bar {
+  transform: scaleX(0);
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.8, 0.4) calc(var(--row) * 25ms);
+}
+
+/* Moved to the next page while they have no length. */
+.scene[data-step="place"] :is(.across, .down, .bar) {
+  transition: none;
+}
+
+.scene:is([data-step="place"], [data-step="measure"]) .across {
+  transform: translateX(calc(var(--frame-x) + var(--x) * var(--k)));
+}
+
+.scene:is([data-step="place"], [data-step="measure"]) .down {
+  transform: translateY(calc(var(--frame-y) + var(--head) + var(--y) * var(--k)));
+}
+
+.scene[data-step="place"] .bar {
+  background: var(--page-ink);
+  transform: rotate(var(--turn)) scale(0, var(--line));
+}
+
+.scene[data-step="measure"] .bar {
+  background: var(--page-ink);
+  transform: rotate(var(--turn)) scale(var(--small), var(--line));
+  transition: transform 0.5s var(--ease-out-soft) calc(var(--row) * 35ms);
+}
+
+/* How far apart things are, on the bar itself. */
+.label {
+  position: absolute;
+  top: var(--top);
+  left: calc(var(--chart-x) + 14 * var(--px));
+  font-size: calc(22 * var(--px));
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: var(--bar);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.label small {
+  margin-left: calc(1 * var(--px));
+  font-size: calc(16 * var(--px));
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.label[data-shown] {
+  opacity: 1;
+  transition: opacity 0.3s calc(0.7s + var(--lag));
+}
+
+/* What to change, off the end of the odd one out. */
+.fix {
+  position: absolute;
+  top: calc(var(--top) + var(--bar) / 2);
+  left: calc(var(--chart-x) + (var(--end) / var(--most) * var(--span) + 24) * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  color: var(--e-good-text);
+  opacity: 0;
+  transform: translate(calc(-20 * var(--px)), -50%);
+  transition:
+    opacity 0.15s,
+    transform 0.2s;
+}
+
+.fix > span[data-old],
+.fix > span[data-strong] {
+  height: calc(44 * var(--px));
+  padding: 0 calc(14 * var(--px));
+  border-radius: var(--radius-control);
+  background: var(--e-chrome);
+  font-size: calc(22 * var(--px));
+}
+
+/* The one to change it to. */
+.fix > span[data-strong] {
+  background: var(--e-surface);
+}
+
+.fix[data-shown] {
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition:
+    opacity 0.2s 0.2s,
+    transform 0.65s var(--spring-snap) 0.2s;
+}
+
+/* Smaller but still wide ------------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) and (max-width: 1000px) {
+  .scene {
+    --scale: min(100cqi / 960, 100cqb / 760);
+    --frame-x: calc(32 * var(--px));
+    --frame-w: calc(404 * var(--px));
+    --zoom: 1.44;
+    --span: 464;
+    --chart-x: calc(100cqi - (28 + var(--span)) * var(--px));
+  }
+
+  .verdict {
+    right: calc(28 * var(--px));
+  }
+
+  .verdict h4 {
+    font-size: calc(42 * var(--px));
+  }
+
+  .fix > span[data-old] {
+    display: none;
+  }
+}
+
+/* Upright: what it says, the page, and the chart below, so nothing flies over the words. ---- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 390, 100cqb / 560);
+    --frame-x: calc(12 * var(--px));
+    --frame-y: calc(82 * var(--px));
+    --frame-w: calc(100cqi - 24 * var(--px));
+    --frame-h: calc(210 * var(--px));
+    --zoom: 1.3;
+    --chart-x: calc(12 * var(--px));
+    --chart-y: calc(314 * var(--px));
+    --span: 366;
+    --thin: 0.54;
+    --below: calc(14 * var(--px));
+  }
+
+  .frame[data-at="gone"] {
+    transform: translateX(calc(-100% - 24px));
+  }
+
+  .frame[data-at="next"] {
+    transform: translateX(calc(100% + 24px));
+  }
+
+  /* Only the top of the page fits, so it scrolls to the one that's wrong. */
+  .page {
+    bottom: calc(-300 * var(--k));
+    transition: transform 1s var(--spring-glide);
+  }
+
+  .page[data-odd] {
+    transform: translateY(calc((62 - var(--odd)) * var(--k)));
+  }
+
+  /* Some of what it measures is further down than that, so it can't be seen until it's a bar. */
+  .row {
+    transition: opacity 0.35s calc(0.15s + var(--lag));
+  }
+
+  .scene:is([data-step="place"], [data-step="measure"]) .row[data-below] {
+    opacity: 0;
+    transition: none;
+  }
+
+  .verdict {
+    top: calc(14 * var(--px));
+    right: calc(14 * var(--px));
+    left: calc(14 * var(--px));
+  }
+
+  .verdict p {
+    font-size: calc(13 * var(--px));
+  }
+
+  .verdict h4 {
+    font-size: calc(32 * var(--px));
+  }
+
+  .lines > i {
+    top: calc(var(--chart-y) - 6 * var(--px));
+    bottom: calc(var(--below) - 6 * var(--px));
+  }
+
+  .label {
+    left: calc(var(--chart-x) + 8 * var(--px));
+    font-size: calc(13 * var(--px));
+  }
+
+  .label small {
+    font-size: max(10px, 11 * var(--px));
+  }
+
+  .fix {
+    left: calc(var(--chart-x) + (var(--end) / var(--most) * var(--span) + 10) * var(--px));
+    gap: calc(6 * var(--px));
+  }
+
+  .fix > svg {
+    width: calc(16 * var(--px));
+    height: calc(16 * var(--px));
+  }
+
+  .fix > span[data-old],
+  .fix > span[data-strong] {
+    height: calc(26 * var(--px));
+    padding: 0 calc(8 * var(--px));
+    font-size: calc(14 * var(--px));
+  }
+
+  .odd > div {
+    font-size: var(--type-detail);
+  }
+}

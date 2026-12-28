@@ -1,0 +1,175 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+/* As large as there's room for. Small pieces go up further, by `--most`. */
+.stand {
+  --room: calc(100cqi - 2 * var(--spacing-inset));
+  --most: 1.12px;
+  --scale: clamp(0.94px, var(--room) / 270, var(--most));
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  padding: 8px var(--spacing-inset) 0;
+}
+
+.stand > * {
+  max-width: var(--room);
+}
+
+.stand:has(> :is(.status, .usage, .working)) {
+  --most: 1.7px;
+  --scale: clamp(1.3px, var(--room) / 170, var(--most));
+}
+
+/* Permissions --------------------------------------------------------------- */
+
+.permissions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: calc(6 * var(--px));
+  width: var(--room);
+  height: min(calc(100cqb - 42px - 2 * var(--spacing-inset)), 250 * var(--px));
+  padding: calc(14 * var(--px)) calc(15 * var(--px));
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 0 0 0 var(--hairline) var(--line);
+}
+
+.permissions > p {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.permissions > p > span {
+  color: var(--text-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Projects ------------------------------------------------------------------- */
+
+.projects {
+  display: grid;
+  gap: calc(10 * var(--px));
+  width: var(--room);
+}
+
+.projects > label {
+  gap: calc(7 * var(--px));
+  padding-block: calc(11 * var(--px)) calc(12 * var(--px));
+}
+
+.projects > label::before {
+  top: calc(14 * var(--px));
+}
+
+/* There's no room for the people in the smallest tiles. */
+@container (max-height: 290px) {
+  .projects > label > span:last-child {
+    display: none;
+  }
+}
+
+/* Sources --------------------------------------------------------------------- */
+
+.stand:has(> .sources) {
+  --most: 1.24px;
+  --scale: clamp(0.88px, var(--room) / 562, var(--most));
+}
+
+.sources {
+  width: fit-content;
+}
+
+/* First version ---------------------------------------------------------------- */
+
+.person {
+  --scale: clamp(1.05px, var(--room) / 212, 1.4px);
+}
+
+.person.person > * {
+  width: var(--room);
+  height: min(calc(100cqb - 42px - 2 * var(--spacing-inset)), 233 * var(--px));
+  padding-block: calc(16 * var(--px));
+}
+
+.handing {
+  --scale: clamp(1.05px, var(--room) / 190, 1.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    margin-bottom: 42px;
+    padding-block: 28px 18px;
+  }
+
+  .stand:has(> .sources) {
+    --scale: 1.06px;
+  }
+
+  /* Two to a row, there's only room for its name. */
+  [data-half] > .piece h3 span {
+    display: none;
+  }
+
+  .permissions,
+  .person.person > * {
+    height: auto;
+  }
+
+  .person.person > * {
+    gap: calc(14 * var(--px));
+  }
+}
+
+/* Fingers: rows far enough apart to pick one. */
+@media (pointer: coarse) {
+  .permissions {
+    row-gap: max(calc(11 * var(--px)), 33px - 21 * var(--px));
+  }
+
+  .sources > div {
+    row-gap: max(calc(6 * var(--px)), 32px - var(--chip));
+  }
+}

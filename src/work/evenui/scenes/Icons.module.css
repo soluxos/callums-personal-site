@@ -1,0 +1,314 @@
+/*
+ * Drawn in the colour they're on, so the square in the last one can become what the next are on.
+ *
+ * One row of six, and then one row like the sheet they were chosen from: the icon, its sizes, and the
+ * name beside it.
+ */
+.scene {
+  --scale: calc(100cqi / 1536);
+
+  --tile: 192;
+  --step: 236;
+  --left: 82;
+  --top: 166;
+
+  /* Where the chosen one goes, and how large. */
+  --chosen-x: 262;
+  --chosen-y: 262;
+  --chosen: 1.875;
+
+  /* How far in it goes: until the square in the middle reaches every edge. */
+  --deep: 50;
+  --into: 1s cubic-bezier(0.82, 0, 0.84, 0.42);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.option {
+  --col: 0;
+  --row: 0;
+  --x: calc(var(--left) + var(--tile) / 2 + var(--col) * var(--step));
+  --y: calc(var(--top) + var(--tile) / 2 + var(--row) * var(--step));
+
+  position: absolute;
+  top: calc(var(--tile) / -2 * var(--px));
+  left: calc(var(--tile) / -2 * var(--px));
+  width: calc(var(--tile) * var(--px));
+  height: calc(var(--tile) * var(--px));
+  border-radius: calc(40 * var(--px));
+  background: #141416;
+  color: var(--e-chrome);
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition:
+    opacity 0.3s,
+    transform 1s var(--spring-glide);
+}
+
+.option > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.option > b {
+  position: absolute;
+  top: calc(14 * var(--px));
+  left: calc(20 * var(--px));
+  font-size: calc(18 * var(--px));
+  font-weight: 500;
+  color: #96969f;
+  transition: opacity 0.2s;
+}
+
+.option:nth-child(1) {
+  --nth: 0;
+}
+
+.option:nth-child(2) {
+  --nth: 1;
+}
+
+.option:nth-child(3) {
+  --nth: 2;
+}
+
+.option:nth-child(4) {
+  --nth: 3;
+}
+
+.option:nth-child(5) {
+  --nth: 4;
+}
+
+.option:nth-child(6) {
+  --nth: 5;
+}
+
+.option:nth-child(n) {
+  --col: var(--nth);
+}
+
+.six:not([data-picked]) > .option {
+  animation: pop 0.7s var(--spring-snap) calc(var(--nth) * 0.06s) backwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px))) scale(0.6);
+  }
+}
+
+/* The rest give way to it, the ones it passes last. */
+.six[data-picked] > .option:not([data-chosen]) {
+  opacity: 0;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px))) scale(0.86);
+}
+
+.option[data-chosen] {
+  z-index: 1;
+  transform: translate(calc(var(--chosen-x) * var(--px)), calc(var(--chosen-y) * var(--px)))
+    scale(var(--chosen));
+}
+
+.option[data-chosen] > b {
+  opacity: 0;
+}
+
+/* Straight into it ------------------------------------------------------------------------------ */
+
+/*
+ * The tile, its frame and its square again, exactly on top of themselves. All three grow from the
+ * square's own centre by the same amount, so nothing behind them can show round the edges.
+ */
+.zoom {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  visibility: hidden;
+}
+
+.scene[data-into] .zoom {
+  visibility: visible;
+}
+
+.zoom > div {
+  --half: calc(var(--from) * var(--by, 1));
+
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    calc((var(--chosen-y) - var(--half)) * var(--px))
+      calc(100% - (var(--chosen-x) + var(--half)) * var(--px))
+      calc(100% - (var(--chosen-y) + var(--half)) * var(--px))
+      calc((var(--chosen-x) - var(--half)) * var(--px)) round
+      calc(var(--half) * var(--round) * var(--px))
+  );
+}
+
+.zoom > :first-child {
+  --from: calc(var(--chosen) * var(--tile) / 2);
+  --round: 0.4167;
+
+  background: #141416;
+}
+
+.zoom > :last-child {
+  --from: calc(var(--chosen) * 15.33);
+  --round: 0.5;
+
+  background: var(--e-chrome);
+}
+
+.zoom > svg {
+  --px: calc(var(--chosen) * var(--scale));
+
+  position: absolute;
+  top: calc(var(--chosen-y) * var(--scale) - 46 * var(--px));
+  left: calc(var(--chosen-x) * var(--scale) - 46 * var(--px));
+  color: var(--e-chrome);
+}
+
+.scene[data-into] .zoom > div {
+  --by: var(--deep);
+
+  transition: clip-path var(--into);
+}
+
+.scene[data-into] .zoom > svg {
+  transform: scale(var(--deep));
+  transition: transform var(--into);
+}
+
+/* Small, on its own, and beside the name ---------------------------------------------------- */
+
+.sizes {
+  --px: calc(1.976 * var(--scale));
+
+  position: absolute;
+  top: calc(82 * var(--scale));
+  left: calc(490 * var(--scale));
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(28 * var(--scale));
+  width: calc(964 * var(--scale));
+}
+
+.sizes > div {
+  display: flex;
+  align-items: center;
+  height: calc(84 * var(--px));
+  opacity: 0;
+  transform: translateX(calc(-20 * var(--px)));
+  transition: opacity 0.15s;
+}
+
+.sizes[data-shown] > div {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s,
+    transform 0.7s var(--spring-snap);
+}
+
+.sizes[data-shown] > div:nth-child(2) {
+  transition-delay: 0.09s;
+}
+
+.sizes[data-shown] > div:nth-child(3) {
+  transition-delay: 0.18s;
+}
+
+.small {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+
+.small > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(84 * var(--px));
+  height: calc(84 * var(--px));
+  border-radius: calc(17.5 * var(--px));
+  background: #141416;
+  color: var(--e-chrome);
+}
+
+.small > i[data-light] {
+  background: var(--e-surface);
+  color: #141416;
+}
+
+.small > i:nth-child(3) {
+  width: calc(42 * var(--px));
+  height: calc(42 * var(--px));
+  border-radius: calc(8.75 * var(--px));
+}
+
+.name {
+  justify-content: center;
+  gap: calc(14 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: var(--e-surface);
+  font-size: calc(34 * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.name[data-dark] {
+  background: #141416;
+  color: var(--e-chrome);
+}
+
+/* Upright: three rows of two, and the chosen one above its sizes. */
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: calc(100cqi / 440);
+    --tile: 184;
+    --step: 200;
+    --left: 28;
+    --top: 28;
+    --chosen-x: 220;
+    --chosen-y: 178;
+    --chosen: 1.4;
+    --deep: 34;
+  }
+
+  .option:nth-child(even) {
+    --col: 1;
+  }
+
+  .option:nth-child(odd) {
+    --col: 0;
+  }
+
+  .option:nth-child(n + 3) {
+    --row: 1;
+  }
+
+  .option:nth-child(n + 5) {
+    --row: 2;
+  }
+
+  .sizes {
+    --px: var(--scale);
+
+    top: calc(346 * var(--px));
+    left: calc(91 * var(--px));
+    grid-template-columns: 1fr;
+    gap: calc(14 * var(--px));
+    width: calc(258 * var(--px));
+  }
+
+  .sizes > div {
+    height: calc(76 * var(--px));
+  }
+
+  .small > i[data-light] {
+    display: none;
+  }
+}

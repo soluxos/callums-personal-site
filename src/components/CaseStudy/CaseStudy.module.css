@@ -1,0 +1,523 @@
+/*
+ * The homepage's grid, a screen at a time. Words are in the first column and cards in the rest, so there's
+ * one edge to read down. Text on the page starts on a column's edge, and only text in a card is inset.
+ */
+.page {
+  --body: #404044;
+  --gap: var(--spacing-gutter);
+  --screen: calc(100svh - var(--spacing-nav));
+
+  container-type: inline-size;
+  padding: var(--spacing-nav) var(--gap) var(--gap);
+}
+
+.page > * {
+  --columns: 1;
+  --column: calc((100cqi - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  /* As tall as a card on the homepage. */
+  --card: calc(var(--column) * 1.135);
+  --between: 88px;
+}
+
+/* Words --------------------------------------------------------------------- */
+
+.page h1 {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.words h2,
+.passage h2:not(.label) {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.text {
+  display: grid;
+  gap: 0.8em;
+  max-width: 32em;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--body);
+}
+
+.away {
+  /* Room for a finger. It's in a line of text, so this moves nothing. */
+  padding-block: 11px;
+  /* A few words at most, so they stay together, and with their arrow. */
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  color: var(--color-ink);
+  transition:
+    text-decoration-color var(--hover),
+    opacity var(--hover);
+}
+
+.away span {
+  display: inline-block;
+  transition: translate 0.4s var(--spring-glide);
+}
+
+.away:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+@media (hover: hover) {
+  .away:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  .away:hover span {
+    translate: 1.5px -1.5px;
+  }
+}
+
+/* The first screen ---------------------------------------------------------- */
+
+.opening {
+  display: grid;
+}
+
+.name,
+.plain {
+  display: grid;
+  gap: 16px var(--gap);
+  align-content: start;
+}
+
+.name {
+  padding: 56px 0 48px;
+}
+
+.name p,
+.plain p {
+  max-width: 27em;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* With nothing to stand beside, the name has what it is next to it. */
+.plain {
+  padding: 56px 0 48px;
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.opening > .facts {
+  padding: 32px 0 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.facts dt,
+.label {
+  color: var(--color-muted);
+}
+
+.facts dd {
+  max-width: 28em;
+  text-wrap: pretty;
+}
+
+/* A post, or a list of things ----------------------------------------------- */
+
+.index {
+  display: grid;
+}
+
+.contents {
+  min-width: 0;
+}
+
+/* Chapters ------------------------------------------------------------------ */
+
+.chapter {
+  display: grid;
+  gap: 28px var(--gap);
+  padding-top: var(--between);
+}
+
+.words {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.cards {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* A homepage card, which needs to know how large it is. */
+.next {
+  --height: var(--card);
+
+  height: var(--height);
+}
+
+/* Passages ------------------------------------------------------------------ */
+
+.passage {
+  display: grid;
+  gap: 16px var(--gap);
+  padding: calc(var(--between) + 24px) 0 24px;
+}
+
+.passage + .passage {
+  padding-top: 24px;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.passage > div {
+  display: grid;
+  gap: 16px;
+}
+
+.passage h2:not(.label) {
+  max-width: 21em;
+  font-size: 28px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.passage > .role {
+  gap: 24px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+}
+
+.role p {
+  max-width: 34em;
+  text-wrap: pretty;
+  color: var(--body);
+}
+
+/* Scenes -------------------------------------------------------------------- */
+
+/*
+ * A card, and a much smaller picture in the middle of it. `--shape` is the shape a scene is drawn at and
+ * `--fill` how much of the card's height it takes; everything in it is sized from the picture.
+ * On a phone a picture is as wide as there's room for, and it's the card that fits round it.
+ */
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: min(var(--phone, 460px), max(var(--screen) - 16px, 400px));
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.picture {
+  position: absolute;
+  inset: 32px 24px;
+}
+
+.picture[inert] {
+  user-select: none;
+}
+
+/* One that has a ground of its own is a window on it. */
+.scene[data-window] .picture {
+  overflow: clip;
+  border-radius: var(--radius-card);
+}
+
+.scene[data-shape="hero"] {
+  height: min(var(--phone, 640px), max(var(--screen) - 16px, 540px));
+}
+
+.scene[data-shape="hero"] .picture {
+  inset: 0;
+  border-radius: 0;
+}
+
+@container (width < 640px) {
+  .scene[data-shape="hero"][data-window="inset"] .picture {
+    inset: clamp(8px, 4cqi, 16px);
+    border-radius: var(--radius-card);
+  }
+}
+
+/* A tablet: words above, and room for two cards next to each other. */
+@container (width >= 640px) {
+  .page > * {
+    --columns: 2;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards > :not([data-half], .next) {
+    grid-column: 1 / -1;
+  }
+
+  .scene {
+    --shape: 1.64;
+    --fill: 74%;
+
+    height: 440px;
+  }
+
+  .scene .picture {
+    inset: 0;
+    height: var(--fill);
+    aspect-ratio: var(--shape);
+    max-width: calc(100% - 48px);
+    margin: auto;
+  }
+
+  .scene[data-shape="tall"] {
+    --shape: 0.773;
+    --fill: 80%;
+
+    height: 600px;
+  }
+
+  .scene[data-shape="wide"] {
+    --shape: 1.895;
+    --fill: 76%;
+  }
+
+  .scene[data-half] {
+    --shape: 0.78;
+    --fill: 82%;
+  }
+
+  .scene[data-shape="hero"] {
+    height: 640px;
+  }
+
+  .scene[data-shape="hero"] .picture {
+    inset: 40px;
+    height: auto;
+    aspect-ratio: auto;
+    max-width: none;
+    margin: 0;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* The homepage's three columns: one of words, and two of cards. */
+@container (width >= 1000px) {
+  .page > * {
+    --columns: 3;
+    /* What the cards have between them. */
+    --right: calc((var(--columns) - 1) * (var(--column) + var(--gap)) - var(--gap));
+    --between: 80px;
+  }
+
+  .opening,
+  .index,
+  .chapter,
+  .passage {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+
+  /* All of it on the first screen. */
+  .opening {
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gap);
+
+    > .scene {
+      grid-area: 1 / 2 / span 2 / -1;
+    }
+  }
+
+  .name {
+    padding: 10px var(--spacing-inset) 40px 0;
+  }
+
+  .index {
+    column-gap: var(--gap);
+
+    > .name {
+      position: sticky;
+      top: var(--spacing-nav);
+      align-self: start;
+    }
+  }
+
+  .contents {
+    grid-column: 2 / -1;
+  }
+
+  .opening > .facts {
+    align-self: end;
+    padding: 0 var(--spacing-inset) 14px 0;
+  }
+
+  .plain {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    align-items: baseline;
+    padding-block: clamp(80px, 14svh, 144px);
+  }
+
+  /* They keep up with the cards, but stop well short of the next chapter's. */
+  .words {
+    position: sticky;
+    top: calc(var(--spacing-nav) + var(--gap));
+    align-self: start;
+    padding: 12px var(--spacing-inset) 40px 0;
+  }
+
+  .cards {
+    grid-column: 2 / -1;
+  }
+
+  .passage,
+  .plain {
+    > * {
+      padding-right: var(--spacing-inset);
+    }
+
+    > :last-child {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .passage {
+    padding-block: 144px 64px;
+  }
+
+  .scene {
+    height: var(--card);
+  }
+
+  .scene[data-half] {
+    --shape: 0.78;
+    --fill: 74%;
+  }
+
+  .scene[data-shape="tall"] {
+    height: clamp(560px, 1.3 * var(--card), 760px);
+  }
+
+  .scene[data-shape="hero"] {
+    height: clamp(560px, var(--screen) - var(--gap), 66cqi);
+  }
+
+  .scene[data-shape="hero"] .picture {
+    --across: min(var(--right) - 2 * clamp(40px, 5cqi, 80px), 1180px);
+
+    inset: 0;
+    width: var(--across);
+    height: min(100% - 112px, var(--across) * 0.75, 740px);
+    margin: auto;
+  }
+}
+
+/* And its four. */
+@container (width >= 1680px) {
+  .page > * {
+    --columns: 4;
+  }
+}
+
+/* Real screens -------------------------------------------------------------- */
+
+.frame {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 28px;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  padding: 40px 24px var(--spacing-inset);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.frame > div {
+  container-type: inline-size;
+  width: min(100%, var(--size));
+}
+
+.frame > figcaption {
+  justify-self: start;
+  max-width: 44em;
+  margin-inline: calc(var(--spacing-inset) - 24px);
+  font-size: 12px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+.part {
+  --l: var(--phone-left);
+  --t: var(--phone-top);
+  --a: var(--phone-across);
+  --d: var(--phone-down);
+
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: var(--a) / var(--d);
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: #ffffff;
+}
+
+.part img {
+  --by: calc(100cqi / var(--a));
+
+  position: absolute;
+  top: calc(var(--t) * var(--by) * -1);
+  left: calc(var(--l) * var(--by) * -1);
+  width: calc(var(--real) * var(--by));
+  max-width: none;
+  height: auto;
+}
+
+/* By the window: a frame is a container itself, so it would only be asking how wide it is. */
+@media (width >= 672px) {
+  .part {
+    --l: var(--left);
+    --t: var(--top);
+    --a: var(--across);
+    --d: var(--down);
+  }
+}
+
+@container (width >= 640px) {
+  .frame {
+    padding: 56px 48px var(--spacing-inset);
+  }
+
+  .frame > figcaption {
+    margin-inline: calc(var(--spacing-inset) - 48px);
+  }
+}
+
+@container (width >= 1000px) {
+  .frame {
+    min-height: var(--card);
+  }
+}

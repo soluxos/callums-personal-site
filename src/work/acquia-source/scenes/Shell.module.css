@@ -1,0 +1,384 @@
+/*
+ * One window that becomes a tablet and a phone. Its content is laid out for each, and the edges, top
+ * bar and navigation are carried in or out to meet it, so nothing is ever resized.
+ *
+ * --full  the widest the window gets, as a desktop
+ * --wide  how wide it is now
+ * --left  how far in from the full window its left side is, and --right its right
+ */
+
+.scene {
+  --scale: clamp(0.96px, 100cqi / 1440, 1.14px);
+  --head: calc(48 * var(--px));
+  --full: calc(100cqi - 2 * max(20px, 3cqi));
+  --tablet: min(calc(820 * var(--px)), 78cqi);
+  --phone: calc(376 * var(--px));
+  --wide: var(--full);
+  --left: calc((var(--full) - var(--wide)) / 2);
+  --right: var(--left);
+  --side: calc(240 * var(--px));
+  --glide: 0.8s var(--spring-glide);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.scene[data-folded] {
+  --side: calc(48 * var(--px));
+}
+
+.scene[data-device="tablet"] {
+  --wide: var(--tablet);
+  --side: calc(48 * var(--px));
+}
+
+.scene[data-device="mobile"] {
+  --wide: var(--phone);
+  --side: 0px;
+}
+
+.switch {
+  position: absolute;
+  z-index: 1;
+  top: calc(22 * var(--px));
+  left: 50%;
+  width: calc(324 * var(--px));
+  translate: -50%;
+}
+
+.switch > div {
+  width: 100%;
+}
+
+/* The window ---------------------------------------------------------------- */
+
+.window,
+.shadows > i {
+  position: absolute;
+  top: calc(72 * var(--px));
+  bottom: max(20px, 3cqi);
+  left: max(20px, 3cqi);
+  width: var(--full);
+  border-radius: calc(8 * var(--px));
+}
+
+/*
+ * Brought in from the right, then from the left, then put back: what's inside never moves, and its
+ * sides stay in step with everything that's carried along with them.
+ */
+.window {
+  overflow: clip;
+  transform: translateX(calc(-1 * var(--right)));
+  transition: transform var(--glide);
+}
+
+.window > div {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(8 * var(--px));
+  background: var(--page);
+  transform: translateX(calc(var(--right) + var(--left)));
+  transition: transform var(--glide);
+}
+
+.window > div > div {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(-1 * var(--left)));
+  transition: transform var(--glide);
+}
+
+/* One for each device, each stretched to match the window while it's on its way. */
+.shadows > i {
+  --own: var(--full);
+
+  left: 50%;
+  width: var(--own);
+  box-shadow: var(--lift-3);
+  opacity: 0;
+  translate: -50%;
+  transform: scaleX(calc(var(--wide) / var(--own)));
+  transition:
+    transform var(--glide),
+    opacity 0.45s;
+}
+
+.shadows > i[data-is="Tablet"] {
+  --own: var(--tablet);
+}
+
+.shadows > i[data-is="Mobile"] {
+  --own: var(--phone);
+}
+
+.shadows > i[data-shown] {
+  opacity: 1;
+}
+
+/* What's in it -------------------------------------------------------------- */
+
+.area {
+  isolation: isolate;
+  position: absolute;
+  top: var(--head);
+  bottom: 0;
+  left: calc(var(--left) + var(--side));
+  width: calc(var(--wide) - var(--side));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.ghost {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  animation: leave 0.16s ease-out forwards;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+.page [data-flip] {
+  animation: arrive 0.7s var(--spring-glide) 0.07s backwards;
+}
+
+.page [data-flip]:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.page [data-flip]:nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.page [data-flip]:nth-child(4) {
+  animation-delay: 190ms;
+}
+
+.page [data-flip]:nth-child(5) {
+  animation-delay: 230ms;
+}
+
+.page [data-flip]:nth-child(n + 6) {
+  animation-delay: 270ms;
+}
+
+.page[data-still] [data-flip] {
+  animation: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(18 * var(--px)));
+  }
+}
+
+.top {
+  z-index: 1;
+  position: absolute;
+  inset: 0 0 auto;
+  border-bottom: max(1px, calc(1 * var(--px))) solid var(--chrome-150);
+  background: #ffffff;
+}
+
+.top [data-crumb] {
+  transform: translateX(calc(var(--left) + var(--side)));
+  transition: transform var(--glide);
+}
+
+.top [data-tools] {
+  transform: translateX(calc(-1 * var(--right)));
+  transition: transform var(--glide);
+}
+
+.top [data-extra] {
+  transition: opacity 0.3s;
+}
+
+.scene[data-device="mobile"] .top [data-crumb] {
+  transform: translateX(calc(var(--left) + 48 * var(--px)));
+}
+
+.scene[data-device="mobile"] .top [data-extra] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top [data-extra] + button {
+  transition: transform var(--glide);
+}
+
+.scene[data-device="mobile"] .top [data-extra] + button {
+  transform: translateX(calc(34 * var(--px)));
+}
+
+.side {
+  z-index: 2;
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform: translateX(var(--left));
+  transition:
+    transform var(--glide),
+    visibility 0s;
+}
+
+.scene[data-device="mobile"] .side {
+  transform: translateX(calc(var(--left) - 250 * var(--px)));
+  visibility: hidden;
+  transition:
+    transform var(--glide),
+    visibility 0s 0.5s;
+}
+
+.scene[data-device="mobile"][data-folded] .side {
+  transform: translateX(calc(var(--left) - 56 * var(--px)));
+}
+
+/* On a phone ----------------------------------------------------------------- */
+
+.phone {
+  z-index: 2;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--phone);
+  transform: translateX(var(--left));
+  visibility: hidden;
+  transition:
+    transform var(--glide),
+    visibility 0s 0.4s;
+}
+
+.scene[data-device="mobile"] .phone {
+  visibility: visible;
+  transition: transform var(--glide);
+}
+
+/* The mark never leaves. On a phone it's the menu button. */
+.menuButton.menuButton {
+  --ink: var(--chrome-600);
+  --ink-hover: var(--chrome-900);
+
+  position: absolute;
+  z-index: 3;
+  top: calc(5 * var(--px));
+  left: calc(6 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--px));
+  height: calc(38 * var(--px));
+  padding: 0 calc(6 * var(--px));
+  border-radius: var(--radius-control);
+  transform: translateX(var(--left));
+  transition:
+    transform var(--glide),
+    background var(--hover),
+    scale var(--up);
+}
+
+.menuButton > svg:last-child {
+  opacity: 0;
+  transition:
+    rotate 0.5s var(--spring-glide),
+    opacity 0.25s;
+}
+
+.scene[data-device="mobile"] .menuButton > svg:last-child {
+  opacity: 1;
+}
+
+.scene:not([data-device="mobile"]) .menuButton {
+  --fill: transparent;
+
+  pointer-events: none;
+}
+
+.menuButton[aria-expanded="true"] {
+  --fill: var(--chrome-nav);
+}
+
+.menuButton[aria-expanded="true"] > svg:last-child {
+  rotate: 180deg;
+}
+
+.sheet {
+  position: absolute;
+  inset: calc(var(--head) + 1px) 0 0;
+  overflow: clip;
+}
+
+.news {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Small screens: the phone is the size of a phone, and the others run off the side. ---------- */
+
+@container (width < 640px) {
+  .scene {
+    --scale: 1px;
+    --full: calc(900 * var(--px));
+    --tablet: calc(720 * var(--px));
+    --phone: calc(100cqi - 32px);
+    --fit: calc(100cqi - 60px);
+    --left: 0px;
+    --right: calc(var(--full) - var(--wide));
+  }
+
+  .switch {
+    top: 16px;
+    width: calc(100cqi - 32px);
+  }
+
+  .window,
+  .shadows > i {
+    top: 64px;
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .shadows > i {
+    transform-origin: 0 50%;
+    translate: none;
+  }
+}
+
+/* The narrowest phones have room for the names or the icons. */
+@container (width < 310px) {
+  .switch svg {
+    display: none;
+  }
+}
+
+/* And for where you are, or the section it's in. */
+@container (width < 340px) {
+  .top [data-crumb] > :is(b:not(:last-child), i) {
+    display: none;
+  }
+
+  .top [data-crumb] > :last-child {
+    font-weight: 600;
+    color: var(--chrome-950);
+  }
+}
+
+/* A swipe that gets to the end of a page carries on down the case study. */
+@media (pointer: coarse) {
+  .area {
+    overscroll-behavior: auto;
+  }
+
+  .menuButton::after {
+    content: "";
+    position: absolute;
+    inset: -1px 0;
+  }
+}

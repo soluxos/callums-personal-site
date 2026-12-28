@@ -1,0 +1,64 @@
+.cover {
+  container-type: inline-size;
+  position: absolute;
+  inset: 0;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  font-family: var(--signal-font), system-ui, sans-serif;
+  color: #ffffff;
+}
+
+/* Enough shade for the words, and no more. */
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(4 8 18 / 0.5), transparent 26%),
+    linear-gradient(12deg, rgb(4 8 18 / 0.72) 4%, rgb(4 8 18 / 0.3) 34%, transparent 58%);
+}
+
+.page header {
+  position: absolute;
+  z-index: 2;
+  inset: 5cqi 5.5cqi auto;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqi;
+  font-size: max(var(--least), 3.7cqi);
+  font-variation-settings: "wdth" 112;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.page svg {
+  width: 4.2cqi;
+  height: 4.2cqi;
+  color: #ff7a2f;
+}
+
+.page p {
+  position: absolute;
+  z-index: 2;
+  bottom: 6cqi;
+  left: 5.5cqi;
+  max-width: 68cqi;
+  font-size: 8.6cqi;
+  font-variation-settings: "wdth" 108;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.cover:is([data-picture="eclipse"], [data-picture="moon"]) p {
+  max-width: 78cqi;
+  font-size: 7.4cqi;
+}

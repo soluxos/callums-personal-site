@@ -1,0 +1,163 @@
+/*
+ * The navigation, at its real size: seven rows. They're counted from the bottom one, which is where
+ * everything arrives.
+ */
+.scene {
+  --scale: calc(100cqi / 720);
+  --row: 88;
+  /* How far to the side something waits before it goes in. */
+  --aside: 90;
+  --gap: 6;
+  --inset: 14;
+  --move: 1s cubic-bezier(0.6, 0, 0.12, 1);
+
+  position: absolute;
+  inset: 0;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(20 * var(--px));
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--chrome-150);
+}
+
+.list {
+  position: absolute;
+  right: 50%;
+  bottom: calc(var(--inset) * var(--px));
+  left: 50%;
+  margin: 0 -50cqi;
+  transform: translateY(calc(var(--now) * (var(--row) + var(--gap)) * -1 * var(--px)));
+  transition: transform var(--move);
+}
+
+.list > * {
+  position: absolute;
+  right: calc(var(--inset) * var(--px));
+  bottom: 0;
+  left: calc(var(--inset) * var(--px));
+  height: calc(var(--row) * var(--px));
+  transform: translateY(calc(var(--at) * (var(--row) + var(--gap)) * var(--px)));
+}
+
+.list > li {
+  z-index: 1;
+}
+
+/* A row once it's in. */
+.item {
+  --back: rgb(255 255 255 / 0);
+  --ink: var(--chrome-800);
+  --mark: var(--chrome-500);
+  --corner: 12;
+
+  display: flex;
+  align-items: center;
+  gap: calc(26 * var(--px));
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(26 * var(--px));
+  border-radius: calc(var(--corner) * var(--px));
+  background: var(--back);
+  color: var(--ink);
+  font-size: calc(37 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.95s var(--spring-snap),
+    background-color 0.5s 0.28s,
+    color 0.5s 0.28s,
+    border-radius 0.6s 0.2s;
+}
+
+.item svg {
+  flex: none;
+  color: var(--mark);
+  transition: color 0.5s 0.28s;
+}
+
+/* What it looked like where it came from. */
+.item:not([data-state="in"]) {
+  &[data-from="building"] {
+    --back: #5b35b5;
+    --ink: #ffffff;
+    --mark: #cdb8ff;
+    --corner: 20;
+  }
+
+  &[data-from="dam"] {
+    --back: #f26b21;
+    --ink: #ffffff;
+    --mark: #ffd9c2;
+    --corner: 8;
+  }
+
+  &[data-from="hosting"] {
+    --back: #1b2430;
+    --ink: #ffffff;
+    --mark: #46d39a;
+    --corner: 0;
+  }
+
+  &[data-from="governance"] {
+    --back: #0a6b62;
+    --ink: #ffffff;
+    --mark: #ffd166;
+    --corner: 4;
+  }
+}
+
+.item[data-state="arriving"] {
+  transform: translate(calc(var(--aside) * var(--px)), calc(-26 * var(--px))) rotate(-4deg);
+  transition:
+    opacity 0.3s,
+    transform 1.1s var(--spring-glide);
+}
+
+.item[data-state="waiting"] {
+  opacity: 0;
+  transform: translate(calc(260 * var(--px)), calc(-50 * var(--px))) rotate(7deg);
+  transition: none;
+}
+
+/* The row that's selected, and the one that's still to be filled. */
+.current {
+  border-radius: calc(12 * var(--px));
+  background: var(--chrome-nav);
+  transition: transform 0.7s var(--spring-glide);
+}
+
+.current::before {
+  content: "";
+  position: absolute;
+  top: calc(28 * var(--px));
+  left: 0;
+  width: calc(6 * var(--px));
+  height: calc(32 * var(--px));
+  border-radius: calc(2.5 * var(--px));
+  background: var(--nav-accent);
+}
+
+.space {
+  border: 1px dashed var(--chrome-250);
+  border-radius: calc(12 * var(--px));
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+/* Only once the panel has made room for it. */
+.scene[data-step="next"] .space {
+  opacity: 1;
+  transition: opacity 0.35s 0.68s;
+}
+
+/* Rows go out of sight under the top of the panel. There's room at the sides for the one on its way in. */
+.rows {
+  position: absolute;
+  inset: 0 -60cqi;
+  mask-image: linear-gradient(transparent calc(4 * var(--px)), #000 calc(90 * var(--px)));
+}

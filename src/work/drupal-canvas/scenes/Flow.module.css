@@ -1,0 +1,300 @@
+/*
+ * One map holds both flows. Everything on it is placed by --along and --across, from 0 to 1, so
+ * turning the whole scene to run downwards is only a matter of swapping the two.
+ */
+
+.scene {
+  --scale: clamp(0.8px, 100cqi / 1180, 1.25px);
+  --card: 208;
+
+  position: absolute;
+  inset: 0;
+}
+
+.map {
+  --w: min(1110 * var(--px), 100cqi - 36px);
+  --h: calc(400 * var(--px));
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+}
+
+/* The old flow ------------------------------------------------------------ */
+
+.map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #b9bbc6;
+  stroke-width: 1.4;
+  translate: calc(var(--pointer-x, 0) * -4px) calc(var(--pointer-y, 0) * -4px);
+}
+
+.map > svg.down {
+  display: none;
+}
+
+.map > svg path {
+  stroke-dasharray: 1 2;
+  /* Drawn in as the flow gets worse, once the last of the four steps has gone. */
+  transition: stroke-dashoffset 1.1s var(--ease-out-soft);
+  transition-delay: calc(var(--order) * 42ms + 260ms);
+}
+
+/* Gone before the boxes they join, and well before the first of the new ones arrives. */
+.scene[data-simple] .map > svg path {
+  opacity: 0;
+  stroke-dashoffset: 1.02;
+  transition:
+    stroke-dashoffset 0.34s cubic-bezier(0.5, 0, 0.8, 0.4),
+    opacity 0.12s 0.2s;
+}
+
+.node {
+  --go-along: calc((var(--stop) - var(--along)) * var(--w));
+  --go-across: calc((0.5 - var(--across)) * var(--h));
+  --stop: calc(0.095 + var(--to) * 0.27);
+
+  position: absolute;
+  top: calc(var(--across) * 100%);
+  left: calc(var(--along) * 100%);
+  padding: calc(6 * var(--px)) calc(10 * var(--px));
+  border-radius: var(--radius-control);
+  background: #ffffff;
+  box-shadow: var(--lift-1);
+  font-size: var(--type-label);
+  white-space: nowrap;
+  color: var(--text-quiet);
+  translate: -50% -50%;
+  transition:
+    transform 1s var(--spring-glide),
+    opacity 0.4s;
+  transition-delay: calc(var(--order) * 38ms);
+}
+
+/* Every node is pulled into the step that took over its job. */
+.scene[data-simple] .node {
+  opacity: 0;
+  transform: translate(var(--go-along), var(--go-across)) scale(0.5);
+  transition:
+    transform 0.8s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.3s 0.34s;
+}
+
+/* The new one ------------------------------------------------------------- */
+
+.path,
+.path > i {
+  position: absolute;
+}
+
+.path {
+  top: 50%;
+  left: 9.5%;
+  width: 81%;
+  height: calc(1.5 * var(--px));
+  margin-top: calc(-0.75 * var(--px));
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+/* Not until there's something for it to go behind. */
+.scene[data-simple] .path {
+  opacity: 1;
+  transition-delay: 0.75s;
+}
+
+.path > i {
+  inset: 0;
+  background: #cdced6;
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-out-soft);
+  transform: scaleX(0);
+}
+
+.scene[data-simple] .path > i:first-child {
+  transform: none;
+  transition: transform 0.6s 0.75s var(--ease-out-soft);
+}
+
+.path > i:last-child {
+  background: var(--blue);
+}
+
+.scene[data-simple] .path > i:last-child {
+  transform: scaleX(calc(var(--reached) / 3));
+  transition: transform 0.75s var(--ease-out-soft);
+}
+
+.step {
+  --px: calc(var(--scale) * 1.12);
+
+  position: absolute;
+  top: 50%;
+  left: calc((0.095 + var(--index) * 0.27) * 100%);
+  width: min(var(--card) * var(--px), 21cqi);
+  translate: calc(-50% + var(--pointer-x, 0) * 4px) calc(-50% + var(--pointer-y, 0) * 3px);
+  transition:
+    transform 0.4s var(--ease-out-soft),
+    opacity 0.25s;
+}
+
+.step[data-narrow] {
+  width: max-content;
+}
+
+.scene:not([data-simple]) .step {
+  opacity: 0;
+  transform: scale(0.86);
+}
+
+.scene[data-simple] .step {
+  transition:
+    transform 0.95s var(--spring-snap),
+    opacity 0.3s;
+  transition-delay: calc(var(--index) * 90ms + 420ms);
+}
+
+.step > section {
+  transition: box-shadow 0.35s;
+}
+
+.step[data-active] > section {
+  box-shadow:
+    0 0 0 calc(2 * var(--px)) var(--blue),
+    var(--lift-2);
+}
+
+.stepName {
+  position: absolute;
+  bottom: calc(100% + 10 * var(--px));
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.stepName b {
+  display: grid;
+  place-items: center;
+  width: calc(18 * var(--px));
+  height: calc(18 * var(--px));
+  border-radius: 50%;
+  background: var(--slate-5);
+  font-size: var(--type-tag);
+  font-weight: 600;
+  color: var(--text-quiet);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.step[data-passed] .stepName b {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.rows {
+  margin: 0 calc(-6 * var(--px));
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  padding: calc(4 * var(--px)) 0;
+}
+
+.done svg {
+  color: var(--green);
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    opacity 0.2s,
+    scale 0.6s var(--spring-snap);
+}
+
+.step[data-active] .done svg {
+  opacity: 1;
+  scale: 1;
+}
+
+.done > :last-child {
+  margin-left: auto;
+}
+
+/* Not wide enough to run across: runs down the screen --------------------------------------------- */
+
+@container (aspect-ratio < 1.3) {
+  .scene {
+    --scale: min(100cqi / 420, 100cqb / 580);
+    --card: 208;
+  }
+
+  .map {
+    --w: calc(100cqi - 40px);
+    --h: calc(100cqb - 48px);
+  }
+
+  .map > svg.across {
+    display: none;
+  }
+
+  .map > svg.down {
+    display: block;
+    stroke-width: 2;
+  }
+
+  .node {
+    --go-along: calc((0.5 - var(--across)) * var(--w));
+    --go-across: calc((var(--down) - var(--along)) * var(--h));
+
+    top: calc(var(--along) * 100%);
+    left: calc(12% + var(--across) * 76%);
+  }
+
+  .path {
+    top: 10.9%;
+    left: calc(66% - 1px);
+    width: 1.5px;
+    height: 80.5%;
+  }
+
+  .path > i {
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  .scene[data-simple] .path > i:last-child {
+    transform: scaleY(calc((var(--reached-down) - 0.109) / 0.805));
+  }
+
+  .step {
+    top: calc(var(--down) * 100%);
+    left: 66%;
+    width: calc(var(--card) * var(--px));
+  }
+
+  .step[data-narrow] {
+    display: grid;
+    justify-items: center;
+    width: calc(var(--card) * var(--px));
+  }
+
+  .stepName {
+    top: calc(50% - 9 * var(--px));
+    right: calc(100% + 14 * var(--px));
+    bottom: auto;
+    left: auto;
+    flex-direction: row-reverse;
+  }
+}

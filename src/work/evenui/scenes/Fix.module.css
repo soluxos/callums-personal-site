@@ -1,0 +1,505 @@
+/*
+ * The page on one side and what's said about it on the other. The fix starts exactly where it was in
+ * the long panel, at that size, and ends up as wide as there's room for.
+ */
+.scene {
+  --scale: min(100cqi / 1052, 100cqb / 640);
+
+  /* The parts: where they start, and how wide the fix is. */
+  --x: calc(100cqi - 548 * var(--px));
+  --y: calc(40 * var(--px));
+  --w: calc(516 * var(--px));
+  --large: 1.62;
+  --head: calc(150 * var(--px));
+
+  /* The long panel: where it is, how wide, and how far it has gone by the time the fix leaves it. */
+  --long-x: calc(var(--x) + 78 * var(--px));
+  --long-w: 360;
+  --long-size: 1;
+  /* The smallest type gets, which can be a little less on a phone. */
+  --least: 11px;
+  --in: 40;
+  --by: -96;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.frame {
+  position: absolute;
+  top: calc(32 * var(--px));
+  bottom: calc(-20 * var(--px));
+  left: calc(32 * var(--px));
+  width: calc(100cqi - 612 * var(--px));
+}
+
+/* The page ------------------------------------------------------------------------ */
+
+.cats {
+  position: absolute;
+  inset: 0;
+  padding: 0 calc(24 * var(--px));
+  background: #ffe9dc;
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+  color: #35160b;
+}
+
+.cats > nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(60 * var(--px));
+  font-size: calc(15 * var(--px));
+  font-weight: 550;
+}
+
+.cats > nav b {
+  font-size: calc(22 * var(--px));
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: #e2501f;
+}
+
+.cats > article {
+  position: relative;
+  padding: calc(15 * var(--px));
+  border-radius: calc(12 * var(--px));
+  background: #ffffff;
+}
+
+.cats > article > div:first-child {
+  position: relative;
+  overflow: clip;
+  height: calc(316 * var(--px));
+  border-radius: calc(6 * var(--px));
+}
+
+.cats h5 {
+  margin-top: calc(20 * var(--px));
+  font-size: calc(32 * var(--px));
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.cats article > p {
+  margin-top: calc(8 * var(--px));
+  font-size: calc(16 * var(--px));
+  letter-spacing: -0.015em;
+  color: #7c5a4c;
+}
+
+.when {
+  position: relative;
+  width: max-content;
+  margin-top: calc(16 * var(--px));
+  font-size: max(11px, 15 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #e2501f;
+}
+
+/* A little more room round something this small. */
+.when > div {
+  inset: calc(-6 * var(--px)) calc(-8 * var(--px));
+}
+
+/* The first version's inspector ---------------------------------------------------------- */
+
+.long {
+  position: absolute;
+  top: 0;
+  left: var(--long-x);
+  transform: translateY(calc(var(--by) * var(--long-size) * var(--px)));
+}
+
+.long[data-at="in"] {
+  transform: translateY(calc(var(--in) * var(--px)));
+  animation: rise 1s cubic-bezier(0.3, 0, 0.1, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100cqb);
+  }
+}
+
+/* Scrolled past what matters. */
+.long[data-at="by"] {
+  transition: transform 1.5s cubic-bezier(0.45, 0, 0.35, 1);
+}
+
+.long[data-at="out"] {
+  opacity: 0;
+  transform: translateY(calc((var(--by) - 60) * var(--long-size) * var(--px)));
+  transition:
+    opacity 0.35s,
+    transform 0.6s cubic-bezier(0.5, 0, 0.8, 0.5);
+}
+
+.panel {
+  --px: calc(var(--long-size) * var(--scale));
+  --violet: #5b4fd8;
+
+  position: relative;
+  width: calc(var(--long-w) * var(--px));
+  padding: 0 calc(16 * var(--px)) calc(16 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: #ffffff;
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+  font-size: max(var(--least), 13 * var(--px));
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+  color: #5d6068;
+}
+
+.panel code,
+.panel pre {
+  font-family: var(--mono);
+  font-size: max(var(--least), 12 * var(--px));
+}
+
+.panel > header {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  height: calc(48 * var(--px));
+  margin: 0 calc(-16 * var(--px)) calc(14 * var(--px));
+  padding: 0 calc(16 * var(--px));
+  border-bottom: 1px solid #ececf0;
+  color: #22242a;
+}
+
+.panel > header em {
+  padding: calc(1 * var(--px)) calc(7 * var(--px));
+  border-radius: calc(5 * var(--px));
+  background: #fde8e9;
+  font-size: max(var(--least), 11.5 * var(--px));
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c4282d;
+}
+
+.panel > header code {
+  flex: 1;
+  color: #8b8e97;
+}
+
+.panel h4 {
+  height: calc(22 * var(--px));
+  font-size: calc(15 * var(--px));
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: calc(22 * var(--px));
+  white-space: nowrap;
+  color: #17181c;
+}
+
+.panel > p {
+  height: calc(78 * var(--px));
+  margin-top: calc(6 * var(--px));
+}
+
+/* Where the fix comes out of. */
+.was {
+  height: calc(92 * var(--px));
+  margin-top: calc(14 * var(--px));
+  padding: calc(12 * var(--px)) calc(14 * var(--px));
+  border-radius: calc(8 * var(--px));
+  background: #edf7f1;
+  box-shadow: inset 0 0 0 1px #cfe8da;
+}
+
+.was h6 {
+  font-size: max(var(--least), 11.5 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3b8763;
+}
+
+.was code {
+  margin-right: calc(10 * var(--px));
+  color: #22242a;
+}
+
+.panel dl {
+  margin: calc(14 * var(--px)) 0;
+}
+
+.panel dl > div {
+  display: flex;
+  justify-content: space-between;
+  height: calc(26 * var(--px));
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(8 * var(--px));
+}
+
+.actions > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--px));
+  height: calc(32 * var(--px));
+  border-radius: calc(7 * var(--px));
+  box-shadow: inset 0 0 0 1px #dfdfe6;
+  font-weight: 550;
+  white-space: nowrap;
+  color: #22242a;
+}
+
+.actions > span:first-child {
+  background: var(--violet);
+  box-shadow: none;
+  color: #ffffff;
+}
+
+.panel h5 {
+  margin: calc(18 * var(--px)) 0 calc(8 * var(--px));
+  font-weight: 650;
+  color: #17181c;
+}
+
+.affected {
+  display: grid;
+  gap: calc(10 * var(--px));
+  padding: calc(14 * var(--px));
+  border-radius: calc(8 * var(--px));
+  box-shadow: inset 0 0 0 calc(1.5 * var(--px)) var(--violet);
+}
+
+.affected > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--px)) calc(14 * var(--px));
+}
+
+.affected > p:first-child {
+  gap: calc(8 * var(--px));
+  font-weight: 600;
+  color: #17181c;
+}
+
+.affected b {
+  display: grid;
+  place-items: center;
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  border-radius: 50%;
+  background: #cf4146;
+  font-size: max(var(--least), 11.5 * var(--px));
+  color: #ffffff;
+}
+
+.affected pre {
+  padding: calc(10 * var(--px)) calc(12 * var(--px));
+  border-radius: calc(6 * var(--px));
+  background: #f4f4f7;
+}
+
+/* The parts it was split into -------------------------------------------------------------- */
+
+.parts {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.5, 0, 0.9, 0.5);
+}
+
+.parts[data-at="gone"] {
+  opacity: 0;
+  transform: translateY(calc(-90 * var(--px)));
+}
+
+.parts[data-at="inside"] {
+  transition: none;
+}
+
+.parts > header {
+  height: var(--head);
+}
+
+.parts > header > div {
+  --px: calc(1.24 * var(--scale));
+
+  display: flex;
+  gap: calc(6 * var(--px));
+}
+
+.parts > header h4 {
+  margin-top: calc(14 * var(--px));
+  max-width: calc(420 * var(--px));
+  font-size: calc(40 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.parts > footer {
+  --px: calc(1.24 * var(--scale));
+
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  margin-top: calc(18 * var(--px));
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--e-text);
+}
+
+.parts > footer > span {
+  margin-left: calc(4 * var(--px));
+  color: var(--e-text-3);
+}
+
+.parts > :is(header, footer) {
+  transition:
+    opacity 0.4s 0.35s,
+    transform 0.8s var(--spring-glide) 0.3s;
+}
+
+.parts[data-at="inside"] > :is(header, footer) {
+  opacity: 0;
+  transition: none;
+}
+
+.parts[data-at="inside"] > header {
+  transform: translateY(calc(30 * var(--px)));
+}
+
+.parts[data-at="inside"] > footer {
+  transform: translateY(calc(-30 * var(--px)));
+}
+
+.fix {
+  --small: calc((var(--long-w) - 32) * var(--long-size) / 516);
+
+  transform-origin: 0 0;
+  clip-path: inset(0 round var(--radius-panel));
+  transition:
+    opacity 0.15s,
+    transform 0.8s var(--spring-snap),
+    clip-path 0.7s var(--ease-out-soft);
+}
+
+.fix > section {
+  --px: calc(var(--large) * var(--scale));
+}
+
+/* What it's all for. */
+.fix span:is([data-old], [data-strong]) {
+  height: calc(52 * var(--px));
+  padding: 0 calc(15 * var(--px));
+  border-radius: calc(8 * var(--px));
+  font-size: calc(31 * var(--px));
+}
+
+/* 182 is how far down the long panel it is. */
+.parts[data-at="inside"] > .fix {
+  opacity: 0;
+  transform: translate(
+      calc(var(--long-x) + 16 * var(--long-size) * var(--px) - var(--x)),
+      calc((var(--by) + 182) * var(--long-size) * var(--px) - var(--y) - var(--head))
+    )
+    scale(var(--small));
+  clip-path: inset(
+    0 0 calc(100% - 92 * var(--long-size) / var(--small) * var(--px)) round var(--radius-panel)
+  );
+  transition: none;
+}
+
+/* Smaller than life, so the long panel is drawn larger to be read. */
+@container (min-aspect-ratio: 1 / 1) and (max-width: 1000px) {
+  .scene {
+    --long-x: calc(var(--x) + 42 * var(--px));
+    --long-size: 1.2;
+  }
+}
+
+/* Upright: the page above, what's said about it below ---------------------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 358, 100cqb / 580);
+    --x: calc(12 * var(--px));
+    --y: calc(252 * var(--px));
+    --w: calc(100cqi - 24 * var(--px));
+    --large: 1;
+    --long-x: calc(12 * var(--px));
+    --long-w: 360;
+    --long-size: 0.93;
+    --least: 10px;
+    --in: 286;
+    --by: 140;
+    --head: calc(60 * var(--px));
+  }
+
+  /* Over the panel, which goes by underneath. */
+  .frame {
+    z-index: 2;
+    top: calc(12 * var(--px));
+    right: calc(12 * var(--px));
+    bottom: auto;
+    left: calc(12 * var(--px));
+    width: auto;
+    height: calc(228 * var(--px));
+    outline: calc(14 * var(--px)) solid var(--e-chrome);
+  }
+
+  .cats {
+    padding: 0 calc(12 * var(--px));
+  }
+
+  .cats > nav {
+    height: calc(36 * var(--px));
+  }
+
+  .cats > article > div:first-child {
+    height: calc(62 * var(--px));
+  }
+
+  .cats h5 {
+    margin-top: calc(10 * var(--px));
+    font-size: calc(20 * var(--px));
+  }
+
+  .cats article > p {
+    display: none;
+  }
+
+  .when {
+    margin-top: calc(12 * var(--px));
+  }
+
+  /* No room for what it's called: the title below says it. */
+  .cats [data-state] > span {
+    display: none;
+  }
+
+  .parts > header > div,
+  .parts > footer > span {
+    display: none;
+  }
+
+  .parts > header h4 {
+    margin: 0;
+    font-size: calc(22 * var(--px));
+  }
+
+  .parts > footer {
+    --px: var(--scale);
+
+    margin-top: calc(10 * var(--px));
+  }
+}

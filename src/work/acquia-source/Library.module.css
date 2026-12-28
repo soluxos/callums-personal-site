@@ -1,0 +1,306 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+.stand {
+  /* What's inside is never wider than 304 of its own pixels. */
+  --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 304);
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  grid-template-columns: minmax(0, calc(304 * var(--px)));
+  align-content: center;
+  justify-content: center;
+  padding: 8px 0 0;
+}
+
+.stand:has(> .levels, > .askBar, > .designer, > .change) {
+  grid-template-columns: auto;
+}
+
+.lands {
+  display: block;
+  animation: land 0.55s var(--spring-snap);
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.levels {
+  max-width: calc(304 * var(--px));
+}
+
+.levels > * {
+  justify-content: center;
+}
+
+.change {
+  display: grid;
+  gap: calc(12 * var(--px));
+}
+
+.change > div {
+  display: grid;
+  grid-template-columns: calc(112 * var(--px)) auto;
+  align-items: center;
+}
+
+.change dt {
+  font-size: var(--type-body);
+  color: var(--text);
+}
+
+/* Navigation -------------------------------------------------------------- */
+
+.stand:has(> .navigation) {
+  /* As tall as it is with the section it starts on open, if that leaves it readable. */
+  --scale: clamp(0.84px, (100cqb - 78px) / 704, 1.1px);
+
+  inset: 0;
+  display: block;
+  padding: 0;
+}
+
+/* On its own it's a panel, whether it's open or folded. */
+.navigation {
+  --plate: inset(0 round calc(8 * var(--px)));
+
+  position: absolute;
+  top: 20px;
+  bottom: 58px;
+  left: calc(50cqi - 120 * var(--px));
+  width: calc(240 * var(--px));
+}
+
+.navigation[data-collapsed] {
+  --plate: inset(0 0 0 calc(192 * var(--px)) round calc(8 * var(--px)));
+}
+
+.navigation > * {
+  height: 100%;
+}
+
+/* Asking ------------------------------------------------------------------ */
+
+.stand:has(> .askBar) {
+  --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 304, (100cqb - 52px) / 92);
+}
+
+.askBar {
+  width: min(calc(480 * var(--px)), 100cqi - 2 * var(--spacing-inset));
+}
+
+/* Designer tools ---------------------------------------------------------- */
+
+.designer {
+  display: grid;
+  grid-template-columns: calc(300 * var(--px)) calc(212 * var(--px));
+  align-items: center;
+  gap: calc(32 * var(--px));
+}
+
+.stand:has(> .designer) {
+  --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 544);
+}
+
+.designer .outlined {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: calc(14 * var(--px));
+  padding: calc(20 * var(--px));
+}
+
+.outlined > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.outlined > span:not(:last-child),
+.outlined > header > span {
+  position: relative;
+  display: grid;
+}
+
+.outlined h4 {
+  margin-bottom: calc(8 * var(--px));
+  font-size: calc(15 * var(--px));
+  font-weight: 600;
+  line-height: calc(20 * var(--px));
+  color: var(--text);
+}
+
+.outlined > header svg {
+  color: var(--chrome-500);
+}
+
+.outlined > header > :last-child > :last-child > span {
+  right: 0;
+  left: auto;
+  border-radius: calc(3 * var(--px)) calc(3 * var(--px)) 0;
+}
+
+.switches {
+  display: grid;
+  gap: calc(16 * var(--px));
+}
+
+@container (width < 440px) {
+  .stand:has(> .designer) {
+    --scale: min(1.1px, (100cqi - 2 * var(--spacing-inset)) / 316, 100cqb / 330);
+  }
+
+  .designer {
+    grid-template-columns: calc(304 * var(--px));
+    gap: calc(20 * var(--px));
+  }
+
+  .switches {
+    gap: calc(10 * var(--px));
+  }
+
+  .designer .outlined {
+    gap: calc(11 * var(--px));
+    padding: calc(16 * var(--px));
+  }
+}
+
+/* Metrics and answers ------------------------------------------------------- */
+
+.metrics,
+.answer {
+  display: grid;
+  gap: calc(14 * var(--px));
+}
+
+.answer > :last-child {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  padding: calc(14 * var(--px)) calc(16 * var(--px));
+}
+
+.answer > :last-child > svg {
+  color: var(--primary-800);
+}
+
+.answer > :last-child > div {
+  flex: 1;
+}
+
+.answer b {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.answer small {
+  font-size: max(var(--least), calc(12.5 * var(--px)));
+  color: var(--text-quiet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    height: auto;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    margin-bottom: 42px;
+    padding-block: 28px 18px;
+  }
+
+  .stand:has(> .navigation) {
+    --scale: 0.92px;
+
+    height: calc(790 * var(--px) + 40px);
+    padding: 0;
+  }
+
+  .navigation {
+    top: 24px;
+    bottom: 16px;
+  }
+
+  .stand:has(> .askBar) {
+    --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 304);
+  }
+
+  /* Two to a row, with what each is for underneath its name. */
+  .stand:has(> .levels, > .change) {
+    --scale: 1px;
+
+    min-height: 184px;
+    margin-bottom: 0;
+    padding-inline: 8px;
+  }
+
+  .stand:has(> .levels, > .change) + h3 {
+    position: static;
+    margin: 0 var(--spacing-inset) 14px;
+    white-space: normal;
+
+    span {
+      display: block;
+      margin-left: 0;
+    }
+  }
+
+  .change {
+    gap: 14px;
+  }
+
+  .change > div {
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: 6px;
+  }
+
+  .stand:has(> .designer) {
+    --scale: min(1.1px, (100cqi - 2 * var(--spacing-inset)) / 316);
+  }
+}
+
+@media (pointer: coarse) {
+  .stand .switches {
+    gap: 22px;
+  }
+}

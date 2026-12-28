@@ -1,0 +1,194 @@
+/*
+ * One long workbench: elements, then the layout, then the page. Wide cards show all of it. Others
+ * leave the elements off the left edge, and slide along to fetch one. Drawn 570 design pixels tall,
+ * with the bottom left kept clear for the card's title.
+ */
+
+.scene {
+  --scale: calc(100cqb / 570);
+  --from: calc(28 * var(--px));
+  --gap: calc(14 * var(--px));
+  --side: calc(212 * var(--px));
+  --middle: calc(328 * var(--px));
+  --foot: calc(18 * var(--px) + 58px);
+  --page: calc(100cqi - 2 * var(--from) - 2 * var(--gap) - var(--side) - var(--middle));
+  --u: calc(var(--page) / 1100);
+  --carry: transform 0.86s cubic-bezier(0.5, 0, 0.12, 1);
+  --mx: calc(var(--pointer-x, 0) * var(--px));
+  --my: calc(var(--pointer-y, 0) * var(--px));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.95s cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.sidebar,
+.canvas,
+.page {
+  position: absolute;
+  top: var(--from);
+}
+
+.sidebar,
+.canvas {
+  bottom: var(--foot);
+}
+
+.sidebar {
+  left: var(--from);
+  width: var(--side);
+  translate: calc(-3 * var(--mx)) calc(-2 * var(--my));
+}
+
+.sidebar > * {
+  height: 100%;
+}
+
+.canvas {
+  left: calc(var(--from) + var(--side) + var(--gap));
+  width: var(--middle);
+  padding: 0 calc(14 * var(--px));
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+  translate: calc(-5 * var(--mx)) calc(-3 * var(--my));
+}
+
+.tools {
+  display: flex;
+  gap: calc(5 * var(--px));
+  padding: calc(14 * var(--px)) 0 calc(10 * var(--px));
+}
+
+/* The page, which the sheet of paper lets run off the bottom of the card. */
+.page {
+  right: var(--from);
+  width: var(--page);
+  height: calc(100cqb + 40px);
+  background: #ffffff;
+  box-shadow: var(--lift-2);
+  translate: calc(-2 * var(--mx)) calc(-1 * var(--my));
+}
+
+/* Between tellings, the sheets rise and settle against each other. */
+.page {
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+.canvas {
+  animation: float 7s ease-in-out -7s infinite alternate;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(calc(2 * var(--px)));
+  }
+
+  to {
+    transform: translateY(calc(-3 * var(--px)));
+  }
+}
+
+.page > div {
+  height: 100%;
+  overflow: clip;
+}
+
+/* What the pointer holds. Both are measured from the corner of the canvas. */
+.hand {
+  position: absolute;
+  z-index: 40;
+  top: calc(56 * var(--px));
+  left: calc(14 * var(--px));
+}
+
+.carried {
+  position: absolute;
+  top: calc(-18 * var(--px));
+  left: calc(-28 * var(--px));
+  width: calc(192 * var(--px));
+  box-shadow: var(--lift-3);
+  opacity: 0;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition:
+    var(--carry),
+    opacity 0.16s;
+}
+
+.carried[data-shown] {
+  opacity: 1;
+}
+
+/* No room for the elements: they wait off to the left. */
+@container (max-aspect-ratio: 1.7) {
+  .scene {
+    --middle: calc(308 * var(--px));
+    --page: calc(100cqi - 2 * var(--from) - var(--gap) - var(--middle));
+  }
+
+  .sidebar {
+    left: calc(-1 * var(--side) - var(--gap));
+  }
+
+  .canvas {
+    left: var(--from);
+    padding: 0 calc(4 * var(--px));
+  }
+
+  .tools {
+    padding-left: calc(10 * var(--px));
+  }
+
+  .hand {
+    left: calc(4 * var(--px));
+  }
+
+  .scene[data-picking] .world {
+    transform: translateX(calc(var(--side) + 2 * var(--gap)));
+  }
+}
+
+/*
+ * Upright: the page behind, and the layout as a sheet over the foot of it. The sheet comes up while
+ * something is being placed, and goes back down to show what changed.
+ */
+@container (max-aspect-ratio: 1) {
+  .scene {
+    --scale: calc(100cqi / 430);
+    --from: calc(20 * var(--px));
+    --page: calc(100cqi - 2 * var(--from));
+
+    bottom: 60px;
+    mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  }
+
+  .page {
+    right: auto;
+    left: var(--from);
+  }
+
+  .canvas,
+  .sidebar {
+    top: calc(288 * var(--px));
+    bottom: calc(-200 * var(--px));
+    animation: none;
+    transition: transform 0.95s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+
+  .scene[data-picking] .world {
+    transform: none;
+  }
+
+  .scene[data-picking] :is(.canvas, .sidebar) {
+    transform: translateX(calc(var(--side) + 2 * var(--gap)));
+  }
+
+  .scene[data-placing] .canvas {
+    transform: translateY(calc(-116 * var(--px)));
+  }
+}

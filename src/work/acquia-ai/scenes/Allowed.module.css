@@ -1,0 +1,307 @@
+/*
+ * A wall of 79 boxes, as large as they'll go. Nineteen get ticked, and the count is written in the
+ * space the last row leaves. Then two requests, each meeting the one box it comes down to.
+ *
+ * Wide, the wall is thirteen across. Upright it's eight, with the count underneath.
+ */
+
+.scene {
+  --u: min(100cqi / 696, 100cqb / 520);
+  --across: 13;
+  --edge: calc(28 * var(--u));
+  --cell: calc((100cqi - 2 * var(--edge)) / var(--across));
+  --row: calc((100cqb - 2 * var(--edge)) / 7);
+  --box: calc(42 * var(--u));
+  --scale: calc(var(--box) / 16);
+  --beat: 0.105s;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* The wall ------------------------------------------------------------------ */
+
+.wall {
+  position: absolute;
+  inset: var(--edge);
+  display: grid;
+  grid-template-columns: repeat(var(--across), var(--cell));
+  grid-auto-rows: var(--row);
+}
+
+.wall > li {
+  position: relative;
+  display: grid;
+  place-content: center;
+}
+
+.wall > li > span {
+  gap: 0;
+  transition: opacity 0.4s;
+}
+
+.wall[data-checking] > li > span {
+  opacity: 0.22;
+}
+
+/* Ticked one at a time, all the way down, then cleared at once. */
+.wall > li > span > i {
+  box-shadow: inset 0 0 0 max(1px, 1.5 * var(--u)) var(--edge-now);
+  transition:
+    background 0.12s calc(var(--turn) * var(--beat)),
+    box-shadow 0.12s calc(var(--turn) * var(--beat));
+}
+
+.wall > li[style] > span[data-checked] > i {
+  animation: pop 0.5s calc(var(--turn) * var(--beat)) var(--spring-snap);
+}
+
+.wall > li > span[data-checked] > i > svg {
+  transition: transform 0.45s calc(var(--turn) * var(--beat) + 0.03s) var(--spring-snap);
+}
+
+[data-step="clear"] .wall > li > span > i,
+[data-step="clear"] .wall > li > span > i > svg {
+  transition-delay: 0s;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.7;
+  }
+}
+
+/* The count ------------------------------------------------------------------ */
+
+.count.count {
+  --type: calc(50 * var(--u));
+
+  display: flex;
+  grid-column: 2 / -1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.24em;
+  padding-left: calc((var(--cell) - var(--box)) / 2);
+  color: #9aa6af;
+  font-size: var(--type);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: opacity 0.4s;
+}
+
+.wall[data-checking] > .count {
+  opacity: 0.35;
+}
+
+/* Goes up by one with every tick. */
+.count.count > span {
+  height: 1.1em;
+  overflow: clip;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 1;
+}
+
+.count > span > span {
+  display: grid;
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.count[data-counted] > span > span {
+  transform: translateY(calc(var(--given) * -1.1em));
+  transition: transform calc(var(--given) * var(--beat)) steps(19, start);
+}
+
+/* The one box it comes down to ------------------------------------------------- */
+
+/* Opens out of the box itself, which stays exactly where it was. */
+.plate {
+  --scale: calc(1.36 * var(--u));
+  --pad: calc(17 * var(--u));
+
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--row) - var(--box)) / 2 - var(--pad));
+  left: calc((var(--cell) - var(--box)) / 2 - var(--pad));
+  display: grid;
+  grid-template-columns: var(--box) auto;
+  grid-template-rows: var(--box);
+  align-items: center;
+  column-gap: calc(13 * var(--u));
+  padding: var(--pad) calc(var(--pad) + 3 * var(--u)) var(--pad) var(--pad);
+  border-radius: var(--radius-window);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: calc(17.4 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  clip-path: inset(
+    var(--pad) calc(100% - var(--pad) - var(--box)) var(--pad) var(--pad) round calc(8 * var(--u))
+  );
+  visibility: hidden;
+  transition:
+    clip-path 0.36s cubic-bezier(0.5, 0, 0.2, 1),
+    visibility 0s 0.36s;
+}
+
+.plate[data-open] {
+  z-index: 2;
+  clip-path: inset(0 round calc(8 * var(--u)));
+  visibility: visible;
+  transition:
+    clip-path 0.7s 0.32s var(--spring-glide),
+    visibility 0s 0.32s;
+}
+
+.plate > div {
+  --scale: calc(var(--box) / 16);
+}
+
+.plate > div i {
+  box-shadow: inset 0 0 0 max(1px, 1.5 * var(--u)) var(--edge-now);
+}
+
+.plate > :last-child {
+  position: absolute;
+  bottom: calc(100% - var(--pad) - var(--box) - 6 * var(--u));
+  left: calc(var(--pad) + var(--box) + 13 * var(--u));
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 0 50%;
+}
+
+.plate > p {
+  transition: transform 0.55s var(--spring-glide);
+}
+
+/* Makes room for what happened. */
+.plate[data-answered] > p {
+  transform: translateY(calc(-15 * var(--u)));
+}
+
+.plate[data-answered] > :last-child {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.15s 0.1s,
+    transform 0.5s 0.1s var(--spring-snap);
+}
+
+.plate[data-refused] > div {
+  animation: refuse 0.42s ease-in-out;
+}
+
+@keyframes refuse {
+  20%,
+  60% {
+    translate: calc(-4 * var(--u));
+  }
+
+  40%,
+  80% {
+    translate: calc(4 * var(--u));
+  }
+}
+
+/* What was asked for ------------------------------------------------------------ */
+
+.asked {
+  --scale: calc(1.5 * var(--u));
+
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(100% - var(--edge) - 4.5 * var(--row) + 56 * var(--u));
+  display: grid;
+  color: var(--text-strong);
+}
+
+.asked > p {
+  grid-area: 1 / 1;
+  max-width: none;
+  opacity: 0;
+  transform: translateY(calc(-22 * var(--u)));
+  transition:
+    opacity 0.25s,
+    transform 0.4s ease-in;
+  white-space: nowrap;
+}
+
+[data-step="first"] .asked > p:last-child,
+:is([data-step="clear"], [data-step="count"], [data-step="counted"]) .asked > p {
+  transform: translateY(calc(40 * var(--u))) scale(0.9);
+  transform-origin: 100% 100%;
+  transition: none;
+}
+
+.asked > p[data-shown] {
+  opacity: 1;
+  transform: none;
+  transform-origin: 100% 100%;
+  transition:
+    opacity 0.2s,
+    transform 0.6s var(--spring-snap);
+}
+
+/* Upright ------------------------------------------------------------------------ */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --u: min(100cqi / 358, 100cqb / 520);
+    --across: 8;
+    --edge: calc(16 * var(--u));
+    --row: calc((100cqb - 2 * var(--edge) - 52 * var(--u)) / 10);
+    --box: calc(29 * var(--u));
+  }
+
+  .wall {
+    grid-template-rows: repeat(10, var(--row)) calc(52 * var(--u));
+  }
+
+  .count.count {
+    --type: calc(31 * var(--u));
+
+    grid-column: 1 / -1;
+    align-items: end;
+  }
+
+  .wall > li:has(> .plate) {
+    position: static;
+  }
+
+  /* Right across, on the row its box is in. */
+  .plate {
+    --scale: calc(1.08 * var(--u));
+    --pad: calc(14 * var(--u));
+
+    top: calc(7.5 * var(--row) - var(--box) / 2 - var(--pad));
+    right: 0;
+    left: 0;
+    grid-template-columns: var(--box) 1fr auto;
+    column-gap: calc(12 * var(--u));
+    padding-right: calc(14 * var(--u));
+    font-size: calc(14.5 * var(--u));
+    line-height: calc(18 * var(--u));
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .plate > :last-child {
+    position: static;
+    transform-origin: 50% 50%;
+  }
+
+  .plate[data-answered] > p {
+    transform: none;
+  }
+
+  .asked {
+    --scale: calc(1.14 * var(--u));
+
+    bottom: calc(100% - var(--edge) - 7.5 * var(--row) + 44 * var(--u));
+  }
+}

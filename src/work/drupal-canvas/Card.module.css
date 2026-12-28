@@ -1,0 +1,189 @@
+/* How large it has been made, from as it was (0) to all the room it has (1). */
+@property --canvas-open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Whether the card's own hand is out of sight (1) or here (0), and dragging (0) or writing (1). */
+@property --hand-away {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --hand-writes {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.scene {
+  --scale: calc(100cqi / 480);
+  --shut: calc(1 - var(--canvas-open));
+  --side: calc(7cqi * var(--shut));
+  --top: calc(7cqb * var(--shut));
+  --foot: var(--top);
+
+  position: absolute;
+  inset: 0;
+  transition: --canvas-open 0.95s cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.scene[data-open] {
+  --canvas-open: 1;
+
+  transition-duration: 0.75s;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  /* Until the photo has loaded. */
+  background: #1b2733;
+  clip-path: inset(var(--top) var(--side) var(--foot));
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* The next one opens over the last, from the corner that has just been let go of. */
+.photo[data-new] {
+  animation: arrive 0.95s cubic-bezier(0.5, 0, 0.1, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    clip-path: circle(0% at 100% 100%);
+  }
+  to {
+    clip-path: circle(142% at 100% 100%);
+  }
+}
+
+/* Never quite still. */
+.photo > div {
+  position: absolute;
+  inset: -3%;
+  transform: translate(calc(var(--pointer-x, 0) * -0.7%), calc(var(--pointer-y, 0) * -0.7%));
+}
+
+.photo img {
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    scale: 1.02;
+  }
+  to {
+    scale: 1.12;
+    translate: -1.2% 0.8%;
+  }
+}
+
+[data-mode="paused"] .photo img,
+[data-mode="still"] .photo img {
+  animation-play-state: paused;
+}
+
+.shade {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(8 12 24 / 0.62));
+}
+
+.heading {
+  position: absolute;
+  bottom: calc(var(--foot) + 20 * var(--px));
+  left: calc(var(--side) + 20 * var(--px));
+  color: #ffffff;
+  font-family: var(--canvas-font-page), serif;
+  font-size: calc(34 * var(--px));
+  letter-spacing: -0.015em;
+  line-height: 1;
+  transform: scale(calc(0.86 + 0.14 * var(--canvas-open)));
+  transform-origin: 0 100%;
+  white-space: pre;
+}
+
+.heading i {
+  display: inline-block;
+  width: 0.03em;
+  height: 0.86em;
+  margin-left: 0.04em;
+  background: #ffffff;
+  vertical-align: -0.1em;
+}
+
+/* Dragged along with it. */
+.outline {
+  position: absolute;
+  inset: var(--top) var(--side) var(--foot);
+}
+
+.outline > div {
+  --px: 0.9px;
+}
+
+/* The hand ---------------------------------------------------------------- */
+
+.hand {
+  --hand-away: 1;
+  --hand-writes: 0;
+  --x: calc(100cqi - var(--side));
+  --y: calc(100cqb - var(--foot));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 14px;
+  transform: translate(
+    calc(
+      var(--x) * (1 - var(--hand-writes)) + var(--end-x, 0px) * var(--hand-writes) + 160px *
+        var(--hand-away)
+    ),
+    calc(
+      var(--y) * (1 - var(--hand-writes)) + var(--end-y, 0px) * var(--hand-writes) - 44px *
+        var(--hand-away)
+    )
+  );
+  visibility: hidden;
+  transition:
+    --hand-away 0.5s cubic-bezier(0.5, 0, 0.9, 0.5),
+    --hand-writes 0.42s cubic-bezier(0.5, 0, 0.2, 1),
+    visibility 0s 0.5s;
+}
+
+.hand[data-here] {
+  --hand-away: 0;
+
+  visibility: visible;
+  transition:
+    --hand-away 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    --hand-writes 0.42s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.hand[data-writing] {
+  --hand-writes: 1;
+}
+
+.hand > div {
+  transition: scale 0.16s ease-out;
+}
+
+.hand[data-down] > div {
+  scale: 0.9;
+}
+
+.hand[data-click] > div {
+  animation: click 0.22s;
+}
+
+@keyframes click {
+  50% {
+    scale: 0.88;
+  }
+}

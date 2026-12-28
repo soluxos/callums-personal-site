@@ -1,0 +1,299 @@
+/* The number on top, and the page under it, running off the bottom. */
+.scene {
+  /* One pixel of the scene, and one of the page in it. */
+  --fit: min(100cqi / 696, 100cqb / 900);
+  --scale: calc(1.22 * var(--fit));
+  --size: 155;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* The number ---------------------------------------------------------------- */
+
+.tally {
+  position: absolute;
+  top: calc(44 * var(--fit));
+  right: calc(36 * var(--fit));
+  left: calc(36 * var(--fit));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tally[data-shown] {
+  opacity: 1;
+  transition: opacity 0.35s;
+}
+
+.count {
+  display: flex;
+  height: 0.74em;
+  margin-left: -0.05em;
+  font-size: calc(var(--size) * var(--fit));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--system);
+  transition: transform 0.4s var(--ease-out-soft);
+}
+
+/* On its own, the last digit sits where the first will be. */
+.count[data-short] {
+  transform: translateX(-0.58em);
+}
+
+.count > span {
+  width: 0.58em;
+  height: 0.8em;
+  margin-top: -0.03em;
+  overflow: clip;
+  transition: opacity 0.2s;
+}
+
+.count[data-short] > span:first-child {
+  opacity: 0;
+}
+
+.count i {
+  display: block;
+  margin-top: -0.08em;
+  font-style: normal;
+  transform: translateY(calc(var(--digit) * -1em));
+  transition: transform 0.34s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.count em {
+  display: block;
+  height: 1em;
+  font-style: normal;
+}
+
+.scene[data-step="off"] :is(.count, .count > span, .count i) {
+  transition: none;
+  transition-delay: 0.2s;
+}
+
+.tally p {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--fit));
+  font-size: calc(22 * var(--fit));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.tally p i {
+  width: calc(16 * var(--fit));
+  height: calc(16 * var(--fit));
+  border-radius: calc(3 * var(--fit));
+  box-shadow: inset 0 0 0 calc(3 * var(--fit)) var(--system);
+}
+
+/* The page ------------------------------------------------------------------- */
+
+.page {
+  position: absolute;
+  top: calc(264 * var(--fit));
+  right: calc(32 * var(--fit));
+  bottom: calc(-10 * var(--fit));
+  left: calc(32 * var(--fit));
+  overflow: clip;
+  border-radius: calc(8 * var(--fit));
+  background: #ffffff;
+  box-shadow: var(--lift-3);
+}
+
+.heading,
+.part {
+  position: relative;
+  display: grid;
+}
+
+.heading {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: calc(2 * var(--px)) calc(8 * var(--px));
+  margin: calc(28 * var(--px)) calc(20 * var(--px)) 0;
+  color: var(--chrome-500);
+}
+
+.heading h3 {
+  font-size: calc(24 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: calc(30 * var(--px));
+  color: var(--text);
+}
+
+.heading p {
+  grid-column: 1 / -1;
+  line-height: calc(20 * var(--px));
+  color: var(--text-quiet);
+}
+
+.filters {
+  display: flex;
+  gap: calc(14 * var(--px));
+  padding: calc(32 * var(--px)) calc(20 * var(--px)) calc(20 * var(--px));
+}
+
+.table li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: calc(22 * var(--px));
+  height: calc(60 * var(--px));
+  padding: 0 calc(20 * var(--px));
+  border-top: var(--hairline) solid var(--line);
+}
+
+.table p,
+.table small {
+  display: block;
+  white-space: nowrap;
+}
+
+.table p {
+  color: var(--text-body);
+}
+
+.table b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.table i {
+  font-style: normal;
+  white-space: pre;
+}
+
+.table small {
+  font-size: calc(12.5 * var(--px));
+  color: var(--text-quiet);
+}
+
+/* What it's made of ------------------------------------------------------------ */
+
+.scene [data-kind] {
+  border-radius: calc(5 * var(--px));
+  transition: opacity 0.2s;
+}
+
+.scene [data-kind] > span {
+  font-size: max(var(--least), calc(11 * var(--px)));
+}
+
+.page .heading > [data-kind] {
+  inset: calc(-6 * var(--px)) calc(-8 * var(--px));
+}
+
+/* Each one fills in, all at once, and then lets you see what it is again. */
+.part::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(-3 * var(--px));
+  border-radius: calc(5 * var(--px));
+  background: var(--system);
+  opacity: 0;
+}
+
+.scene[data-step="swap"] .table .part[data-fixed]::after {
+  animation: fill 0.7s ease-out;
+}
+
+@keyframes fill {
+  from {
+    opacity: 1;
+  }
+}
+
+.table .part > [data-kind="system"] > span {
+  transform: translateY(100%);
+  clip-path: inset(0 0 100%);
+  transition:
+    transform 0.45s var(--spring-glide) 0.12s,
+    clip-path 0.45s var(--spring-glide) 0.12s;
+}
+
+.table .part[data-fixed] > [data-kind="system"] > span {
+  transform: none;
+  clip-path: inset(0);
+}
+
+/* On a phone: who, then what they did, and nothing about when. ------------------- */
+
+@container (max-width: 480px) {
+  .scene {
+    --fit: min(100cqi / 358, 100cqb / 580);
+    --scale: var(--fit);
+    --control-small: calc(24 * var(--fit));
+    --size: 93;
+  }
+
+  .tally {
+    top: calc(26 * var(--px));
+    right: calc(20 * var(--px));
+    left: calc(18 * var(--px));
+  }
+
+  .tally p {
+    gap: calc(8 * var(--px));
+    font-size: calc(16 * var(--px));
+
+    i {
+      width: calc(13 * var(--px));
+      height: calc(13 * var(--px));
+    }
+  }
+
+  .page {
+    top: calc(160 * var(--fit));
+    right: calc(12 * var(--fit));
+    left: calc(12 * var(--fit));
+  }
+
+  .heading {
+    margin: calc(26 * var(--px)) calc(18 * var(--px)) 0;
+  }
+
+  .filters {
+    gap: calc(12 * var(--px));
+    padding: calc(28 * var(--px)) calc(14 * var(--px)) calc(12 * var(--px));
+  }
+
+  /* They say enough without their names. */
+  .filters .part > div > span {
+    display: none;
+  }
+
+  .table li {
+    gap: calc(18 * var(--px));
+    height: calc(47 * var(--px));
+    padding: 0 calc(18 * var(--px)) 0 calc(14 * var(--px));
+  }
+
+  .table p {
+    font-size: calc(13 * var(--px));
+    line-height: calc(17 * var(--px));
+  }
+
+  .table b {
+    display: block;
+  }
+
+  .table :is(i, small) {
+    display: none;
+  }
+
+  .scene [data-kind] > span {
+    font-size: max(var(--least), calc(10.5 * var(--px)));
+  }
+}

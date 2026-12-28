@@ -1,0 +1,19 @@
+.first.first,
+.source.source {
+  --scale: 1px;
+}
+
+.first.first {
+  display: grid;
+  gap: 4px;
+}
+
+.source.source {
+  display: grid;
+  gap: 10px;
+}
+
+.first p,
+.source p {
+  text-wrap: pretty;
+}

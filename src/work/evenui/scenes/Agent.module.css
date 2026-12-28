@@ -1,0 +1,287 @@
+/* The agent's terminal down one side, and the page it built, with its scores along the foot. */
+.scene {
+  --scale: min(100cqi / 1052, 100cqb / 640);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: calc(364 * var(--px)) 1fr;
+}
+
+/* The conversation -------------------------------------------------------------- */
+
+.agent {
+  position: relative;
+  overflow: clip;
+  background: #0b0b0d;
+}
+
+.conversation {
+  position: absolute;
+  inset: calc(24 * var(--px)) calc(20 * var(--px)) 0;
+}
+
+.conversation > p {
+  padding: calc(14 * var(--px)) calc(16 * var(--px));
+  border-radius: var(--radius-control);
+  background: #1e1e22;
+  font-size: calc(16 * var(--px));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.conversation > ol {
+  margin-top: calc(18 * var(--px));
+}
+
+.conversation li {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(52 * var(--px));
+  font-size: max(11px, 15 * var(--px));
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(calc(10 * var(--px)));
+  transition:
+    opacity 0.25s,
+    transform 0.5s var(--spring-glide);
+}
+
+.conversation li[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+.conversation li > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
+  margin-right: calc(2 * var(--px));
+  border-radius: var(--radius-inner);
+  background: #1e1e22;
+  color: #b4b4bc;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.conversation li[data-busy] > i {
+  background: #fafafa;
+  color: #18181b;
+}
+
+.conversation li > b {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.conversation li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--e-text-3);
+}
+
+.conversation li > em {
+  margin-left: auto;
+  padding: 0 calc(8 * var(--px));
+  border-radius: var(--radius-round);
+  background: var(--e-good-tint);
+  font-style: normal;
+  font-weight: var(--weight-heading);
+  line-height: calc(24 * var(--px));
+  color: var(--e-good-text);
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.2s,
+    scale 0.5s var(--spring-snap);
+}
+
+.conversation li > em[data-shown] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* One pushes the other out, in both places at once. */
+.scene [data-moving="in"] {
+  animation: push-in 0.95s cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+.scene [data-moving="out"] {
+  animation: push-out 0.95s cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+@keyframes push-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes push-out {
+  to {
+    transform: translateY(-105%);
+  }
+}
+
+/* The page it built ------------------------------------------------------------------ */
+
+.canvas {
+  position: relative;
+  background: var(--e-canvas);
+}
+
+.frame {
+  position: absolute;
+  top: calc(28 * var(--px));
+  right: calc(28 * var(--px));
+  bottom: calc(144 * var(--px));
+  left: calc(28 * var(--px));
+  --scan: 1.3s;
+}
+
+.site {
+  position: absolute;
+  inset: 0;
+}
+
+.compare {
+  position: absolute;
+  right: calc(28 * var(--px));
+  bottom: calc(28 * var(--px));
+  left: calc(28 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--px));
+  height: calc(100 * var(--px));
+  padding: 0 calc(24 * var(--px)) 0 calc(18 * var(--px));
+  border-radius: var(--radius-panel);
+  background: var(--e-surface);
+  color: var(--e-text-3);
+}
+
+.compare > div {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  font-size: calc(16 * var(--px));
+  color: var(--e-text-2);
+}
+
+.compare > div b {
+  color: var(--e-text);
+}
+
+.compare > p {
+  display: grid;
+  margin-left: auto;
+  font-size: calc(16 * var(--px));
+  text-align: right;
+  white-space: nowrap;
+  color: var(--e-text-2);
+  opacity: 0;
+  transform: translateX(calc(12 * var(--px)));
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.compare > p > b {
+  font-size: calc(24 * var(--px));
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.03em;
+  color: var(--e-good-text);
+}
+
+.compare[data-done] > p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.5s,
+    transform 0.7s var(--spring-snap) 0.5s;
+}
+
+/* Upright: the page, its scores, and the last thing the agent did ---------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 358, 100cqb / 600);
+
+    grid-template-rows: 1fr calc(126 * var(--px));
+    grid-template-columns: 1fr;
+  }
+
+  .canvas {
+    order: -1;
+  }
+
+  .frame {
+    top: calc(12 * var(--px));
+    right: calc(12 * var(--px));
+    bottom: calc(84 * var(--px));
+    left: calc(12 * var(--px));
+  }
+
+  .compare {
+    right: calc(12 * var(--px));
+    bottom: calc(12 * var(--px));
+    left: calc(12 * var(--px));
+    gap: calc(10 * var(--px));
+    height: calc(62 * var(--px));
+    padding: 0 calc(14 * var(--px)) 0 calc(10 * var(--px));
+  }
+
+  .compare > div {
+    gap: calc(7 * var(--px));
+    font-size: calc(12.5 * var(--px));
+  }
+
+  .compare > div > span:first-child {
+    --size: 42 !important;
+  }
+
+  .compare > p {
+    font-size: calc(12 * var(--px));
+  }
+
+  .compare > p > b {
+    font-size: calc(15 * var(--px));
+  }
+
+  /* What it was asked, and then the last three things it's done. */
+  .conversation {
+    inset: calc(10 * var(--px)) calc(12 * var(--px)) 0;
+  }
+
+  .conversation > p {
+    height: calc(46 * var(--px));
+    padding: calc(2 * var(--px)) 0 0;
+    background: none;
+    font-size: calc(14 * var(--px));
+  }
+
+  .conversation > ol {
+    margin-top: calc(12 * var(--px));
+  }
+
+  .conversation[data-called] > * {
+    transform: translateY(calc((-58 - 34 * max(var(--calls) - 3, 0)) * var(--px)));
+  }
+
+  .conversation > * {
+    transition: transform 0.6s var(--spring-glide);
+  }
+
+  .conversation li {
+    height: calc(34 * var(--px));
+    font-size: calc(12.5 * var(--px));
+  }
+
+  .conversation li > i {
+    width: calc(22 * var(--px));
+    height: calc(22 * var(--px));
+  }
+}

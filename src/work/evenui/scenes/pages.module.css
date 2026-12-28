@@ -1,0 +1,137 @@
+/* Two little pages, each with a look of its own. --k is one of their pixels. */
+
+.at {
+  position: absolute;
+  top: calc(var(--y) * var(--k));
+  left: calc(var(--x) * var(--k));
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+  line-height: calc(var(--h) * var(--k));
+  white-space: nowrap;
+}
+
+.sounds,
+.recipe {
+  position: absolute;
+  inset: 0;
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+/* A local server */
+
+.sounds {
+  background: #121210;
+  color: #f4f3ee;
+}
+
+.cover {
+  overflow: clip;
+  border-radius: calc(4 * var(--k));
+}
+
+.sounds h5 {
+  font-size: calc(19 * var(--k));
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.sounds small {
+  font-size: calc(10.5 * var(--k));
+  color: #a3a197;
+}
+
+.sounds b {
+  font-size: calc(11.5 * var(--k));
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.sounds em {
+  border-radius: calc(3 * var(--k));
+  background: #2a2a26;
+  font-size: max(11px, 8.5 * var(--k));
+  font-style: normal;
+  font-weight: 550;
+  text-align: center;
+  color: #c9c7bc;
+}
+
+.sounds span {
+  font-size: calc(10 * var(--k));
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #8b8a80;
+}
+
+.play {
+  border-radius: 50%;
+  background: #cbe86b;
+}
+
+.play svg {
+  display: block;
+  width: 100%;
+  fill: #1a1f08;
+}
+
+/* A single file */
+
+.recipe {
+  background: #f6f4e6;
+  color: #17281d;
+}
+
+.glass {
+  overflow: clip;
+  border-radius: calc(4 * var(--k));
+}
+
+.recipe h5 {
+  font-size: calc(22 * var(--k));
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.recipe small {
+  font-size: calc(10.5 * var(--k));
+  color: #5f6f60;
+}
+
+.recipe p {
+  font-size: calc(11.5 * var(--k));
+  line-height: calc(15 * var(--k));
+  letter-spacing: -0.012em;
+  white-space: normal;
+  color: #3a4b3d;
+}
+
+.recipe em {
+  border-radius: calc(4 * var(--k));
+  background: #dfe8c4;
+  font-size: calc(10.5 * var(--k));
+  font-style: normal;
+  font-weight: 600;
+  text-align: center;
+  color: #33502b;
+}
+
+.recipe b {
+  font-size: calc(13 * var(--k));
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.recipe i {
+  border-radius: 50%;
+  background: #2f5d3a;
+  font-size: calc(10.5 * var(--k));
+  font-style: normal;
+  font-weight: 650;
+  text-align: center;
+  color: #f6f4e6;
+}
+
+.recipe .rule {
+  background: #dcdcc4;
+}

@@ -1,0 +1,272 @@
+/*
+ * The scene is drawn on 933 × 505 design pixels and scaled to fit a card of any shape, centred. The
+ * page runs off the bottom, so taller cards show more of it. The hero is its own
+ * layer, positioned by its centre, so one element can be a thumbnail, be carried, and be the page.
+ */
+
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene {
+  --scale: min(100cqi / 933, 100cqb / 505);
+  /* The pointer, from -1 to 1. Nearer layers move further. */
+  --mx: calc(var(--pointer-x, 0) * var(--px));
+  --my: calc(var(--pointer-y, 0) * var(--px));
+
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: calc(933 * var(--px));
+  margin-left: calc(-466.5 * var(--px));
+}
+
+/* Page -------------------------------------------------------------------- */
+
+.page {
+  position: absolute;
+  top: calc(78 * var(--px));
+  left: calc(238 * var(--px));
+  width: calc(456 * var(--px));
+  height: calc(960 * var(--px));
+  border-radius: calc(4 * var(--px)) calc(4 * var(--px)) 0 0;
+  background: #ffffff;
+  box-shadow: var(--lift-3);
+  translate: calc(-3 * var(--mx)) calc(-2 * var(--my));
+  transform-origin: 50% 160px;
+  transition: transform 1.2s var(--spring-glide);
+}
+
+.page[data-live] {
+  transform: translateY(calc(-14 * var(--px))) scale(1.07);
+}
+
+.below {
+  position: absolute;
+  inset: calc(280 * var(--px)) 0 auto;
+  transition: transform 0.9s var(--spring-glide);
+}
+
+/* Once the hero has gone. */
+.below[data-closed] {
+  transform: translateY(calc(-240 * var(--px)));
+  transition-delay: 0.2s;
+}
+
+.dropZone {
+  position: absolute;
+  inset: calc(46 * var(--px)) calc(6 * var(--px)) auto;
+  height: calc(228 * var(--px));
+  border-radius: calc(3 * var(--px));
+  background: var(--purple-3);
+  box-shadow: inset 0 0 0 calc(1.5 * var(--px)) var(--purple-7);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.2s,
+    transform 0.6s var(--spring-snap);
+}
+
+.dropZone[data-open] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+/* The light the photo throws on the card around it. */
+.glow {
+  position: absolute;
+  top: calc(120 * var(--px));
+  left: calc(150 * var(--px));
+  width: calc(640 * var(--px));
+  height: calc(320 * var(--px));
+  filter: blur(calc(48 * var(--px)));
+  opacity: 0.34;
+  translate: calc(-3 * var(--mx)) calc(-2 * var(--my));
+  transition: opacity 0.9s;
+}
+
+.glow[data-empty] {
+  opacity: 0;
+}
+
+.glow > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.glow > div[data-shown] {
+  opacity: 1;
+}
+
+.glow [data-photo="sunset"] {
+  background:
+    radial-gradient(closest-side, #ff9a62, transparent) 100% 60% / 55% 90% no-repeat,
+    radial-gradient(closest-side, #7fb0e8, transparent) 0 20% / 55% 100% no-repeat;
+}
+
+.glow [data-photo="drinks"] {
+  background:
+    radial-gradient(closest-side, #ffcf5c, transparent) 0 60% / 55% 90% no-repeat,
+    radial-gradient(closest-side, #e0567f, transparent) 100% 50% / 55% 100% no-repeat;
+}
+
+/* Hero -------------------------------------------------------------------- */
+
+.hero {
+  position: absolute;
+  z-index: 1;
+  top: calc(118 * var(--px));
+  left: calc(238 * var(--px));
+  width: calc(456 * var(--px));
+  height: calc(240 * var(--px));
+  translate: calc(-3 * var(--mx)) calc(-2 * var(--my));
+  transition:
+    transform 0.95s var(--spring-snap),
+    border-radius 0.5s,
+    box-shadow 0.5s,
+    opacity 0.3s;
+}
+
+.hero[data-live] {
+  transform: translateY(calc(-20 * var(--px))) scale(1.07);
+  transition: transform 1.2s var(--spring-glide);
+}
+
+[data-step="clear"] .hero {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.22s,
+    transform 0.4s var(--ease-out-soft);
+}
+
+/* In the palette: the same element, 75 design pixels wide. */
+[data-step="toHero"] .hero,
+[data-step="lift"] .hero {
+  z-index: 5;
+  border-radius: calc(18 * var(--px));
+  transform: translate(calc(-370.5 * var(--px)), calc(-20 * var(--px))) scale(0.1645);
+}
+
+[data-step="toHero"] .hero {
+  opacity: 0;
+  transition: none;
+}
+
+[data-step="lift"] .hero {
+  box-shadow: 0 calc(90 * var(--px)) calc(120 * var(--px)) calc(-20 * var(--px)) rgb(0 0 30 / 0.45);
+  transform: translate(calc(-362 * var(--px)), calc(-28 * var(--px))) scale(0.215) rotate(-3deg);
+  transition:
+    transform 0.5s var(--spring-snap),
+    box-shadow 0.4s,
+    opacity 0.12s;
+}
+
+[data-step="carry"] .hero {
+  z-index: 5;
+  border-radius: calc(8 * var(--px));
+  box-shadow: 0 calc(60 * var(--px)) calc(80 * var(--px)) calc(-16 * var(--px)) rgb(0 0 30 / 0.45);
+  transform: translate(calc(-10 * var(--px)), calc(16 * var(--px))) scale(0.62) rotate(2deg);
+  transition:
+    transform 0.85s cubic-bezier(0.5, 0, 0.1, 1),
+    border-radius 0.8s,
+    box-shadow 0.8s,
+    opacity 0.12s;
+}
+
+/* Floating interface ------------------------------------------------------ */
+
+.layer {
+  position: absolute;
+  z-index: 2;
+  transition:
+    transform 0.9s var(--spring-glide),
+    opacity 0.35s,
+    filter 0.45s;
+}
+
+.layer > * {
+  animation: float 9s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(calc(-2.5 * var(--px)));
+  }
+  to {
+    transform: translateY(calc(2.5 * var(--px)));
+  }
+}
+
+.palette {
+  top: calc(158 * var(--px));
+  left: calc(44 * var(--px));
+  width: calc(186 * var(--px));
+  translate: calc(-10 * var(--mx)) calc(-7 * var(--my));
+}
+
+.palette[data-away] {
+  opacity: 0;
+  filter: blur(calc(6 * var(--px)));
+  transform: translateX(calc(-46 * var(--px))) scale(0.96);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(9 * var(--px)) calc(8 * var(--px));
+}
+
+.settings {
+  top: calc(148 * var(--px));
+  left: calc(668 * var(--px));
+  width: calc(212 * var(--px));
+  translate: calc(-13 * var(--mx)) calc(-9 * var(--my));
+}
+
+.settings > * {
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+
+.settings[data-away] {
+  opacity: 0;
+  filter: blur(calc(6 * var(--px)));
+  transform: translateX(calc(46 * var(--px))) scale(0.96);
+}
+
+/* Toolbar ----------------------------------------------------------------- */
+
+.toolbar {
+  top: calc(24 * var(--px));
+  left: calc(466 * var(--px));
+  translate: calc(-50% - 7 * var(--mx)) calc(-5 * var(--my));
+}
+
+/* Narrow cards: larger, panned to the action, and faded out above the title. */
+@container (width < 560px) {
+  .window {
+    bottom: 62px;
+    mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+  }
+
+  .scene {
+    --scale: calc(100cqi / 500);
+
+    translate: calc((466.5 - var(--focus)) * var(--px)) 0;
+    transition: translate 0.95s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+
+  [data-view="page"] .palette,
+  [data-view="settings"] .palette,
+  [data-view="page"] .settings,
+  [data-view="palette"] .settings {
+    opacity: 0;
+    filter: blur(calc(6 * var(--px)));
+    transform: scale(0.96);
+  }
+}

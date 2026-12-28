@@ -1,0 +1,336 @@
+.scene {
+  /* The part of the page being checked is 340 wide. */
+  --scale: calc(100cqi / 340);
+  --row: 60;
+  --gap: 16;
+  --top: 48;
+  /* The old and the new move as one list. */
+  --scroll: 0.85s cubic-bezier(0.6, 0, 0.12, 1);
+
+  position: absolute;
+  inset: 0;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  font-family: var(--evenui-font-page), system-ui, sans-serif;
+}
+
+.set {
+  position: absolute;
+  inset: 0;
+}
+
+.item {
+  position: absolute;
+  inset: calc((var(--top) + var(--place) * (var(--row) + var(--gap))) * var(--px))
+    calc(30 * var(--px)) auto;
+  height: calc(var(--row) * var(--px));
+  animation: arrive var(--scroll) backwards;
+}
+
+.set[data-first] .item {
+  animation: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(70 * var(--px)));
+  }
+}
+
+.set[data-state="gone"] .item {
+  animation: go var(--scroll) forwards;
+}
+
+@keyframes go {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-70 * var(--px)));
+  }
+}
+
+/* The things themselves ----------------------------------------------------- */
+
+.button,
+.plan,
+.setting {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-radius: calc(10 * var(--px));
+  font-size: calc(19 * var(--px));
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.button {
+  justify-content: center;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.plan,
+.setting {
+  justify-content: space-between;
+  padding: 0 calc(22 * var(--px));
+  background: #ffffff;
+  box-shadow: 0 0 0 var(--hairline) rgb(9 9 11 / 0.07);
+  color: #0f172a;
+}
+
+.plan b {
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.setting {
+  padding-right: calc(18 * var(--px));
+}
+
+.setting i {
+  width: calc(62 * var(--px));
+  height: calc(36 * var(--px));
+  padding: calc(4 * var(--px));
+  border-radius: calc(18 * var(--px));
+  background: #22c55e;
+  transition: background-color 0.4s;
+}
+
+.setting i::before {
+  content: "";
+  display: block;
+  width: calc(28 * var(--px));
+  height: calc(28 * var(--px));
+  margin-left: auto;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* The odd one out is always the second, until it's fixed. */
+.item:nth-child(2) .button {
+  border-radius: calc(30 * var(--px));
+  transition: border-radius 0.6s var(--spring-snap);
+}
+
+.item:nth-child(2) .plan > * {
+  scale: 1.4;
+  transition: scale 0.6s var(--spring-snap);
+}
+
+.plan > span {
+  transform-origin: 0 50%;
+}
+
+.plan > b {
+  transform-origin: 100% 50%;
+}
+
+.item:nth-child(2) .setting i {
+  background: #14b8a6;
+}
+
+.set:is([data-state="fix"], [data-state="gone"]) .item:nth-child(2) {
+  .button {
+    border-radius: calc(10 * var(--px));
+  }
+
+  .plan > * {
+    scale: 1;
+  }
+
+  .setting i {
+    background: #22c55e;
+  }
+}
+
+/* What EvenUI says about it ------------------------------------------------- */
+
+.finding {
+  --colour: var(--e-high);
+  --x: 30;
+  --y: 124;
+  --w: 280;
+  --h: 60;
+  --around: 5;
+  --corner: 15;
+
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--y) - var(--around)) * var(--px));
+  left: calc((var(--x) - var(--around)) * var(--px));
+  width: calc((var(--w) + 2 * var(--around)) * var(--px));
+  height: calc((var(--h) + 2 * var(--around)) * var(--px));
+  font-family: "Satoshi", system-ui, sans-serif;
+}
+
+.set[data-kind="buttons"] .finding {
+  --corner: 35;
+}
+
+.set[data-kind="switches"] .finding {
+  --x: 230;
+  --y: 136;
+  --w: 62;
+  --h: 36;
+  --corner: 23;
+}
+
+/* The outline: closes in on the element, then stays exactly on it. */
+.finding::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: calc(2 * var(--px)) solid var(--colour);
+  border-radius: calc(var(--corner) * var(--px));
+  background: color-mix(in srgb, var(--colour), transparent 100%);
+  transition:
+    inset 0.5s var(--spring-snap),
+    border-radius 0.6s var(--spring-snap),
+    opacity 0.2s;
+}
+
+.finding > b {
+  position: absolute;
+  top: calc(-12 * var(--px));
+  left: calc(-10 * var(--px));
+  display: grid;
+  place-items: center;
+  width: calc(28 * var(--px));
+  height: calc(28 * var(--px));
+  border: calc(2.5 * var(--px)) solid #ffffff;
+  border-radius: 50%;
+  background: var(--colour);
+  color: #ffffff;
+  font-size: calc(15 * var(--px));
+  font-weight: 700;
+  transition: scale 0.45s 0.12s var(--spring-snap);
+}
+
+.finding > b > * {
+  grid-area: 1 / 1;
+  transition: scale 0.35s var(--spring-snap);
+}
+
+.finding > b > svg {
+  scale: 0;
+  stroke-width: 3;
+}
+
+.finding p {
+  position: absolute;
+  top: calc(100% + 10 * var(--px));
+  right: 50%;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(38 * var(--px));
+  padding: 0 calc(15 * var(--px));
+  border-radius: calc(8 * var(--px));
+  background: #18181b;
+  color: #a1a1aa;
+  font-family: var(--mono);
+  font-size: calc(15 * var(--px));
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  translate: 50% 0;
+  transition:
+    opacity 0.2s,
+    transform 0.5s var(--spring-snap);
+}
+
+.set[data-kind="switches"] .finding p {
+  top: calc(100% + 21 * var(--px));
+  right: calc(-13 * var(--px));
+  translate: none;
+}
+
+.finding :is(s, em) {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  color: #ff9499;
+  font-style: normal;
+}
+
+.finding em {
+  color: #6ee7b0;
+}
+
+.finding p i {
+  width: calc(11 * var(--px));
+  height: calc(11 * var(--px));
+  border-radius: calc(3 * var(--px));
+}
+
+/* Not found yet, or dealt with and on its way out. */
+.set:not([data-state="found"], [data-state="fix"]) .finding {
+  &::before {
+    inset: calc(-14 * var(--px));
+    opacity: 0;
+    transition-duration: 0.2s;
+  }
+
+  > b {
+    opacity: 0;
+    scale: 0;
+    transition:
+      scale 0.2s ease-in,
+      opacity 0.06s 0.08s;
+  }
+
+  p {
+    opacity: 0;
+    transform: translateY(calc(8 * var(--px)));
+    transition-duration: 0.15s;
+  }
+}
+
+.set[data-state="found"] .finding p {
+  transition-delay: 0.22s;
+}
+
+/* Fixed: it all goes green at once (there's only mud between that and red), and the outline takes the element's new shape. */
+.set:is([data-state="fix"], [data-state="gone"]) .finding {
+  --colour: var(--e-good);
+
+  > b > span {
+    scale: 0;
+  }
+
+  > b > svg {
+    scale: 1;
+  }
+}
+
+.set[data-kind="buttons"]:is([data-state="fix"], [data-state="gone"]) .finding {
+  --corner: 15;
+}
+
+/* Passes down the page before anything's said about it. */
+.scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(9 9 11 / 0.5);
+  opacity: 0;
+}
+
+.scan[data-active] {
+  animation: scan 1.05s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes scan {
+  0% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(100cqb - 100%));
+  }
+}

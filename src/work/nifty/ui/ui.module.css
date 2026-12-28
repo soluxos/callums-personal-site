@@ -1,0 +1,319 @@
+/*
+ * Nifty: tokens and components.
+ *
+ * Every size is in design pixels (--px). They are true size by default; set --scale on the root to
+ * fit the library into something smaller.
+ */
+
+.root {
+  --px: var(--scale, 1px);
+
+  --ink: #111111;
+  --blue: #5fb0dd;
+  --pink: #e883bf;
+  --red: #f2512c;
+  --yellow: #ffcb3d;
+  --green: #36a35f;
+
+  color: var(--ink);
+  font-family: var(--nifty-font), system-ui, sans-serif;
+}
+
+.headline {
+  font-size: calc(var(--headline, 35) * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-align: center;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+  height: calc(46 * var(--px));
+  padding: 0 calc(20 * var(--px)) 0 calc(17 * var(--px));
+  border-radius: calc(10 * var(--px));
+  background: var(--ink);
+  color: #ffffff;
+  font-size: calc(15 * var(--px));
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition:
+    scale var(--up),
+    background-color var(--hover);
+}
+
+.button[data-small] {
+  height: calc(36 * var(--px));
+  padding: 0 calc(14 * var(--px)) 0 calc(12 * var(--px));
+  border-radius: calc(8 * var(--px));
+  font-size: calc(13 * var(--px));
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: #2c2c31;
+  }
+}
+
+.button:is(:active, [data-pressed]) {
+  scale: 0.93;
+  background: #3d3d44;
+  transition:
+    scale var(--down),
+    background-color var(--down);
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.basket {
+  width: calc(18 * var(--px));
+  height: calc(18 * var(--px));
+}
+
+.button[data-small] .basket {
+  width: calc(15 * var(--px));
+  height: calc(15 * var(--px));
+}
+
+/* Menu --------------------------------------------------------------------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--px));
+  height: calc(60 * var(--px));
+  padding: 0 calc(12 * var(--px)) 0 calc(18 * var(--px));
+  border-bottom: 1px solid rgb(0 0 20 / 0.07);
+}
+
+.nav > span {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--px));
+  margin-right: auto;
+  font-size: calc(17 * var(--px));
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+
+.nav > div {
+  display: flex;
+}
+
+.link {
+  padding: calc(7 * var(--px)) calc(11 * var(--px));
+  border-radius: calc(6 * var(--px));
+  color: #75757c;
+  font-size: calc(13 * var(--px));
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  transition:
+    color var(--hover),
+    background-color var(--hover);
+}
+
+.link[data-current] {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: rgb(0 0 20 / 0.05);
+    color: var(--ink);
+  }
+}
+
+.link:active {
+  background: rgb(0 0 20 / 0.1);
+  color: var(--ink);
+}
+
+.logo {
+  --piece-line: 1.7;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(1 * var(--px));
+  width: calc(21 * var(--px));
+  height: calc(21 * var(--px));
+}
+
+.logo > span {
+  position: relative;
+}
+
+/* Layouts ------------------------------------------------------------------ */
+
+/* A page is 96 across and 72 down, whatever size it's shown at. */
+.layout {
+  container-type: size;
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  background: #ffffff;
+}
+
+.layout > span {
+  --unit: calc(100cqi / 96);
+
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  width: calc(var(--w) * var(--unit));
+  height: calc(var(--h) * var(--unit));
+  border-radius: calc(1.1 * var(--unit));
+  background: var(--fill);
+  transition-duration: 0.75s;
+  transition-delay: calc(var(--order) * 22ms);
+  transition-property: top, left, width, height;
+  transition-timing-function: cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.layout > [data-part="title"] {
+  --fill: var(--ink);
+}
+
+.layout > [data-part="text"] {
+  --fill: #d3d3d9;
+}
+
+.layout > [data-part="button"] {
+  --fill: var(--ink);
+}
+
+.layout > [data-part="a"] {
+  --fill: var(--blue);
+}
+
+.layout > [data-part="b"] {
+  --fill: var(--pink);
+}
+
+.layout > [data-part="c"] {
+  --fill: var(--yellow);
+}
+
+.layout > [data-part="d"] {
+  --fill: var(--green);
+}
+
+.layout > [data-part="e"] {
+  --fill: var(--red);
+}
+
+.layout > [data-part="f"] {
+  --fill: #c9b8f0;
+}
+
+.layout[data-plain] > span {
+  --fill: #cfcfd6;
+
+  border-radius: calc(2 * var(--unit));
+  transition: background-color var(--hover);
+}
+
+.layout[data-plain] > :is([data-part="title"], [data-part="button"]) {
+  --fill: #8d8d97;
+}
+
+/* Shapes ------------------------------------------------------------------- */
+
+.doodle {
+  display: block;
+  width: calc(var(--width) * var(--px));
+  height: auto;
+  overflow: visible;
+}
+
+/* A tile fills whatever holds it. Its corners are part of its character: any of them can be sharp. */
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--turns) * 180deg));
+  transition: transform 0.95s var(--delay) var(--spring-glide);
+}
+
+.tile > span {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.tile > span:last-child {
+  transform: rotateY(180deg);
+}
+
+.piece,
+.pattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* Ink all over, with the white laid on top, so the outline and the filled half are one shape. */
+.piece {
+  background: var(--ink);
+}
+
+.piece::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--piece-line, 7.5) * var(--px));
+  border-radius: inherit;
+  background: #ffffff;
+}
+
+.piece[data-place="0"]::before {
+  clip-path: inset(0 0 0 50%);
+}
+
+.piece[data-place="1"] {
+  border-radius: 50% 50% 50% 12%;
+}
+
+.piece[data-place="2"]::before {
+  clip-path: inset(0 0 50% 0);
+}
+
+.piece[data-place="3"] {
+  border-radius: 12% 12% 50% 50%;
+}
+
+.pattern {
+  border-radius: var(--corners, 50%);
+}
+
+.pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Wiped only once the tile has turned away. */
+.pattern [pathLength] {
+  stroke-dasharray: 1 1.02;
+  stroke-dashoffset: 1.01;
+  transition: stroke-dashoffset 0s 1s;
+}
+
+.pattern[data-drawn] [pathLength] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s calc(var(--delay, 0ms) + 0.3s) var(--ease-out-soft);
+}
+
+.confetti {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+}

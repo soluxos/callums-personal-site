@@ -1,0 +1,312 @@
+/*
+ * No background of its own: the white is the page, so cards slide away under it. Everything in it
+ * starts on the edge of a column, so it lines up with the cards themselves as they go by.
+ */
+.header {
+  container-type: inline-size;
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  /* Stops just short, so the focus ring on the first row of cards isn't cut off. */
+  background: linear-gradient(#ffffff, #ffffff) top / 100% calc(100% - 6px) no-repeat;
+  font-size: 14px;
+  letter-spacing: -0.008em;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--spacing-gutter);
+  height: var(--spacing-nav);
+  padding: 0 var(--spacing-gutter);
+}
+
+.name {
+  justify-self: start;
+  padding: 10px 0;
+}
+
+/*
+ * Every text link answers the same way: a line draws under it, and it dims while it's held. The page
+ * you're on is black already, so the line is what says it can still be followed.
+ */
+.name,
+.pages a {
+  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition:
+    color var(--hover),
+    opacity var(--hover),
+    background-size 0.45s var(--ease-out-soft);
+}
+
+.name:active,
+.pages a:active,
+.elsewhere a:active,
+.toggle:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pages {
+  display: flex;
+  /* A little closer on a tablet, so they stay clear of the icons. */
+  gap: min(24px, 2.2cqi);
+}
+
+.pages a {
+  display: block;
+  padding: 10px 0;
+  color: var(--color-subtle);
+}
+
+.pages a[aria-current] {
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .name:hover,
+  .pages a:hover {
+    background-size: 100% 1px;
+    color: var(--color-ink);
+  }
+
+  .elsewhere a:hover {
+    color: var(--color-ink);
+  }
+
+  .elsewhere a:hover svg {
+    scale: 1.1;
+  }
+}
+
+.elsewhere {
+  display: flex;
+  /* The icons line up with the cards, not the space around them. */
+  margin: 0 -12px;
+}
+
+.elsewhere a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-subtle);
+  outline-offset: -3px;
+  transition:
+    color var(--hover),
+    opacity var(--hover);
+}
+
+.elsewhere svg {
+  width: 16px;
+  height: 16px;
+  transition: scale var(--up);
+}
+
+.elsewhere a:active svg {
+  scale: 0.9;
+  transition: scale var(--down);
+}
+
+/* Two columns, once there's room in the second for all of it. Then three and four, when the grid has them. */
+@container (width >= 768px) {
+  .bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toggle,
+  .menu {
+    display: none;
+  }
+}
+
+@container (width >= 1032px) {
+  .bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bar .links {
+    grid-column: span 2;
+  }
+}
+
+@container (width >= 1712px) {
+  .bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .bar .links {
+    grid-column: span 3;
+  }
+}
+
+/* Phones, and small tablets ----------------------------------------------- */
+
+@container (width < 768px) {
+  .bar .links {
+    display: none;
+  }
+
+  /* Two lines that cross. */
+  .toggle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-right: -14px;
+    outline-offset: -4px;
+    transition: opacity var(--hover);
+  }
+
+  .toggle i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 1.75px;
+    margin: -0.875px -10px;
+    border-radius: 1px;
+    background: var(--color-ink);
+    transform: translateY(-3.5px);
+    transition: transform 0.45s var(--spring-snap);
+  }
+
+  .toggle i + i {
+    transform: translateY(3.5px);
+  }
+
+  @media (hover: hover) {
+    .header:not([data-open]) .toggle:hover i {
+      transform: translateY(-5px);
+    }
+
+    .header:not([data-open]) .toggle:hover i + i {
+      transform: translateY(5px);
+    }
+
+    .header[data-open] .toggle:hover {
+      opacity: 0.7;
+    }
+  }
+
+  .header[data-open] .toggle i {
+    transform: rotate(45deg);
+  }
+
+  .header[data-open] .toggle i + i {
+    transform: rotate(-45deg);
+  }
+
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - var(--spacing-nav));
+    padding: 0 var(--spacing-gutter);
+    overflow-y: auto;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .menu[inert] {
+    pointer-events: none;
+  }
+
+  /* Nothing to leave room for: all the way down, to meet the menu. */
+  .header[data-open] {
+    background-size: 100%;
+  }
+
+  .header[data-open] .menu {
+    opacity: 1;
+  }
+
+  .menu > div,
+  .menu .links {
+    height: 100%;
+  }
+
+  .menu .links {
+    flex-direction: column;
+    align-items: start;
+    padding-block: 20px max(12px, env(safe-area-inset-bottom));
+    translate: 0 -8px;
+    transition: translate 0.5s var(--spring-glide);
+  }
+
+  .header[data-open] .menu .links {
+    translate: 0;
+  }
+
+  .menu .pages {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 0;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .menu .pages a {
+    padding: 10px 0;
+  }
+
+  .menu .studies {
+    align-self: stretch;
+    margin: 20px 0 auto;
+    padding-top: 14px;
+    border-top: 1px solid rgb(0 0 0 / 0.1);
+    font-size: 16px;
+    letter-spacing: -0.012em;
+  }
+
+  .menu .studies a {
+    display: block;
+    padding: 10px 0;
+    color: var(--color-subtle);
+    transition:
+      color var(--hover),
+      opacity var(--hover);
+  }
+
+  .menu .studies a[aria-current] {
+    color: var(--color-ink);
+  }
+
+  @media (hover: hover) {
+    .menu .studies a:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  .menu .studies a:active {
+    opacity: 0.55;
+    transition-duration: 0.06s;
+  }
+
+  .menu .elsewhere {
+    margin: 0 -13px;
+  }
+
+  .menu .elsewhere a {
+    width: 48px;
+    height: 48px;
+  }
+
+  .menu .elsewhere svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header * {
+    transition: none !important;
+  }
+}

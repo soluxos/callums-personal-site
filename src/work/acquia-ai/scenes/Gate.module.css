@@ -1,0 +1,646 @@
+/*
+ * One queue with a line across it. What's been asked for is on one side and what's been done is on the
+ * other. Small edits go straight through and turn into finished work as they do. Then one comes along
+ * that can't be undone: the line stops it, everything around it goes red, and it waits for a person.
+ *
+ * `--u` is one design pixel, on a scene 1440 by 760. The queue runs across, or down where it's upright:
+ * `--along-x` and `--along-y` say which, and everything's placed by how far its front edge is past the
+ * line. `--size` is how long a request is, `--space` what's left between two, and `--asks` and `--note`
+ * how long an approval is and what's left of it afterwards.
+ */
+
+.scene {
+  --u: min(100cqi / 1440, 100cqb / 760);
+  --scale: calc(2.1 * var(--u));
+  --along-x: 1;
+  --along-y: 0;
+  --size: calc(286 * var(--px));
+  --space: calc(56 * var(--u));
+  --asks: calc(640 * var(--u));
+  --note: var(--asks);
+  --card: calc(60 * var(--px));
+  --lean: calc(30 * var(--u));
+  --at-x: 50%;
+  --at-y: 50%;
+
+  /* How far the line bends when something leans on it, out of 100. */
+  --bend: 0.3;
+
+  /* Something running into it, and it throwing something out. */
+  --hit: linear(
+    0,
+    0.505,
+    0.945,
+    1.3,
+    1.558,
+    1.72,
+    1.791,
+    1.786,
+    1.72,
+    1.611,
+    1.476,
+    1.332,
+    1.19,
+    1.063,
+    0.957,
+    0.876,
+    0.821,
+    0.792,
+    0.785,
+    0.796,
+    0.821,
+    0.855,
+    0.894,
+    0.933,
+    0.969,
+    1,
+    1.025,
+    1.043,
+    1.054,
+    1.058,
+    1.057,
+    1.052,
+    1.043,
+    1.033,
+    1.023,
+    1.012,
+    1.003,
+    0.996,
+    0.99,
+    0.987,
+    0.985,
+    0.985,
+    0.99,
+    0.995,
+    1
+  );
+  --fling: linear(
+    0,
+    1.064,
+    1.919,
+    2.477,
+    2.714,
+    2.654,
+    2.363,
+    1.925,
+    1.435,
+    0.972,
+    0.601,
+    0.358,
+    0.255,
+    0.281,
+    0.408,
+    0.598,
+    0.811,
+    1.012,
+    1.174,
+    1.279,
+    1.324,
+    1.312,
+    1.257,
+    1.175,
+    1.082,
+    0.995,
+    0.925,
+    0.879,
+    0.859,
+    0.864,
+    0.888,
+    0.924,
+    0.964,
+    1.002,
+    1.033,
+    1.053,
+    1.061,
+    1.059,
+    1.049,
+    1.033,
+    1.016,
+    0.999,
+    0.986,
+    0.977,
+    0.973,
+    0.974,
+    0.979,
+    0.986,
+    1
+  );
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* The two sides ------------------------------------------------------------- */
+
+.ground {
+  --asked: var(--color-card);
+  --done: #e4f1f9;
+  --tone: var(--primary);
+
+  position: absolute;
+  inset: 0;
+  background: var(--asked);
+}
+
+.ground[data-alarm] {
+  --asked: #fbeaea;
+  --done: #f7d3d3;
+  --tone: var(--danger);
+
+  visibility: hidden;
+}
+
+.ground > i {
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: var(--done);
+}
+
+/* The line, above and below the part of it that gives. */
+.ground > i::before,
+.ground > i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: calc(50% + 235 * var(--u));
+  left: calc(-1.25 * var(--u));
+  width: calc(2.5 * var(--u));
+  background: var(--tone);
+}
+
+.ground > i::after {
+  top: calc(50% + 235 * var(--u));
+  bottom: 0;
+}
+
+/* It goes red from where it was hit, and calm again from the same place. */
+:is(
+    [data-step="hit"],
+    [data-step="ask"],
+    [data-step="reach"],
+    [data-step="hover"],
+    [data-step="press"],
+    [data-step="working"],
+    [data-step="done"],
+    [data-step="answered"]
+  )
+  .ground[data-alarm] {
+  visibility: visible;
+}
+
+[data-step="hit"] .ground[data-alarm] {
+  animation: spread 0.52s cubic-bezier(0.3, 0.3, 0.6, 1);
+}
+
+[data-step="answered"] .ground:not([data-alarm]) {
+  z-index: 1;
+  animation: spread 0.8s cubic-bezier(0.3, 0.2, 0.4, 1);
+}
+
+[data-step="answered"] .half {
+  z-index: 2;
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--at-x) var(--at-y));
+  }
+
+  to {
+    clip-path: circle(100% at var(--at-x) var(--at-y));
+  }
+}
+
+/* The line, where it gives --------------------------------------------------- */
+
+.elastic {
+  position: absolute;
+  top: calc(50% - 236 * var(--u));
+  left: 50%;
+  width: 0;
+  height: calc(472 * var(--u));
+}
+
+.elastic svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(240 * var(--u));
+  height: 100%;
+}
+
+.elastic svg[data-side="done"] {
+  left: calc(-240 * var(--u));
+}
+
+.elastic svg:last-child {
+  left: calc(-240 * var(--u));
+  width: calc(480 * var(--u));
+}
+
+.elastic path {
+  fill: var(--asked);
+  transform: scaleX(0.0001);
+}
+
+.elastic [data-side="done"] path {
+  fill: var(--done);
+}
+
+.elastic svg:last-child path {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: calc(2.5 * var(--u));
+  vector-effect: non-scaling-stroke;
+}
+
+/* Run into, then leant on, then let go. */
+:is(
+    [data-step="hit"],
+    [data-step="ask"],
+    [data-step="reach"],
+    [data-step="hover"],
+    [data-step="press"],
+    [data-step="working"],
+    [data-step="done"]
+  )
+  .elastic
+  path {
+  transform: scaleX(var(--bend));
+}
+
+:is([data-step="hit"], [data-step="ask"]) .elastic path {
+  transition: transform 1s var(--hit);
+}
+
+[data-step="answered"] .elastic path {
+  transition: transform 1.1s var(--fling);
+}
+
+/* The queue ------------------------------------------------------------------- */
+
+/* Both halves count from the line, and each is trimmed there. */
+.half {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: clip;
+}
+
+.half[data-held] {
+  overflow: visible;
+}
+
+.half[data-done] {
+  inset: 0 0 0 50%;
+}
+
+.half > ol {
+  --go: calc(var(--through) * (var(--size) + var(--space)));
+
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--along-x) * var(--go)), calc(var(--along-y) * var(--go)));
+}
+
+/* At one pace, right up to the line. */
+[data-step="flow"] .half > ol {
+  transition: transform 4.4s cubic-bezier(0.3, 0, 0.7, 0.64);
+}
+
+.half li {
+  --go: calc(
+    var(--place) * -1 * (var(--size) + var(--space)) + var(--notes, 0) *
+      (var(--note) + var(--space)) + var(--asking, 0) * (var(--asks) + var(--space))
+  );
+
+  position: absolute;
+  top: calc(50% - var(--card) / 2);
+  right: 0;
+  width: var(--size);
+  height: var(--card);
+  transform: translate(calc(var(--along-x) * var(--go)), calc(var(--along-y) * var(--go)));
+}
+
+.half[data-done] li {
+  right: 100%;
+}
+
+.half li > p,
+.half li > div:only-child {
+  height: 100%;
+}
+
+.request.request {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--px));
+  width: 100%;
+  max-width: none;
+  padding-left: calc(15 * var(--px));
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+/* Makes room for the question. */
+[data-step="ask"] .half[data-done] li {
+  transition: transform 0.8s var(--spring-glide);
+}
+
+/* Closes up again once there's nobody in the way. */
+[data-step="answered"] .half li {
+  transition: transform 0.95s 0.25s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+/* Everything else steps back while there's something to answer. */
+.half:not([data-held]) li:not([data-current]) {
+  transition: opacity 0.4s;
+}
+
+:is(
+    [data-step="hit"],
+    [data-step="ask"],
+    [data-step="reach"],
+    [data-step="hover"],
+    [data-step="press"],
+    [data-step="working"],
+    [data-step="done"]
+  )
+  .half:not([data-held])
+  li:not([data-current]) {
+  opacity: 0.45;
+}
+
+[data-step="ask"] .half[data-done] li:not([data-current]) {
+  transition:
+    opacity 0.4s,
+    transform 0.8s var(--spring-glide);
+}
+
+[data-step="answered"] .half:not([data-held]) li:not([data-current]) {
+  transition:
+    opacity 0.4s,
+    transform 0.95s 0.25s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+/* The one that stops, leaning on the line. */
+.half[data-held] li > p {
+  transform: translate(
+    calc(var(--along-x) * var(--lean) * var(--leaning, 0)),
+    calc(var(--along-y) * var(--lean) * var(--leaning, 0))
+  );
+}
+
+:is(
+    [data-step="hit"],
+    [data-step="ask"],
+    [data-step="reach"],
+    [data-step="hover"],
+    [data-step="press"],
+    [data-step="working"],
+    [data-step="done"],
+    [data-step="answered"]
+  )
+  .half[data-held]
+  li:first-child {
+  --leaning: 1;
+}
+
+:is([data-step="hit"], [data-step="ask"]) .half[data-held] li > p {
+  transition: transform 1s var(--hit);
+}
+
+/* Withdrawn: it folds away where it is, and the queue closes over it. */
+.half[data-held] li > p {
+  clip-path: inset(-2px round var(--radius-card));
+}
+
+.half[data-held] li[data-gone] > p {
+  clip-path: inset(50% 0 round var(--radius-card));
+  opacity: 0;
+  transition:
+    clip-path 0.3s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.08s 0.22s;
+}
+
+/* What it needs to know ----------------------------------------------------- */
+
+/* Placed by its back edge, just past the line. */
+.half li.answer {
+  --card: 0px;
+
+  right: auto;
+  left: 0;
+  width: var(--asks);
+}
+
+.answer > div {
+  --px: calc(1.34 * var(--u));
+  --middle: 1;
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--space);
+  display: grid;
+  align-items: center;
+  width: var(--asks);
+  height: auto !important;
+  translate: 0 calc(var(--middle) * -50%);
+}
+
+.approval,
+.outcome {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+/* Opens out of the line, and folds up to leave a note of what was said. */
+.approval {
+  z-index: 1;
+  clip-path: inset(-2px round var(--radius-card));
+}
+
+:is([data-step="flow"], [data-step="hit"]) .approval {
+  clip-path: inset(0 100% 0 0 round var(--radius-card));
+  opacity: 0;
+  transform: translateX(calc(-40 * var(--u)));
+}
+
+[data-step="ask"] .approval {
+  transition:
+    opacity 0.12s,
+    clip-path 0.7s var(--spring-glide),
+    transform 0.8s var(--spring-glide);
+}
+
+[data-step="answered"] .approval {
+  clip-path: inset(0 0 100% 0 round var(--radius-card));
+  transition: clip-path 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.outcome {
+  visibility: hidden;
+}
+
+.outcome[data-shown] {
+  visibility: visible;
+}
+
+.pointer.pointer {
+  z-index: 3;
+  top: auto;
+  right: calc(136 * var(--px));
+  bottom: calc(4 * var(--px));
+  left: auto;
+  opacity: 0;
+  transform: translate(calc(60 * var(--px)), calc(110 * var(--px)));
+}
+
+:is(
+    [data-step="reach"],
+    [data-step="hover"],
+    [data-step="press"],
+    [data-step="working"],
+    [data-step="done"]
+  )
+  .pointer.pointer {
+  opacity: 1;
+  transform: none;
+}
+
+:is([data-step="flow"], [data-step="hit"], [data-step="ask"]) .pointer.pointer {
+  transition: none;
+}
+
+[data-step="answered"] .pointer.pointer {
+  opacity: 0;
+  transform: translate(calc(16 * var(--px)), calc(22 * var(--px)));
+  transition:
+    opacity 0.2s,
+    transform 0.9s var(--spring-glide);
+}
+
+/* A tablet: half of it is narrower than an approval usually is. */
+@container (min-aspect-ratio: 1 / 1) and (max-width: 999px) {
+  .scene {
+    --u: 0.775px;
+    --scale: calc(1.62 * var(--u));
+    --bend: 0.2;
+    --lean: calc(20 * var(--u));
+    --space: calc(44 * var(--u));
+    --asks: calc(50cqi - 66 * var(--u));
+  }
+
+  .answer > div {
+    --px: calc(1.24 * var(--u));
+  }
+}
+
+/* Upright: down the card, and the line goes across it. ----------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --scale: min(100cqi / 350, 100cqb / 500);
+    --u: var(--scale);
+    --along-x: 0;
+    --along-y: 1;
+    --size: calc(60 * var(--px));
+    --space: calc(18 * var(--px));
+    --asks: calc(265 * var(--px));
+    --note: calc(137 * var(--px));
+    --lean: calc(7 * var(--px));
+    --line-y: calc(158 * var(--px));
+    --side: calc(16 * var(--px));
+    --at-y: var(--line-y);
+  }
+
+  .ground > i {
+    inset: var(--line-y) 0 -40px;
+  }
+
+  .ground > i::before {
+    top: calc(-1.25 * var(--px));
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: calc(2.5 * var(--px));
+  }
+
+  .ground > i::after {
+    content: none;
+  }
+
+  .elastic {
+    display: none;
+  }
+
+  /* It leans on the line, and the line gives a little. */
+  :is(
+      [data-step="hit"],
+      [data-step="ask"],
+      [data-step="reach"],
+      [data-step="hover"],
+      [data-step="press"],
+      [data-step="working"],
+      [data-step="done"]
+    )
+    :is(.ground > i, .half[data-done]) {
+    translate: 0 var(--lean);
+  }
+
+  :is([data-step="hit"], [data-step="ask"]) :is(.ground > i, .half[data-done]) {
+    transition: translate 1s var(--hit);
+  }
+
+  [data-step="answered"] :is(.ground > i, .half[data-done]) {
+    transition: translate 0.5s var(--spring-snap);
+  }
+
+  .half {
+    inset: 0 0 auto;
+    height: var(--line-y);
+  }
+
+  .half[data-done] {
+    inset: var(--line-y) 0 0;
+    height: auto;
+  }
+
+  .half li {
+    top: auto;
+    right: var(--side);
+    bottom: 0;
+    left: var(--side);
+    width: auto;
+  }
+
+  .half[data-done] li {
+    right: var(--side);
+    bottom: 100%;
+  }
+
+  .half li.answer {
+    top: 0;
+    right: var(--side);
+    bottom: auto;
+    left: var(--side);
+    width: auto;
+  }
+
+  .answer > div {
+    --px: var(--scale);
+    --middle: 0;
+
+    top: var(--space);
+    left: 0;
+    align-items: start;
+    width: auto;
+  }
+
+  :is([data-step="flow"], [data-step="hit"]) .approval {
+    clip-path: inset(0 0 100% 0 round var(--radius-card));
+    transform: none;
+  }
+}

@@ -1,0 +1,131 @@
+/*
+ * A book is built at the size it's read at, --large, and shrunk to stand in the row, so it's sharpest when
+ * it's closest.
+ */
+
+.scene {
+  --scale: calc(100cqi / 326);
+  --small: 1.12;
+  --large: 1.42;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--px));
+}
+
+.item {
+  position: relative;
+  width: calc(76 * var(--small) * var(--px));
+}
+
+.item[data-open] {
+  z-index: 1;
+}
+
+/* On a phone there's only room for the first three. */
+.item:nth-child(n + 4) {
+  display: none;
+}
+
+.book {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(114 * var(--small) * var(--px));
+  border-radius: calc(2 * var(--px));
+  perspective: calc(900 * var(--px));
+}
+
+.book:focus-visible {
+  outline-offset: 5px;
+}
+
+.turn {
+  --size: calc(var(--large) * var(--px));
+  --fit: calc(var(--small) / var(--large));
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  margin: calc(-57 * var(--size)) 0 0 calc(-38 * var(--size));
+  transform: rotateY(0deg) scale3d(var(--fit), var(--fit), var(--fit));
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.4, 0.05, 0.12, 1);
+}
+
+.item[data-open] .turn {
+  transform: rotateY(180deg) scale3d(1, 1, 1);
+}
+
+.book:active .turn {
+  transition-duration: 0.2s;
+}
+
+/* What's under it: which it is, or somewhere to put it. */
+.under {
+  position: relative;
+  height: calc(60 * var(--px));
+  margin: calc(28 * var(--px)) calc(-10 * var(--px)) 0;
+}
+
+.under > * {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.3s,
+    translate 0.6s var(--ease-out-soft);
+}
+
+.under > p {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: calc(15 * var(--px));
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.under > p > span {
+  display: block;
+  margin-bottom: calc(5 * var(--px));
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: calc(10.5 * var(--px));
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.under > div {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+}
+
+.item:not([data-open]) .under > div,
+.item[data-open] .under > p {
+  opacity: 0;
+  translate: 0 calc(6 * var(--px));
+}
+
+@container (width >= 460px) {
+  .scene {
+    --scale: min(100cqi / 760, 100cqb / 380);
+    --small: 1.3;
+    --large: 1.78;
+
+    gap: calc(48 * var(--px));
+  }
+
+  .item:nth-child(n + 4) {
+    display: block;
+  }
+
+  .under {
+    margin-top: calc(48 * var(--px));
+  }
+}

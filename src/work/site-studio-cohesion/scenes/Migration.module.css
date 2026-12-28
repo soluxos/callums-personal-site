@@ -1,0 +1,335 @@
+/*
+ * One website in front, real, and a wall of others behind it on a canvas (sites.js). Both are drawn
+ * in a website's own pixels (--u), 300 by 396 of them, and the script moves them together.
+ */
+
+.scene {
+  --near: min(84cqi, 83cqb * 0.7576);
+  --u: calc(var(--near) / 300);
+  --scale: calc(1.15 * var(--u));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Only there for the canvas to copy. */
+.photos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: clip;
+  font-family: var(--wrenfield-font), system-ui, sans-serif;
+  opacity: 0;
+}
+
+.photos > div {
+  position: absolute;
+  width: 310px;
+  height: 210px;
+}
+
+.front {
+  position: absolute;
+  top: calc(50% - 198 * var(--u));
+  left: calc(50% - 150 * var(--u));
+  width: var(--near);
+  height: calc(396 * var(--u));
+}
+
+/* One website --------------------------------------------------------------- */
+
+.site {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--old-ground);
+}
+
+.ground {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.ground[data-of="boxes"] {
+  background: #ffffff;
+}
+
+.ground[data-of="new"] {
+  background: var(--new-ground);
+}
+
+.site:not([data-skin="old"]) > [data-of="boxes"],
+.site[data-skin="new"] > [data-of="new"] {
+  opacity: 1;
+}
+
+.part {
+  --turn: calc(var(--i) * 110ms);
+
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.old,
+.box,
+.new {
+  position: absolute;
+  inset: 0;
+}
+
+/* Each part is boxed up in turn, then unpacked in turn. */
+.site:not([data-skin="old"]) .old {
+  opacity: 0;
+  transition: opacity 0.2s calc(var(--turn) + 0.1s);
+}
+
+.box {
+  opacity: 0;
+  scale: 0.94;
+  transition:
+    opacity 0.15s var(--turn),
+    scale 0.5s var(--spring-snap) var(--turn);
+}
+
+.site[data-skin="boxes"] .box {
+  opacity: 1;
+  scale: 1;
+}
+
+.new {
+  opacity: 0;
+  transform: translateY(calc(14 * var(--u)));
+  transition:
+    opacity 0.25s calc(var(--turn) + 0.05s),
+    transform 0.7s var(--spring-glide) calc(var(--turn) + 0.05s);
+}
+
+.site[data-skin="new"] .new {
+  opacity: 1;
+  transform: none;
+}
+
+/* As boxes ------------------------------------------------------------------ */
+
+.box {
+  display: flex;
+  align-items: flex-start;
+  inset: calc(3 * var(--u));
+  background: #ffffff;
+  box-shadow: inset 0 0 0 max(1px, calc(0.75 * var(--u))) #9fb4c6;
+  font-size: max(10px, 10 * var(--u));
+  line-height: calc(29 * var(--u));
+  white-space: nowrap;
+  color: var(--ink-black);
+}
+
+.box > span + span {
+  overflow: clip;
+  padding-right: calc(4 * var(--u));
+}
+
+.box > :first-child {
+  --px: calc(0.75 * var(--u));
+
+  align-self: flex-start;
+  width: calc(32 * var(--u));
+  height: min(100%, 29 * var(--u));
+  margin-right: calc(8 * var(--u));
+}
+
+/* As they were --------------------------------------------------------------- */
+
+.old {
+  font-family: var(--old-face);
+  font-size: max(10px, 10.5 * var(--u));
+  line-height: 1.45;
+  color: var(--old-ink);
+}
+
+.old[data-part="picture"],
+.new[data-part="picture"] {
+  overflow: clip;
+}
+
+.old[data-part="head"],
+.new[data-part="head"] {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(14 * var(--u));
+  font-size: calc(20 * var(--u));
+}
+
+.old[data-part="head"] {
+  background: linear-gradient(rgb(255 255 255 / 0.28), transparent 90%) var(--head);
+  color: var(--on-head);
+}
+
+.old[data-part="title"] {
+  font-size: calc(var(--title-size) * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--title);
+}
+
+.old[data-part="nav"] {
+  display: flex;
+  overflow: clip;
+  background: var(--nav);
+  font-size: max(10px, 10 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-nav);
+}
+
+.site:not([data-look="2"], [data-look="3"]) .old[data-part="nav"] {
+  flex-direction: column;
+}
+
+.old[data-part="nav"] span {
+  padding: calc(4.6 * var(--u)) calc(8 * var(--u));
+  border-bottom: max(1px, calc(0.6 * var(--u))) solid rgb(0 0 0 / 0.14);
+  text-decoration: underline;
+}
+
+.old[data-part="action"],
+.new[data-part="action"] {
+  display: grid;
+  place-items: center;
+}
+
+.old[data-part="action"] {
+  border-radius: calc(var(--action-round) * var(--u));
+  background: linear-gradient(rgb(255 255 255 / 0.5), transparent) var(--action);
+  box-shadow: inset 0 0 0 max(1px, calc(0.75 * var(--u))) rgb(0 0 0 / 0.3);
+  font-size: max(10px, 11 * var(--u));
+  font-weight: 700;
+  color: var(--on-action);
+}
+
+.site[data-look="1"] .old:is([data-part="title"], [data-part="head"]) {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.site[data-look="1"] .old[data-part="head"] {
+  justify-content: center;
+  font-size: calc(26 * var(--u));
+}
+
+.site[data-look="1"] .old[data-part="picture"] {
+  border: calc(4 * var(--u)) double #7a1d1d;
+}
+
+.site[data-look="2"] .old:is([data-part="title"], [data-part="words"]) {
+  text-align: center;
+}
+
+.site[data-look="2"] .old[data-part="picture"] {
+  border: calc(5 * var(--u)) solid #ffffff;
+}
+
+.site[data-look="2"] .old[data-part="nav"] {
+  justify-content: center;
+}
+
+.site[data-look="2"] .old[data-part="nav"] span,
+.site[data-look="3"] .old[data-part="nav"] span {
+  border: 0;
+}
+
+.site[data-look="2"] .old[data-part="action"] {
+  font-size: calc(17 * var(--u));
+}
+
+.site[data-look="3"] .old[data-part="title"] {
+  text-transform: uppercase;
+}
+
+.site[data-look="3"] .old[data-part="nav"] {
+  flex-wrap: wrap;
+}
+
+.site[data-look="3"] .old[data-part="nav"] span {
+  padding: calc(3 * var(--u)) calc(6 * var(--u));
+}
+
+/* As they came out, all of one brand ----------------------------------------- */
+
+.new {
+  font-family: var(--wrenfield-font), system-ui, sans-serif;
+  font-size: max(10px, 10.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: var(--on-ground);
+}
+
+.new[data-part="head"] b {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.new[data-part="nav"] {
+  display: flex;
+  gap: calc(6 * var(--u)) calc(11 * var(--u));
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  font-size: max(10px, 10.5 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site:is([data-look="0"], [data-look="1"]) .new[data-part="nav"] {
+  flex-direction: column;
+}
+
+.site[data-look="3"] .new[data-part="nav"] {
+  flex-wrap: wrap;
+  padding-block: calc(5 * var(--u));
+}
+
+.new[data-part="picture"] {
+  border-radius: 0 calc(42 * var(--u)) 0 calc(42 * var(--u));
+}
+
+/* Its headline is on the photo, which needs something darker behind it. */
+.site[data-look="3"] .new[data-part="picture"]::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(rgb(60 18 56 / 0), rgb(60 18 56 / 0.85));
+}
+
+.new[data-part="title"] {
+  font-size: calc(26 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--lead);
+}
+
+.site[data-look="3"] .new[data-part="title"] {
+  color: #ffffff;
+}
+
+.new[data-part="action"] {
+  border-radius: 0 calc(14 * var(--u)) 0 calc(14 * var(--u));
+  background: var(--lead);
+  font-size: max(10px, 12 * var(--u));
+  font-weight: 600;
+  color: var(--new-ground);
+}

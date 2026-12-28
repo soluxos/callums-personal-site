@@ -1,0 +1,309 @@
+/*
+ * Shelves on one side, the book in hand on the other. Everything is placed from the top left, in design
+ * pixels, so the book in hand can work out where it stood: --slot-x and --slot-y, the middle of its place
+ * on the shelf. It's built at the size it's held and shrunk to stand on the shelf, so it's sharpest
+ * when it's closest.
+ */
+
+.scene {
+  --scale: calc((100cqi - 28px) / 340);
+  --left: 16;
+  --top: 14;
+  /* From one shelf to the next, how wide they are, and the size of a book standing on one. */
+  --rise: 84;
+  --run: calc(308 * var(--px));
+  --small: 0.48;
+  /* From one book to the next: closer together if there's a crowd. */
+  --pitch: 41;
+  /* The middle of the book in hand. */
+  --hand-x: calc(76 * var(--px));
+  --hand-y: 442;
+  --held: 1.28;
+  /* How tall it all is, and so how far down it starts to be in the middle. */
+  --tall: 618;
+  --drop: max(0px, (100cqb - var(--tall) * var(--px)) / 2);
+
+  position: absolute;
+  inset: 14px;
+  overflow: clip;
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+/* Shelves ------------------------------------------------------------------ */
+
+.case,
+.hand {
+  position: absolute;
+  inset: var(--drop) 0 0;
+}
+
+.board {
+  position: absolute;
+  top: calc((var(--top) + var(--row) * var(--rise) + 114 * var(--small)) * var(--px));
+  left: calc(var(--left) * var(--px));
+  display: flex;
+  justify-content: space-between;
+  width: var(--run);
+  padding-top: calc(6 * var(--px));
+  border-top: calc(1.5 * var(--px)) solid var(--ink);
+  font-family: var(--mono);
+  font-size: calc(var(--label, 10) * var(--px));
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.slot,
+.held {
+  --step: min(
+    var(--pitch) * var(--px),
+    (var(--run) - 76 * var(--small) * var(--px)) / max(var(--count) - 1, 1)
+  );
+  --slot-x: calc((var(--left) + 38 * var(--small)) * var(--px) + var(--column) * var(--step));
+  --slot-y: calc(var(--top) + var(--row) * var(--rise) + 57 * var(--small));
+}
+
+.slot {
+  position: absolute;
+  top: calc((var(--slot-y) - 57 * var(--small)) * var(--px));
+  left: calc(var(--slot-x) - 38 * var(--small) * var(--px));
+  width: calc(76 * var(--small) * var(--px));
+  height: calc(114 * var(--small) * var(--px));
+  border-radius: calc(2 * var(--px));
+  transition:
+    top 0.9s cubic-bezier(0.6, 0, 0.1, 1),
+    left 0.9s cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+.slot > * {
+  transition: translate var(--up);
+}
+
+/* The gap it leaves. */
+.slot[data-out] {
+  outline: 1px dashed rgb(20 18 30 / 0.26);
+  outline-offset: -1px;
+}
+
+.slot[data-out] > * {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .slot:hover > * {
+    translate: 0 calc(-5 * var(--px));
+  }
+}
+
+.slot:active > * {
+  translate: 0 calc(-2 * var(--px));
+  transition: translate var(--down);
+}
+
+.slot:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The book in hand --------------------------------------------------------- */
+
+.hand {
+  pointer-events: none;
+  perspective: calc(1500 * var(--px));
+  perspective-origin: var(--hand-x) calc(var(--hand-y) * var(--px));
+}
+
+.held,
+.turn,
+.sway {
+  transform-style: preserve-3d;
+}
+
+.held {
+  --size: calc(var(--held) * var(--px));
+
+  position: absolute;
+  top: calc((var(--hand-y) - 57 * var(--held)) * var(--px));
+  left: calc(var(--hand-x) - 38 * var(--size));
+}
+
+.turn {
+  --fit: calc(var(--small) / var(--held));
+  /* Set back by half its thickness, so its cover starts level with the others. */
+  --shelved: translate3d(
+      calc(var(--slot-x) - var(--hand-x)),
+      calc((var(--slot-y) - var(--hand-y)) * var(--px)),
+      0
+    )
+    rotateY(0deg) scale3d(var(--fit), var(--fit), var(--fit)) translateZ(calc(-7 * var(--size)));
+
+  width: calc(76 * var(--size));
+  height: calc(114 * var(--size));
+  transform: translate3d(0, 0, 0) rotateY(-336deg) scale3d(1, 1, 1) translateZ(0);
+  transition: transform 1.3s cubic-bezier(0.3, 0.05, 0.12, 1);
+}
+
+@starting-style {
+  .turn {
+    transform: var(--shelved);
+  }
+}
+
+.held[data-back] .turn {
+  transform: var(--shelved);
+  transition: transform 0.78s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.sway {
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+.held[data-back] .sway {
+  animation: none;
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(calc(1.5 * var(--px))) rotateY(5deg);
+  }
+
+  to {
+    transform: translateY(calc(-2.5 * var(--px))) rotateY(-8deg);
+  }
+}
+
+/* Words -------------------------------------------------------------------- */
+
+.details {
+  position: absolute;
+  top: calc(var(--drop) + 362 * var(--px));
+  right: calc(14 * var(--px));
+  left: calc(16 * var(--px));
+}
+
+.words {
+  --title: 22;
+
+  height: calc(168 * var(--px));
+  margin-left: calc(140 * var(--px));
+}
+
+.words[data-new] {
+  animation: words 0.7s 0.25s var(--ease-out-soft) backwards;
+}
+
+.words blockquote {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: calc(14.5 * var(--px));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+@keyframes words {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8 * var(--px)));
+  }
+}
+
+[data-mode="still"] .words[data-new] {
+  animation: none;
+}
+
+/* Side by side, once there's room: small books and full-size words. */
+@container (width >= 560px) {
+  .scene {
+    --scale: min(100cqi / 720, 100cqb / 540);
+    --left: 28;
+    --top: 34;
+    --rise: 128;
+    --run: calc(100cqi - 332 * var(--px));
+    --small: 0.6;
+    --pitch: 51;
+    --hand-x: calc(100cqi - 140 * var(--px));
+    --hand-y: 132;
+    --held: 1.5;
+    --side: 280;
+    --under: 252;
+    --tall: 528;
+
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .details {
+    top: calc(var(--drop) + var(--under) * var(--px));
+    right: calc(22 * var(--px));
+    left: auto;
+    width: calc((var(--side) - 44) * var(--px));
+  }
+
+  .words {
+    --title: 24;
+
+    height: calc(164 * var(--px));
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .words blockquote {
+    font-size: calc(15 * var(--px));
+  }
+
+  /* Where the shelves end. */
+  .details::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--under) * -1 * var(--px) - var(--drop));
+    left: calc(-22 * var(--px));
+    height: 100cqb;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@container (width >= 800px) {
+  .scene {
+    --small: 0.66;
+    --pitch: 68;
+  }
+}
+
+@container (width >= 980px) {
+  .scene {
+    --scale: min(100cqi / 1160, 100cqb / 628);
+    --left: 44;
+    --top: 32;
+    --rise: 148;
+    --run: calc(100cqi - 472 * var(--px));
+    --small: 0.94;
+    --pitch: 84;
+    --label: 11;
+    --hand-x: calc(100cqi - 194 * var(--px));
+    --hand-y: 166;
+    --held: 1.9;
+    --side: 388;
+    --under: 322;
+    --tall: 616;
+  }
+
+  .details {
+    right: calc(44 * var(--px));
+    width: calc((var(--side) - 88) * var(--px));
+  }
+
+  .details::before {
+    left: calc(-44 * var(--px));
+  }
+
+  .words {
+    --title: 28;
+
+    height: calc(172 * var(--px));
+  }
+
+  .words blockquote {
+    font-size: calc(16 * var(--px));
+  }
+}

@@ -1,0 +1,166 @@
+/* The card's own grey, which a scene can use to blend in with it. Registered so that it can ease. */
+@property --card-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f4f6;
+}
+
+.card {
+  --card-surface: var(--color-card);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 6px;
+  height: 100%;
+  padding: var(--spacing-inset);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card-surface);
+  transition:
+    --card-surface 0.3s,
+    scale var(--up);
+}
+
+.stage {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  /* Its own, though it's the card's: this is the part that grows into a case study. */
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--card-surface);
+  user-select: none;
+}
+
+/*
+ * The one thing on the card. It's as wide as the registry says, in columns, and sits in the middle with
+ * space all round it. Whatever's drawn in here sizes itself by it.
+ */
+.object {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  /* Never much more than half the card's height either, or it's on top of its own title. */
+  width: min(
+    var(--wide) * var(--column) * var(--grow, 1),
+    0.57 * var(--height) * var(--shape),
+    var(--most, 76%)
+  );
+  aspect-ratio: var(--shape);
+  translate: -50% -50%;
+}
+
+/* A little higher, to leave room for a second line. */
+.card:has(.title[data-long]) .object {
+  top: 45%;
+}
+
+/* A phone is held closer, but its cards are smaller. */
+@media (width < 640px) {
+  .object {
+    --grow: 1.16;
+    --most: calc(100% - 4 * var(--spacing-inset));
+  }
+}
+
+.title {
+  order: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title[data-long] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+/* The whole card is the link. */
+.title a {
+  /* Tabbing to it brings the card into view, or as much of it as there is room for. */
+  scroll-margin: min(var(--height, 0px), 100svh - 200px) 0 32px;
+  outline: none;
+}
+
+.title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.meta {
+  order: 1;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Where it goes: always shown when that is another site, otherwise only once you reach for it. */
+.arrow {
+  display: inline-block;
+  margin-left: 0.36em;
+  color: var(--color-muted);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    color 0.25s,
+    opacity 0.25s,
+    transform 0.5s var(--spring-glide);
+}
+
+.arrow[data-external] {
+  opacity: 1;
+  transform: none;
+}
+
+.card:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.card:has(:focus-visible) .arrow {
+  color: var(--color-ink);
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --card-surface: var(--color-card-hover);
+  }
+
+  .card:hover .arrow {
+    color: var(--color-ink);
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover .arrow[data-external] {
+    transform: translate(1.5px, -1.5px);
+  }
+}
+
+/* Pressed: every card gives by about the same few pixels, however wide it is. */
+.card:active {
+  --card-surface: var(--color-card-press);
+  scale: calc(1 - 0.014 / var(--span, 1));
+  transition:
+    --card-surface 0.1s,
+    scale 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:active,
+  .arrow {
+    scale: none;
+    transition: none;
+  }
+}

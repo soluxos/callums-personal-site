@@ -1,0 +1,703 @@
+/*
+ * The page is 580 of its own pixels tall, and as wide as there's room for. Everything is laid out where Union's page has
+ * it; until it turns, each piece is moved to where the theme had it instead.
+ */
+
+.scene {
+  --least: 11px;
+  --scale: calc(100cqb / 636);
+  --wide: calc(100cqi - 56 * var(--px));
+  --stock-panel: calc(var(--wide) - 424 * var(--px));
+  --type-caps: 12;
+  --type-caps-small: 11.8;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: #f3f3f5;
+}
+
+/* Closer together than on the site, since it's bigger too. */
+.page small {
+  letter-spacing: 0.07em;
+}
+
+.page {
+  --head: calc(94 * var(--px));
+
+  grid-area: 1 / 1;
+  position: relative;
+  width: var(--wide);
+  height: calc(580 * var(--px));
+  overflow: clip;
+  border-radius: calc(8 * var(--px));
+  background: #ffffff;
+}
+
+/* Clipped with the page if it were on it. */
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(20 20 40 / 0.05);
+}
+
+.page[data-arriving] {
+  animation: arrive 1.15s 0.1s var(--spring-glide) backwards;
+}
+
+.page[data-leaving] {
+  animation: leave 0.85s cubic-bezier(0.6, 0, 0.75, 0.5) forwards;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(104cqi) rotate(3deg);
+  }
+}
+
+@keyframes leave {
+  to {
+    transform: translateX(-104cqi) rotate(-3deg);
+  }
+}
+
+/* The picture ----------------------------------------------------------------- */
+
+.view {
+  --k: calc(0.43 * var(--px));
+  --base-x: calc(var(--wide) / 2 + 160 * var(--px));
+  --base-y: calc(414 * var(--px));
+
+  position: absolute;
+  inset: var(--head) 0 0;
+  clip-path: inset(
+    0 calc(var(--wide) - var(--stock-panel)) calc(96 * var(--px)) calc(48 * var(--px)) round
+      calc(6 * var(--px))
+  );
+  transition: clip-path 1s var(--spring-glide);
+}
+
+.view[data-open] {
+  clip-path: inset(0);
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  background: #e6e6ea;
+  transition: opacity 0.6s 0.12s;
+}
+
+.empty svg {
+  position: absolute;
+  top: calc(195 * var(--px));
+  left: calc((48 * var(--px) + var(--stock-panel)) / 2);
+  width: calc(110 * var(--px));
+  translate: -50% -50%;
+}
+
+[data-open] > .empty {
+  opacity: 0;
+}
+
+.placeholder {
+  display: block;
+  fill: #c9c9d0;
+}
+
+.bag {
+  position: absolute;
+  translate: 0 calc(-60 * var(--k));
+  opacity: 0;
+  transition:
+    opacity 0.2s 0.35s,
+    translate 0.8s 0.35s var(--spring-snap);
+}
+
+[data-open] .bag {
+  translate: 0;
+  opacity: 1;
+}
+
+.bag > :last-child {
+  position: absolute;
+  bottom: 0;
+  left: calc(-246 * var(--k));
+  width: calc(492 * var(--k));
+}
+
+.thumbs {
+  position: absolute;
+  bottom: calc(22 * var(--px));
+  left: calc(48 * var(--px));
+  display: flex;
+  gap: calc(10 * var(--px));
+}
+
+.thumbs > div {
+  display: grid;
+  place-items: center;
+  width: calc(62 * var(--px));
+  height: calc(62 * var(--px));
+  border-radius: calc(5 * var(--px));
+  background: #efeff2;
+  transition:
+    opacity 0.2s,
+    transform 0.35s ease-in;
+}
+
+.thumbs svg {
+  width: calc(24 * var(--px));
+}
+
+.thumbs[data-turned] > div {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.arrows {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.6s 0.4s var(--ease-out-soft);
+}
+
+.arrows[data-turned] {
+  clip-path: inset(0);
+}
+
+/* The pieces ------------------------------------------------------------------- */
+
+.piece {
+  position: absolute;
+  right: 0;
+  left: 0;
+  transform: translateY(calc(var(--stock-y) * var(--px))) perspective(calc(900 * var(--px)));
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+
+.piece[data-turned] {
+  transform: translateY(0) perspective(calc(900 * var(--px))) rotateX(180deg);
+}
+
+.stock,
+.union {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.stock {
+  display: flex;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: max(var(--least), 14 * var(--px));
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #1c1c1e;
+}
+
+.stock > * {
+  flex: 1;
+}
+
+.union {
+  transform: rotateX(180deg);
+}
+
+.piece[data-piece="header"] {
+  --stock-y: -14;
+
+  top: calc(28 * var(--px));
+  height: calc(66 * var(--px));
+  background: none;
+}
+
+.piece[data-piece="header"] .union > * {
+  height: 100%;
+}
+
+.stockHeader {
+  display: flex;
+  gap: calc(24 * var(--px));
+  align-items: center;
+  height: 100%;
+  padding: 0 calc(48 * var(--px));
+  background: #ffffff;
+  color: #5b5b62;
+}
+
+.stockHeader b {
+  margin-right: calc(20 * var(--px));
+  font-size: calc(20 * var(--px));
+  color: #1c1c1e;
+}
+
+.stockHeader svg {
+  width: calc(20 * var(--px));
+  margin-left: auto;
+  fill: none;
+  stroke: #1c1c1e;
+  stroke-width: 1.4;
+}
+
+.announcement {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(28 * var(--px));
+  transform: translateY(-101%);
+  transition: transform 0.7s 0.25s var(--spring-glide);
+}
+
+.announcement[data-turned] {
+  transform: none;
+}
+
+.announcement > * {
+  height: 100%;
+}
+
+/* The panel -------------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  top: calc(118 * var(--px));
+  left: calc(24 * var(--px));
+  width: calc(352 * var(--px));
+  height: calc(438 * var(--px));
+  background: #ffffff;
+  transform: translate(var(--stock-panel), calc(-24 * var(--px)));
+  transition: transform 0.95s var(--spring-glide);
+}
+
+.panel[data-moved] {
+  transform: none;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.panel[data-lifted]::before {
+  opacity: 1;
+}
+
+.panel .piece {
+  right: calc(30 * var(--px));
+  left: calc(30 * var(--px));
+}
+
+.piece[data-piece="name"] {
+  --stock-y: -12;
+
+  z-index: 1;
+  top: 0;
+  height: calc(92 * var(--px));
+}
+
+.panel .piece[data-piece="name"] {
+  right: 0;
+  left: 0;
+}
+
+.piece[data-piece="name"] .stock {
+  padding: 0 calc(30 * var(--px));
+}
+
+.piece[data-piece="name"] .union > * {
+  height: 100%;
+}
+
+.title {
+  font-size: calc(30 * var(--px));
+}
+
+.piece[data-piece="size"] {
+  --stock-y: -58;
+
+  top: calc(112 * var(--px));
+  height: calc(76 * var(--px));
+}
+
+.price {
+  font-size: calc(19 * var(--px));
+}
+
+.piece[data-piece="grind"] {
+  --stock-y: -72;
+
+  top: calc(188 * var(--px));
+  height: calc(118 * var(--px));
+}
+
+.piece[data-piece="grind"] .union {
+  display: grid;
+  align-content: center;
+  border-block: calc(1.2 * var(--px)) solid var(--purple-rule);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--px));
+}
+
+.options span {
+  width: 100%;
+  font-size: max(var(--least), 13 * var(--px));
+  color: #6c6c74;
+}
+
+.options i {
+  padding: calc(8 * var(--px)) calc(16 * var(--px));
+  border: calc(1 * var(--px)) solid #cfcfd6;
+  border-radius: calc(20 * var(--px));
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.options i[data-active] {
+  border-color: #1c1c1e;
+  background: #1c1c1e;
+  color: #ffffff;
+}
+
+.piece[data-piece="buy"] {
+  --stock-y: -66;
+
+  top: calc(326 * var(--px));
+  height: calc(50 * var(--px));
+}
+
+.cart {
+  display: flex;
+  gap: calc(10 * var(--px));
+  height: 100%;
+}
+
+.cart > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(8 * var(--px));
+  font-style: normal;
+}
+
+.cart i {
+  gap: calc(14 * var(--px));
+  width: calc(96 * var(--px));
+  border: calc(1 * var(--px)) solid #cfcfd6;
+}
+
+.cart span {
+  color: #8c8c94;
+}
+
+.cart b {
+  flex: 1;
+  background: #1c1c1e;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.piece[data-piece="about"] {
+  --stock-y: -60;
+
+  top: calc(388 * var(--px));
+  height: calc(34 * var(--px));
+}
+
+.describe {
+  color: #6c6c74;
+}
+
+.about {
+  font-size: max(var(--least), 17 * var(--px));
+  font-weight: 650;
+  line-height: calc(34 * var(--px));
+}
+
+/* Whoever's doing the work, from the top left of the page. */
+
+.pointer {
+  position: absolute;
+  top: calc(50% - 290 * var(--px));
+  left: calc(50% - var(--wide) / 2);
+  opacity: 0;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  transition:
+    transform 0.5s var(--spring-glide),
+    opacity 0.3s;
+}
+
+.pointer[data-working] {
+  opacity: 1;
+}
+
+.pointer,
+.pointer[data-step="done"] {
+  --x: 640;
+  --y: 330;
+}
+
+.pointer[data-step="photo"] {
+  --x: 450;
+  --y: 300;
+}
+
+.pointer[data-step="panel"] {
+  --x: 330;
+  --y: 200;
+}
+
+.pointer[data-step="about"] {
+  --x: 250;
+  --y: 524;
+}
+
+.pointer[data-step="buy"] {
+  --x: 190;
+  --y: 470;
+}
+
+.pointer[data-step="grind"] {
+  --x: 250;
+  --y: 370;
+}
+
+.pointer[data-step="size"] {
+  --x: 210;
+  --y: 274;
+}
+
+.pointer[data-step="name"] {
+  --x: 260;
+  --y: 172;
+}
+
+.pointer[data-step="header"] {
+  --x: 560;
+  --y: 60;
+}
+
+.click {
+  animation: click 0.5s;
+}
+
+@keyframes click {
+  35% {
+    transform: scale(0.82);
+  }
+}
+
+/* Medium: less room for the picture */
+
+@container (width < 1000px) {
+  .scene {
+    --scale: min(100cqi / 860, 100cqb / 620);
+    --wide: calc(100cqi - 40 * var(--px));
+    --stock-panel: calc(var(--wide) - 400 * var(--px));
+  }
+
+  .piece[data-piece="header"] .union > * > :nth-child(2) {
+    display: none;
+  }
+
+  .page small {
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Narrow: the picture, then the panel ----------------------------------------------- */
+
+@container (width < 640px) {
+  .scene {
+    --least: 10px;
+    --scale: min(100cqi / 343, 100cqb / 560);
+    --wide: calc(311 * var(--px));
+  }
+
+  .page {
+    --head: calc(72 * var(--px));
+
+    height: calc(528 * var(--px));
+  }
+
+  .view {
+    --k: calc(0.204 * var(--px));
+    --base-x: calc(155 * var(--px));
+    --base-y: calc(172 * var(--px));
+
+    bottom: calc(270 * var(--px));
+    clip-path: inset(0 calc(16 * var(--px)) calc(14 * var(--px)) round calc(6 * var(--px)));
+  }
+
+  .empty svg {
+    top: 46%;
+    left: 50%;
+    width: calc(70 * var(--px));
+  }
+
+  .thumbs {
+    display: none;
+  }
+
+  .arrows {
+    bottom: calc(270 * var(--px));
+    scale: 0.74;
+    transform-origin: 100% 100%;
+  }
+
+  .piece[data-piece="header"] {
+    --stock-y: -12;
+
+    top: calc(24 * var(--px));
+    height: calc(48 * var(--px));
+  }
+
+  .piece[data-piece="header"] .union > * {
+    padding: 0 calc(16 * var(--px));
+  }
+
+  .piece[data-piece="header"] .union > * > :first-child {
+    width: calc(56 * var(--px));
+  }
+
+  .piece[data-piece="header"] .union > * > :nth-child(2),
+  .stockHeader span {
+    display: none;
+  }
+
+  .stockHeader {
+    padding: 0 calc(16 * var(--px));
+  }
+
+  .announcement {
+    height: calc(24 * var(--px));
+  }
+
+  .panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(270 * var(--px));
+    transform: none;
+  }
+
+  .panel::before {
+    display: none;
+  }
+
+  .panel .piece {
+    right: calc(16 * var(--px));
+    left: calc(16 * var(--px));
+  }
+
+  .piece[data-piece="name"] {
+    --stock-y: -12;
+
+    height: calc(62 * var(--px));
+  }
+
+  .piece[data-piece="name"] .union > * {
+    --name-size: 22;
+  }
+
+  .piece[data-piece="name"] .stock {
+    padding: 0 calc(16 * var(--px));
+  }
+
+  .title {
+    font-size: calc(22 * var(--px));
+  }
+
+  .piece[data-piece="size"] {
+    --stock-y: -36;
+
+    top: calc(68 * var(--px));
+    height: calc(56 * var(--px));
+  }
+
+  .piece[data-piece="size"] .union > * {
+    scale: 0.86;
+  }
+
+  .price {
+    font-size: max(var(--least), 16 * var(--px));
+  }
+
+  .piece[data-piece="grind"] {
+    --stock-y: -42;
+
+    top: calc(124 * var(--px));
+    height: calc(80 * var(--px));
+  }
+
+  .options i {
+    padding: calc(6 * var(--px)) calc(14 * var(--px));
+  }
+
+  .piece[data-piece="buy"] {
+    --stock-y: -34;
+
+    top: calc(212 * var(--px));
+    height: calc(46 * var(--px));
+  }
+
+  .piece[data-piece="about"] {
+    display: none;
+  }
+
+  .pointer {
+    top: calc(50% - 264 * var(--px));
+  }
+
+  .pointer,
+  .pointer[data-step="done"] {
+    --x: 230;
+    --y: 330;
+  }
+
+  .pointer[data-step="photo"] {
+    --x: 180;
+    --y: 150;
+  }
+
+  .pointer[data-step="panel"],
+  .pointer[data-step="about"],
+  .pointer[data-step="buy"] {
+    --x: 130;
+    --y: 492;
+  }
+
+  .pointer[data-step="grind"] {
+    --x: 200;
+    --y: 420;
+  }
+
+  .pointer[data-step="size"] {
+    --x: 170;
+    --y: 350;
+  }
+
+  .pointer[data-step="name"] {
+    --x: 220;
+    --y: 290;
+  }
+
+  .pointer[data-step="header"] {
+    --x: 150;
+    --y: 50;
+  }
+}

@@ -1,0 +1,327 @@
+/* The sites built for prospects. Each page is drawn in its own pixels (--u), 320 by 540 of them. */
+
+.page {
+  --ink: #111214;
+  --paper: #ffffff;
+  --tint: #111214;
+  --on-tint: #ffffff;
+  --side: calc(18 * var(--u));
+
+  position: relative;
+  width: calc(320 * var(--u));
+  height: calc(540 * var(--u));
+  overflow: clip;
+  background: #ffffff;
+  font-family: var(--face), system-ui, sans-serif;
+  font-size: max(11px, 15 * var(--u));
+  line-height: 1.35;
+  color: var(--ink);
+  transition: background 0.3s;
+}
+
+.page[data-begun] {
+  background: var(--paper);
+}
+
+.page[data-brand="northfold"] {
+  --face: var(--northfold-font);
+  --paper: #f3f3f0;
+}
+
+.page[data-brand="nursery"] {
+  --face: var(--nursery-font);
+  --ink: #17352a;
+  --paper: #fdf8f2;
+  --tint: #17352a;
+  --on-tint: #ffd9dc;
+}
+
+.page[data-brand="farm"] {
+  --face: var(--farm-font);
+  --ink: #1f2a16;
+  --paper: #f6f1df;
+  --tint: #f2c230;
+  --on-tint: #1f2a16;
+}
+
+/* Putting a page together -------------------------------------------------- */
+
+/* All there is to a new page. */
+.empty {
+  --px: calc(1.3 * var(--u));
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 0.15s,
+    scale 0.3s;
+}
+
+.page[data-begun] .empty {
+  opacity: 0;
+  scale: 0.8;
+}
+
+.header,
+.inside {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.inside {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  transform: translateY(calc(64 * var(--u))) scale(0.95);
+  transition:
+    opacity 0.15s,
+    transform 0.65s var(--spring-glide);
+}
+
+.page[data-begun] .header,
+.section[data-down] .inside {
+  opacity: 1;
+  transform: none;
+}
+
+/* Site Studio's own frame, there only while something lands. */
+.placed {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  outline: calc(3 * var(--u)) solid var(--blue);
+  outline-offset: calc(-3 * var(--u));
+}
+
+.placed.placed > * {
+  --px: calc(1.1 * var(--u));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(42 * var(--u));
+  height: calc(38 * var(--u));
+}
+
+.section[data-fresh] .placed {
+  animation: placed 0.95s ease-out both;
+}
+
+@keyframes placed {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sections ----------------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  height: calc(44 * var(--u));
+  padding: 0 var(--side);
+  font-size: max(11px, 14 * var(--u));
+}
+
+.header b {
+  margin-right: auto;
+  font-size: calc(18 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.header [data-here] {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, calc(1.5 * var(--u)));
+  text-underline-offset: 0.3em;
+}
+
+.section {
+  position: relative;
+  height: calc(var(--h) * var(--u));
+}
+
+.page h4 {
+  font-size: calc(34 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.text p {
+  text-wrap: pretty;
+}
+
+.text h4 + p {
+  margin-top: calc(8 * var(--u));
+}
+
+.section[data-is="cover"] .text {
+  position: absolute;
+  right: var(--side);
+  bottom: calc(16 * var(--u));
+  left: var(--side);
+  color: #ffffff;
+}
+
+.section[data-is="words"] .text,
+.section[data-is="band"] .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0 var(--side);
+}
+
+.section[data-is="words"] p:only-child {
+  font-size: calc(19 * var(--u));
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.section[data-is="band"] .inside {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.section[data-is="band"] p:only-child {
+  font-size: calc(19 * var(--u));
+  line-height: 1.2;
+}
+
+.section[data-is="grid"] .inside {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: calc(10 * var(--u));
+  padding: 0 var(--side) calc(10 * var(--u));
+}
+
+.section[data-is="grid"] figure {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--u));
+}
+
+.section[data-is="grid"] figure > div {
+  position: relative;
+  flex: 1;
+  overflow: clip;
+}
+
+.section[data-is="rows"] .inside {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--side) calc(12 * var(--u));
+}
+
+.line {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  border-top: max(1px, calc(1 * var(--u))) solid currentcolor;
+  font-size: calc(17 * var(--u));
+  white-space: nowrap;
+}
+
+.line b {
+  font-weight: 500;
+}
+
+.line span {
+  margin-left: auto;
+  font-size: max(11px, 15 * var(--u));
+}
+
+.line i {
+  position: relative;
+  width: calc(50 * var(--u));
+  height: calc(36 * var(--u));
+  overflow: clip;
+}
+
+.section[data-is="foot"] .inside {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--side);
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.section[data-is="foot"] b {
+  font-size: calc(18 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Northfold: straight edges, everything hard left. */
+.page[data-brand="northfold"] .section[data-is="cover"] h4 {
+  font-size: calc(43 * var(--u));
+}
+
+.page[data-brand="northfold"] .section[data-is="words"] h4 {
+  font-size: calc(50 * var(--u));
+}
+
+/* Hollow Nursery: centred, with arched pictures. */
+.page[data-brand="nursery"] :is(h4, .header b, .section[data-is="foot"] b, .line b) {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.page[data-brand="nursery"] .text {
+  align-items: center;
+  text-align: center;
+}
+
+.page[data-brand="nursery"] .section[data-is="cover"] h4 {
+  font-size: calc(42 * var(--u));
+}
+
+.page[data-brand="nursery"] figure > div {
+  border-radius: calc(100 * var(--u)) calc(100 * var(--u)) 0 0;
+}
+
+.page[data-brand="nursery"] figcaption {
+  text-align: center;
+}
+
+.page[data-brand="nursery"] .section[data-is="grid"] .inside {
+  padding-top: calc(12 * var(--u));
+}
+
+.page[data-brand="nursery"] .section[data-is="foot"] .inside {
+  justify-content: center;
+}
+
+/* Marsh Farm: big, bold and close together. */
+.page[data-brand="farm"] h4 {
+  font-size: calc(43 * var(--u));
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.page[data-brand="farm"] :is(.header b, .section[data-is="foot"] b, .line b) {
+  font-weight: 800;
+}
+
+.page[data-brand="farm"] .section[data-is="cover"]:not(:has(h4)) .inside {
+  margin: 0 var(--side) calc(10 * var(--u));
+}
+
+.page[data-brand="farm"] .section[data-is="band"]:has(h4) .inside {
+  background: none;
+  color: var(--ink);
+}

@@ -1,0 +1,299 @@
+/*
+ * One page, three stops. --details is how tall the first part is, and the second fills the scene. The
+ * photo of the farm came from the site, and it's only sharp up to about this size (--land).
+ */
+
+.scene {
+  --least: 11px;
+  --scale: min(100cqi / 696, 100cqb / 900);
+  --details: calc(452 * var(--px));
+  --land: min(60cqb, 591px);
+  --long: calc(var(--details) + 100cqb + var(--land));
+  --stop: 0px;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--cream);
+}
+
+.scene[data-stop="1"] {
+  --stop: var(--details);
+}
+
+.scene[data-stop="2"] {
+  --stop: calc(var(--details) + var(--land));
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--page) * -1 * var(--long) - var(--stop)));
+  transition: transform 1.5s cubic-bezier(0.62, 0.02, 0.12, 1);
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--page) * var(--long)) 0 auto;
+}
+
+.microlot {
+  position: relative;
+  height: 100cqb;
+}
+
+/* What's in it ------------------------------------------------------------------ */
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: var(--details);
+  padding: calc(22 * var(--px)) calc(20 * var(--px));
+  background: var(--rust);
+  color: #ffffff;
+}
+
+.details > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: calc(24 * var(--px));
+  opacity: 0;
+  transform: translateY(calc(34 * var(--px)));
+}
+
+.details[data-seen] > div {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s calc(0.75s + var(--index) * 0.12s),
+    transform 1s calc(0.75s + var(--index) * 0.12s) var(--spring-glide);
+}
+
+.details dt {
+  margin-right: -0.115em;
+  font-size: max(var(--least), 15 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+}
+
+.details dd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--px));
+  height: calc(62 * var(--px));
+  color: #f7e2d2;
+}
+
+.details dd > svg:not([style]) {
+  width: calc(48 * var(--px));
+  height: calc(58 * var(--px));
+}
+
+.details .not {
+  opacity: 0.32;
+}
+
+.details dd > span {
+  font-size: calc(88 * var(--px));
+  /* As if it's being written. */
+  clip-path: inset(-20% 100% -20% -10%);
+}
+
+.details[data-seen] dd > span {
+  clip-path: inset(-20% -10% -20% -10%);
+  transition: clip-path 0.9s 1.15s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+/* The bag it comes in -------------------------------------------------------------- */
+
+.microlot {
+  --k: calc(0.9 * var(--px));
+
+  background: linear-gradient(var(--cream), #f1eee4);
+}
+
+/* On the bottom edge, so it's still there once the farm is. */
+.bag {
+  position: absolute;
+  top: calc(100cqb - 14 * var(--px));
+  left: 50%;
+}
+
+.bag > :last-child {
+  position: absolute;
+  bottom: 0;
+  left: calc(-246 * var(--k));
+  width: calc(492 * var(--k));
+}
+
+.about {
+  position: absolute;
+  top: calc(44 * var(--px));
+  right: calc(64 * var(--px));
+  left: calc(64 * var(--px));
+  text-align: center;
+}
+
+.about h4 {
+  margin-bottom: calc(10 * var(--px));
+  font-size: calc(26 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+}
+
+.about p {
+  font-size: max(var(--least), 17 * var(--px));
+  line-height: 1.42;
+  text-wrap: balance;
+  color: #5f5b5b;
+}
+
+.about > *,
+.story > * {
+  opacity: 0;
+  transform: translateY(calc(26 * var(--px)));
+}
+
+[data-seen] > :is(.about, .story) > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s 0.75s,
+    transform 1s 0.75s var(--spring-glide);
+}
+
+[data-seen] > :is(.about, .story) > :last-child {
+  transition-delay: 0.87s;
+}
+
+/* And the farm whose name is on it ---------------------------------------------------- */
+
+.farm {
+  position: relative;
+  overflow: clip;
+  height: var(--land);
+  background: #17110d;
+  color: #ffffff;
+}
+
+/* Comes to rest after the page does. */
+.photo {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-22%);
+  transition: transform 2s cubic-bezier(0.42, 0.02, 0.14, 1);
+}
+
+[data-seen] > .photo {
+  transform: none;
+}
+
+.farm::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(18 12 8 / 0.94) 12%,
+    rgb(18 12 8 / 0.7) 32%,
+    transparent 60%
+  );
+}
+
+.story {
+  position: absolute;
+  z-index: 1;
+  right: calc(40 * var(--px));
+  bottom: calc(34 * var(--px));
+  left: calc(40 * var(--px));
+}
+
+.story small {
+  display: block;
+  margin-bottom: calc(14 * var(--px));
+  font-size: max(var(--least), 15 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+}
+
+.story p {
+  font-size: calc(20 * var(--px));
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.story span {
+  white-space: nowrap;
+}
+
+/* A phone: the same page, drawn larger for how wide it is ------------------------------- */
+
+@container (width < 480px) {
+  .scene {
+    --least: 10px;
+    --scale: min(100cqi / 400, 100cqb / 648);
+    --details: calc(364 * var(--px));
+  }
+
+  .details {
+    padding: calc(14 * var(--px)) calc(8 * var(--px));
+  }
+
+  .details > div {
+    gap: calc(16 * var(--px));
+  }
+
+  .details dt {
+    font-size: max(var(--least), 12.5 * var(--px));
+    letter-spacing: 0.08em;
+  }
+
+  .details dd {
+    zoom: 0.72;
+    gap: calc(20 * var(--px));
+  }
+
+  .microlot {
+    --k: calc(0.62 * var(--px));
+  }
+
+  .bag {
+    top: calc(100cqb - 10 * var(--px));
+  }
+
+  .about {
+    top: calc(28 * var(--px));
+    right: calc(22 * var(--px));
+    left: calc(22 * var(--px));
+  }
+
+  .about h4 {
+    margin-bottom: calc(7 * var(--px));
+    font-size: calc(22 * var(--px));
+  }
+
+  .about p {
+    font-size: max(var(--least), 15.5 * var(--px));
+  }
+
+  .story {
+    right: calc(24 * var(--px));
+    bottom: calc(26 * var(--px));
+    left: calc(24 * var(--px));
+  }
+
+  .story small {
+    margin-bottom: calc(10 * var(--px));
+    font-size: max(var(--least), 13 * var(--px));
+  }
+
+  .story p {
+    font-size: max(var(--least), 17.5 * var(--px));
+  }
+}

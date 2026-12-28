@@ -1,0 +1,77 @@
+/*
+ * 20 months, then 56, drawn to the same scale. The colours are the two that Site Studio gives its own
+ * elements.
+ */
+
+.years {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 72px;
+  padding: 72px var(--spacing-inset) var(--spacing-inset);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: 20fr 56fr;
+  gap: 4px;
+  align-self: center;
+}
+
+.jobs > section {
+  min-width: 0;
+}
+
+.jobs > section::before {
+  content: "";
+  display: block;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  background: #fec231;
+}
+
+.jobs > section + section::before {
+  background: #0e68a7;
+}
+
+.years h3 {
+  font-weight: 500;
+}
+
+.jobs p,
+.years dt {
+  max-width: 24em;
+  font-size: 12px;
+  text-wrap: balance;
+  color: var(--color-muted);
+}
+
+.years dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--wide);
+}
+
+.years dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.years dd {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+@container (width >= 1000px) {
+  .years dl {
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  }
+}

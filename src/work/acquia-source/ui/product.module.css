@@ -1,0 +1,173 @@
+/* Four products, four navigations. Nothing here is shared, which is rather the point. */
+
+.nav {
+  position: relative;
+  display: flex;
+  height: 100%;
+  font-size: calc(13.5 * var(--px));
+  white-space: nowrap;
+}
+
+.nav header {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+}
+
+.nav header svg {
+  width: calc(20 * var(--px));
+  height: calc(20 * var(--px));
+  flex: none;
+}
+
+.nav header b {
+  font-size: calc(14.5 * var(--px));
+  font-weight: 700;
+}
+
+.nav li {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--px));
+}
+
+/* Hosting: a dark column. */
+.nav[data-kind="side"] {
+  flex-direction: column;
+  gap: calc(14 * var(--px));
+  width: calc(184 * var(--px));
+  padding: calc(18 * var(--px)) 0;
+  background: #1b2430;
+  color: #a7b4c2;
+}
+
+.nav[data-kind="side"] header {
+  padding: 0 calc(18 * var(--px));
+  color: #ffffff;
+}
+
+.nav[data-kind="side"] header svg {
+  color: #46d39a;
+}
+
+.nav[data-kind="side"] li {
+  height: calc(38 * var(--px));
+  padding: 0 calc(18 * var(--px)) 0 calc(20 * var(--px));
+}
+
+.nav[data-kind="side"] li[data-active] {
+  background: #2a3645;
+  box-shadow: inset calc(3 * var(--px)) 0 0 #46d39a;
+  color: #ffffff;
+}
+
+/* Site building: tabs along the top. */
+.nav[data-kind="tabs"] {
+  align-items: stretch;
+  gap: calc(28 * var(--px));
+  height: calc(56 * var(--px));
+  padding: 0 calc(22 * var(--px));
+  border-bottom: var(--hairline) solid #e4dff0;
+  background: #ffffff;
+  color: #6a6280;
+}
+
+.nav[data-kind="tabs"] header {
+  color: #4a2d96;
+}
+
+.nav[data-kind="tabs"] ul {
+  display: flex;
+  gap: calc(22 * var(--px));
+}
+
+.nav[data-kind="tabs"] li {
+  position: relative;
+  height: 100%;
+}
+
+.nav[data-kind="tabs"] li[data-active] {
+  font-weight: 600;
+  color: #4a2d96;
+}
+
+.nav[data-kind="tabs"] li[data-active]::after {
+  content: "";
+  position: absolute;
+  inset: auto calc(-4 * var(--px)) 0;
+  height: calc(3 * var(--px));
+  background: #7b4fe0;
+}
+
+/* The DAM: big icons with their names underneath. */
+.nav[data-kind="rail"] {
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  width: calc(88 * var(--px));
+  padding: calc(16 * var(--px)) 0;
+  border-right: var(--hairline) solid #eadfd5;
+  background: #fbf6f1;
+  color: #7d6a5b;
+}
+
+.nav[data-kind="rail"] header {
+  flex-direction: column;
+  gap: calc(3 * var(--px));
+  color: #c2571b;
+}
+
+.nav[data-kind="rail"] ul {
+  display: grid;
+  gap: calc(4 * var(--px));
+}
+
+.nav[data-kind="rail"] li {
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(4 * var(--px));
+  width: calc(72 * var(--px));
+  height: calc(56 * var(--px));
+  border-radius: calc(12 * var(--px));
+  font-size: calc(12 * var(--px));
+}
+
+.nav[data-kind="rail"] li[data-active] {
+  background: #f3d9c6;
+  color: #9a3f0d;
+}
+
+/* Web Governance: one solid bar. */
+.nav[data-kind="bar"] {
+  align-items: center;
+  gap: calc(20 * var(--px));
+  height: calc(56 * var(--px));
+  padding: 0 calc(22 * var(--px));
+  background: #0a6b62;
+  color: #c4e6e0;
+}
+
+.nav[data-kind="bar"] header {
+  color: #ffffff;
+}
+
+.nav[data-kind="bar"] header svg {
+  color: #ffd166;
+}
+
+.nav[data-kind="bar"] ul {
+  display: flex;
+  gap: calc(6 * var(--px));
+}
+
+.nav[data-kind="bar"] li {
+  height: calc(32 * var(--px));
+  padding: 0 calc(10 * var(--px));
+  border-radius: calc(3 * var(--px));
+}
+
+.nav[data-kind="bar"] li[data-active] {
+  background: #ffffff;
+  font-weight: 600;
+  color: #0a6b62;
+}

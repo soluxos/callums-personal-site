@@ -1,0 +1,439 @@
+/*
+ * A post: one column, down the middle of the page. Everything is as wide as the text: pictures, code, and the
+ * posts to read after it.
+ */
+.page {
+  --body: #404044;
+
+  padding: calc(var(--spacing-nav) + 56px) var(--spacing-gutter) var(--spacing-gutter);
+}
+
+.page > div {
+  container-type: inline-size;
+  max-width: 544px;
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 48px;
+}
+
+.heading h1 {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.heading p {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.heading ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.heading li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.5em;
+}
+
+.more {
+  padding-top: 104px;
+}
+
+.more h2 {
+  padding-bottom: 12px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+@media (width >= 672px) {
+  .page {
+    padding-top: calc(var(--spacing-nav) + 88px);
+  }
+}
+
+/* What to read next --------------------------------------------------------- */
+
+/*
+ * Only words, on the page itself. A card comes up under the one you're about to open, a little wider than
+ * its text so that the text stays on its column.
+ */
+.list {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  --surface: transparent;
+
+  position: relative;
+  display: grid;
+  gap: 8px 32px;
+  margin-inline: calc(-1 * var(--spacing-inset));
+  padding: 16px var(--spacing-inset);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  transition:
+    background-color 0.2s,
+    scale var(--up);
+}
+
+.row > div {
+  display: grid;
+  gap: 6px;
+}
+
+.row :is(h2, h3) {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.row a {
+  outline: none;
+}
+
+/* The whole row is the link. */
+.row a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row a span {
+  display: inline-block;
+  margin-left: 0.3em;
+  color: var(--color-muted);
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity 0.25s,
+    translate 0.5s var(--spring-glide);
+}
+
+.row div > p {
+  max-width: 32em;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--body);
+}
+
+.when {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  /* As tall as a line of the title it's next to. */
+  line-height: 25px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.when span {
+  color: var(--color-ink);
+}
+
+.row:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+
+  a span {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@media (hover: hover) {
+  .row:hover {
+    --surface: var(--color-card);
+
+    a span {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+}
+
+.row:active {
+  --surface: var(--color-card-hover);
+
+  scale: 0.994;
+  transition:
+    background-color 0.06s,
+    scale var(--down);
+}
+
+/* The date goes at the end of the line, once there's a line to go at the end of. */
+@container (width >= 460px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* A post -------------------------------------------------------------------- */
+
+.body {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: var(--body);
+}
+
+.body > * + * {
+  margin-top: 1.1em;
+}
+
+.body > :is(figure, pre) {
+  margin-block: 36px;
+}
+
+.body figure > div {
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.body figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
+}
+
+.body :is(p, li) {
+  text-wrap: pretty;
+}
+
+.body :is(h2, h3) {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.body h2 {
+  margin-top: 48px;
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.body h3 {
+  margin-top: 32px;
+}
+
+.body :is(h2, h3) + * {
+  margin-top: 0.6em;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+/* Links can be as long as a line here, so they have to be able to break. */
+.body a {
+  white-space: normal;
+}
+
+.body strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.body em {
+  font-style: italic;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  color: var(--color-ink);
+  transition:
+    text-decoration-color var(--hover),
+    opacity var(--hover);
+}
+
+.link:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentcolor;
+  }
+}
+
+.body :is(ul, ol) {
+  display: grid;
+  gap: 0.4em;
+  padding-left: 1.5em;
+}
+
+.body ul {
+  list-style: disc;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body li {
+  padding-left: 0.2em;
+}
+
+.body li::marker {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.body li > * + * {
+  margin-top: 0.4em;
+}
+
+.body blockquote {
+  display: grid;
+  gap: 0.6em;
+  margin-block: 32px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.body hr {
+  width: 32px;
+  margin-block: 40px;
+  border-top: 1px solid rgb(0 0 0 / 0.2);
+}
+
+/* In one piece, unless it's longer than a whole line. */
+.body code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  border-radius: 4px;
+  background: var(--color-card);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.87em;
+  letter-spacing: 0;
+  color: var(--color-ink);
+}
+
+.body pre {
+  padding: 20px var(--spacing-inset);
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  line-height: 1.6;
+}
+
+.body pre code {
+  display: block;
+  width: max-content;
+  max-width: none;
+  padding: 0;
+  overflow-wrap: normal;
+  line-height: inherit;
+  background: none;
+}
+
+/* Before there are any ------------------------------------------------------ */
+
+.blank {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.blank > p {
+  position: absolute;
+  bottom: var(--spacing-inset);
+  left: var(--spacing-inset);
+}
+
+/* The same sheet that a post is written on, and drawn as if its card were 340 wide. */
+.sheet {
+  --px: calc(100cqi / 340);
+
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  display: grid;
+  gap: calc(8 * var(--px));
+  align-content: start;
+  width: calc(186 * var(--px));
+  height: calc(216 * var(--px));
+  padding: calc(22 * var(--px)) calc(20 * var(--px));
+  border: 1px solid rgb(0 0 0 / 0.06);
+  border-radius: 4px;
+  background: #ffffff;
+  translate: -50% -50%;
+}
+
+.sheet > p {
+  display: flex;
+  align-items: center;
+  height: calc(18 * var(--px));
+  margin-bottom: calc(8 * var(--px));
+  font-size: calc(13 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: pre;
+}
+
+/* Where the next letter goes. It only blinks while nothing's being typed. */
+.sheet i {
+  width: 1.5px;
+  height: calc(15 * var(--px));
+  margin-left: 1px;
+  background: var(--color-focus);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.sheet i[data-typing] {
+  animation: none;
+}
+
+.sheet span {
+  height: calc(5 * var(--px));
+  border-radius: 1px;
+  background: #ededf0;
+}
+
+.sheet span:last-child {
+  width: 58%;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,738 @@
+/*
+ * Four menus fill the stage, a quarter each. A fifth opens in the middle and moves them aside. In the
+ * end it goes to the left and they're off the side, with its product where they were.
+ *
+ * --n       one pixel of the new navigation
+ * --nav     how wide it is
+ * --quarter how wide each of the others starts out, and --beside what each has left once it's open
+ *
+ * Everything in the old menus has two addresses, home and in the navigation, both worked out here.
+ */
+.scene {
+  --scale: min(100cqi / 1440, 100cqb / 760);
+  --n: calc(1.25 * var(--scale));
+  --nav: calc(240 * var(--n));
+  --nav-x: calc((100cqi - var(--nav)) / 2);
+  --quarter: 25cqi;
+  --beside: calc((100cqi - var(--nav)) / 4);
+  --nav-y: calc(14 * var(--n));
+  /* As far down as "Users and teams" is, so they only have to go across. */
+  --users: calc(var(--nav-y) + 456 * var(--n));
+  /* How much smaller everything is once it's in. */
+  --shrink: 0.6;
+  --doors: 0.85s cubic-bezier(0.7, 0, 0.16, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* It has the whole stage to cross, so it takes a little longer. */
+.scene[data-step="leave"] {
+  --doors: 1.2s cubic-bezier(0.7, 0, 0.16, 1);
+}
+
+/* The four ------------------------------------------------------------------- */
+
+.plate,
+.items {
+  --shut: calc(var(--column) * var(--quarter));
+  --open: calc(var(--column) * var(--beside) + var(--side) * var(--nav));
+  /* All the way out, and the pixel it's wider by. */
+  --gone: calc(
+    (var(--column) - 2) * var(--quarter) + var(--side) * 100cqi - 2px + var(--side) * 2px
+  );
+  --x: var(--open);
+  --y: 0px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(var(--x), var(--y));
+  transition: transform var(--doors);
+}
+
+.plate {
+  z-index: 1;
+  width: calc(var(--quarter) + 1px);
+  height: 100cqb;
+  background: var(--back);
+}
+
+.items {
+  z-index: 4;
+  width: 0;
+}
+
+.scene[data-doors="shut"] .plate {
+  --x: var(--shut);
+}
+
+/* With as much room on one side as on the other. */
+.scene[data-doors="shut"] .items {
+  --x: calc(var(--shut) + (var(--quarter) - var(--beside)) / 2);
+}
+
+.scene[data-doors="gone"] :is(.plate, .items) {
+  --x: var(--gone);
+}
+
+/* They close in front of what's in the middle, and it opens in front of them. */
+.scene[data-step="shut"] .plate {
+  z-index: 3;
+}
+
+.scene [data-product="hosting"] {
+  --back: #1b2430;
+  --mark: #46d39a;
+  --ink: #c3cdd8;
+  --active: #33445a;
+  --active-ink: #ffffff;
+  --active-mark: #46d39a;
+}
+
+.scene [data-product="building"] {
+  --back: #5b35b5;
+  --mark: #cdb8ff;
+  --ink: #efe8ff;
+  --active: #ffffff;
+  --active-ink: #4a2d96;
+  --active-mark: #7b4fe0;
+}
+
+.scene [data-product="dam"] {
+  --back: #f26b21;
+  --mark: #ffe3d2;
+  --ink: #ffffff;
+  --active: #ffffff;
+  --active-ink: #b3430b;
+  --active-mark: #f26b21;
+}
+
+.scene [data-product="governance"] {
+  --back: #0a6b62;
+  --mark: #ffd166;
+  --ink: #e2f4f1;
+  --active: #ffd166;
+  --active-ink: #06463f;
+  --active-mark: #0a6b62;
+}
+
+.items header {
+  position: absolute;
+  top: calc(32 * var(--px));
+  left: calc(28 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--px));
+  height: calc(32 * var(--px));
+  white-space: nowrap;
+  color: #ffffff;
+  transition: opacity 0.4s;
+}
+
+.items header svg {
+  flex: none;
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
+  color: var(--mark);
+}
+
+.items header b {
+  font-size: calc(23 * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.scene:is(
+    [data-step="same"],
+    [data-step="join"],
+    [data-step="one"],
+    [data-step="leave"],
+    [data-step="go"]
+  )
+  .items
+  > header {
+  opacity: 0.45;
+}
+
+/* What's in them ------------------------------------------------------------- */
+
+.item {
+  --home-x: calc(12 * var(--px));
+  --home-y: calc((160 + var(--row) * 84) * var(--px));
+  --colour: var(--ink);
+  --icon: var(--mark);
+  --fill: var(--back);
+  /* Across and down at paces of their own, so it goes round in a curve. */
+  --across: 0.94s cubic-bezier(0.62, 0, 0.14, 1);
+  --down: 0.94s cubic-bezier(0.5, -0.12, 0.18, 1);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(var(--home-x));
+}
+
+.item > div {
+  transform: translateY(var(--home-y));
+}
+
+.item[data-users] {
+  --home-y: var(--users);
+}
+
+/* The one you're on. In the end they're all on the same one. */
+.item[data-active],
+.scene[data-step="same"] .item[data-users] {
+  --colour: var(--active-ink);
+  --icon: var(--active-mark);
+  --fill: var(--active);
+}
+
+/* Whatever's on its way is in its own product's colours. */
+.item[data-state="going"] {
+  --colour: var(--ink);
+  --icon: var(--mark);
+  --fill: var(--back);
+}
+
+.item span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  transform-origin: 0 50%;
+}
+
+.was {
+  --high: calc(68 * var(--px));
+
+  gap: calc(16 * var(--px));
+  width: calc(var(--beside) - 24 * var(--px));
+  height: var(--high);
+  margin-top: calc(var(--high) / -2);
+  padding: 0 calc(16 * var(--px));
+  background: var(--fill);
+  font-size: calc(29 * var(--px));
+  line-height: 1.06;
+  color: var(--colour);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.was b {
+  font-weight: inherit;
+  text-wrap: balance;
+}
+
+.was svg {
+  flex: none;
+  color: var(--icon);
+  transition: color 0.3s;
+}
+
+/* Hosting: square, and typed. */
+.items[data-product="hosting"] {
+  .was,
+  header b {
+    font-family: var(--hosting-font), monospace;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+
+  .was {
+    font-size: calc(25 * var(--px));
+  }
+
+  .was::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(5 * var(--px));
+    background: var(--mark);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .item[data-active] .was::before {
+    opacity: 1;
+  }
+}
+
+.scene[data-step="same"] .items[data-product="hosting"] .was::before {
+  opacity: 1;
+}
+
+/* Site building: pills. */
+.items[data-product="building"] .was {
+  padding-left: calc(22 * var(--px));
+  border-radius: calc(34 * var(--px));
+  font-size: calc(31 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* The DAM: tiles, two by two. */
+.items[data-product="dam"] {
+  .was {
+    --high: calc(124 * var(--px));
+
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(12 * var(--px));
+    width: calc((var(--beside) - 36 * var(--px)) / 2);
+    padding: 0;
+    border-radius: calc(14 * var(--px));
+    font-size: calc(22 * var(--px));
+    font-weight: 500;
+  }
+}
+
+@container (min-width: 1000.1px) {
+  .items[data-product="dam"] {
+    .item {
+      --home-y: calc(188 * var(--px));
+    }
+
+    .item:nth-of-type(2) {
+      --home-x: calc(var(--beside) / 2 + 6 * var(--px));
+    }
+
+    .item:nth-of-type(3) {
+      --home-y: calc(324 * var(--px));
+    }
+
+    /* Its name is level with the others' names. */
+    .item[data-users] {
+      --home-y: calc(var(--users) - 28 * var(--px));
+    }
+  }
+}
+
+/* Web Governance: blocks, with everything on the right. */
+.items[data-product="governance"] .was {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  border-radius: calc(5 * var(--px));
+  font-size: calc(30 * var(--px));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* On the way ------------------------------------------------------------------ */
+
+.scene .item[data-state="going"] {
+  transform: translateX(calc(var(--nav-x) - var(--open) + var(--to-x) * var(--n)));
+  transition: transform var(--across);
+}
+
+.scene .item[data-state="going"] > div {
+  transform: translateY(calc(var(--nav-y) + var(--to-y) * var(--n) - var(--y)));
+  transition: transform var(--down);
+}
+
+.item[data-state="in"] {
+  visibility: hidden;
+}
+
+/* What it is from now on. */
+.is {
+  gap: calc(16 * var(--n));
+  height: calc(40 * var(--n));
+  margin-top: calc(-20 * var(--n));
+  padding-left: calc(12 * var(--n));
+  font-size: calc(14 * var(--n));
+  white-space: nowrap;
+  color: var(--chrome-700);
+  opacity: 0;
+  scale: calc(1 / var(--shrink));
+}
+
+.is svg {
+  color: var(--chrome-500);
+}
+
+.is[data-page] {
+  padding-left: calc(16 * var(--n));
+  color: var(--chrome-600);
+}
+
+.scene .item[data-state="going"] .was {
+  opacity: 0;
+  scale: var(--shrink);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    opacity 0.18s 0.66s,
+    scale 0.94s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.item[data-state="going"] .is {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.18s 0.68s,
+    scale 0.94s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+/* Four of the same thing need its new name once. */
+.item[data-echo] .is {
+  visibility: hidden;
+}
+
+/* The one -------------------------------------------------------------------- */
+
+.source {
+  --scale: var(--n);
+
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 var(--nav-x);
+  width: calc(var(--nav) - 0.5px);
+  overflow: clip;
+  background: #ffffff;
+  clip-path: inset(0);
+  transition:
+    clip-path var(--doors),
+    transform var(--doors);
+}
+
+.scene[data-step="four"] .source {
+  clip-path: inset(0 50%);
+  transition: none;
+}
+
+/* All the way to the left, pushing two of them off as it goes. */
+.scene:is([data-step="leave"], [data-step="go"], [data-step="shut"]) :is(.source, .product) {
+  transform: translateX(calc(-1 * var(--nav-x)));
+}
+
+.source > div {
+  top: var(--nav-y);
+}
+
+.source [data-foot] {
+  display: none;
+}
+
+/* What arrives lands on the real row, which has to be there at once. */
+.source :is([data-section], [data-page]),
+.source [data-section] > * {
+  transition: rotate 0.62s var(--spring-glide);
+}
+
+/* A place kept for everything that hasn't arrived. */
+.source:not([data-in~="sites"]) [data-section="sites"],
+.source:not([data-in~="codebases"]) [data-section="codebases"],
+.source:not([data-in~="insights"]) [data-section="insights"],
+.source:not([data-in~="assets"]) [data-section="assets"],
+.source:not([data-in~="portals"]) [data-page="assets/Portals"],
+.source:not([data-in~="workflow"]) [data-page="assets/Workflow"],
+.source:not([data-in~="security"]) [data-page="administration/Security and CDN"],
+.source:not([data-in~="compliance"]) [data-page="administration/Compliance"],
+.source:not([data-in~="join"]) [data-page="administration/Users and teams"] {
+  color: transparent;
+  transition: none;
+
+  > * {
+    opacity: 0;
+    transition: none;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(2 * var(--n)) calc(3 * var(--n));
+    border: max(1px, calc(1.25 * var(--n))) dashed #9fb1bd;
+    border-radius: calc(4 * var(--n));
+  }
+}
+
+/* What it opens -------------------------------------------------------------- */
+
+/* Behind the others, against the menu, and it goes where the menu goes. */
+.product {
+  --scale: var(--n);
+  --fit: calc((100% - 40 * var(--n)) / 3);
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--nav-x) + var(--nav) - 1px);
+  width: calc(100cqi - var(--nav) + 1px);
+  overflow: clip;
+  border-left: max(1px, calc(1 * var(--n))) solid var(--chrome-150);
+  background: var(--page);
+  visibility: hidden;
+}
+
+.scene:is([data-step="leave"], [data-step="go"], [data-step="shut"]) .product {
+  visibility: visible;
+  transition: transform var(--doors);
+}
+
+/* Level with the logo in the menu. */
+.product .top {
+  height: calc(48 * var(--n) + var(--nav-y));
+  padding-top: var(--nav-y);
+  border-bottom: max(1px, calc(1 * var(--n))) solid var(--chrome-150);
+  background: #ffffff;
+}
+
+.product > div {
+  position: relative;
+}
+
+.page {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transform: translateY(calc(18 * var(--n)));
+  transition:
+    opacity 0.16s,
+    transform 0s 0.16s;
+}
+
+.page[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.1s,
+    transform 0.7s var(--spring-glide) 0.07s;
+}
+
+/* Only where the menu is behind it. */
+.mark {
+  display: none;
+}
+
+/* Narrower, there's room for an icon with its name underneath. ------------------ */
+
+@container (max-width: 1000px) {
+  .scene {
+    --px: 1px;
+    --n: min(100cqb / 618, 100cqi * 0.32 / 240);
+    --shrink: 0.8;
+    --row-high: 92px;
+    --tile: 80px;
+    --words: 15.5px;
+  }
+
+  .product {
+    --fit: calc((100% - 20 * var(--n)) / 2);
+  }
+
+  .items header {
+    top: calc(var(--nav-y) + 24 * var(--n) - 16px);
+    left: 0;
+    justify-content: center;
+    width: var(--beside);
+    padding: 0 6px;
+
+    b {
+      font-size: calc(var(--words) - 0.5px);
+      line-height: 1.05;
+      text-align: center;
+      text-wrap: balance;
+      white-space: normal;
+    }
+
+    svg {
+      display: none;
+    }
+  }
+
+  .items .item.item {
+    --home-x: 6px;
+    --home-y: calc(124px + var(--row) * var(--row-high));
+  }
+
+  .items .item.item[data-users] {
+    --home-y: calc(var(--users) - 14px);
+  }
+
+  .items .item .was {
+    --high: var(--tile);
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    width: calc(var(--beside) - 12px);
+    padding: 0;
+    font-size: var(--words);
+    line-height: 1.05;
+    text-align: center;
+
+    svg {
+      width: 28px !important;
+      height: 28px !important;
+    }
+  }
+
+  .items[data-product="hosting"] .was,
+  .items[data-product="hosting"] header b {
+    letter-spacing: -0.07em;
+  }
+
+  .items[data-product="building"] .was {
+    border-radius: 24px;
+  }
+}
+
+/* Upright: two on each side, one above the other. -------------------------------- */
+
+@container (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --n: min(100cqb / 618, 100cqi * 0.56 / 240);
+    --quarter: 50cqi;
+    --beside: calc((100cqi - var(--nav)) / 2);
+    --head: 36px;
+    --row-high: calc((50cqb - var(--head) - 6px) / 4);
+    --tile: calc(var(--row-high) - 4px);
+    --words: clamp(10.5px, 3cqi, 15px);
+    --shrink: 0.9;
+  }
+
+  .plate,
+  .items {
+    --shut: calc(var(--side) * var(--quarter));
+    --open: calc(var(--side) * (var(--beside) + var(--nav)));
+    --gone: calc((var(--side) * 3 - 1) * var(--quarter) - 2px + var(--side) * 2px);
+    --y: calc(var(--place) * 50cqb);
+  }
+
+  .plate {
+    height: calc(50cqb + 1px);
+  }
+
+  .items header {
+    top: 0;
+    height: var(--head);
+  }
+
+  .items .item.item {
+    --home-x: 4px;
+    --home-y: calc(var(--head) + (var(--row) + 0.5) * var(--row-high));
+  }
+
+  .items .item.item[data-users] {
+    --home-y: calc(50cqb - 6px - var(--row-high) / 2);
+  }
+
+  .items .item .was {
+    gap: 4px;
+    width: calc(var(--beside) - 8px);
+
+    svg {
+      width: 22px !important;
+      height: 22px !important;
+    }
+  }
+
+  .items[data-product="building"] .was {
+    border-radius: 18px;
+  }
+
+  /*
+   * The menu is as wide as the screen from the start, and only the middle of it can be seen. What's on
+   * the left of each row and what's on the right are brought in to where the edges are, and carried
+   * out with them.
+   */
+  .source {
+    --spare: calc(100cqi - var(--nav));
+
+    left: 0;
+    width: 100cqi;
+    clip-path: inset(0 var(--nav-x));
+
+    > div {
+      width: 100cqi;
+      transform: translateX(var(--nav-x));
+      transition: transform var(--doors);
+    }
+
+    li:has(> [data-section])::before {
+      clip-path: inset(0 var(--spare) calc(var(--inside) * var(--px)) 0 round calc(4 * var(--px)));
+    }
+
+    li[data-open]:has(> [data-section])::before {
+      clip-path: inset(0 var(--spare) 0 0 round calc(4 * var(--px)));
+    }
+
+    li > div::before {
+      clip-path: inset(0 var(--spare) 0 0 round calc(4 * var(--px)));
+    }
+
+    [data-section] > svg:last-child,
+    [data-section] + button {
+      translate: calc(-1 * var(--spare));
+    }
+
+    :is([data-section], [data-page])::before {
+      margin-right: var(--spare);
+    }
+  }
+
+  .scene:is([data-step="leave"], [data-step="go"], [data-step="shut"]) .source {
+    --spare: 0px;
+
+    clip-path: inset(0);
+    transform: none;
+
+    > div {
+      transform: none;
+    }
+  }
+
+  .scene[data-step="leave"] .source {
+    li:has(> [data-section])::before,
+    li > div::before {
+      transition: clip-path var(--doors);
+    }
+
+    [data-section] > svg:last-child,
+    [data-section] + button {
+      transition: translate var(--doors);
+    }
+  }
+
+  .scene[data-step="four"] .source {
+    clip-path: inset(0 50%);
+
+    * {
+      transition: none;
+    }
+  }
+
+  /* Choosing from it folds it away, and its mark is the way back in. */
+  .scene:is([data-step="go"], [data-step="shut"]) .source {
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.7s 0.45s var(--ease-out-soft);
+  }
+
+  .product {
+    --fit: calc(100% - 0px);
+
+    left: 0;
+    width: 100%;
+    border: 0;
+    transform: none !important;
+  }
+
+  .product .top [data-crumb] {
+    margin-left: calc(38 * var(--n));
+  }
+
+  .mark {
+    position: absolute;
+    top: calc(var(--nav-y) + 9 * var(--n));
+    left: calc(12 * var(--n));
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--n));
+    color: var(--chrome-600);
+  }
+}

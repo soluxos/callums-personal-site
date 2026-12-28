@@ -1,510 +1,191 @@
-@import "tailwindcss/theme.css";
-@import "tailwindcss/preflight.css";
-@import "tailwindcss/utilities.css";
+@import "tailwindcss";
+@import "../components/Stage/springs.css";
 
-/* Undo Preflight's heading reset — our utilities should control font-size */
-@layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-size: revert;
-    font-weight: revert;
-  }
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
 }
 
-/* CSS Reset */
-@layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: italic;
+}
 
-  /* Remove the universal margin reset that conflicts with Tailwind */
-  html,
-  body,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  blockquote,
-  pre,
-  dl,
-  dd,
-  ol,
-  ul,
-  figure,
-  hr,
-  fieldset,
-  legend {
-    margin: 0;
-    padding: 0;
-  }
-
-  html,
-  body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    color: #484848;
-    /* The blue wall's own colour, for the moment before it draws and for overscroll. */
-    background-color: #0052e4;
-  }
-
-  body {
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  img,
-  picture,
-  video,
-  canvas,
-  svg {
-    display: block;
-    max-width: 100%;
-  }
-
-  input,
-  button,
-  textarea,
-  select {
-    font: inherit;
-  }
-
-  p,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    overflow-wrap: break-word;
-  }
-
-  button {
-    cursor: pointer;
-    border: none;
-    background: none;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  ul,
-  ol {
-    list-style: none;
-  }
-
-  table {
-    border-collapse: collapse;
-    border-spacing: 0;
-  }
-
-  a {
-    transition: color 0.2s ease-in-out;
-  }
+/* Arial, set to take up the same room as Satoshi, so nothing moves if it's ever seen first. */
+@font-face {
+  font-family: "Satoshi Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 101.7%;
+  ascent-override: 99.3%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
 }
 
 @theme {
-  --breakpoint-xs: 30rem;
-  --font-satoshi: "Satoshi", sans-serif;
-  /* Cards on the blue wall: a see-through white, so the wall's light shows through them.
-     Used as bg-card. */
-  --color-card: rgba(255, 255, 255, 0.2);
+  --font-sans: "Satoshi", "Satoshi Fallback", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #000000;
+  --color-muted: #69696b;
+  --color-subtle: #737373;
+  --color-card: #f4f4f6;
+  --color-card-hover: #eeeef0;
+  --color-card-press: #e7e7ea;
+  --color-focus: #0090ff;
+
+  --radius-card: 10px;
+  --spacing-gutter: 16px;
+  /* From a card's edge to its text. */
+  --spacing-inset: 16px;
+  --spacing-nav: 56px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* PPMondwest Font */
-@font-face {
-  font-family: "ppmondwest";
-  src:
-    url("/fonts/ppmondwest-regular-webfont.woff2") format("woff2"),
-    url("/fonts/ppmondwest-regular-webfont.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  /* Headings wait for this typeface (it is preloaded in layout.js) and are never drawn in a
-     stand-in first: the stand-in is a different width, so the title used to jump. */
-  font-display: block;
-}
-
-/* DepartureMono Font */
-@font-face {
-  font-family: "DepartureMono";
-  src:
-    url("/fonts/DepartureMono-Regular.woff2") format("woff2"),
-    url("/fonts/DepartureMono-Regular.woff") format("woff"),
-    url("/fonts/DepartureMono-Regular.otf") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Alternative webfont version */
-@font-face {
-  font-family: "departure_monoergular";
-  src:
-    url("/fonts/departuremono-regular-webfont.woff2") format("woff2"),
-    url("/fonts/departuremono-regular-webfont.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Satoshi — all weights share the same family name so Tailwind weight utilities work */
-
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Light.woff2") format("woff2"),
-    url("/fonts/Satoshi-Light.woff") format("woff"),
-    url("/fonts/Satoshi-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-LightItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-LightItalic.woff") format("woff"),
-    url("/fonts/Satoshi-LightItalic.ttf") format("truetype");
-  font-weight: 300;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Regular.woff2") format("woff2"),
-    url("/fonts/Satoshi-Regular.woff") format("woff"),
-    url("/fonts/Satoshi-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Italic.woff2") format("woff2"),
-    url("/fonts/Satoshi-Italic.woff") format("woff"),
-    url("/fonts/Satoshi-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Medium.woff2") format("woff2"),
-    url("/fonts/Satoshi-Medium.woff") format("woff"),
-    url("/fonts/Satoshi-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-MediumItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-MediumItalic.woff") format("woff"),
-    url("/fonts/Satoshi-MediumItalic.ttf") format("truetype");
-  font-weight: 500;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Bold.woff2") format("woff2"),
-    url("/fonts/Satoshi-Bold.woff") format("woff"),
-    url("/fonts/Satoshi-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-BoldItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-BoldItalic.woff") format("woff"),
-    url("/fonts/Satoshi-BoldItalic.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Black.woff2") format("woff2"),
-    url("/fonts/Satoshi-Black.woff") format("woff"),
-    url("/fonts/Satoshi-Black.ttf") format("truetype");
-  font-weight: 900;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-BlackItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-BlackItalic.woff") format("woff"),
-    url("/fonts/Satoshi-BlackItalic.ttf") format("truetype");
-  font-weight: 900;
-  font-display: swap;
-  font-style: italic;
-}
-/* Variable font — covers full weight range 300–900 */
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Variable.woff2") format("woff2"),
-    url("/fonts/Satoshi-Variable.woff") format("woff"),
-    url("/fonts/Satoshi-Variable.ttf") format("truetype");
-  font-weight: 300 900;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-VariableItalic.woff2") format("woff2"),
-    url("/fonts/Satoshi-VariableItalic.woff") format("woff"),
-    url("/fonts/Satoshi-VariableItalic.ttf") format("truetype");
-  font-weight: 300 900;
-  font-display: swap;
-  font-style: italic;
-}
-
-/* Custom utilities using @layer for Tailwind v4 */
-@layer utilities {
-  .font-ppmondwest {
-    font-family: "ppmondwest", serif;
+@layer base {
+  html {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+    /* Clears the navigation when jumping to a section. */
+    scroll-padding-top: calc(var(--spacing-nav) + 16px);
   }
 
-  .font-departure-mono {
-    font-family: "DepartureMono", "departure_monoergular", monospace;
+  /*
+   * A page starts at the very top, behind the navigation. Next leaves the scroll alone when the top of the
+   * new page is already in view, so if pages started under the navigation, someone who had scrolled less
+   * than its height would arrive part of the way down.
+   */
+  main {
+    margin-top: calc(-1 * var(--spacing-nav));
+    padding-top: var(--spacing-nav);
   }
 
-  .font-satoshi {
-    font-family: "Satoshi", sans-serif;
+  /* On a page with little on it, the end of the page is still at the bottom of the screen. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
   }
-}
 
-/* Test utility class */
-.test-departure-font {
-  font-family: "DepartureMono", "departure_monoergular", "Courier New", monospace !important;
-  background: red;
-  color: white;
-}
-
-/* Nav max width */
-
-@layer utilities {
-  .nav-max-width {
-    max-width: calc(100vw - 80px);
+  main {
+    flex: 1 0 auto;
   }
-}
 
-@keyframes noiseShift {
-  0% {
-    transform: translate3d(0, 0, 0);
-    background-position: 0 0;
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
   }
-  50% {
-    transform: translate3d(-2%, -1%, 0);
-    background-position: 40% 60%;
-  }
-  100% {
-    transform: translate3d(1%, 2%, 0);
-    background-position: 100% 0;
-  }
-}
 
-.noise-overlay {
-  position: fixed;
-  inset: -25% -25% -25% -25%;
-  pointer-events: none;
-  z-index: 10;
-  opacity: 0.7;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  will-change: transform, background-position;
-  transform: translateZ(0);
-  animation: noiseShift 0.4s steps(2) infinite;
+  button,
+  summary,
+  select,
+  label:has(input:not([type="text"], [type="search"])) {
+    cursor: pointer;
+  }
+
+  :is(button, select, input):disabled,
+  [aria-disabled="true"] {
+    cursor: default;
+  }
+
+  /* Controls draw their own pressed state, so the browser's grey flash on touch isn't needed. */
+  :is(a, button, label, select, input, summary) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
 }
 
 *::selection {
-  background: #00000070;
-  color: #ffffff;
-}
-*::-moz-selection {
-  background: #00000070;
-  color: #ffffff;
-}
-*::-webkit-selection {
-  background: #00000070;
+  background: #000000;
   color: #ffffff;
 }
 
-/* The blue wall. SiteShell puts .bluewall round every page. The site's grey text classes were
-   written for a light wall, so here the ones that sit on the wall turn white: the secondary greys
-   to a soft white (66%), the primary greys (and the hovers that go to them) to full white. The second
-   block puts text inside a white surface (the phone menu, a polaroid) back to its own colour.
-   The utilities above are imported unlayered, so these are too: they win by coming later at the
-   same weight, and :where() keeps them at a plain class's weight so hover states still win. */
-:where(.bluewall) .text-\[\#6b6b6b\],
-:where(.bluewall) .text-\[\#656565\],
-:where(.bluewall) .text-\[\#636363\],
-:where(.bluewall) .text-\[\#59636e\] {
-  color: rgb(255 255 255 / 0.66);
-}
-:where(.bluewall) .text-\[\#484848\],
-:where(.bluewall) .text-\[\#2b2b2b\],
-:where(.bluewall) .text-\[\#2a2a2a\] {
-  color: #ffffff;
-}
-@media (hover: hover) {
-  :where(.bluewall) .hover\:text-\[\#484848\]:hover,
-  :where(.bluewall) .hover\:text-\[\#2a2a2a\]:hover {
-    color: #ffffff;
-  }
-}
-:where(.bluewall .bg-white) .text-\[\#6b6b6b\] {
-  color: #6b6b6b;
-}
-:where(.bluewall .bg-white) .text-\[\#59636e\] {
-  color: #59636e;
-}
-:where(.bluewall .bg-white) .text-\[\#484848\],
-:where(.bluewall .bg-white) .hover\:text-\[\#484848\]:hover {
-  color: #484848;
-}
-:where(.bluewall .bg-white) .text-\[\#2a2a2a\] {
-  color: #2a2a2a;
-}
-/* A card's see-through white lifts the blue behind its text, and the soft white would fall
-   under 4.5:1 there (about 3.7:1 where the wall is brightest). So text on a card is full white,
-   which measures 4.7:1 at that brightest point and more everywhere else. */
-:where(.bluewall .bg-card) .text-\[\#6b6b6b\],
-:where(.bluewall .bg-card) .text-\[\#656565\],
-:where(.bluewall .bg-card) .text-\[\#636363\] {
-  color: #ffffff;
+/*
+ * Card to case study: the grey stage grows into the hero. What was on it dissolves off the top of what's
+ * next, which is solid from the start, so the two are never seen through each other for long. As it
+ * travels it uncovers the words above it.
+ */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Proxima Nova, the Acquia products' typeface, for the card reels rebuilt from the Acquia Source
-   prototype (see src/components/case-study/reels). The files are the ones the prototype serves. */
-@font-face {
-  font-family: "Proxima Nova";
-  src: url("/fonts/proxima-nova/proxima-nova-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Proxima Nova";
-  src: url("/fonts/proxima-nova/proxima-nova-500.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Proxima Nova";
-  src: url("/fonts/proxima-nova/proxima-nova-600.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Proxima Nova";
-  src: url("/fonts/proxima-nova/proxima-nova-700.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
+::view-transition-old(root) {
+  animation-duration: 0.12s;
 }
 
-/* Inter (Drupal Canvas's typeface) and Roboto (Site Studio's), for the card reels rebuilt from
-   those products. Both are open-licence fonts. */
-@font-face {
-  font-family: "Inter Reel";
-  src: url("/fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Roboto Reel";
-  src: url("/fonts/roboto/roboto-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Roboto Reel";
-  src: url("/fonts/roboto/roboto-500.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Roboto Reel";
-  src: url("/fonts/roboto/roboto-700.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
+::view-transition-image-pair(.stage) {
+  overflow: clip;
+  border-radius: var(--radius-card);
 }
 
-/* The text cursor in the case study card reels. */
-@keyframes reel-caret {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
+/* Each keeps its shape, and is trimmed to the stage as it grows. */
+::view-transition-old(.stage),
+::view-transition-new(.stage) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(.stage) {
+  z-index: 1;
+  animation: leave 0.14s linear both;
+}
+
+::view-transition-new(.stage) {
+  animation: none;
+}
+
+::view-transition-new(.stage):only-child {
+  animation: arrive 0.3s 0.12s linear both;
+}
+
+@keyframes leave {
+  to {
     opacity: 0;
   }
 }
 
-/* JetBrains Mono, EvenUI's code face (SIL Open Font License), for its card reel. */
-@font-face {
-  font-family: "JetBrains Mono Reel";
-  src: url("/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 800;
-  font-display: swap;
-  font-style: normal;
-}
-
-/* How a page arrives. template.js fades every page in, the same way on every route, and
-   FadeInUp lifts a section as it fades. Both are plain CSS, so they start with the first paint
-   and don't wait for, or stutter under, the page's scripts. They fill backwards only: once
-   they finish they leave nothing on the element (no stacking context, no transform). */
-@keyframes page-in {
+@keyframes arrive {
   from {
     opacity: 0;
   }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
-.page-in {
-  animation: page-in 0.4s ease-out backwards;
-}
-
-.rise-in {
-  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: var(--rise-delay, 0s);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise-in {
-    animation-name: page-in;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
+}
+
+/* The navigation stays put above the page, and stays live, so it never cross-fades with itself. */
+::view-transition-group(nav) {
+  z-index: 10;
+}
+
+::view-transition-old(nav) {
+  display: none;
+}
+
+::view-transition-new(nav) {
+  animation: none;
 }

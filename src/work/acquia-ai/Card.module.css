@@ -1,0 +1,94 @@
+/* A panel 336 by 120, at the size it would be in the product. One request fills it, and the next follows. */
+.scene {
+  --scale: calc(100cqi / 336);
+  --task: 120;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(8 * var(--px));
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(15 40 60 / 0.06);
+}
+
+.roll {
+  position: absolute;
+  inset: 0 calc(20 * var(--px));
+  transform: translateY(calc(var(--now) * var(--task) * -1 * var(--px)));
+  transition: transform 1s var(--spring-glide);
+}
+
+.task {
+  position: absolute;
+  inset: calc(var(--at) * var(--task) * var(--px)) 0 auto;
+  height: calc(var(--task) * var(--px));
+}
+
+.ask {
+  padding-top: calc(20 * var(--px));
+  color: var(--text-strong);
+  font-size: calc(16 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+.ask span {
+  visibility: hidden;
+}
+
+/* Takes no room, so the words after it stay where they're going to be. */
+.ask i {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin: 0 calc(-1.5px - 0.03em) 0 0.03em;
+  background: var(--primary);
+  vertical-align: -0.14em;
+}
+
+/* What a person decides, and what came of it, in the same place. */
+.choices,
+.result {
+  position: absolute;
+  bottom: calc(20 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  height: calc(32 * var(--px));
+  transition:
+    opacity 0.3s,
+    transform 0.7s var(--spring-snap);
+}
+
+.choices {
+  --scale: calc(100cqi / 336);
+}
+
+.choices[data-hidden],
+.result[data-hidden] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Once there's a result, there's nothing left to decide. */
+.choices:has(+ .result:not([data-hidden])) {
+  opacity: 0;
+  transition-duration: 0.15s;
+}
+
+.result {
+  color: var(--text-strong);
+  font-size: calc(14 * var(--px));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.result svg {
+  flex: none;
+  color: var(--success);
+}
+
+.result[data-stopped] svg {
+  color: var(--text-faint);
+}

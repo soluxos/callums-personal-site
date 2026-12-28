@@ -1,0 +1,203 @@
+.kitchen {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: #dfe5e3;
+}
+
+.farm {
+  position: absolute;
+  inset: calc(-1 * var(--farm-lift, 0px)) 0 var(--farm-lift, 0px);
+  scale: 1.08;
+  transform-origin: 50% 60%;
+  /* Gone once the last tile is back, so there's nothing behind them to show through a join. */
+  visibility: hidden;
+  transition:
+    scale 2.4s var(--ease-out-soft),
+    visibility 0s 2.1s;
+}
+
+[data-open] > .farm {
+  scale: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.wall,
+.worktop {
+  position: absolute;
+  inset: 0;
+}
+
+.origin {
+  position: absolute;
+  top: var(--base-y);
+  left: var(--base-x);
+}
+
+/* Tiles ------------------------------------------------------------------- */
+
+.wall i {
+  --w: calc(300 * var(--k));
+  --h: calc(152 * var(--k));
+
+  position: absolute;
+  bottom: calc(246 * var(--k) + var(--y) * var(--h));
+  left: calc(var(--x) * var(--w));
+  width: var(--w);
+  height: var(--h);
+  /* The mitred corners of the borders are the bevel. */
+  border: solid;
+  border-width: calc(9 * var(--k)) calc(13 * var(--k)) calc(11 * var(--k)) calc(12 * var(--k));
+  border-color: #fcfefd #ffffff #dbe2e0 #e2e8e6;
+  background: linear-gradient(100deg, #e9eeec, #f4f7f6 60%, #eff3f2);
+  /* The grout is never thinner than a pixel, so it covers the join wherever that falls. */
+  box-shadow:
+    inset 0 0 calc(5 * var(--k)) rgb(120 140 135 / 0.22),
+    0 0 0 max(1px, 0.9 * var(--k)) #d0d7d5;
+  transform: perspective(calc(1100 * var(--k))) rotateX(calc(var(--turns) * 180deg));
+  backface-visibility: hidden;
+  transition: transform 0.95s cubic-bezier(0.5, 0.05, 0.2, 1);
+}
+
+/* Daylight from the left, and the dark line where the wall meets the marble. */
+.light {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      transparent calc(var(--base-y) - 300 * var(--k)),
+      rgb(80 90 85 / 0.1) calc(var(--base-y) - 251 * var(--k)),
+      rgb(60 62 58 / 0.42) calc(var(--base-y) - 246 * var(--k)),
+      transparent 0
+    ),
+    radial-gradient(
+      calc(620 * var(--k)) calc(560 * var(--k)) at calc(var(--base-x) + 60 * var(--k))
+        calc(var(--base-y) - 420 * var(--k)),
+      rgb(255 255 255 / 0.55),
+      transparent
+    );
+  transition: opacity 0.7s;
+}
+
+[data-open] .light {
+  opacity: 0;
+}
+
+/* The worktop ------------------------------------------------------------- */
+
+.worktop {
+  transition: transform 1.3s var(--spring-glide);
+}
+
+.marble {
+  position: absolute;
+  top: calc(-246 * var(--k));
+  left: -200cqi;
+  width: 400cqi;
+  height: calc(100cqb - var(--base-y) + 247 * var(--k));
+  min-height: calc(402 * var(--k));
+  background: url("/images/work/union-roasted/worktop.webp") calc(200cqi - 518 * var(--k)) 0 /
+    calc(2024 * var(--k)) 100% repeat-x;
+}
+
+.succulent,
+.cups {
+  position: absolute;
+  translate: calc(var(--pointer-x, 0) * -2px) 0;
+}
+
+.succulent {
+  top: calc(-585 * var(--k));
+  left: calc(-478 * var(--k));
+  width: calc(236 * var(--k));
+  height: calc(424 * var(--k));
+}
+
+.cups {
+  top: calc(-330 * var(--k));
+  left: calc(247 * var(--k));
+  width: calc(247 * var(--k));
+  height: calc(300 * var(--k));
+}
+
+.shade {
+  position: absolute;
+  top: calc(-196 * var(--k));
+  left: calc(-520 * var(--k));
+  width: calc(1040 * var(--k));
+  height: calc(210 * var(--k));
+  background:
+    radial-gradient(closest-side, rgb(40 32 26 / 0.62), transparent) 10% 6% / 26% 13%,
+    radial-gradient(closest-side, rgb(60 50 42 / 0.3), transparent) 4% 4% / 34% 36%,
+    radial-gradient(closest-side, rgb(50 26 12 / 0.6), transparent) 97% 82% / 24% 14%,
+    radial-gradient(closest-side, rgb(70 50 36 / 0.28), transparent) 96% 100% / 32% 46%;
+  background-repeat: no-repeat;
+}
+
+.bagShadow {
+  position: absolute;
+  top: calc(-74 * var(--k));
+  left: calc(-380 * var(--k));
+  width: calc(740 * var(--k));
+  height: calc(170 * var(--k));
+  background:
+    radial-gradient(50% 100% at 50% 0, rgb(178 108 56 / 0.3), transparent) 50% 100% / 78% 56%,
+    radial-gradient(closest-side, rgb(40 24 12 / 0.72), rgb(40 24 12 / 0.3) 70%, transparent) 50%
+      43% / 70% 13%,
+    radial-gradient(closest-side, rgb(60 44 32 / 0.42), transparent) 6% 32% / 62% 62%;
+  background-repeat: no-repeat;
+}
+
+/* Rises from the nearer cup, whatever else is going on. */
+.steam {
+  position: absolute;
+  top: calc(-150 * var(--k));
+  left: calc(80 * var(--k));
+  width: calc(140 * var(--k));
+  height: calc(210 * var(--k));
+}
+
+.steam i {
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 50%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.62), transparent);
+  opacity: 0;
+  animation: steam 6s linear infinite;
+}
+
+.steam i:nth-child(2) {
+  left: 36%;
+  width: 38%;
+  animation-delay: -2.1s;
+}
+
+.steam i:nth-child(3) {
+  left: 10%;
+  width: 44%;
+  animation-delay: -4.2s;
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translate(0, 34%) scale(0.5, 0.4);
+  }
+
+  25% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate(16%, -14%) scale(0.8, 0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-10%, -78%) scale(1.3, 1.25);
+  }
+}

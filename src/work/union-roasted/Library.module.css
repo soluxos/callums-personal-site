@@ -1,0 +1,239 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+.stand {
+  /* The grind styles always fit. */
+  --scale: min(1.1px, (100cqi - 2 * var(--spacing-inset)) / 304);
+  /* Everything here is there to be read. */
+  --least: 11px;
+  --type-caps: 12.4;
+  --type-caps-small: 12.2;
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  justify-items: center;
+  padding: 8px var(--spacing-inset) 0;
+}
+
+.grinds {
+  width: min(100cqi - 2 * var(--spacing-inset), max(350 * var(--px), 322px));
+}
+
+/* Bag ---------------------------------------------------------------------- */
+
+/*
+ * A thing rather than a surface. The label's corner turns up when it's reached for, and further when
+ * it's pressed, which is where it peels from.
+ */
+.bag {
+  --fill-hover: transparent;
+  --fill-press: transparent;
+  --give: 0.975;
+  --lift: calc(var(--hovered) * 0.56 + var(--pressed) * 0.44);
+
+  width: min(76cqi, (100cqb - 84px) * 0.629);
+  scale: var(--size-now);
+  transition: scale var(--pace);
+}
+
+/* Basket ------------------------------------------------------------------- */
+
+.basket {
+  display: grid;
+  justify-items: center;
+  gap: calc(40 * var(--px));
+  width: calc(292 * var(--px));
+}
+
+.basket > :first-child {
+  --px: calc(var(--scale) * 4);
+
+  margin: calc(-6 * var(--px));
+}
+
+/* Sits on the card, so that's what goes round its badge. */
+.basket > :first-child > * {
+  --fill: var(--color-card);
+}
+
+.basket > :first-child b {
+  --badge: 11.5;
+}
+
+.basket > :last-child {
+  width: 100%;
+}
+
+/* Roast -------------------------------------------------------------------- */
+
+.roast {
+  display: grid;
+  justify-items: center;
+  gap: calc(19 * var(--px));
+  color: #3b2015;
+}
+
+.roast > :first-child {
+  --px: calc(var(--scale) * 2.9);
+}
+
+.roast > p {
+  font-size: max(var(--least), 12.5 * var(--px));
+  font-weight: 650;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* Navigation: the whole top of the page, edge to edge -------------------------------- */
+
+.navigation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.stand:has(> .navigation) {
+  --scale: min(1px, 100cqi / var(--room, 300), (100cqb - 42px) / 112);
+}
+
+@container (width >= 480px) {
+  .stand:has(> .navigation) {
+    --room: 716;
+  }
+}
+
+.navigation > :last-child {
+  height: auto;
+  padding: 0 calc(28 * var(--px));
+}
+
+@container (width < 480px) {
+  .navigation > :last-child > :nth-child(2) {
+    display: none;
+  }
+}
+
+/* The rest --------------------------------------------------------------------------- */
+
+/* Twice as wide, so its icons can be drawn large enough to see what they are. */
+@container (width >= 480px) {
+  .stand:has(> .grinds) {
+    --scale: min(2px, (100cqi - 4 * var(--spacing-inset)) / 304, (100cqb - 58px) / 74);
+  }
+}
+
+.stand:has(> .product) {
+  --scale: min((100cqi - 2 * var(--spacing-inset)) / 330, (100cqb - 84px) / 590);
+}
+
+.product {
+  width: calc(330 * var(--px));
+}
+
+.tasting {
+  --px: calc(var(--scale) * 1.25);
+  --ink: var(--rust);
+  --ink-hover: var(--rust-hover);
+  --ink-press: var(--rust-press);
+
+  padding: 14px 18px;
+}
+
+.tasting b {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand,
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it, with its name underneath. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: auto;
+  }
+
+  .piece h3 {
+    position: static;
+    padding: 0 var(--spacing-inset) 14px;
+    white-space: normal;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    padding-block: 28px 22px;
+  }
+
+  /* Two to a row, close to true size. Two prices side by side are the widest thing there. */
+  [data-half] .stand {
+    --scale: min(1px, (100cqi - 24px) / 155);
+  }
+
+  [data-half] .piece h3 span {
+    display: block;
+    margin: 2px 0 0;
+  }
+
+  .bag {
+    width: min(54cqi, 220px);
+  }
+
+  .stand:has(> .product) {
+    --scale: min(0.9px, (100cqi - 2 * var(--spacing-inset)) / 330);
+  }
+
+  /* From the top, where the photograph's own ribbon and price are under these ones. */
+  .product > :first-child {
+    aspect-ratio: 551 / 470;
+  }
+
+  .product > :first-child img {
+    object-position: 50% 0;
+  }
+
+  /* Fills its tile, so it needs a height of its own. */
+  .stand:has(> .navigation) {
+    --scale: min(1.15px, 100cqi / 300);
+
+    flex: none;
+    height: calc(112 * var(--px));
+    margin-bottom: 14px;
+    padding: 0;
+  }
+}

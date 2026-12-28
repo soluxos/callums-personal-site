@@ -1,0 +1,29 @@
+/* Out to both edges of the window. */
+.bleed {
+  margin-inline: calc(-1 * var(--spacing-gutter));
+}
+
+.link {
+  /* Room for a finger. It's in a line of text, so this moves nothing. */
+  padding-block: 11px;
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+  color: var(--color-ink);
+  transition:
+    text-decoration-color var(--hover),
+    opacity var(--hover);
+}
+
+.link:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentcolor;
+  }
+}

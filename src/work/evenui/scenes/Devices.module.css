@@ -1,0 +1,441 @@
+/*
+ * One page, laid out from its middle. The frame is only ever a window on it, so narrowing it moves
+ * nothing but its edges, and whatever belongs to them. --w is how wide it is.
+ */
+
+.scene {
+  --scale: min(100cqi / 696, 100cqb / 900);
+  --w: 616;
+  --lines: 1;
+  --note-lines: 1;
+  --along: 0;
+  --move: 0.75s cubic-bezier(0.5, 0, 0.1, 1);
+  --top: 124;
+  --fit: 1;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--e-canvas);
+}
+
+.scene[data-size="tablet"] {
+  --w: 440;
+  --lines: 2;
+  --along: 88;
+}
+
+.scene[data-size="mobile"] {
+  --w: 300;
+  --lines: 3;
+  --note-lines: 2;
+  --along: 158;
+}
+
+/* The switch, and what there is to fix at this size ------------------------------- */
+
+.toolbar {
+  --px: calc(1.75 * var(--scale));
+
+  position: absolute;
+  top: calc(36 * var(--scale));
+  right: calc(40 * var(--scale));
+  left: calc(40 * var(--scale));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toolbar > :last-child {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.toolbar > [data-shown] {
+  opacity: 1;
+  transition: opacity 0.3s 0.15s;
+}
+
+.toolbar > :last-child > * {
+  gap: calc(14 * var(--px));
+  font-size: calc(13 * var(--px));
+  font-weight: var(--weight-strong);
+  color: var(--e-text);
+}
+
+/* The result --------------------------------------------------------------------------- */
+
+.frame {
+  --px: calc(var(--fit) * var(--scale));
+  --edge: calc(50% - var(--w) / 2 * var(--px));
+
+  position: absolute;
+  top: calc(var(--top) * var(--scale));
+  bottom: 0;
+  left: 50%;
+  width: calc(616 * var(--px));
+  margin-left: calc(-308 * var(--px));
+  background: #fffdf5;
+  clip-path: inset(0 var(--edge) round calc(10 * var(--px)) calc(10 * var(--px)) 0 0);
+  transition: clip-path var(--move);
+}
+
+/* Whatever keeps to an edge goes with it. */
+.left,
+.right {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  transition: transform var(--move);
+}
+
+.left {
+  left: 50%;
+  transform: translateX(calc((var(--w) / -2 + 20) * var(--px)));
+}
+
+.right {
+  right: 50%;
+  transform: translateX(calc((var(--w) / 2 - 20) * var(--px)));
+}
+
+.frame > header {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(38 * var(--px));
+  background: #ffffff;
+  font-size: max(11px, 13 * var(--px));
+  white-space: nowrap;
+  color: var(--e-text-3);
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--px));
+  transition: opacity 0.3s 0.3s;
+}
+
+/* That narrow, there's no room for both what it is and how large it is. */
+.scene[data-size="mobile"] .address {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.frame > header i {
+  width: calc(9 * var(--px));
+  height: calc(9 * var(--px));
+  margin-right: calc(6 * var(--px));
+  border-radius: 50%;
+  background: #d9d9dc;
+}
+
+.frame > header > .right > span {
+  position: absolute;
+  right: 0;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.frame > header > .right > [data-shown] {
+  opacity: 1;
+  transition: opacity 0.3s 0.3s;
+}
+
+/* Lower Farm --------------------------------------------------------------------------- */
+
+.page {
+  position: relative;
+  font-size: max(10px, 16 * var(--px));
+  white-space: nowrap;
+  color: #16351f;
+}
+
+.page > nav {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(60 * var(--px));
+  font-weight: 600;
+}
+
+.page > nav b {
+  font-size: calc(20 * var(--px));
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.page > nav p {
+  display: flex;
+  gap: calc(24 * var(--px));
+  transition:
+    opacity 0.3s 0.25s,
+    transform var(--move);
+}
+
+/* Narrower, the name beside it needs the room. */
+.scene[data-size="tablet"] nav p {
+  transform: translateX(calc(12 * var(--px)));
+}
+
+.scene[data-size="mobile"] nav p {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.order,
+.round {
+  position: relative;
+  border-radius: calc(8 * var(--px));
+  background: #16351f;
+  font-weight: 600;
+  color: #fffdf5;
+}
+
+/* The mistake it's outlined for. */
+.round {
+  border-radius: calc(7 * var(--px));
+}
+
+.order {
+  padding: calc(8 * var(--px)) calc(14 * var(--px));
+}
+
+.photo {
+  position: relative;
+  height: calc(300 * var(--px));
+}
+
+.page > h3 {
+  position: absolute;
+  top: calc(392 * var(--px));
+  left: 50%;
+  font-size: calc(45 * var(--px));
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Gone before the page has narrowed, and there once it has. */
+.page > h3 > span {
+  --x: var(--x1);
+  --on: var(--on1);
+
+  position: absolute;
+  opacity: var(--on);
+  transform: translate(var(--x), calc(var(--line) * 1em));
+  transition:
+    opacity calc(0.12s + var(--on) * 0.16s) calc(var(--on) * 0.52s),
+    transform calc(var(--on) * 0.75s) cubic-bezier(0.5, 0, 0.1, 1) calc((1 - var(--on)) * 0.2s);
+}
+
+.scene[data-size="tablet"] h3 > span {
+  --x: var(--x2);
+  --on: var(--on2);
+}
+
+.scene[data-size="mobile"] h3 > span {
+  --x: var(--x3);
+  --on: var(--on3);
+}
+
+.page > h3 > div {
+  position: absolute;
+  top: calc(-2 * var(--px));
+  left: -2.3em;
+  width: 4.6em;
+  height: calc(var(--lines) * 1em + 10 * var(--px));
+}
+
+/* Its name goes over the photo, where there's nothing to read. */
+.page > h3 [data-state] > span {
+  top: auto;
+  bottom: calc(100% + 14 * var(--px));
+}
+
+/* Everything under the heading moves down by however many lines it takes. */
+.note,
+.round,
+.walks {
+  --down: calc(((var(--lines) - 1) * 45) * var(--px));
+  --more: calc(((var(--note-lines) - 1) * 26) * var(--px));
+
+  position: absolute;
+  left: 50%;
+  transition: transform var(--move);
+}
+
+.note {
+  top: calc(456 * var(--px));
+  font-size: calc(19 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: calc(26 * var(--px));
+  color: #4c6353;
+  transform: translateY(var(--down));
+}
+
+/* Side by side they're 15.8em with the space between. On two lines each is centred. */
+.note > span {
+  --on: 1;
+
+  position: absolute;
+  opacity: var(--on);
+  transition:
+    opacity calc(0.12s + var(--on) * 0.16s) calc(var(--on) * 0.52s),
+    transform calc(var(--on) * 0.75s) cubic-bezier(0.5, 0, 0.1, 1) calc((1 - var(--on)) * 0.2s);
+}
+
+.note > :nth-child(1) {
+  width: 5.88em;
+  transform: translateX(-7.9em);
+}
+
+/* The second is there twice, once for each line it can be on. */
+.note > :nth-child(2) {
+  width: 9.66em;
+  transform: translateX(-1.76em);
+}
+
+.note > :nth-child(3) {
+  --on: 0;
+
+  width: 9.66em;
+  transform: translate(-4.83em, calc(26 * var(--px)));
+}
+
+.scene[data-size="mobile"] .note > :nth-child(1) {
+  transform: translateX(-2.94em);
+}
+
+.scene[data-size="mobile"] .note > :nth-child(2) {
+  --on: 0;
+}
+
+.scene[data-size="mobile"] .note > :nth-child(3) {
+  --on: 1;
+}
+
+.note > :nth-child(4) {
+  inset: calc(-2 * var(--px)) calc(-157 * var(--px)) auto;
+  height: calc((var(--note-lines) * 26 + 4) * var(--px));
+  transition: none;
+}
+
+.scene[data-size="mobile"] .note > :nth-child(4) {
+  inset-inline: calc(-99 * var(--px));
+}
+
+.round {
+  top: calc(502 * var(--px));
+  padding: calc(12 * var(--px)) calc(22 * var(--px));
+  font-size: calc(17 * var(--px));
+  transform: translate(-50%, calc(var(--down) + var(--more)));
+}
+
+.walks {
+  top: calc(592 * var(--px));
+  display: flex;
+  gap: calc(16 * var(--px));
+  margin-left: calc(-288 * var(--px));
+  transform: translate(calc(var(--along) * var(--px)), calc(var(--down) + var(--more)));
+}
+
+.walks > figure {
+  position: relative;
+  width: calc(181 * var(--px));
+}
+
+.walks > figure > div:first-child {
+  position: relative;
+  overflow: clip;
+  height: calc(116 * var(--px));
+  border-radius: calc(8 * var(--px));
+}
+
+.walks figcaption {
+  padding-top: calc(8 * var(--px));
+  font-weight: 600;
+}
+
+/* What was wrong at the last size goes at once, before anything it was round has moved. */
+.page [data-level]:not([data-state]) > * {
+  transition: none;
+}
+
+/* One after another. */
+.page [data-level] > i {
+  transition-delay: calc(var(--index) * 70ms);
+}
+
+/* The pointer, resting on the switch until it's time to press the next one. -------------------- */
+
+.hand {
+  --step: calc(32 * 1.75 * var(--scale));
+
+  position: absolute;
+  z-index: 3;
+  top: calc(56 * var(--scale));
+  left: calc(72 * var(--scale));
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.hand[data-place="2"] {
+  transform: translateX(calc(2 * var(--step)));
+}
+
+.hand[data-place="3"] {
+  transform: translateX(calc(3 * var(--step)));
+}
+
+/* On a phone the widest one runs out to the edges ------------------------------------------------ */
+
+@container (max-width: 480px) {
+  .scene {
+    --scale: min(100cqi / 390, 100cqb / 580);
+    --top: 74;
+    --fit: 0.8;
+    --w: 456;
+    --lines: 2;
+  }
+
+  .scene[data-size="tablet"] {
+    --w: 390;
+  }
+
+  .scene[data-size="desktop"] h3 > span {
+    --x: var(--x2);
+    --on: var(--on2);
+  }
+
+  .scene[data-size="mobile"] h3 > span {
+    --x: var(--x4);
+  }
+
+  .page > nav p {
+    gap: calc(16 * var(--px));
+  }
+
+  .frame > header {
+    font-size: max(10px, 13 * var(--px));
+  }
+
+  .toolbar {
+    --px: calc(1.36 * var(--scale));
+
+    top: calc(16 * var(--scale));
+    right: calc(16 * var(--scale));
+    left: calc(16 * var(--scale));
+  }
+
+  .hand {
+    --step: calc(32 * 1.36 * var(--scale));
+
+    top: calc(35 * var(--scale));
+    left: calc(40 * var(--scale));
+  }
+}

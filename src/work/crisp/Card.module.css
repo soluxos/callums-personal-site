@@ -1,0 +1,121 @@
+/*
+ * The page is laid out in card heights: a hello that leaves the top of the first photo showing, then
+ * two screens of photos.
+ */
+
+.scene {
+  --scale: calc(100cqi / 343);
+  --hello: 54cqb;
+  --page: calc(var(--hello) + 200cqb);
+  --greeting: 72;
+  --scroll: 1.5s cubic-bezier(0.72, 0, 0.16, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(12 * var(--px));
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--lap) * var(--page) * -1 - var(--at, 0px)));
+  transition: transform var(--scroll);
+  will-change: transform;
+}
+
+[data-step="shop"] .strip {
+  --at: var(--hello);
+}
+
+[data-step="pair"] .strip {
+  --at: calc(var(--hello) + 100cqb);
+}
+
+.page {
+  position: absolute;
+  inset: calc(var(--place) * var(--page)) 0 auto;
+}
+
+.nav {
+  position: absolute;
+  top: calc(14 * var(--px));
+  right: 50%;
+  translate: 50% 0;
+}
+
+.scene .nav {
+  height: calc(36 * var(--px));
+  padding: 0 calc(5 * var(--px));
+  font-size: calc(12 * var(--px));
+}
+
+/* It says where you are once you're there. */
+.scene .nav > span {
+  height: calc(26 * var(--px));
+  padding: 0 calc(9 * var(--px));
+  transition-delay: 0.55s;
+}
+
+/* Hello ------------------------------------------------------------------- */
+
+.hello {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: calc(var(--greeting) * 0.2 * var(--px));
+  height: var(--hello);
+  padding: 0 calc(20 * var(--px)) calc(26 * var(--px));
+}
+
+/* The H starts on the same line as the title below it. */
+.hello .greeting {
+  margin-left: -0.07em;
+  color: #ffffff;
+  font-weight: 330;
+  line-height: 0.95;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hello p + p {
+  width: calc(270 * var(--px));
+  color: rgb(255 255 255 / 0.62);
+  font-size: calc(14 * var(--px));
+}
+
+/* Work -------------------------------------------------------------------- */
+
+.shop,
+.pair {
+  height: 100cqb;
+}
+
+.pair {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+/* Photos lag a little behind the page. */
+.page figure > div {
+  --shift: -7;
+
+  transition: transform var(--scroll);
+}
+
+[data-step="shop"] .shop > div,
+[data-step="pair"] .pair figure > div {
+  --shift: 0;
+}
+
+[data-step="pair"] .shop > div {
+  --shift: 7;
+}
+
+.scene .page figcaption {
+  --title: 22;
+
+  top: auto;
+  bottom: calc(24 * var(--px));
+  left: calc(20 * var(--px));
+}

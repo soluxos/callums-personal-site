@@ -1,0 +1,108 @@
+/* A page, with all of its layouts in a block beside it, exactly as tall. On a phone they go under it. */
+
+.scene {
+  --scale: calc(100cqi / 326);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(22 * var(--px));
+}
+
+.page {
+  width: calc(300 * var(--px));
+}
+
+.page > * {
+  border-radius: calc(5 * var(--px));
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(6 * var(--px));
+  width: calc(300 * var(--px));
+}
+
+.option {
+  position: relative;
+  display: block;
+  border-radius: calc(4 * var(--px));
+  cursor: pointer;
+  transition: scale var(--up);
+}
+
+.option > :last-child {
+  border-radius: calc(3 * var(--px));
+}
+
+/* Over the whole of it, so it's what gets pressed. */
+.option input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* The ring that goes to whichever is chosen. */
+.option::after {
+  content: "";
+  position: absolute;
+  inset: calc(-2 * var(--px));
+  border: calc(1.5 * var(--px)) solid var(--ink);
+  border-radius: calc(5 * var(--px));
+  opacity: 0;
+  scale: 1.12;
+  transition:
+    opacity var(--hover),
+    scale var(--up);
+}
+
+@media (hover: hover) {
+  .option:hover::after {
+    opacity: 0.22;
+    scale: 1;
+  }
+}
+
+.option:active {
+  scale: 0.92;
+  transition: scale var(--down);
+}
+
+.option:has(:checked)::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.option:has(:focus-visible)::after {
+  border-color: var(--blue);
+  opacity: 1;
+  scale: 1.06;
+}
+
+@container (width >= 460px) {
+  .scene {
+    --scale: min(100cqi / 760, 100cqb / 340);
+
+    flex-direction: row;
+    gap: calc(40 * var(--px));
+  }
+
+  .page {
+    width: calc(396 * var(--px));
+  }
+
+  .picker {
+    grid-template-columns: repeat(5, 1fr);
+    gap: calc(10.5 * var(--px)) calc(9 * var(--px));
+    width: calc(300 * var(--px));
+  }
+}

@@ -1,0 +1,56 @@
+/* Upright. The bag stands low in the card, so the sign on the farm has room above it. */
+
+.scene {
+  --k: min(100cqi * 0.00136, 100cqb * 0.0007);
+  --base-x: 50cqi;
+  --base-y: calc(100cqb - max(92px, 13cqb));
+  --farm-position: 46% 0;
+  --farm-lift: 11cqb;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.stand {
+  position: absolute;
+  translate: calc(var(--pointer-x, 0) * 3px) 0;
+}
+
+.bag {
+  position: absolute;
+  bottom: 0;
+  left: calc(-246 * var(--k));
+  width: calc(492 * var(--k));
+  transform-origin: 50% 100%;
+}
+
+/* Gives a little as the label is pressed on. Two names, so that every press starts it again. */
+.bag[data-pressed="0"] {
+  animation: press-even 0.55s 0.58s var(--spring-snap) backwards;
+}
+
+.bag[data-pressed="1"] {
+  animation: press-odd 0.55s 0.58s var(--spring-snap) backwards;
+}
+
+@keyframes press-even {
+  30% {
+    transform: scale(1.012, 0.985) rotate(-0.7deg);
+  }
+}
+
+@keyframes press-odd {
+  30% {
+    transform: scale(1.012, 0.985) rotate(0.7deg);
+  }
+}
+
+/* Keeps the marble light behind the card's title. */
+.fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: max(84px, 12cqb);
+  background: linear-gradient(to top, rgb(255 255 255 / 0.72) 30%, transparent);
+  pointer-events: none;
+}

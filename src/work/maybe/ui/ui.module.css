@@ -1,0 +1,357 @@
+/*
+ * Maybe: tokens and components.
+ *
+ * Every size is in design pixels (--px). They are true size by default; set --scale on the root to
+ * fit the library into something smaller.
+ */
+
+.root {
+  --px: var(--scale, 1px);
+
+  --ink: #0d0d0d;
+  --text-quiet: #8a8a8e;
+  --page: var(--card-surface, var(--color-card));
+  --surface: #ffffff;
+
+  color: var(--ink);
+  font-family: var(--maybe-font), system-ui, sans-serif;
+  font-size: calc(var(--text, 13) * var(--px));
+  font-weight: 420;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1.3em;
+}
+
+.nav li[data-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.heading {
+  font-size: calc(var(--heading, 40) * var(--px));
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+/* Product ----------------------------------------------------------------- */
+
+.card {
+  --pad: calc(var(--text, 13) * 0.92 * var(--px));
+
+  padding: var(--pad);
+  border-radius: calc(var(--text, 13) * 0.72 * var(--px));
+  background: var(--surface);
+  box-shadow: 0 0 0 calc(0.5 * var(--px)) rgb(0 0 30 / 0.05);
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.7em;
+  margin-bottom: 0.78em;
+  font-weight: 500;
+}
+
+/* A card that can be pressed: its picture leans in for a pointer, and all of it gives. */
+:is(.card, .post):has(> .press) {
+  position: relative;
+  transition: scale var(--up);
+}
+
+.press {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+:is(.card, .post):has(> .press:active) {
+  scale: 0.98;
+  transition: scale var(--down);
+}
+
+.card:has(> .press) .picture > *,
+.post:has(> .press) img {
+  transition: scale 0.6s var(--ease-out-soft);
+}
+
+.card:has(> .press) footer {
+  transition: color var(--hover);
+}
+
+@media (hover: hover) {
+  .card:has(> .press:hover) .picture > *,
+  .post:has(> .press:hover) img {
+    scale: 1.035;
+  }
+
+  .card:has(> .press:hover) footer {
+    color: var(--ink);
+  }
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  height: 1.8em;
+  padding: 0 0.75em;
+  border-radius: 1em;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.92em;
+  font-weight: 420;
+}
+
+/* As wide as the picture above it, however long the name. */
+.card footer {
+  contain: inline-size;
+  height: 1.2em;
+  margin-top: 0.78em;
+  overflow: hidden;
+  color: var(--text-quiet);
+  white-space: nowrap;
+}
+
+.picture {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--picture-radius, calc(5 * var(--px)));
+  background: var(--page);
+}
+
+:where(.post) {
+  position: relative;
+}
+
+.post {
+  overflow: clip;
+  border-radius: calc(var(--text, 13) * 0.72 * var(--px));
+  color: #ffffff;
+}
+
+.post > div {
+  position: absolute;
+  inset: 0;
+}
+
+.post img {
+  object-fit: cover;
+}
+
+.post::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
+}
+
+.post .pill {
+  position: absolute;
+  top: calc(12 * var(--px));
+  left: calc(12 * var(--px));
+}
+
+.post p {
+  position: absolute;
+  z-index: 1;
+  inset: auto calc(14 * var(--px)) calc(14 * var(--px));
+  font-size: calc(19 * var(--px));
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+/* A digital agency -------------------------------------------------------- */
+
+.agency {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: calc(26 * var(--px));
+  overflow: clip;
+  background: #060606;
+  color: #ffffff;
+}
+
+.agency p {
+  font-size: calc(25 * var(--px));
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.agency > div > div {
+  --poster: calc(196 * var(--px));
+  --gap: calc(8 * var(--px));
+
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  animation: go-by 22s linear infinite;
+}
+
+@keyframes go-by {
+  to {
+    transform: translateX(calc(-4 * (var(--poster) + var(--gap))));
+  }
+}
+
+.agency > div > div > div {
+  width: var(--poster);
+  height: calc(250 * var(--px));
+  overflow: clip;
+  border-radius: calc(4 * var(--px));
+}
+
+.posterFloat {
+  padding: calc(14 * var(--px));
+  background: #0a62e6;
+  font-size: calc(23.5 * var(--px));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.posterDate {
+  display: flex;
+  align-items: end;
+  padding: calc(14 * var(--px));
+  background: #ffffff;
+  color: #060606;
+  font-size: calc(44 * var(--px));
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.posterGlow {
+  background:
+    radial-gradient(circle at 18% 82%, #ff5a1f, transparent 52%),
+    radial-gradient(circle at 86% 22%, #5b4bff, transparent 54%), #f6f0ff;
+}
+
+.posterRing {
+  background: radial-gradient(
+      circle at 72% 60%,
+      #060606 22%,
+      #ff7a2f 34%,
+      #ffd9b8 40%,
+      #7b6bff 50%,
+      transparent 62%
+    )
+    #0d0d14;
+}
+
+/* Previews ---------------------------------------------------------------- */
+
+.preview {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+}
+
+.preview > div {
+  position: absolute;
+  inset: 0;
+}
+
+.preview img {
+  object-fit: cover;
+}
+
+.heyYou {
+  background: #0c0c0c;
+  color: #ffffff;
+}
+
+.heyYou p {
+  position: absolute;
+  top: 15cqb;
+  left: 39cqi;
+  font-size: 12cqi;
+  font-weight: 360;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.heyYou span {
+  position: absolute;
+  inset: calc(15cqb + 20cqi) 2cqi -10cqb;
+  overflow: hidden;
+  border-radius: 1cqi;
+}
+
+.heyYou img {
+  object-position: 50% 62%;
+}
+
+.nipAndTuck {
+  background: #fbeee7;
+}
+
+.nipAndTuck > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5cqi;
+  padding: 5cqi;
+}
+
+.nipAndTuck span {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1cqi;
+}
+
+.nipAndTuck > div > div {
+  align-self: center;
+}
+
+.nipAndTuck p {
+  margin-bottom: 3cqi;
+  font-size: 6.4cqi;
+  letter-spacing: -0.045em;
+}
+
+.nipAndTuck i {
+  display: block;
+  width: 88%;
+  height: 0.9cqi;
+  margin-bottom: 1.5cqi;
+  border-radius: 1cqi;
+  background: rgb(70 30 10 / 0.16);
+}
+
+.nipAndTuck i:nth-of-type(3) {
+  width: 56%;
+}
+
+.nipAndTuck b {
+  display: inline-block;
+  margin-top: 2.4cqi;
+  padding: 1.7cqi 2.6cqi;
+  border-radius: 0.9cqi;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 2.7cqi;
+  font-weight: 420;
+}

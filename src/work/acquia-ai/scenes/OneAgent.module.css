@@ -1,0 +1,376 @@
+/*
+ * Two sides of one decision, each filling the card, with a line between them that only ever comes
+ * down: past the team to leave the one agent behind it, then past that to leave the team again.
+ *
+ * Everything on a side is placed on a frame of its own, in `--u`: `--x` and `--y` are a corner, and
+ * `--w` and `--h` a size.
+ */
+
+.scene {
+  --u: min(100cqi / 696, 100cqb / 900);
+  --wide: 696;
+  --tall: 900;
+  --edge: 24;
+  --box: 140;
+
+  /* Gentle at both ends, because it goes all the way across. */
+  --across: cubic-bezier(0.5, 0.05, 0.35, 1);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: clip;
+}
+
+.scene > * {
+  grid-area: 1 / 1;
+}
+
+.side {
+  isolation: isolate;
+  display: grid;
+  background: var(--color-card);
+}
+
+.frame {
+  position: relative;
+  place-self: center;
+  width: calc(var(--wide) * var(--u));
+  height: calc(var(--tall) * var(--u));
+}
+
+/* The line ------------------------------------------------------------------- */
+
+/* The one agent is always in front. It's what the line uncovers, then covers again. */
+.side[data-one] {
+  background: #e4f1f9;
+}
+
+[data-step="team"] .side[data-one] {
+  visibility: hidden;
+}
+
+[data-step="sweep"] .side[data-one] {
+  animation: uncover 2s var(--across) both;
+}
+
+[data-step="back"] .side[data-one] {
+  animation: cover 1.7s var(--across) both;
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes cover {
+  from {
+    clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+.line {
+  align-self: start;
+  height: calc(2.5 * var(--u));
+  background: #036bb5;
+  visibility: hidden;
+}
+
+[data-step="sweep"] .line {
+  visibility: visible;
+  animation: fall 2s var(--across) both;
+}
+
+[data-step="back"] .line {
+  visibility: visible;
+  animation: fall 1.7s var(--across) both;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100cqb);
+  }
+}
+
+/* What was chosen between ---------------------------------------------------- */
+
+.choice {
+  position: absolute;
+  top: calc(30 * var(--u));
+  right: calc((var(--edge) + 4) * var(--u));
+  left: calc((var(--edge) + 4) * var(--u));
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(26 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.choice > span {
+  position: relative;
+  color: rgb(12 24 48 / 0.34);
+  transition: color 0.4s;
+}
+
+.choice > span:last-child {
+  color: var(--color-ink);
+}
+
+/* Crossed out. */
+.choice > span:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 54% -0.12em auto;
+  height: max(1.5px, 0.07em);
+  background: currentcolor;
+  transform-origin: 0 50%;
+  transition: transform 0.55s 0.15s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+[data-team] .choice > span:first-child {
+  color: var(--color-ink);
+}
+
+[data-team] .choice > span:last-child {
+  color: rgb(12 24 48 / 0.34);
+}
+
+[data-team] .choice > span:first-child::after {
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition-duration: 0.35s;
+  transition-delay: 0s;
+}
+
+/* The team ------------------------------------------------------------------ */
+
+.team {
+  position: absolute;
+  inset: 0;
+}
+
+.card,
+.face {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.card {
+  --scale: calc(1.7 * var(--u));
+  --w: 648;
+  --h: 250;
+  --x: var(--edge);
+  --y: 92;
+}
+
+.card + .card {
+  --y: 358;
+}
+
+.card.card > * {
+  width: 100%;
+  height: 100%;
+  padding: calc(17 * var(--px)) calc(18 * var(--px));
+}
+
+.face {
+  --w: 80;
+  --h: 80;
+  --y: 628;
+  --x: calc(var(--edge) + var(--index) * 94.6);
+}
+
+.face.face > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* The box ------------------------------------------------------------------- */
+
+/* In the same place on both sides, so the line leaves one where the other was. */
+.box {
+  --scale: calc(1.5 * var(--u));
+
+  position: absolute;
+  right: calc(var(--edge) * var(--u));
+  bottom: calc(var(--edge) * var(--u));
+  left: calc(var(--edge) * var(--u));
+  display: grid;
+  height: calc(var(--box) * var(--u));
+}
+
+.box > * {
+  align-content: space-between;
+}
+
+.team + .box {
+  --scale: calc(1.6 * var(--u));
+}
+
+/* What came of asking it ------------------------------------------------------ */
+
+.thread {
+  --scale: calc(1.7 * var(--u));
+  --gap: calc(12 * var(--px));
+
+  position: absolute;
+  right: calc(var(--edge) * var(--u));
+  bottom: calc((var(--edge) + var(--box) + 34) * var(--u));
+  left: calc(var(--edge) * var(--u));
+  display: grid;
+  gap: calc(16 * var(--px));
+  color: var(--text-strong);
+}
+
+.thread > div {
+  display: grid;
+  gap: var(--gap);
+}
+
+.thread > div + p {
+  margin-top: calc(12 * var(--px));
+}
+
+/* The second is still being worked on when the line has passed. */
+.thread > :last-child > span {
+  position: absolute;
+  display: flex;
+  opacity: 1;
+}
+
+.thread[data-finished] > :last-child > span {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.thread[data-finished] > :last-child > p {
+  --delay: 0.1s;
+}
+
+.thread > :last-child > :last-child {
+  opacity: 0;
+  transform: translateY(calc(14 * var(--px)));
+}
+
+.thread[data-finished] > :last-child > :last-child {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.5s,
+    transform 0.8s 0.5s var(--spring-glide);
+}
+
+/* Wider than it's tall ---------------------------------------------------------- */
+
+@container (min-aspect-ratio: 1 / 1) {
+  .scene {
+    --u: min(100cqi / 768, 100cqb / 640);
+    --wide: 768;
+    --tall: 640;
+    --box: 124;
+  }
+
+  .choice {
+    top: calc(20 * var(--u));
+    font-size: calc(23 * var(--u));
+  }
+
+  .card {
+    --scale: calc(1.4 * var(--u));
+    --w: 352;
+    --h: 296;
+    --y: 66;
+  }
+
+  .card + .card {
+    --x: 392;
+    --y: 66;
+  }
+
+  .face {
+    --w: 78;
+    --h: 78;
+    --y: 384;
+    --x: calc(var(--edge) + var(--index) * 107);
+  }
+
+  .box {
+    --scale: calc(1.36 * var(--u));
+  }
+
+  .thread {
+    --scale: calc(1.2 * var(--u));
+
+    bottom: calc((var(--edge) + var(--box) + 20) * var(--u));
+    gap: calc(13 * var(--px));
+  }
+}
+
+/* A phone: one card to a row, so there's room to read them. ----------------------- */
+
+@container (max-aspect-ratio: 1 / 1) and (max-width: 520px) {
+  .scene {
+    --u: min(100cqi / 358, 100cqb / 580);
+    --wide: 358;
+    --tall: 580;
+    --edge: 12;
+    --box: 96;
+  }
+
+  .choice {
+    top: calc(14 * var(--u));
+    font-size: calc(18 * var(--u));
+  }
+
+  .card {
+    --scale: calc(1.16 * var(--u));
+    --w: 334;
+    --h: 160;
+    --y: 50;
+  }
+
+  .card + .card {
+    --y: 220;
+  }
+
+  .card.card > * {
+    padding: calc(13 * var(--px)) calc(14 * var(--px)) calc(12 * var(--px));
+  }
+
+  .face {
+    --w: 42;
+    --h: 42;
+    --y: 403;
+    --x: calc(var(--edge) + var(--index) * 48.6);
+  }
+
+  .box,
+  .team + .box {
+    --scale: calc(1.08 * var(--u));
+  }
+
+  .thread {
+    --scale: calc(1.12 * var(--u));
+    --gap: calc(9 * var(--px));
+
+    bottom: calc((var(--edge) + var(--box) + 20) * var(--u));
+    gap: calc(12 * var(--px));
+  }
+}

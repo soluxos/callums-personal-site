@@ -1,0 +1,143 @@
+/* The travel site's sections, on a page 456 design pixels wide. */
+
+.hero {
+  position: relative;
+  height: calc(240 * var(--px));
+}
+
+.cards {
+  padding-bottom: calc(22 * var(--px));
+}
+
+.split,
+.quote,
+.callout {
+  font-family: var(--canvas-font-page), serif;
+  letter-spacing: 0;
+  color: #22304c;
+}
+
+/* Image and text swap places by sliding past each other. */
+.split {
+  position: relative;
+  display: flex;
+  height: calc(196 * var(--px));
+  overflow: hidden;
+}
+
+.splitPhotos,
+.splitText {
+  width: 50%;
+  transition: transform 0.85s var(--spring-glide);
+}
+
+.splitPhotos {
+  position: relative;
+  z-index: 1;
+}
+
+.splitPhotos > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.splitPhotos > span[data-shown] {
+  opacity: 1;
+}
+
+.splitText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(10 * var(--px));
+  padding: 0 calc(26 * var(--px));
+}
+
+.split[data-side="right"] .splitPhotos {
+  transform: translateX(100%);
+}
+
+.split[data-side="right"] .splitText {
+  transform: translateX(-100%);
+}
+
+.split h3 {
+  font-size: calc(22 * var(--px));
+  line-height: 1.12;
+  text-wrap: balance;
+  color: #b9653c;
+}
+
+.split p {
+  font-family: var(--canvas-font), sans-serif;
+  font-size: calc(9.5 * var(--px));
+  line-height: 1.55;
+  color: #4b5c7d;
+}
+
+.quote {
+  padding: calc(34 * var(--px)) calc(52 * var(--px)) calc(32 * var(--px));
+  background: #fbf6ef;
+  text-align: center;
+}
+
+.quote[data-align="0"] {
+  text-align: left;
+}
+
+.quote[data-align="2"] {
+  text-align: right;
+}
+
+.quote p {
+  font-size: calc(24 * var(--px));
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.quote footer {
+  margin-top: calc(12 * var(--px));
+  font-size: calc(11 * var(--px));
+  color: #b9653c;
+}
+
+.callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--px));
+  padding: calc(28 * var(--px)) calc(24 * var(--px));
+  color: #ffffff;
+  transition: background 0.5s;
+}
+
+.callout h3 {
+  font-size: calc(24 * var(--px));
+  line-height: 1.1;
+}
+
+.callout span {
+  flex: none;
+  padding: calc(7 * var(--px)) calc(13 * var(--px));
+  border-radius: calc(2 * var(--px));
+  background: #ffffff;
+  color: #22304c;
+  font-family: var(--canvas-font), sans-serif;
+  font-size: calc(9.5 * var(--px));
+  font-weight: 550;
+}
+
+.logos {
+  display: flex;
+  justify-content: center;
+  padding: calc(26 * var(--px)) 0;
+  color: #8b97ad;
+}
+
+.logos svg {
+  width: calc(24 * var(--px));
+  height: calc(24 * var(--px));
+  fill: currentColor;
+}

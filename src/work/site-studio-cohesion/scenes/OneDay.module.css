@@ -1,0 +1,136 @@
+/*
+ * One long strip of days. A day is as wide as its three pages, and the hours along the top divide
+ * that up, so where the playhead has got to is both the time and how much of the site there is.
+ */
+
+.scene {
+  /* The strip's own pixels: 1052 by 640 of them, wide. */
+  --u: min(100cqi / 1052, 100cqb / 640);
+  --scale: var(--u);
+  --edge: calc((100cqi - var(--long)) / 2);
+  --gap: calc(16 * var(--u));
+  --long: calc(3 * 320 * var(--u) + 2 * var(--gap));
+  --head: calc(76 * var(--u));
+  /* From the start of one day to the next, far enough for there to be only one in view. */
+  --stride: calc(100cqi + 90 * var(--u));
+  --travel: 1.25s cubic-bezier(0.65, 0, 0.12, 1);
+  /* A little longer than a section takes, so it never stops between them. */
+  --beat: 0.54s;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform: translateX(
+    calc(
+      var(--today) * -1 * var(--stride) - var(--along) *
+        max(0px, var(--long) + 2 * var(--rim, 0px) - 100cqi)
+    )
+  );
+  transition: transform var(--beat) linear;
+}
+
+.scene[data-night] :is(.world, .now) {
+  transition: transform var(--travel);
+}
+
+.day {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--day-number) * var(--stride) + max(var(--edge), var(--rim, 0px)));
+  width: var(--long);
+}
+
+.sheet {
+  position: absolute;
+  top: var(--head);
+  left: calc(var(--page) * (320 * var(--u) + var(--gap)));
+}
+
+/* The hours, with a tick for every quarter -------------------------------------- */
+
+.day ol {
+  --tick: max(1px, calc(1.25 * var(--u)));
+
+  position: absolute;
+  top: calc(56 * var(--u));
+  left: 0;
+  width: calc(100% + var(--tick));
+  height: calc(12 * var(--u));
+  background:
+    repeating-linear-gradient(
+        90deg,
+        #6d6e76 0 var(--tick),
+        transparent var(--tick) calc(var(--long) / 8)
+      )
+      0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        #b5b6ba 0 var(--tick),
+        transparent var(--tick) calc(var(--long) / 32)
+      )
+      0 0 / 100% 45% no-repeat;
+}
+
+.day li {
+  position: absolute;
+  bottom: calc(100% + 2 * var(--u));
+  left: calc(var(--hour) * var(--long) / 8);
+  font-size: max(11px, 14 * var(--u));
+  font-variant-numeric: tabular-nums;
+  color: var(--text-quiet);
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+}
+
+/* The playhead says so itself. */
+.scene[data-over] .day li:last-child,
+.scene[data-night] .day li:first-child {
+  opacity: 0;
+}
+
+/* The playhead ----------------------------------------------------------------- */
+
+.now {
+  position: absolute;
+  z-index: 3;
+  top: calc(8 * var(--u));
+  bottom: 0;
+  left: max(var(--edge), var(--rim, 0px));
+  width: max(2px, calc(2 * var(--u)));
+  margin-left: max(-1px, calc(-1 * var(--u)));
+  background: #e5342b;
+  transform: translateX(calc(var(--today) * var(--stride) + var(--along) * var(--long)));
+  transition: transform var(--beat) linear;
+}
+
+.now span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  min-width: calc(56 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border-radius: calc(3 * var(--u));
+  background: inherit;
+  font-size: calc(15 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: calc(24 * var(--u));
+  text-align: center;
+  color: #ffffff;
+  transform: translateX(-50%);
+}
+
+/* Upright: one page at a time, near enough, and the strip moves along under the playhead. */
+@container (max-aspect-ratio: 1.2) {
+  .scene {
+    --u: calc((100cqb - 12px) / 628);
+    --rim: 30px;
+    --stride: calc(var(--long) + 2 * var(--rim) + 40px);
+  }
+}

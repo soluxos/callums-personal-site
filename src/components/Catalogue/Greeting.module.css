@@ -1,0 +1,85 @@
+/*
+ * --hello is the greeting's type size and --name the cursor's, which its arrow and label are drawn in
+ * ems of. The name finishes the sentence.
+ */
+.card {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+/* It's on its way to another card, or back. */
+.card[data-out] {
+  overflow: visible;
+}
+
+.card[data-out] .scene {
+  z-index: 1;
+}
+
+.scene {
+  --hello: 28px;
+  --name: 19px;
+
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+
+/* The cursor has caught up with yours, so there's only one. */
+.scene[data-held] {
+  cursor: none;
+}
+
+/* The H starts on the same edges as the text below it, not where its own box does. */
+.hello {
+  padding: calc(var(--spacing-inset) - 0.2em) 0 0 calc(var(--spacing-inset) - 0.06em);
+  font-size: var(--hello);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  white-space: pre;
+}
+
+/* Each is held to its own width, so that a heavier one doesn't push the next one along. */
+.hello span {
+  display: inline-flex;
+  justify-content: center;
+}
+
+.cursor {
+  top: calc(var(--spacing-inset) + 0.1 * var(--hello));
+  left: calc(var(--spacing-inset) + 4.15 * var(--hello));
+  font-size: var(--name);
+}
+
+/* The same size as the titles on the other cards, and level with them. */
+.about {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: calc(var(--spacing-inset) - 2px);
+  left: var(--spacing-inset);
+  display: grid;
+  gap: 0.5em;
+  max-width: 300px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.about p + p {
+  color: var(--color-muted);
+}
+
+/* The whole page: a shorter line. */
+.card[data-shape="page"] {
+  .cursor {
+    left: calc(var(--spacing-inset) + 2.2 * var(--hello));
+  }
+
+  .about {
+    display: block;
+  }
+}

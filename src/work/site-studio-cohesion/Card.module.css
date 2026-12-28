@@ -1,0 +1,233 @@
+/* Where the line is, from the left edge (0) to the right (1). */
+@property --studio-line {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+/*
+ * Set out by hand on a page 712 by 324, so that the blocks and the finished page have everything in the
+ * same place, and the words carry on across the line.
+ */
+.scene {
+  --scale: calc(100cqi / 712);
+
+  position: absolute;
+  inset: 0;
+}
+
+.page {
+  --studio-line: var(--rest, 0.5);
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  transition: --studio-line 1.5s cubic-bezier(0.65, 0, 0.12, 1);
+}
+
+[data-step="page"] .page {
+  --studio-line: 0;
+}
+
+[data-step="blocks"] .page {
+  --studio-line: 1;
+}
+
+.blocks,
+.site,
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* The words, the same on both ------------------------------------------------ */
+
+.heading,
+.paragraph,
+.button {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.heading {
+  top: calc(154 * var(--px));
+  left: calc(94 * var(--px));
+  font-family: var(--inspace-font), system-ui, sans-serif;
+  font-size: calc(52 * var(--px));
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: calc(72 * var(--px));
+}
+
+.heading br {
+  display: none;
+}
+
+.paragraph,
+.button {
+  top: calc(240 * var(--px));
+  height: calc(56 * var(--px));
+  font-family: var(--inspace-font), system-ui, sans-serif;
+  font-size: calc(20 * var(--px));
+  letter-spacing: -0.02em;
+  line-height: calc(56 * var(--px));
+}
+
+.paragraph {
+  left: calc(94 * var(--px));
+}
+
+.button {
+  right: calc(28 * var(--px));
+  width: calc(190 * var(--px));
+  font-weight: 500;
+  text-align: center;
+}
+
+/* As blocks ------------------------------------------------------------------ */
+
+.blocks {
+  background: #ffffff;
+  color: var(--text);
+}
+
+.container,
+.block {
+  position: absolute;
+  border: max(1px, calc(1.25 * var(--px))) solid var(--line);
+  background: #ffffff;
+}
+
+.container {
+  inset: 0;
+  padding-left: calc(58 * var(--px));
+  font-size: calc(18 * var(--px));
+  font-weight: 500;
+  line-height: calc(44 * var(--px));
+}
+
+.container > :first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(44 * var(--px));
+  height: calc(44 * var(--px));
+}
+
+.container > svg {
+  position: absolute;
+  top: calc(22 * var(--px));
+  right: calc(16 * var(--px));
+  width: calc(22 * var(--px));
+  height: auto;
+  translate: 0 -50%;
+  color: var(--blue);
+}
+
+.block {
+  display: flex;
+  left: calc(28 * var(--px));
+}
+
+.block > :first-child {
+  width: calc(48 * var(--px));
+}
+
+.block.block svg {
+  width: calc(60 * var(--px));
+  height: calc(48 * var(--px));
+}
+
+.block[data-is="heading"] {
+  top: calc(154 * var(--px));
+  right: calc(28 * var(--px));
+  height: calc(72 * var(--px));
+}
+
+.block[data-is="paragraph"] {
+  top: calc(240 * var(--px));
+  right: calc(230 * var(--px));
+  height: calc(56 * var(--px));
+}
+
+.block[data-is="button"] {
+  top: calc(240 * var(--px));
+  right: calc(28 * var(--px));
+  left: auto;
+  width: calc(190 * var(--px));
+  height: calc(56 * var(--px));
+}
+
+.blocks .button {
+  padding-left: calc(40 * var(--px));
+}
+
+/* As the page they make ------------------------------------------------------ */
+
+.site {
+  overflow: clip;
+  clip-path: inset(0 0 0 calc(var(--studio-line) * 100%));
+  background: #14202b;
+  color: #ffffff;
+}
+
+.photo {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.photo[data-on] {
+  z-index: 0;
+  opacity: 1;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(6 12 20 / 0.56), rgb(6 12 20 / 0.3));
+}
+
+.site .button {
+  border-radius: calc(4 * var(--px));
+  background: var(--accent);
+  color: var(--on-accent);
+  transition:
+    background-color 0.45s,
+    color 0.45s;
+}
+
+/* The line between them ------------------------------------------------------ */
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--studio-line) * 100%);
+  width: calc(4 * var(--px));
+  margin-left: calc(-2 * var(--px));
+  background: var(--blue);
+}
+
+.line span {
+  position: absolute;
+  top: calc(14 * var(--px));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--px));
+  height: calc(36 * var(--px));
+  border-radius: calc(4 * var(--px));
+  background: var(--blue);
+  color: #ffffff;
+  translate: -50% 0;
+}
+
+/* It's yours. The pointer is already eased, so this only has to catch up with where it was. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  article:hover .page {
+    --studio-line: clamp(0, 0.5 + var(--pointer-x, 0) * 0.54, 1);
+
+    transition: --studio-line 0.18s linear;
+  }
+}

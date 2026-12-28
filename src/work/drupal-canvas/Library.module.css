@@ -1,0 +1,119 @@
+.piece {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.piece h3 {
+  position: absolute;
+  right: var(--spacing-inset);
+  bottom: 14px;
+  left: var(--spacing-inset);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.piece h3 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+.stand {
+  /* A toolbar always fits. */
+  --scale: min(1.15px, (100cqi - 2 * var(--spacing-inset)) / 304);
+
+  position: absolute;
+  inset: 0 0 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 300px);
+  align-content: center;
+  justify-content: center;
+  padding: 8px var(--spacing-inset) 0;
+}
+
+.stand:has(.status) {
+  grid-template-columns: auto;
+}
+
+.status {
+  --px: 1.4px;
+}
+
+.layers {
+  width: 100%;
+}
+
+.layers > div {
+  gap: 0;
+  padding: calc(7 * var(--px));
+}
+
+/* Components --------------------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  padding: 8px 0 0;
+}
+
+.selection {
+  display: grid;
+  gap: 16px;
+}
+
+.selection > div {
+  position: relative;
+  height: min(104px, 26cqb);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones: every tile is as tall as what's in it, with its name underneath. */
+@media (width < 672px) {
+  .piece {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: auto;
+  }
+
+  .piece h3 {
+    position: static;
+    padding: 0 var(--spacing-inset) 14px;
+    white-space: normal;
+  }
+
+  .stand {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    grid-template-columns: minmax(0, calc(304 * var(--px)));
+    padding-block: 28px 22px;
+  }
+
+  /* Rows a finger can't miss. */
+  .layers button {
+    min-height: 40px;
+  }
+
+  /* Two to a row, at true size, with room for the words to wrap. */
+  [data-half] .stand {
+    --scale: 1px;
+  }
+
+  [data-half] .piece h3 span {
+    display: block;
+    margin: 2px 0 0;
+  }
+}
