@@ -29,7 +29,7 @@
 }
 
 @container (width >= 640px) {
-  .grid:not([data-columns="1"]) {
+  .grid:not([data-columns="1"], [data-even]) {
     --n: 2;
 
     > .item {
@@ -122,6 +122,38 @@
       grid-column: var(--c4);
       grid-row: var(--r4);
     }
+  }
+}
+
+/* Even: a quarter of the page each, then a third, a half and all of it as there's less room. */
+.grid[data-even] {
+  --row: calc(var(--column) * 1.135);
+
+  grid-auto-rows: var(--row);
+
+  > * {
+    --span: 1;
+    --height: var(--row);
+
+    min-width: 0;
+  }
+}
+
+@container (width >= 600px) {
+  .grid[data-even] {
+    --n: 2;
+  }
+}
+
+@container (width >= 860px) {
+  .grid[data-even] {
+    --n: 3;
+  }
+}
+
+@container (width >= 1180px) {
+  .grid[data-even] {
+    --n: 4;
   }
 }
 

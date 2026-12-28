@@ -46,7 +46,7 @@ export default async function Post({ params }) {
       {more.length ? (
         <section className={styles.more}>
           <h2>More posts</h2>
-          <PostList posts={more} level="h3" />
+          <PostList posts={more} />
         </section>
       ) : null}
     </Column>

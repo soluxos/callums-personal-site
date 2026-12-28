@@ -24,8 +24,9 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
 | Posts      | Every post, newest first                 | A Markdown file in `src/posts`. The draft there shows how  |
 | Playground | Every little thing                       | A folder in `src/playground`, and an entry in its registry |
 
-- Home and Work are the same layout, `Catalogue/Cards.jsx`. Work has only work in it: no title and no words.
-- Posts, and the page that lists them, are one centred column (`Posts/Column.jsx`), 544px wide. Pictures and code
+- Home, Work and Posts are the same layout, `Catalogue/Cards.jsx`. Work and Posts have only cards in them: no
+  title and no words. Posts are all a quarter of the page wide, then a third, a half and all of it.
+- A post is one centred column (`Posts/Column.jsx`), 544px wide. Pictures and code
   are as wide as the text. Callum doesn't want words in a column beside a post.
 - No layouts to work out. `share` in `Masonry` decides how many cards are two columns wide, so that every row
   is full however many there are. `wide: 1` puts a card first in the queue for it.

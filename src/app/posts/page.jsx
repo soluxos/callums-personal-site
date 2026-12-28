@@ -1,19 +1,18 @@
-import Blank from "@/components/Posts/Blank";
-import { Column, Heading } from "@/components/Posts/Column";
-import PostList from "@/components/Posts/PostList";
+import PostCards from "@/components/Posts/PostCards";
+import { getPreviews } from "@/components/Posts/previews";
 import { describe } from "@/lib/metadata";
-import { getPosts } from "@/lib/posts";
 
-const ABOUT = "Notes on designing and building things for the web.";
+export const metadata = describe({
+  title: "Posts",
+  description: "Notes on designing and building things for the web.",
+});
 
-export const metadata = describe({ title: "Posts", description: ABOUT });
-
+/** The homepage's layout, with only posts in it. */
 export default function Posts() {
-  const posts = getPosts();
   return (
-    <Column>
-      <Heading title="Posts" text={ABOUT} />
-      {posts.length ? <PostList posts={posts} /> : <Blank />}
-    </Column>
+    <main className="px-gutter pb-gutter">
+      <h1 className="sr-only">Posts</h1>
+      <PostCards posts={getPreviews()} />
+    </main>
   );
 }

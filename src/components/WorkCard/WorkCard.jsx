@@ -13,17 +13,18 @@ import styles from "./WorkCard.module.css";
  * components can be used on the stage without nesting buttons in a link.
  *
  * `object` is how large the one thing on it is. See the registry.
+ * `long` lets the title have a second line.
  * `details` is anything else that its Card needs to know, and gets passed on.
  * `first` is for the card the page opens on: its picture loads before anything else.
  */
-export default function WorkCard({ slug, title, meta, href, object, Card, details, first }) {
+export default function WorkCard({ slug, title, long, meta, href, object, Card, details, first }) {
   const { ref, mode, near, handlers, onLap } = useStage({ turns: true });
   const isOpened = useIsOpened(slug);
   const external = href.startsWith("http");
 
   return (
     <article ref={ref} {...handlers} className={styles.card}>
-      <h2 className={styles.title}>
+      <h2 className={styles.title} data-long={long || undefined}>
         <Link
           href={href}
           onNavigate={() => open(slug)}

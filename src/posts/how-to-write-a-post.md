@@ -7,7 +7,7 @@ draft: true
 
 Every post is a file in `src/posts`. To start one, copy this file and give it a new name. The name becomes its address, so `my-first-post.md` ends up at `/posts/my-first-post`.
 
-At the top, between the two lines of dashes, go the title, the date and one line about it. That line is what people read on the Posts page, and when somebody shares a link. Take out `draft: true` when it's ready, and it goes live the next time the site does.
+At the top, between the two lines of dashes, go the title, the date and one line about it. That line goes under the title, and it's what people see when somebody shares a link. The card on the Posts page is made from how the post begins. Take out `draft: true` when it's ready, and it goes live the next time the site does.
 
 ## What you can put in one
 

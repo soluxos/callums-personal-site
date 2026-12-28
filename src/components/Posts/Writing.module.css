@@ -1,14 +1,14 @@
-/* Drawn 220 wide. */
+/* Drawn 200 wide. */
 .sheet {
-  --px: calc(100cqi / 220);
+  --px: calc(100cqi / 200);
 
   height: 100%;
-  padding: calc(26 * var(--px)) calc(22 * var(--px));
+  padding: calc(22 * var(--px)) calc(20 * var(--px));
   overflow: clip;
   border: 1px solid rgb(0 0 0 / 0.06);
   border-radius: 4px;
   background: #ffffff;
-  font-size: calc(11 * var(--px));
+  font-size: calc(10.5 * var(--px));
   letter-spacing: -0.005em;
   line-height: 1.6;
   color: #404044;

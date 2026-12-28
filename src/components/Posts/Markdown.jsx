@@ -110,7 +110,7 @@ const INLINE =
   /\\([\\`*_[\]()#>!.-])|`([^`]+)`|\*\*(.+?)\*\*|(?<![\w*])([*_])(?=\S)(.+?)(?<=\S)\4(?![\w*])|\[([^\]]+)\]\(([^)\s]+)\)|<(https?:[^>\s]+)>/g;
 
 // As much as there's room for on a card.
-const LETTERS = 330;
+const LETTERS = 250;
 
 /** The first few paragraphs of a post, as plain words. It stops part of the way through one, at a word. */
 export function getOpening(body) {
