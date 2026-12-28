@@ -4,13 +4,14 @@ import { useEffect } from "react";
 import { Masonry, share } from "@/components/Masonry/Masonry";
 import WorkCard from "@/components/WorkCard/WorkCard";
 import styles from "./Catalogue.module.css";
+import Photo from "./Photo";
 
 // Cards rise in on the first page someone opens. Coming back to it later, they are just there.
 let arrived = false;
 
 /**
  * A whole page of cards: Home, Work and Posts. `intro` is what goes on a card of its own before the rest.
- * With `even` they're all the same size, and up to four across.
+ * A card with a `photo` is only that. With `even` they're all the same size, and up to four across.
  */
 export default function Cards({ intro, cards, even }) {
   const all = intro ? [{ slug: "intro", intro }, ...cards] : cards;
@@ -24,7 +25,7 @@ export default function Cards({ intro, cards, even }) {
 
   return (
     <Masonry upright={!even} even={even}>
-      {all.map(({ slug, title, long, meta, href, object, details, Card, intro }, index) => (
+      {all.map(({ slug, title, long, meta, href, object, details, Card, photo, intro }, index) => (
         <div
           key={slug}
           {...cells[index]}
@@ -35,12 +36,14 @@ export default function Cards({ intro, cards, even }) {
             data-arriving={arriving}
             style={{ "--turn": Math.min(index, 6) }}
           >
-            {intro ?? (
+            {intro}
+            {photo ? <Photo {...photo} /> : null}
+            {href ? (
               <WorkCard
                 {...{ slug, title, long, meta, href, object, details, Card }}
                 first={index === first}
               />
-            )}
+            ) : null}
           </div>
         </div>
       ))}

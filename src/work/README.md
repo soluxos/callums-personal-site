@@ -30,6 +30,8 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
   are as wide as the text. Callum doesn't want words in a column beside a post.
 - No layouts to work out. `share` in `Masonry` decides how many cards are two columns wide, so that every row
   is full however many there are. `wide: 1` puts a card first in the queue for it.
+- Home has a few of Callum's photos in it, to break up the boxes. They fill their cards, have no words, don't move,
+  and go to About. A trial.
 - A draft post is only there while the site runs locally, on Home as well as on Posts.
 - A Playground piece has a `Card`, which plays by itself, and a `Toy`, which is the thing to play with. Its page
   is made from its entry in the registry.
