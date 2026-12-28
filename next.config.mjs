@@ -10,6 +10,8 @@ const nextConfig = {
   redirects: async () => [
     { source: "/case-studies", destination: "/work", permanent: false },
     { source: "/contact", destination: "/about", permanent: false },
+    { source: "/ideas", destination: "/playground", permanent: false },
+    { source: "/case-studies/uiscanner", destination: "/case-studies/evenui", permanent: true },
     {
       source: "/case-studies/acquia-unification",
       destination: "/case-studies/acquia-source",
