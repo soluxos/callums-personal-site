@@ -1,5 +1,5 @@
-import { CaseStudy, Index } from "@/components/CaseStudy/CaseStudy";
 import Blank from "@/components/Posts/Blank";
+import { Column, Heading } from "@/components/Posts/Column";
 import PostList from "@/components/Posts/PostList";
 import { describe } from "@/lib/metadata";
 import { getPosts } from "@/lib/posts";
@@ -11,10 +11,9 @@ export const metadata = describe({ title: "Posts", description: ABOUT });
 export default function Posts() {
   const posts = getPosts();
   return (
-    <CaseStudy>
-      <Index title="Posts" text={ABOUT}>
-        {posts.length ? <PostList posts={posts} /> : <Blank />}
-      </Index>
-    </CaseStudy>
+    <Column>
+      <Heading title="Posts" text={ABOUT} />
+      {posts.length ? <PostList posts={posts} /> : <Blank />}
+    </Column>
   );
 }

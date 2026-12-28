@@ -52,19 +52,18 @@ export function Opening({ slug, title, facts, hero, children }) {
 }
 
 /**
- * A page that's about what's on it: a post, or a list of things. Its name and a line or two stay beside
- * that for as long as it takes to go by.
+ * A page that's a list of things. Its name and a line or two stay beside them for as long as they take to
+ * go by.
  */
-export function Index({ as: As = "section", title, text, facts, children }) {
+export function Index({ title, text, children }) {
   return (
-    <As className={styles.index}>
+    <section className={styles.index}>
       <div className={styles.name}>
         <h1>{title}</h1>
-        {text ? <p>{text}</p> : null}
-        {facts ? <Facts items={facts} /> : null}
+        <p>{text}</p>
       </div>
       <div className={styles.contents}>{children}</div>
-    </As>
+    </section>
   );
 }
 

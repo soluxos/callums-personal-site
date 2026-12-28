@@ -25,6 +25,8 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
 | Playground | Every little thing                       | A folder in `src/playground`, and an entry in its registry |
 
 - Home and Work are the same layout, `Catalogue/Cards.jsx`. Work has only work in it: no title and no words.
+- Posts, and the page that lists them, are one centred column (`Posts/Column.jsx`), 544px wide. Pictures and code
+  are as wide as the text. Callum doesn't want words in a column beside a post.
 - No layouts to work out. `share` in `Masonry` decides how many cards are two columns wide, so that every row
   is full however many there are. `wide: 1` puts a card first in the queue for it.
 - A draft post is only there while the site runs locally, on Home as well as on Posts.

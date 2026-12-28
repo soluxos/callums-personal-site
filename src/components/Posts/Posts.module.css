@@ -1,3 +1,70 @@
+/*
+ * One column, down the middle of the page. Everything is as wide as the text: pictures, code, and the list
+ * of posts too.
+ */
+.page {
+  --body: #404044;
+
+  padding: calc(var(--spacing-nav) + 56px) var(--spacing-gutter) var(--spacing-gutter);
+}
+
+.page > div {
+  container-type: inline-size;
+  max-width: 544px;
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 48px;
+}
+
+.heading h1 {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.heading p {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.heading ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.heading li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.5em;
+}
+
+.more {
+  padding-top: 104px;
+}
+
+.more h2 {
+  padding-bottom: 12px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+@media (width >= 672px) {
+  .page {
+    padding-top: calc(var(--spacing-nav) + 88px);
+  }
+}
+
 /* The list ------------------------------------------------------------------ */
 
 /*
@@ -14,7 +81,7 @@
 
   position: relative;
   display: grid;
-  gap: 8px var(--gap);
+  gap: 8px 32px;
   margin-inline: calc(-1 * var(--spacing-inset));
   padding: 16px var(--spacing-inset);
   border-radius: var(--radius-card);
@@ -112,46 +179,48 @@
     scale var(--down);
 }
 
-@container (width >= 640px) {
+/* The date goes at the end of the line, once there's a line to go at the end of. */
+@container (width >= 460px) {
   .row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* On the page's own columns. */
-@container (width >= 1000px) {
-  .row {
-    grid-template-columns: repeat(calc(var(--columns) - 1), minmax(0, 1fr));
-  }
-
-  .row > div {
-    grid-column: 1 / -2;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
 /* A post -------------------------------------------------------------------- */
 
 .body {
-  --measure: 36em;
-
   font-size: 15px;
   letter-spacing: -0.01em;
   line-height: 1.65;
   color: var(--body);
 }
 
-.body > * {
-  max-width: var(--measure);
-}
-
 .body > * + * {
   margin-top: 1.1em;
 }
 
-/* Pictures and code are cards, so they're as wide as cards are. */
 .body > :is(figure, pre) {
-  max-width: none;
-  margin-block: 32px;
+  margin-block: 36px;
+}
+
+.body figure > div {
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.body figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-muted);
 }
 
 .body :is(p, li) {
@@ -249,7 +318,6 @@
 .body blockquote {
   display: grid;
   gap: 0.6em;
-  max-width: 27em;
   margin-block: 32px;
   font-size: 18px;
   letter-spacing: -0.02em;
@@ -263,8 +331,13 @@
   border-top: 1px solid rgb(0 0 0 / 0.2);
 }
 
+/* In one piece, unless it's longer than a whole line. */
 .body code {
-  padding: 0.15em 0.35em;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
   border-radius: 4px;
   background: var(--color-card);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -282,22 +355,20 @@
 }
 
 .body pre code {
+  display: block;
+  width: max-content;
+  max-width: none;
   padding: 0;
+  overflow-wrap: normal;
+  line-height: inherit;
   background: none;
-}
-
-@container (width >= 1000px) {
-  .body {
-    padding-top: 19px;
-  }
 }
 
 /* Before there are any ------------------------------------------------------ */
 
 .blank {
   position: relative;
-  height: var(--card);
-  min-height: 380px;
+  height: 440px;
   border-radius: var(--radius-card);
   background: var(--color-card);
 }

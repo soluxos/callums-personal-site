@@ -147,10 +147,6 @@
   display: grid;
 }
 
-.name > .facts {
-  margin-top: 8px;
-}
-
 .contents {
   min-width: 0;
 }

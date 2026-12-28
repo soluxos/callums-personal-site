@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { join } from "node:path";
 import sharp from "sharp";
-import { Away, Frame } from "@/components/CaseStudy/CaseStudy";
+import { Away } from "@/components/CaseStudy/CaseStudy";
 import styles from "./Posts.module.css";
 
 /*
@@ -168,6 +169,10 @@ function inline(text) {
   return parts;
 }
 
+// How wide the column is, as in Posts.module.css, and how tall a picture gets in it.
+const COLUMN = 544;
+const TALLEST = 640;
+
 const words = text => inline(typeset(text));
 const address = text =>
   text
@@ -177,8 +182,8 @@ const address = text =>
     .replace(/^-|-$/g, "");
 
 /**
- * A picture, on a grey card like any other. It's never larger than its pixels are good for, or than suits
- * a screen. Just a name means it's in `public/images/posts/<slug>`.
+ * A picture, as wide as the text. One that's too small for that, or too tall for a screen, is in the middle
+ * of a grey card instead. Just a name means it's in `public/images/posts/<slug>`.
  */
 async function Picture({ slug, src, alt, caption }) {
   const path = src.startsWith("/") ? src : `/images/posts/${slug}/${src}`;
@@ -188,16 +193,22 @@ async function Picture({ slug, src, alt, caption }) {
       throw new Error(`${slug}.md has a picture that isn’t there: public${path}`);
     });
   const [across, down] = orientation >= 5 ? [height, width] : [width, height];
-  const size = Math.round(Math.min(across / 2, 720, (600 * across) / down));
+  // A pixel and a half to each of the screen's, at the least.
+  const size = Math.round(Math.min(across / 1.5, (TALLEST * across) / down));
   return (
-    <Frame
-      src={path}
-      alt={alt}
-      width={across}
-      height={down}
-      size={size}
-      caption={caption && words(caption)}
-    />
+    <figure>
+      <div>
+        <Image
+          src={path}
+          alt={alt}
+          width={across}
+          height={down}
+          sizes={`(width < ${COLUMN + 32}px) calc(100vw - 32px), ${Math.min(size, COLUMN)}px`}
+          style={{ width: size }}
+        />
+      </div>
+      {caption ? <figcaption>{words(caption)}</figcaption> : null}
+    </figure>
   );
 }
 

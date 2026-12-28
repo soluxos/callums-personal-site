@@ -24,7 +24,7 @@ It's Markdown, so you can write _like this_ or **like this**, link to [another p
 
 ### Pictures
 
-Put pictures in `public/images/posts`, in a folder with the same name as the post. Each one gets a card of its own, and it's never shown larger than it can carry.
+Put pictures in `public/images/posts`, in a folder with the same name as the post. Each one is as wide as the text, and it's never shown larger than it can carry.
 
 ![A tabby cat looking up at the camera](/images/about/image-5.jpg "What's in quotes goes underneath.")
 

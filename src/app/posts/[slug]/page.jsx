@@ -1,6 +1,7 @@
-import { CaseStudy, Chapter, Index } from "@/components/CaseStudy/CaseStudy";
+import { Column, Heading } from "@/components/Posts/Column";
 import Markdown from "@/components/Posts/Markdown";
 import PostList from "@/components/Posts/PostList";
+import styles from "@/components/Posts/Posts.module.css";
 import { describe } from "@/lib/metadata";
 import { getPosts } from "@/lib/posts";
 
@@ -26,25 +27,28 @@ export default async function Post({ params }) {
   const { slug, title, date, day, summary, draft, minutes, body } = post;
   // The next two back from this one, and round to the newest again.
   const more = [...posts.slice(at + 1), ...posts.slice(0, at)].slice(0, 2);
-  const facts = [
-    [
-      draft ? "Draft" : "Posted",
-      <time key="date" dateTime={date}>
-        {day}
-      </time>,
-    ],
-    ["Takes", minutes === 1 ? "A minute to read" : `${minutes} minutes to read`],
-  ];
   return (
-    <CaseStudy>
-      <Index as="article" title={title} text={summary} facts={facts}>
+    <Column>
+      <article>
+        <Heading
+          title={title}
+          text={summary}
+          details={[
+            draft && "Draft",
+            <time key="date" dateTime={date}>
+              {day}
+            </time>,
+            minutes === 1 ? "A minute to read" : `${minutes} minutes to read`,
+          ]}
+        />
         <Markdown slug={slug}>{body}</Markdown>
-      </Index>
+      </article>
       {more.length ? (
-        <Chapter title="More posts">
+        <section className={styles.more}>
+          <h2>More posts</h2>
           <PostList posts={more} level="h3" />
-        </Chapter>
+        </section>
       ) : null}
-    </CaseStudy>
+    </Column>
   );
 }

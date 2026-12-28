@@ -17,8 +17,8 @@ export default function PostList({ posts, level: Heading = "h2" }) {
             {summary ? <p>{summary}</p> : null}
           </div>
           <p className={styles.when}>
-            <time dateTime={date}>{day}</time>
             {draft ? <span>Draft</span> : null}
+            <time dateTime={date}>{day}</time>
           </p>
         </li>
       ))}
