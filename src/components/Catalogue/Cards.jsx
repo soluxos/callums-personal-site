@@ -1,0 +1,46 @@
+"use client";
+
+import { useEffect } from "react";
+import { Masonry, share } from "@/components/Masonry/Masonry";
+import WorkCard from "@/components/WorkCard/WorkCard";
+import styles from "./Catalogue.module.css";
+
+// Cards rise in on the first page someone opens. Coming back to it later, they are just there.
+let arrived = false;
+
+/** A whole page of cards: Home, and Work. `intro` is what goes on a card of its own before the rest. */
+export default function Cards({ intro, cards }) {
+  const all = intro ? [{ slug: "intro", intro }, ...cards] : cards;
+  const cells = share(all);
+  const first = intro ? 1 : 0;
+  const arriving = arrived ? undefined : true;
+
+  useEffect(() => {
+    arrived = true;
+  }, []);
+
+  return (
+    <Masonry upright>
+      {all.map(({ slug, title, meta, href, object, details, Card, intro }, index) => (
+        <div
+          key={slug}
+          {...cells[index]}
+          className={intro ? `${cells[index].className} ${styles.intro}` : cells[index].className}
+        >
+          <div
+            className={styles.card}
+            data-arriving={arriving}
+            style={{ "--turn": Math.min(index, 6) }}
+          >
+            {intro ?? (
+              <WorkCard
+                {...{ slug, title, meta, href, object, details, Card }}
+                first={index === first}
+              />
+            )}
+          </div>
+        </div>
+      ))}
+    </Masonry>
+  );
+}

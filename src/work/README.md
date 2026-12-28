@@ -24,6 +24,7 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
 | Posts      | Every post, newest first                 | A Markdown file in `src/posts`. The draft there shows how  |
 | Playground | Every little thing                       | A folder in `src/playground`, and an entry in its registry |
 
+- Home and Work are the same layout, `Catalogue/Cards.jsx`. Work has only work in it: no title and no words.
 - No layouts to work out. `share` in `Masonry` decides how many cards are two columns wide, so that every row
   is full however many there are. `wide: 1` puts a card first in the queue for it.
 - A draft post is only there while the site runs locally, on Home as well as on Posts.
