@@ -53,7 +53,7 @@ export function PostCard({ title, src, focus, press }) {
         <ScenePhoto
           src={src}
           fill
-          sizes="(width < 672px) 420px, 1040px"
+          sizes="(width < 672px) 420px, 620px"
           style={{ objectPosition: focus }}
         />
       </div>
@@ -99,7 +99,7 @@ export function HeyYou() {
       <div>
         <p>Hey you.</p>
         <span>
-          <ScenePhoto src="/images/about/image-2.jpg" fill sizes="420px" />
+          <ScenePhoto src="/images/about/image-2.jpg" fill sizes="(width < 672px) 700px, 880px" />
         </span>
       </div>
     </div>
@@ -111,7 +111,7 @@ export function NipAndTuck() {
     <div className={cx(styles.preview, styles.nipAndTuck)}>
       <div>
         <span>
-          <ScenePhoto src="/images/photos/lily.webp" fill sizes="240px" />
+          <ScenePhoto src="/images/photos/lily.webp" fill sizes="600px" />
         </span>
         <div>
           <p>Our prices</p>

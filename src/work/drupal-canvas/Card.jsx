@@ -118,7 +118,7 @@ export default function Card({ mode }) {
           {[at - 1, at].map(place => (
             <div key={place} className={styles.photo} data-new={place > 0 || undefined}>
               <div>
-                <Photo name={pageOn(place).photo} width={760} priority={place === 0} />
+                <Photo name={pageOn(place).photo} width={680} priority={place === 0} />
               </div>
             </div>
           ))}

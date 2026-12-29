@@ -154,7 +154,7 @@ export default function Devices({ mode }) {
               </span>
             </nav>
             <div className={styles.photo}>
-              <Photo name="cows" width={920} />
+              <Photo name="cows" width={540} />
             </div>
             <h3>
               {WORDS.map(({ word, line, style }) => (
@@ -178,7 +178,7 @@ export default function Devices({ mode }) {
               {WALKS.map(([name, photo], index) => (
                 <figure key={name}>
                   <div>
-                    <Photo name={photo} width={280} />
+                    <Photo name={photo} width={170} />
                   </div>
                   <figcaption>{name}</figcaption>
                   {index === 1 ? mark("card") : null}

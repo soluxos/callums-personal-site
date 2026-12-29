@@ -102,7 +102,7 @@ export default function Card({ mode }) {
           <div className={styles.site} style={{ "--accent": colour, "--on-accent": ink }}>
             {SITES.map(([photo], place) => (
               <div key={photo} className={styles.photo} data-on={place === site || undefined}>
-                <Photo name={photo} width={640} />
+                <Photo name={photo} width={440} />
               </div>
             ))}
             <p className={styles.heading}>

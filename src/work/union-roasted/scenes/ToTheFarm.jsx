@@ -52,14 +52,14 @@ function Page({ number, reached }) {
         <div className={styles.bag}>
           <BagShadow />
           <div>
-            <Bag coffee={VERDE_ALTO} grind="wholebean" width={430} />
+            <Bag coffee={VERDE_ALTO} grind="wholebean" width={310} />
           </div>
         </div>
       </section>
 
       <section className={styles.farm} data-seen={seen(FARM)}>
         <div className={styles.photo}>
-          <Photo name="farm" width={1800} position="46% 40%" />
+          <Photo name="farm" width={800} position="46% 40%" />
         </div>
         <div className={styles.story}>
           <small>{VERDE_ALTO.origin}</small>

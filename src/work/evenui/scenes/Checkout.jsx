@@ -47,7 +47,7 @@ export default function Checkout({ marked, fixed = 0 }) {
           <div key={name} className={styles.item} {...(index === 2 ? flawed("gap") : null)}>
             <div className={styles.photo} {...(index === 1 ? flawed("radius") : null)}>
               <div>
-                <Photo name={photo} width={140} />
+                <Photo name={photo} width={120} />
               </div>
               {index === 1 ? outline("radius") : null}
             </div>

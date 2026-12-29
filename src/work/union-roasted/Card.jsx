@@ -28,7 +28,7 @@ export default function Card({ mode }) {
         {[at - 1, at, at + 1].map(place => (
           <div key={place} className={styles.bag} style={{ "--from": place - at }}>
             <div>
-              <Bag coffee={COFFEES[(place + COFFEES.length) % COFFEES.length]} width={420} />
+              <Bag coffee={COFFEES[(place + COFFEES.length) % COFFEES.length]} width={220} />
             </div>
           </div>
         ))}

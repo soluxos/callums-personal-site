@@ -79,7 +79,7 @@ export function Places() {
 
 /** What each palette component makes, in miniature. */
 export const MINIATURES = {
-  Hero: <Photo name="sunset" />,
+  Hero: <Photo name="sunset" width={144} />,
   "Image + text": (
     <span className={styles.miniSplit}>
       <span>

@@ -60,7 +60,7 @@ export default function AskFor({ mode }) {
                   {DAYS.map(([day, title, photo], index) => (
                     <div key={day} className={styles.day} style={{ "--index": index }}>
                       <div className={styles.photo}>
-                        <Photo name={photo} width={200} />
+                        <Photo name={photo} width={130} />
                       </div>
                       <div>
                         <span>{day}</span>

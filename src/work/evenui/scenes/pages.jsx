@@ -29,7 +29,7 @@ function Sounds() {
   return (
     <div className={styles.sounds}>
       <At x={30} y={36} w={84} h={84} className={styles.cover}>
-        <Photo name="sunset" width={250} position="35% 50%" />
+        <Photo name="sunset" width={130} position="35% 50%" />
       </At>
       <At x={138} y={37} w={122} h={13} as="small">
         Field recordings
@@ -45,7 +45,7 @@ function Sounds() {
       {TRACKS.map(([name, tag, photo, y, w], index) => (
         <div key={name}>
           <At x={30} y={y} w={36} h={36} className={styles.cover}>
-            <Photo name={photo} width={90} />
+            <Photo name={photo} width={52} />
           </At>
           <At x={78} y={y} w={w} h={36} as="b">
             {name}
@@ -72,7 +72,7 @@ function Recipe() {
   return (
     <div className={styles.recipe}>
       <At x={20} y={20} w={112} h={150} className={styles.glass}>
-        <Photo name="spritz" width={280} />
+        <Photo name="spritz" width={220} />
       </At>
       <At x={146} y={22} w={120} h={24} as="h5">
         Mint spritz
@@ -104,7 +104,7 @@ function Recipe() {
         Good with salted almonds
       </At>
       <At x={20} y={357} w={240} h={160} className={styles.glass}>
-        <Photo name="drinks" width={480} />
+        <Photo name="drinks" width={240} />
       </At>
     </div>
   );

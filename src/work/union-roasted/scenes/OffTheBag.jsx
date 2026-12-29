@@ -40,7 +40,7 @@ export default function OffTheBag({ mode }) {
         <div className={styles.bag}>
           <BagShadow />
           <div>
-            <Bag grind="wholebean" width={320}>
+            <Bag grind="wholebean" width={230}>
               <Sticker coffee={nth(labelled)} />
             </Bag>
           </div>
@@ -57,7 +57,7 @@ export default function OffTheBag({ mode }) {
             >
               <div className={styles.paper} />
               <div className={styles.photo}>
-                <Photo name={coffee.id} width={330} position="50% 0" />
+                <Photo name={coffee.id} width={380} position="50% 0" />
                 <Ribbon>Limited parcel</Ribbon>
                 <Price>{coffee.price}</Price>
               </div>

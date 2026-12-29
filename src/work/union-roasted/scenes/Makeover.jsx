@@ -65,7 +65,7 @@ function Page({ at, arriving, leaving }) {
           <div className={styles.bag}>
             <BagShadow />
             <div>
-              <Bag coffee={VERDE_ALTO} grind="wholebean" width={320} />
+              <Bag coffee={VERDE_ALTO} grind="wholebean" width={230} />
             </div>
           </div>
         </Kitchen>

@@ -35,20 +35,20 @@ function Page({ place, stop }) {
         title="The bookshop"
         src="/images/work/crisp/the-bookshop.webp"
         focus="50% 44%"
-        sizes="(width < 672px) 620px, 1160px"
+        sizes="(width < 672px) 620px, 1280px"
       />
       <div className={styles.pair}>
         <Project
           title="Plant life"
           src="/images/about/image-4.jpg"
           focus="52% 50%"
-          sizes="(width < 672px) 480px, 580px"
+          sizes="(width < 672px) 620px, 1280px"
         />
         <Project
           title="House cat"
           src="/images/about/image-5.jpg"
           focus="58% 50%"
-          sizes="(width < 672px) 480px, 580px"
+          sizes="(width < 672px) 620px, 1280px"
         />
       </div>
       <Posts className={styles.posts} title="My latest thoughts" posts={POSTS} />

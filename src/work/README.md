@@ -220,6 +220,8 @@ picture is as wide as there's room for, about 310px.
 - `@/components/Stage/picture`: `picture`, for a control that has nowhere to go.
 - `@/components/Stage/ScenePhoto`: every photo in a scene. It loads when the scene is nearly on screen, so
   pictures never hold up the scripts. Only the one a hero opens on takes `priority`.
+  How wide it says it is has to be the widest it ever gets while the scene plays, in CSS pixels. Any less and
+  it's soft on a dense screen, and any more is only slower. A window 1711 wide is where cards are at their largest.
 - `@/components/Masonry/Masonry`: `arrange` + `Masonry fit`, for the library.
 - Easings: `--spring-snap`, `--spring-glide`, `--ease-out-soft`. Timings for states: `--hover`,
   `--down`, `--up`.

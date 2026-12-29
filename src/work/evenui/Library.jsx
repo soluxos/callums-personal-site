@@ -136,7 +136,7 @@ function Page() {
           far={!near}
           onGo={() => setNear(!near)}
         >
-          <Photo name="sky" width={240} position="62% 60%" />
+          <Photo name="sky" width={180} position="62% 60%" />
         </PageCard>
       </div>
       <ZoomBar

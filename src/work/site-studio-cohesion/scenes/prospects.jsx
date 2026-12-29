@@ -173,7 +173,7 @@ function Section({ is, title, text, photo, items, name }) {
     case "cover":
       return (
         <>
-          <Photo name={photo} width={400} />
+          <Photo name={photo} width={270} />
           {words}
         </>
       );
@@ -181,7 +181,7 @@ function Section({ is, title, text, photo, items, name }) {
       return items.map(([picture, label]) => (
         <figure key={label}>
           <div>
-            <Photo name={picture} width={200} />
+            <Photo name={picture} width={140} />
           </div>
           <figcaption>{label}</figcaption>
         </figure>
@@ -191,7 +191,7 @@ function Section({ is, title, text, photo, items, name }) {
         <div key={label} className={styles.line}>
           {picture ? (
             <i>
-              <Photo name={picture} width={80} />
+              <Photo name={picture} width={48} />
             </i>
           ) : null}
           <b>{label}</b>

@@ -213,7 +213,7 @@ export default function Weekend({ mode }) {
                     ) : null}
                     {stage === "finished" ? (
                       <div className={styles.whole}>
-                        <Photo name="flowers" width={1600} />
+                        <Photo name="flowers" width={1020} />
                       </div>
                     ) : null}
                     <Row row={row} stage={stage} />

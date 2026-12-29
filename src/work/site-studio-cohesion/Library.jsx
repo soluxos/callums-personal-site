@@ -281,7 +281,7 @@ function Publish() {
   return (
     <div className={styles.publish} data-on={on || undefined}>
       <div>
-        <Photo name="square" width={320} />
+        <Photo name="square" width={300} />
       </div>
       <PublishSwitch on={on} onChange={setOn} />
     </div>

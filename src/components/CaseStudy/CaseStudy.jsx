@@ -187,6 +187,7 @@ export function Frame({
               alt={alt}
               width={width}
               height={height}
+              quality={90}
               sizes={`(width < 672px) ${Math.round((real / phone[2]) * 340)}px, ${Math.round((real / part[2]) * size)}px`}
             />
           </div>

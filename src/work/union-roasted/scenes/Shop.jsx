@@ -163,13 +163,13 @@ export default function Shop({ mode, taken }) {
             <div className={`${styles.sized} ${styles.chosen}`} data-size={size} hidden={taken}>
               <BagShadow />
               <div ref={bag} key={flown} className={styles.bag} data-again={flown > 0 || undefined}>
-                <Bag coffee={VERDE_ALTO} grind={grind} width={420} />
+                <Bag coffee={VERDE_ALTO} grind={grind} width={290} />
               </div>
             </div>
             <div className={styles.piles}>
               {BREWS.map(name => (
                 <div key={name} data-shown={name === grind || undefined}>
-                  <Photo name={`pile-${name}`} width={240} />
+                  <Photo name={`pile-${name}`} width={190} />
                 </div>
               ))}
             </div>
