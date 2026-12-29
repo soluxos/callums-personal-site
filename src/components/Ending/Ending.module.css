@@ -1,36 +1,80 @@
+/* One line of small text, as tall as the navigation is at the other end of the page. */
 .ending {
-  container-type: inline-size;
-}
-
-.ending > div {
-  display: grid;
-  gap: 8px var(--spacing-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
   align-items: center;
-  padding: 48px var(--spacing-gutter) var(--spacing-gutter);
+  min-height: var(--spacing-nav);
+  padding-inline: var(--spacing-gutter);
+  color: var(--color-muted);
   font-size: 14px;
 }
 
 .ending ul {
   display: flex;
   gap: 24px;
+  margin-left: auto;
 }
 
-.ending li a {
-  padding: 13px 0;
-  background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 11px) / 0 1px no-repeat;
+.ending li {
+  display: flex;
+}
+
+/* Tall enough for a finger. */
+.ending :is(a, button) {
+  padding-block: 12px;
   transition:
-    opacity var(--hover),
-    background-size 0.45s var(--ease-out-soft);
+    color var(--hover),
+    opacity var(--hover);
 }
 
-.ending li a span {
+.write span {
+  margin-left: 0.35em;
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px no-repeat;
+  color: var(--color-ink);
+  transition: background-size 0.45s var(--ease-out-soft);
+}
+
+.write:focus-visible span {
+  background-size: 100% 1px;
+}
+
+.copy {
+  display: grid;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Both in the same place, so nothing beside it moves. */
+.copy span {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s;
+}
+
+.copy span:last-child,
+.copy[data-copied] span:first-child {
+  opacity: 0;
+}
+
+.copy[data-copied] {
+  color: var(--color-ink);
+}
+
+.copy[data-copied] span:last-child {
+  opacity: 1;
+}
+
+.ending li span {
   display: inline-block;
-  color: var(--color-muted);
   transition: translate 0.4s var(--spring-glide);
 }
 
 @media (hover: hover) {
-  .ending li a:hover {
+  .ending :is(a, button):hover {
+    color: var(--color-ink);
+  }
+
+  .write:hover span {
     background-size: 100% 1px;
   }
 
@@ -39,48 +83,33 @@
   }
 }
 
-.ending li a:active {
+.ending :is(a, button):active {
   opacity: 0.55;
   transition-duration: 0.06s;
 }
 
-/* On the grid's columns, as in the navigation. */
-@container (width >= 672px) {
-  .ending > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* On a phone the address has a line to itself, and the rest go under it. */
+@media (width < 672px) {
+  .ending {
+    padding-bottom: 8px;
+  }
+
+  .ending :is(a, button) {
+    padding-block: 9px;
+  }
+
+  .ending .write {
+    flex-basis: 100%;
+    padding-top: 12px;
   }
 
   .ending ul {
-    grid-column: 2;
-    justify-content: end;
-  }
-}
-
-@container (width >= 1032px) {
-  .ending > div {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding-block: 64px var(--spacing-gutter);
-  }
-
-  .ending ul {
-    grid-column: 3;
-    justify-content: end;
-  }
-}
-
-@container (width >= 1712px) {
-  .ending > div {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .ending ul {
-    grid-column: 4;
+    margin-left: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ending li a,
-  .ending li a span {
+  .ending :is(a, button, span) {
     transition: none;
   }
 }

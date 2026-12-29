@@ -41,7 +41,8 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to be set in Netlify. Without them the card doesn't say which books, only that
   Callum likes fantasy and sci-fi, and it goes to the case study.
 - A card with no `href` doesn't go anywhere, and what's on it can be played with.
-- The end of every page is `Ending`. The address has to be readable in full at every width.
+- The end of every page is `Ending`, a line of small text the same size as the navigation. Callum doesn't want a card
+  there. The address has to be readable in full at every width.
 - A draft post is only there while the site runs locally, on Home as well as on Posts.
 - A Playground piece has a `Card`, which plays by itself, and a `Toy`, which is the thing to play with. Its page
   is made from its entry in the registry.
