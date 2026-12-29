@@ -24,12 +24,16 @@ const MIX = [
   { work: "union-roasted" },
   { post: true },
   { toy: "cutting-mat" },
-  { photo: "image-5.jpg", alt: "A tabby cat stretched out on a sofa", focus: "46% 50%" },
+  {
+    photo: "hero.jpg",
+    alt: "A couple kissing on some steps while their guests hold up sparklers",
+    focus: "28% 50%",
+  },
   { work: "your-next-tale", wide: 2 },
   { work: "evenui" },
   { post: true },
   { toy: "ripples" },
-  { photo: "image-4.jpg", alt: "Pink rhododendrons in flower", focus: "56% 50%" },
+  { photo: "image-5.jpg", alt: "A tabby cat stretched out on a sofa", focus: "46% 50%" },
   { work: "acquia-source", wide: 4 },
 ];
 
