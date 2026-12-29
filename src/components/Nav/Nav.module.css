@@ -116,15 +116,22 @@
   transition: scale var(--down);
 }
 
-/* Two columns, once there's room in the second for all of it. Then three and four, when the grid has them. */
+/* On a tablet it's too long for the second column, so it's as wide as it needs to be. */
 @container (width >= 768px) {
-  .bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .links {
+    gap: 24px;
   }
 
   .controls,
   .menu {
     display: none;
+  }
+}
+
+/* Two columns, once there's room in the second for all of it. Then three and four, when the grid has them. */
+@container (width >= 900px) {
+  .bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
