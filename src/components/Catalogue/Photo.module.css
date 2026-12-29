@@ -24,13 +24,13 @@
   }
 
   @media (hover: hover) {
-    .photo:hover img {
+    a.photo:hover img {
       scale: 1.03;
     }
   }
 
   /* Gives as much as the cards around it do. */
-  .photo:active {
+  a.photo:active {
     scale: 0.986;
     transition: scale 0.12s ease-out;
   }

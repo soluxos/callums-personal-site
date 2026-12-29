@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Film posters, for About.
+    remotePatterns: [{ protocol: "https", hostname: "a.ltrbxd.com", pathname: "/resized/**" }],
     // Photos get 80, because it's the nearest to what Next asks for by default. Anything with text in it asks
     // for 90, or the letters go fuzzy.
     qualities: [80, 90],

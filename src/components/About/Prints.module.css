@@ -1,0 +1,113 @@
+/* A photo is 3:2 with a white edge, and each one stays at the angle it was put down at. */
+.pile {
+  --px: calc(100cqi / 300);
+  --dx: 0px;
+  --dy: 0px;
+
+  position: absolute;
+  inset: calc(50% - 88 * var(--px)) calc(22 * var(--px));
+  outline: none;
+  cursor: grab;
+  /* Across is for the photos, and up and down is still for the page. */
+  touch-action: pan-y;
+  transition: scale var(--up);
+}
+
+.pile:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 12px;
+}
+
+.pile[data-held] {
+  cursor: grabbing;
+}
+
+.pile:active {
+  scale: 0.985;
+  transition: scale var(--down);
+}
+
+.print {
+  --home: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px))) rotate(var(--angle));
+
+  position: absolute;
+  inset: 0;
+  padding: calc(6 * var(--px));
+  border-radius: calc(2.5 * var(--px));
+  background: #ffffff;
+  outline: 1px solid var(--color-edge);
+  transform: var(--home);
+}
+
+:root[data-theme="dark"] .print {
+  background: #e4e4e8;
+}
+
+.print > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--color-card-press);
+}
+
+.print img {
+  object-fit: cover;
+}
+
+/* The one on top follows the hand, and comes back if it's let go of too soon. */
+.print[data-top] {
+  transform: translate(var(--dx), var(--dy)) var(--home);
+  transition: transform 0.5s var(--spring-snap);
+}
+
+.pile[data-held] .print[data-top] {
+  transition: none;
+}
+
+@media (hover: hover) {
+  .pile:hover .print[data-top] {
+    transform: translate(var(--dx), var(--dy)) translateY(calc(-2 * var(--px))) var(--home)
+      rotate(0.6deg);
+  }
+}
+
+/* Off to one side from wherever it was, then back in at the bottom. */
+.print[data-sent] {
+  animation: send 1.05s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+
+@keyframes send {
+  0% {
+    z-index: 9;
+    transform: translate(var(--dx), var(--dy)) var(--home);
+  }
+
+  48% {
+    z-index: 9;
+    transform: translate(calc(var(--way) * 74%), 3%) rotate(calc(var(--way) * 9deg)) var(--home);
+  }
+
+  49% {
+    z-index: 0;
+  }
+
+  100% {
+    z-index: 0;
+    transform: var(--home);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pile,
+  .print,
+  .print[data-top] {
+    transition: none;
+  }
+
+  .print[data-sent] {
+    animation: none;
+  }
+}

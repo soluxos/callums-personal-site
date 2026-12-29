@@ -1,0 +1,210 @@
+/*
+ * Each book is a block of pages with a cover hinged on its left. The one on top has some loose leaves as well.
+ * It moves across as it opens, so that it's the open book that is in the middle.
+ */
+.scene {
+  --px: calc(100cqi / 300);
+  --w: calc(116 * var(--px));
+  --h: calc(174 * var(--px));
+  --page: #f7f3ea;
+
+  position: absolute;
+  inset: 0;
+}
+
+.book {
+  position: absolute;
+  top: calc(50% - var(--h) / 2);
+  left: calc(50% - var(--w) / 2);
+  z-index: calc(4 - var(--under));
+  width: var(--w);
+  height: var(--h);
+  perspective: calc(900 * var(--px));
+  transition: transform 1s var(--spring-glide);
+}
+
+/* The two below it stick out at an angle, and the rest are out of sight under it. */
+.book[data-under="1"] {
+  transform: translate(calc(7 * var(--px)), calc(-1 * var(--px))) rotate(5deg);
+}
+
+.book[data-under="2"] {
+  transform: translate(calc(-7 * var(--px)), calc(1 * var(--px))) rotate(-4.5deg);
+}
+
+.book[data-under="3"],
+.book[data-under="-1"] {
+  transform: scale(0.96);
+}
+
+[data-step="open"] .book[data-under="0"],
+[data-step="leaf"] .book[data-under="0"] {
+  transform: translateX(calc(var(--w) / 2));
+  transition: transform 1.05s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+[data-step="shut"] .book[data-under="0"] {
+  transition: transform 1.05s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+/* They tuck themselves in while it's open. */
+[data-step="open"] .book:is([data-under="1"], [data-under="2"]),
+[data-step="leaf"] .book:is([data-under="1"], [data-under="2"]) {
+  transform: scale(0.94);
+}
+
+/* Off to the side, and back in underneath. */
+.book[data-under="-1"] {
+  animation: under 1s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+@keyframes under {
+  0% {
+    z-index: 6;
+    transform: none;
+  }
+
+  48% {
+    z-index: 6;
+    transform: translate(calc(108 * var(--px)), calc(-4 * var(--px))) rotate(9deg);
+  }
+
+  49% {
+    z-index: 0;
+  }
+
+  100% {
+    z-index: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Everything in here is really at a height, so it's always the right one on top, on either side. */
+.body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* The right-hand page, and the edges of the ones under it. */
+.block {
+  position: absolute;
+  inset: calc(2 * var(--px)) calc(1.5 * var(--px)) calc(2 * var(--px)) 0;
+  border-radius: 0 calc(2 * var(--px)) calc(2 * var(--px)) 0;
+  background: var(--page);
+  box-shadow: inset calc(-2.5 * var(--px)) 0 0 -1px #ddd6c6;
+}
+
+.cover,
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.cover > *,
+.leaf > * {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.cover > :last-child,
+.leaf > :last-child {
+  transform: rotateY(180deg);
+}
+
+.cover {
+  transform: translateZ(calc(2.4 * var(--px)));
+  transition: transform 1.05s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.cover > * {
+  border-radius: calc(1 * var(--px)) calc(3 * var(--px)) calc(3 * var(--px)) calc(1 * var(--px));
+  background: #e9e2d2;
+}
+
+.cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+/* Where it bends. */
+.cover > :first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.16) 2%,
+    rgb(0 0 0 / 0.14) 4.5%,
+    transparent 8%
+  );
+}
+
+.leaf {
+  inset: calc(2 * var(--px)) calc(1.5 * var(--px)) calc(2 * var(--px)) 0;
+  transform: translateZ(calc((6 - var(--nth)) * 0.3 * var(--px)));
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+/* Lines of text, with a short one where a paragraph ends. */
+.leaf > *,
+.book[data-under="0"] .block::before {
+  border-radius: 0 calc(2 * var(--px)) calc(2 * var(--px)) 0;
+  background:
+    linear-gradient(var(--page), var(--page)) calc(64 * var(--px)) calc(66 * var(--px)) /
+      calc(40 * var(--px)) calc(7 * var(--px)) no-repeat,
+    linear-gradient(var(--page), var(--page)) calc(46 * var(--px)) calc(122 * var(--px)) /
+      calc(60 * var(--px)) calc(7 * var(--px)) no-repeat,
+    repeating-linear-gradient(
+        transparent 0 calc(5 * var(--px)),
+        rgb(60 50 30 / 0.2) calc(5 * var(--px)) calc(6.6 * var(--px)),
+        transparent calc(6.6 * var(--px)) calc(8 * var(--px))
+      )
+      calc(13 * var(--px)) calc(18 * var(--px)) / calc(88 * var(--px)) calc(128 * var(--px))
+      no-repeat,
+    var(--page);
+}
+
+.book[data-under="0"] .block::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(3 * var(--px)) 0 0;
+}
+
+/* A little darker towards the middle, which is all that says it's a book and not two cards. */
+.leaf > *::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(60 50 30 / 0.16), transparent 14%);
+}
+
+.leaf > :last-child::after {
+  scale: -1 1;
+}
+
+[data-step="open"] [data-under="0"] .cover,
+[data-step="leaf"] [data-under="0"] .cover {
+  transform: translateZ(0) rotateY(-180deg);
+}
+
+/* They follow the cover over one at a time, and all go back with it. */
+[data-step="leaf"] [data-under="0"] .leaf {
+  transform: translateZ(calc((1 + var(--nth)) * 0.3 * var(--px))) rotateY(-180deg);
+  transition-delay: calc(var(--nth) * 0.2s);
+}
+
+[data-step="shut"] [data-under="0"] .leaf {
+  transition-duration: 0.8s;
+  transition-delay: calc((4 - var(--nth)) * 0.035s);
+}

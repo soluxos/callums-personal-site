@@ -120,7 +120,7 @@
   transform: none;
 }
 
-.card:has(:focus-visible) {
+.card[data-linked]:has(:focus-visible) {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
@@ -132,7 +132,7 @@
 }
 
 @media (hover: hover) {
-  .card:hover {
+  .card[data-linked]:hover {
     --card-surface: var(--color-card-hover);
   }
 
@@ -148,7 +148,7 @@
 }
 
 /* Pressed: every card gives by about the same few pixels, however wide it is. */
-.card:active {
+.card[data-linked]:active {
   --card-surface: var(--color-card-press);
   scale: calc(1 - 0.014 / var(--span, 1));
   transition:
@@ -158,7 +158,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .card:active,
+  .card[data-linked]:active,
   .arrow {
     scale: none;
     transition: none;

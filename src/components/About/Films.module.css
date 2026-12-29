@@ -1,0 +1,101 @@
+/* In design pixels, from the width of the row. There's less of it in a card that's one column wide. */
+.scene {
+  --px: calc(100cqi / 600);
+
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: calc(250 * var(--px));
+  translate: 0 -50%;
+}
+
+@container (width < 420px) {
+  .scene {
+    --px: calc(100cqi / 330);
+  }
+}
+
+.row {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+}
+
+/* The one in the middle has room round it, and the rest are a little smaller. */
+.film {
+  --x: calc((var(--side) * 20 + var(--away) * 116) * var(--px));
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(136 * var(--px));
+  height: calc(204 * var(--px));
+  overflow: hidden;
+  border-radius: calc(4 * var(--px));
+  background: var(--color-card-press);
+  transform: translateX(calc(-50% + var(--x))) scale(0.76);
+  transition: transform 0.95s var(--spring-glide);
+}
+
+.film[data-middle] {
+  transform: translateX(-50%);
+}
+
+.film img {
+  object-fit: cover;
+}
+
+/* A hairline, so that a pale poster still has an edge. */
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--color-edge);
+}
+
+.rating {
+  position: absolute;
+  top: calc(224 * var(--px));
+  left: 50%;
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.rating[data-on] {
+  opacity: 1;
+}
+
+.stars {
+  display: flex;
+  gap: calc(3 * var(--px));
+}
+
+.stars svg {
+  width: max(calc(17 * var(--px)), 11px);
+  fill: var(--color-line);
+}
+
+/* Filled from the left, as far as it goes. */
+.lit {
+  fill: var(--color-ink);
+  clip-path: inset(0 calc(100% - var(--share) * 100%) 0 0);
+}
+
+.rating[data-on] .lit {
+  transform-origin: center;
+  animation: lit 0.5s calc(0.12s + var(--nth) * 0.07s) var(--spring-snap) backwards;
+}
+
+@keyframes lit {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+:global([data-mode="still"]) .lit {
+  animation: none !important;
+}

@@ -1,0 +1,147 @@
+/*
+ * --turn is how far round a piece is: at 0deg we see its end, and at 90deg only its side. The end narrows
+ * and the side widens by as much as they really would.
+ */
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.scene {
+  --px: calc(100cqi / 300);
+  --lying: 58deg;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.lying {
+  transform: translate(calc(-24 * var(--px)), calc(-14 * var(--px))) rotate(-20deg);
+}
+
+/* All of it is measured from the middle of the near end. */
+.piece {
+  --r: calc(var(--round) * var(--px));
+  --deep: calc(var(--long) * sin(var(--turn)) * var(--px));
+
+  position: absolute;
+}
+
+.piece > span {
+  position: absolute;
+  top: calc(-1 * var(--r));
+  height: calc(2 * var(--r));
+}
+
+.near,
+.far {
+  left: calc(-1 * var(--r));
+  width: calc(2 * var(--r));
+  border-radius: 50%;
+}
+
+.near {
+  transform: scaleX(cos(var(--turn)));
+}
+
+.near svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.far {
+  background: var(--sides);
+  transform: translateX(var(--deep)) scaleX(cos(var(--turn)));
+}
+
+.side {
+  left: 0;
+  width: var(--deep);
+  background: var(--sides);
+}
+
+/* Sugar, with the light along the top of it. */
+.piece {
+  --sides: linear-gradient(
+    #f0508f,
+    #ff7fb0 14%,
+    #ffb3d0 21%,
+    #ff7fb0 29%,
+    #f9599a 52%,
+    #dd3c80 84%,
+    #cf3377
+  );
+}
+
+.stick {
+  --turn: var(--lying);
+  --round: 34;
+  --long: 196;
+}
+
+.skin {
+  fill: #fb6aa4;
+}
+
+.middle {
+  fill: #fff4f1;
+}
+
+.letters {
+  fill: #d81f4b;
+  font-family: var(--font-sans);
+  font-size: 18.5px;
+  font-weight: 900;
+}
+
+.heart {
+  fill: #ffc2d8;
+}
+
+/* It has its place on the end of the stick, a slightly larger one in front, and nothing in between. */
+.slice {
+  transform: translate(calc(-24 * var(--px)), calc(-14 * var(--px))) rotate(-20deg);
+  transition: transform 1s cubic-bezier(0.55, 0, 0.2, 1);
+}
+
+.cut {
+  --turn: var(--lying);
+  --round: 34;
+  --long: 17;
+
+  /* On the end of the stick, so the stick starts where this stops. */
+  translate: calc(-17 * sin(58deg) * var(--px)) 0;
+  transition: --turn 1s cubic-bezier(0.55, 0, 0.2, 1);
+}
+
+[data-step="cut"] .slice {
+  transform: translate(calc(-36 * var(--px)), calc(-9.6 * var(--px))) rotate(-20deg);
+  transition: transform 0.36s var(--spring-snap);
+}
+
+[data-step="read"] .slice {
+  transform: translate(calc(-74 * var(--px)), calc(30 * var(--px))) rotate(0deg) scale(1.5);
+}
+
+[data-step="read"] .cut {
+  --turn: 16deg;
+}
+
+/* It rolls a little one way and back, for as long as it's being looked at. */
+.cut .near svg {
+  animation: roll 6s ease-in-out infinite alternate;
+}
+
+@keyframes roll {
+  from {
+    rotate: -7deg;
+  }
+
+  to {
+    rotate: 7deg;
+  }
+}
