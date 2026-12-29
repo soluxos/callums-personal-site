@@ -21,7 +21,7 @@
 }
 
 /* Tall enough for a finger. */
-.ending :is(a, button) {
+.ending a {
   padding-block: 12px;
   transition:
     color var(--hover),
@@ -39,38 +39,13 @@
   background-size: 100% 1px;
 }
 
-.copy {
-  display: grid;
-  text-align: left;
-  cursor: pointer;
-}
-
-/* Both in the same place, so nothing beside it moves. */
-.copy span {
-  grid-area: 1 / 1;
-  transition: opacity 0.15s;
-}
-
-.copy span:last-child,
-.copy[data-copied] span:first-child {
-  opacity: 0;
-}
-
-.copy[data-copied] {
-  color: var(--color-ink);
-}
-
-.copy[data-copied] span:last-child {
-  opacity: 1;
-}
-
 .ending li span {
   display: inline-block;
   transition: translate 0.4s var(--spring-glide);
 }
 
 @media (hover: hover) {
-  .ending :is(a, button):hover {
+  .ending a:hover {
     color: var(--color-ink);
   }
 
@@ -83,18 +58,18 @@
   }
 }
 
-.ending :is(a, button):active {
+.ending a:active {
   opacity: 0.55;
   transition-duration: 0.06s;
 }
 
-/* On a phone the address has a line to itself, and the rest go under it. */
-@media (width < 672px) {
+/* On a phone the address has a line to itself, and the other two go under it. */
+@media (width < 500px) {
   .ending {
     padding-bottom: 8px;
   }
 
-  .ending :is(a, button) {
+  .ending a {
     padding-block: 9px;
   }
 
@@ -109,7 +84,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ending :is(a, button, span) {
+  .ending :is(a, span) {
     transition: none;
   }
 }
