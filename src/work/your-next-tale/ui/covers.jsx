@@ -2,7 +2,7 @@
 
 const Tall = ({ size = 20, ...props }) => (
   <text
-    style={{ fontFamily: "var(--cover-tall)", fontSize: size, letterSpacing: "0.01em" }}
+    style={{ fontFamily: "var(--cover-tall)", fontSize: `${size}px`, letterSpacing: "0.01em" }}
     {...props}
   />
 );
@@ -10,7 +10,7 @@ const Serif = ({ size = 16, italic, ...props }) => (
   <text
     style={{
       fontFamily: "var(--cover-serif)",
-      fontSize: size,
+      fontSize: `${size}px`,
       fontWeight: 800,
       fontStyle: italic ? "italic" : undefined,
       letterSpacing: "-0.02em",

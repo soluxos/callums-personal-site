@@ -50,6 +50,10 @@
   position: relative;
   width: var(--book-w);
   height: var(--book-h);
+}
+
+/* Only these. Firefox leaves the cover off a flat one if it's asked to do this. */
+.book[data-solid] {
   transform-style: preserve-3d;
 }
 
