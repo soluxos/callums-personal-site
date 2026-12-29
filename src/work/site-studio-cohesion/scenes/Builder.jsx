@@ -67,7 +67,8 @@ function useRoom(canvas) {
  * Slides something that's longer than its window, only as far as it takes to see the part in use.
  * Anything hanging off that part gets room too, for as long as it's there. `cover` is something that
  * can lie over the bottom of the window. A part's `stops` are where it's good to stop: with one of
- * those at the top, nothing up there is cut in half.
+ * those at the top, nothing up there is cut in half. `above` and `below` are how much to show on either
+ * side of it, so that there's something there for a finger to go to next.
  */
 function usePan(sheet, find, watch, cover) {
   const pan = useRef(0);
@@ -84,15 +85,15 @@ function usePan(sheet, find, watch, cover) {
       const room = clientHeight - node.offsetTop - covered;
       const part = find(node);
       const longest = Math.max(0, node.offsetHeight - room);
-      const show = (from, height) => {
-        const edge = Math.min(64, room * 0.12);
-        const highest = edge - part.top;
-        const lowest = Math.max(edge, room - edge - height) - part.top;
+      const edge = Math.min(64, room * 0.12);
+      const show = (from, height, above = edge, below = edge) => {
+        const highest = above - part.top;
+        const lowest = Math.max(above, room - below - height) - part.top;
         return Math.min(Math.max(from, highest), Math.max(highest, lowest));
       };
       const within = to => Math.min(0, Math.max(to, -longest));
       if (atTop.current) pan.current = 0;
-      else if (part) pan.current = show(pan.current, part.height);
+      else if (part) pan.current = show(pan.current, part.height, part.above, part.below);
       pan.current = within(pan.current);
       const stop = pan.current && part?.stops?.find(top => top >= -pan.current);
       if (stop && stop < longest) pan.current = -stop;
@@ -385,10 +386,17 @@ export default function Builder({ mode }) {
     const topOf = ({ y }) => canvas.current.offsetTop + y * px;
     const top = topOf(row);
     const hangs = menuRow ? menuHeight(menuItems) * px : 0;
+    const at = rows.indexOf(row);
+    const next = rows[at + 1];
+    // The last row brings the buttons below it.
+    const below = stacked()
+      ? (next ? topOf(next) + 48 * px : sheet.current.offsetHeight) - top - 40 * px
+      : undefined;
     // The first row brings the buttons above it back too.
-    if (row === rows[0]) return { top: 0, height: top + 40 * px, hangs };
-    const stops = stacked() ? rows.map(other => topOf(other) - 8 * px) : undefined;
-    return { top, height: 40 * px, hangs, stops };
+    if (!at) return { top: 0, height: top + 40 * px, hangs, below };
+    if (!stacked()) return { top, height: 40 * px, hangs };
+    const stops = rows.map(other => topOf(other) - 8 * px);
+    return { top, height: 40 * px, hangs, stops, above: top - topOf(rows[at - 1]) + 9 * px, below };
   }, [selected, height, width, panel, menu, Boolean(carried)]);
   usePan(
     page,

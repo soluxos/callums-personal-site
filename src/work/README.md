@@ -344,6 +344,8 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
 - A finger needs 40 pixels for anything that stands alone and 32 for rows in a list. Make the area
   larger with `@media (pointer: coarse)`, not the control.
 - A `Frame` takes a `part` of its own as `phone`.
+- Where a demo's view follows what's selected, show what's on either side of it too, or there's nothing for a finger to
+  tap next.
 - A finger can go any way it likes across a Playground piece, so there has to be some of the page left round it to
   scroll by. Where there isn't, going up or down moves the page instead (`touch-action`).
 - With reduced motion, a Playground piece still answers to a finger. It only stops moving by itself.
