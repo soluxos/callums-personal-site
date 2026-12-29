@@ -1,6 +1,6 @@
 import styles from "./Ending.module.css";
+import Write from "./Write";
 
-const EMAIL = "callumharrod1994@hotmail.co.uk";
 const ELSEWHERE = [
   ["LinkedIn", "https://www.linkedin.com/in/callumharrod/"],
   ["GitHub", "https://github.com/soluxos"],
@@ -11,10 +11,8 @@ export default function Ending() {
   return (
     <footer className={styles.ending}>
       <div>
-        <h2>Say hello</h2>
-        <p>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </p>
+        <h2 className="sr-only">Get in touch</h2>
+        <Write />
         <ul>
           {ELSEWHERE.map(([label, href]) => (
             <li key={href}>
