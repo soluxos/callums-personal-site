@@ -1,6 +1,6 @@
 /*
- * The knife is the pointer, and its handle can hang over the edge. A finger going up or down still moves the
- * page.
+ * The knife is the pointer, and its handle can hang over the edge. A finger can cut in any direction, as long as
+ * the screen's tall enough for there to be some of the page left to scroll by.
  */
 .mat {
   --round: 1.4;
@@ -9,6 +9,12 @@
   cursor: none;
   touch-action: pan-y;
   user-select: none;
+}
+
+@media (max-width: 671px) and (min-height: 520px), (min-height: 760px) {
+  .mat {
+    touch-action: none;
+  }
 }
 
 /* A phone has less room round it. */

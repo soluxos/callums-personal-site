@@ -131,6 +131,21 @@
   transform: none;
 }
 
+/* On a touch screen, the one in the middle looks as if there's a pointer over it. */
+.card[data-linked][data-lifted] {
+  --card-surface: var(--color-card-hover);
+}
+
+.card[data-lifted] .arrow {
+  color: var(--color-ink);
+  opacity: 1;
+  transform: none;
+}
+
+.card[data-lifted] .arrow[data-external] {
+  transform: translate(1.5px, -1.5px);
+}
+
 @media (hover: hover) {
   .card[data-linked]:hover {
     --card-surface: var(--color-card-hover);

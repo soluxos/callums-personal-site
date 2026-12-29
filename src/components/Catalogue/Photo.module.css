@@ -19,7 +19,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .photo:focus-visible img {
+  .photo:is(:focus-visible, [data-lifted]) img {
     scale: 1.03;
   }
 

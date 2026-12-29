@@ -126,6 +126,8 @@ about a second, and want to look at each one for longer.
   five beats, that ends where it began.
 - Cards take turns playing, in reading order, so something is always happening and hardly ever two
   things at once. `useStage({ turns: true })` does this. A visitor's own hover comes first.
+- A touch screen has no hover, so there the card nearest the middle plays, and it also looks the way it does with a
+  pointer over it: `data-lifted` on a card, from `useStage`, or `useLifted` for anything that isn't one.
 - In a case study, the scene nearest the middle of the screen plays. Two side by side take turns, as
   long as each uses `useLoop` or `useSequence`, which say when a lap is over.
 - It waits on its best frame, which is what people see most of the time. If a loop goes through several
@@ -298,7 +300,7 @@ These are the rules for scenes inside a case study. Cards have their own, above.
 - **Moving.** Only `transform`, `translate`, `scale`, `rotate`, `opacity`, `clip-path`. Never
   animate width, height, top or left.
 - **Layers.** Pointer drift comes from `--pointer-x` and `--pointer-y` (-1 to 1) on the card. Keep it
-  to a few pixels.
+  to a few pixels. On a touch screen they follow the scroll.
 - **Real pieces.** Scenes are made of the library's components. If a scene needs a button, it's the
   library's button.
 - **Pictures or controls.** A library component is live when it's given `onChange` or `onClick`, and
@@ -342,6 +344,14 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
 - A finger needs 40 pixels for anything that stands alone and 32 for rows in a list. Make the area
   larger with `@media (pointer: coarse)`, not the control.
 - A `Frame` takes a `part` of its own as `phone`.
+- Where a demo's view follows what's selected, show what's on either side of it too, or there's nothing for a finger to
+  tap next.
+- A finger can go any way it likes across a Playground piece, so there has to be some of the page left round it to
+  scroll by. Where there isn't, going up or down moves the page instead (`touch-action`).
+- With reduced motion, a Playground piece still answers to a finger. It only stops moving by itself.
+- Phones take WebGL away when they're short of memory. `src/playground/lost.js` says when, so it can be made again.
+- An iPhone always gives a finger's `movementX` as 0. Work it out from `clientX`.
+- Safari before 17.2 hasn't got `linear()`, and `animate()` throws if it's given one. The springs have a stand-in.
 
 ## Before calling it done
 

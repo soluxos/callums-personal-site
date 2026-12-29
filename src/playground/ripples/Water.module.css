@@ -1,6 +1,7 @@
 .water {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   touch-action: pan-y;
   user-select: none;
   /* What its dots are drawn in. */
@@ -13,6 +14,5 @@
 
 .water canvas {
   display: block;
-  width: 100%;
-  height: 100%;
+  image-rendering: pixelated;
 }

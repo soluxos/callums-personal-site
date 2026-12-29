@@ -60,6 +60,7 @@
   /* Up and down still moves the page. */
   touch-action: pan-y;
 
+  --faint: var(--ink-faint, rgb(58 37 25 / 0.3));
   --line: linear-gradient(currentcolor, currentcolor);
   --knob: 14px;
 }
@@ -72,13 +73,12 @@
   height: 40px;
   background:
     var(--line) 0 50% / calc(var(--at) * (100% - var(--knob)) + var(--knob) / 2) 1.5px no-repeat,
-    linear-gradient(color-mix(in srgb, currentcolor 30%, transparent) 0 0) 0 50% / 100% 1.5px
-      no-repeat;
+    linear-gradient(var(--faint), var(--faint)) 0 50% / 100% 1.5px no-repeat;
 }
 
 .slider::-moz-range-track {
   height: 1.5px;
-  background: color-mix(in srgb, currentcolor 30%, transparent);
+  background: var(--faint);
 }
 
 .slider::-moz-range-progress {

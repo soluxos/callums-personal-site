@@ -91,11 +91,14 @@ const centred = {
 
 /**
  * Publishes the pointer as --pointer-x and --pointer-y (-1 to 1 from the centre) on `node`, eased so
- * layers drift after it. Written straight to the element: no renders.
+ * layers drift after it. Written straight to the element: no renders. On a touch screen they follow how far up
+ * the screen it is, so the layers drift as the page moves.
  */
-function followPointer(node) {
+function followPointer(node, canHover) {
+  // From wherever it was left the last time it was on screen.
+  const left = axis => parseFloat(node.style.getPropertyValue(`--pointer-${axis}`)) || 0;
   const target = { x: 0, y: 0 };
-  const now = { x: 0, y: 0 };
+  const now = { x: left("x"), y: left("y") };
   let frame = 0;
 
   const tick = () => {
@@ -112,19 +115,30 @@ function followPointer(node) {
     if (!frame) frame = requestAnimationFrame(tick);
   };
   const onMove = event => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || !canHover) return;
     const box = node.getBoundingClientRect();
     aim(
       ((event.clientX - box.left) / box.width) * 2 - 1,
       ((event.clientY - box.top) / box.height) * 2 - 1
     );
   };
-  const onLeave = () => aim(0, 0);
+  const onLeave = () => canHover && aim(0, 0);
+  const onScroll = () => {
+    const { top, height } = node.getBoundingClientRect();
+    const middle = window.innerHeight / 2;
+    const down = Math.max(-1, Math.min(1, (top + height / 2 - middle) / middle));
+    aim(-down, down);
+  };
 
+  if (!canHover) {
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
   node.addEventListener("pointermove", onMove);
   node.addEventListener("pointerleave", onLeave);
   return () => {
     cancelAnimationFrame(frame);
+    window.removeEventListener("scroll", onScroll);
     node.removeEventListener("pointermove", onMove);
     node.removeEventListener("pointerleave", onLeave);
   };
@@ -140,7 +154,8 @@ function followPointer(node) {
  *
  * With `autoplay` it also plays whenever it is centred, whatever the screen. With `turns` it takes
  * turns at playing with everything else on screen that does. `onLap` goes in LapContext, so that its
- * loop can say when a turn is over. `near` is for LoadContext, so its pictures know when to load.
+ * loop can say when a turn is over. `near` is for LoadContext, so its pictures know when to load. `lifted` is
+ * whether it should look the way it does with a pointer over it, on a screen where there's never going to be one.
  */
 export function useStage({ autoplay = false, turns = false } = {}) {
   const ref = useRef(null);
@@ -203,8 +218,8 @@ export function useStage({ autoplay = false, turns = false } = {}) {
   );
 
   useEffect(() => {
-    if (!reduced) return followPointer(ref.current);
-  }, [reduced]);
+    if (!reduced && inView) return followPointer(ref.current, canHover);
+  }, [reduced, inView, canHover]);
 
   const mode = reduced
     ? "still"
@@ -221,6 +236,7 @@ export function useStage({ autoplay = false, turns = false } = {}) {
     mode,
     near,
     onLap,
+    lifted: isCentred && !canHover,
     handlers: {
       onPointerEnter: onPointer,
       // Covers a pointer that was already here before the page hydrated.
@@ -230,4 +246,25 @@ export function useStage({ autoplay = false, turns = false } = {}) {
       onBlur: () => setEngaged(false),
     },
   };
+}
+
+/**
+ * The same `lifted`, for something that isn't a stage: a ref for it, and whether it's across the middle of a
+ * touch screen.
+ */
+export function useLifted() {
+  const ref = useRef(null);
+  const [isAcross, setIsAcross] = useState(false);
+  const canHover = useMediaQuery("(hover: hover)", true);
+
+  useEffect(() => {
+    if (canHover) return;
+    const observer = new IntersectionObserver(([entry]) => setIsAcross(entry.isIntersecting), {
+      rootMargin: "-50% 0px",
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [canHover]);
+
+  return [ref, isAcross && !canHover];
 }

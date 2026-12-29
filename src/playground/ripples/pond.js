@@ -16,9 +16,8 @@ void main() {
 const FRAGMENT = `#version 300 es
 precision highp float;
 
-uniform vec2 uSize;      // in device pixels
-uniform float uDot;      // and how many of them there are to a dot
-uniform float uUnit;     // and to the pond's own unit of length
+uniform vec2 uSize;      // in dots
+uniform float uUnit;     // and how many of them there are to the pond's own unit of length
 uniform float uShape;    // 0 circles, 1 diamonds, 2 squares
 uniform vec4 uDrops[${MOST_DROPS}];  // where, how old, how hard
 uniform float uTouched[${MOST_DROPS}];
@@ -39,9 +38,8 @@ float bump(float x) {
 }
 
 void main() {
-  vec2 cell = floor(gl_FragCoord.xy / uDot);
-  vec2 at = (cell + 0.5) * uDot;
-  vec2 p = (at - 0.5 * uSize) / uUnit;
+  vec2 cell = floor(gl_FragCoord.xy);
+  vec2 p = (gl_FragCoord.xy - 0.5 * uSize) / uUnit;
 
   float high = 0.0;
   float stirred = 0.0;
@@ -117,7 +115,7 @@ export class Pond {
     gl.enableVertexAttribArray(corner);
     gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
     this.at = Object.fromEntries(
-      ["uSize", "uDot", "uUnit", "uShape", "uDrops", "uTouched", "uInk", "uTouch"].map(name => [
+      ["uSize", "uUnit", "uShape", "uDrops", "uTouched", "uInk", "uTouch"].map(name => [
         name,
         gl.getUniformLocation(program, name),
       ])
@@ -130,12 +128,17 @@ export class Pond {
     this.width = width;
     this.height = height;
     this.unit = Math.min(width, height);
-    this.canvas.width = Math.round(width * sharp);
-    this.canvas.height = Math.round(height * sharp);
-    this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-    this.gl.uniform2f(this.at.uSize, this.canvas.width, this.canvas.height);
-    this.gl.uniform1f(this.at.uDot, Math.max(1, Math.round(this.dot * sharp)));
-    this.gl.uniform1f(this.at.uUnit, this.unit * sharp);
+    // Each dot is worked out once and then drawn larger, which is a lot less work for a phone. They're a whole
+    // number of the screen's pixels, so they stay square.
+    const dot = Math.max(1, Math.round(this.dot * sharp)) / sharp;
+    const [across, down] = [Math.ceil(width / dot), Math.ceil(height / dot)];
+    this.canvas.width = across;
+    this.canvas.height = down;
+    this.canvas.style.width = `${across * dot}px`;
+    this.canvas.style.height = `${down * dot}px`;
+    this.gl.viewport(0, 0, across, down);
+    this.gl.uniform2f(this.at.uSize, across, down);
+    this.gl.uniform1f(this.at.uUnit, this.unit / dot);
   }
 
   /** What it's drawn in, as CSS says it: `rgb(23, 23, 26)`. */
@@ -162,10 +165,16 @@ export class Pond {
     );
   }
 
-  frame(dt) {
+  /** Whether any that somebody made can still be seen. */
+  get busy() {
+    return this.drops.some(({ touched }) => touched);
+  }
+
+  /** Moves it on by `dt` seconds, or only the ones that somebody made. */
+  frame(dt, onlyTouched) {
     const { gl, at } = this;
     this.drops = this.drops
-      .map(drop => ({ ...drop, age: drop.age + dt }))
+      .map(drop => (onlyTouched && !drop.touched ? drop : { ...drop, age: drop.age + dt }))
       .filter(drop => drop.age < GONE);
     const drops = new Float32Array(MOST_DROPS * 4);
     const touched = new Float32Array(MOST_DROPS);
