@@ -33,7 +33,7 @@ export const registry = [
     title: "Union Roasted",
     meta: ["WeMakeWebsites", "Design and build"],
     href: "/case-studies/union-roasted",
-    object: [0.41, 0.625],
+    object: [0.32, 0.625],
     Card: dynamic(() => import("./union-roasted/Card")),
   },
   {
