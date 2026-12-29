@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { onTheme } from "@/components/Theme/theme";
 import { Pond } from "./pond";
 import styles from "./Water.module.css";
 
@@ -35,6 +36,12 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
       return;
     }
     holder.append(node);
+    const dip = () => {
+      made.ink = getComputedStyle(holder).color;
+      if (made.width) made.frame(0);
+    };
+    dip();
+    const stop = onTheme(dip);
     let started = false;
     const watch = new ResizeObserver(() => {
       const { clientWidth: width, clientHeight: height } = holder;
@@ -48,6 +55,7 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
     setPond(made);
     return () => {
       watch.disconnect();
+      stop();
       made.end();
       node.remove();
       setPond(null);

@@ -8,6 +8,8 @@
 .root {
   --px: var(--scale, 1px);
 
+  color-scheme: dark;
+
   --night: #080707;
   --text: #fff3de;
   --text-quiet: #b9b1a5;

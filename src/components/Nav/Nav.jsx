@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { arriveAt } from "@/components/Stage/opened";
+import ThemeSwitch from "@/components/Theme/ThemeSwitch";
 import { studies } from "@/work/registry";
 import styles from "./Nav.module.css";
 
@@ -69,12 +70,17 @@ function Links({ pathname, onFollow, all }) {
             </a>
           </li>
         ))}
+        {all ? null : (
+          <li>
+            <ThemeSwitch />
+          </li>
+        )}
       </ul>
     </div>
   );
 }
 
-/** Set on the same columns as the cards. On phones the links move into a sheet. */
+/** Set on the same columns as the cards. On phones the links move into a sheet, and the light switch stays out. */
 export default function Nav() {
   const pathname = usePathname();
   const toggle = useRef(null);
@@ -112,18 +118,21 @@ export default function Nav() {
             Callum Harrod
           </Link>
           <Links pathname={pathname} />
-          <button
-            ref={toggle}
-            type="button"
-            className={styles.toggle}
-            aria-label="Menu"
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpenOn(open ? null : pathname)}
-          >
-            <i />
-            <i />
-          </button>
+          <div className={styles.controls}>
+            <ThemeSwitch className={styles.lights} />
+            <button
+              ref={toggle}
+              type="button"
+              className={styles.toggle}
+              aria-label="Menu"
+              aria-expanded={open}
+              aria-controls="menu"
+              onClick={() => setOpenOn(open ? null : pathname)}
+            >
+              <i />
+              <i />
+            </button>
+          </div>
         </div>
         <div id="menu" className={styles.menu} inert={!open}>
           <div>

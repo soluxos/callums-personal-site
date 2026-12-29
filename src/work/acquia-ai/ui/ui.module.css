@@ -8,6 +8,8 @@
 :where(.root) {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   /* GEL's blues and blue-greys, the same as the rest of Source. */
   --primary: #036bb5;
   --primary-deep: #025c9d;
@@ -79,6 +81,17 @@
   line-height: calc(20 * var(--px));
   letter-spacing: 0;
   color: var(--text);
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose {
+  --text: #a9b7c1;
+  --text-strong: #e4ebf0;
+  --text-label: #c9d4dc;
+  --text-quiet: #93a1ab;
+  --line-strong: #4a565f;
+
+  color: var(--text-strong);
 }
 
 .root b {
@@ -498,6 +511,12 @@
   box-shadow:
     0 0 0 var(--hairline) rgb(12 32 54 / 0.05),
     var(--lift-1);
+}
+
+/* What you say is quieter than what it's asking, which is still on white. */
+:root[data-theme="dark"] .bubble {
+  background: rgb(255 255 255 / 0.1);
+  color: #e4ebf0;
 }
 
 .provenance {
@@ -1479,4 +1498,21 @@ label.permission:active > i {
   .mark > svg {
     stroke-dashoffset: 0;
   }
+}
+
+/* These are only ever on a card, apart from what the answer used, which has a white chip for each. */
+:root[data-theme="dark"] .processing {
+  color: #c9d4dc;
+}
+
+:root[data-theme="dark"] .processing > .squares {
+  color: #3f9bdd;
+}
+
+:root[data-theme="dark"] .provenance {
+  color: var(--provenance, #93a1ab);
+}
+
+:root[data-theme="dark"] .provenance > i {
+  color: #4a565f;
 }

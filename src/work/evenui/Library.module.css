@@ -1,7 +1,4 @@
 .piece {
-  /* The gap in the swatches' ring. */
-  --color-card: var(--e-chrome);
-
   container-type: size;
   position: relative;
   height: 100%;

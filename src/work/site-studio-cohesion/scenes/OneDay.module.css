@@ -16,6 +16,8 @@
   --travel: 1.25s cubic-bezier(0.65, 0, 0.12, 1);
   /* A little longer than a section takes, so it never stops between them. */
   --beat: 0.54s;
+  --hours: #6d6e76;
+  --quarters: #b5b6ba;
 
   position: absolute;
   inset: 0;
@@ -65,13 +67,13 @@
   background:
     repeating-linear-gradient(
         90deg,
-        #6d6e76 0 var(--tick),
+        var(--hours) 0 var(--tick),
         transparent var(--tick) calc(var(--long) / 8)
       )
       0 0 / 100% 100% no-repeat,
     repeating-linear-gradient(
         90deg,
-        #b5b6ba 0 var(--tick),
+        var(--quarters) 0 var(--tick),
         transparent var(--tick) calc(var(--long) / 32)
       )
       0 0 / 100% 45% no-repeat;
@@ -133,4 +135,10 @@
     --rim: 30px;
     --stride: calc(var(--long) + 2 * var(--rim) + 40px);
   }
+}
+
+:root[data-theme="dark"] .scene {
+  --hours: #7d7e86;
+  --quarters: #4a4b52;
+  --text-quiet: var(--color-muted);
 }

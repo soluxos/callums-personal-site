@@ -1,0 +1,84 @@
+/* Answers in the same way as the icons beside it. */
+.switch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-subtle);
+  outline-offset: -3px;
+  transition:
+    color var(--hover),
+    opacity var(--hover);
+}
+
+.switch svg {
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+  fill: currentcolor;
+  transition: scale var(--up);
+}
+
+.switch:active {
+  opacity: 0.55;
+  transition-duration: 0.06s;
+}
+
+.switch:active svg {
+  scale: 0.9;
+  transition: scale var(--down);
+}
+
+@media (hover: hover) {
+  .switch:hover {
+    color: var(--color-ink);
+  }
+
+  .switch:hover:not(:active) svg {
+    scale: 1.1;
+  }
+}
+
+.disc,
+.shade,
+.rays {
+  transform-origin: 8px 8px;
+  transition: transform 0.5s var(--spring-glide);
+}
+
+/* The sun: a small disc, with what shades the moon out of its way. */
+.disc {
+  transform: scale(0.52);
+}
+
+.shade {
+  transform: translate(11px, -9px);
+}
+
+.rays {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+}
+
+:root[data-theme="dark"] {
+  .disc {
+    transform: scale(1);
+  }
+
+  .shade {
+    transform: translate(3.3px, -3px);
+  }
+
+  .rays {
+    transform: rotate(-60deg) scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch * {
+    transition: none !important;
+  }
+}

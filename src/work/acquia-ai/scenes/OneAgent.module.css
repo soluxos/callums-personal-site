@@ -374,3 +374,21 @@
     gap: calc(12 * var(--px));
   }
 }
+
+/* In the dark ----------------------------------------------------------------- */
+
+:root[data-theme="dark"] .side[data-one] {
+  background: #12293a;
+}
+
+:root[data-theme="dark"] .choice > span {
+  color: rgb(255 255 255 / 0.36);
+}
+
+:root[data-theme="dark"] :is(.choice > span:last-child, [data-team] .choice > span:first-child) {
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] [data-team] .choice > span:last-child {
+  color: rgb(255 255 255 / 0.36);
+}

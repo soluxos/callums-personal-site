@@ -1,7 +1,7 @@
 "use client";
 
 import Stage from "@/components/Stage/Stage";
-import { Confetti, FlipTile, LogoPiece, NiftyUI, Pattern } from "../ui";
+import { Confetti, FlipTile, LogoPiece, loose, NiftyUI, Pattern } from "../ui";
 import styles from "./Tiles.module.css";
 import { useTiles } from "./useTiles";
 
@@ -25,7 +25,7 @@ export default function Tiles({ mode }) {
 
   return (
     <Stage mode={mode}>
-      <NiftyUI className={styles.scene} data-party={party || undefined}>
+      <NiftyUI className={`${styles.scene} ${loose}`} data-party={party || undefined}>
         {CONFETTI.map(({ shape, x, y, color, size }, i) => (
           <span
             key={i}

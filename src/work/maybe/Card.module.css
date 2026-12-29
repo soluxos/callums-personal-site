@@ -66,6 +66,13 @@
   height: var(--tile);
 }
 
+/* The page is the card itself, so in the dark what's straight on it is light. The tiles are as they were. */
+:root[data-theme="dark"] .page > :is(nav, p) {
+  --ink: #f4f4f6;
+
+  color: var(--ink);
+}
+
 .page > p + article {
   top: var(--first);
 }

@@ -8,6 +8,8 @@
 :where(.root) {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   /* Chrome, the blue-grey everything is built on. */
   --chrome-50: #f5f8fa;
   --chrome-nav: #f0f3f5;
@@ -70,6 +72,16 @@
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0;
+  color: var(--text-body);
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose {
+  --text: #e6ebf0;
+  --text-body: #c3ccd5;
+  --text-quiet: #93a0ac;
+  --chrome-400: #5b6873;
+
   color: var(--text-body);
 }
 
@@ -1181,7 +1193,7 @@
   gap: calc(8 * var(--px));
   font-size: var(--type-body);
   white-space: nowrap;
-  color: var(--text-quiet);
+  color: var(--used, var(--text-quiet));
 }
 
 .used > i {

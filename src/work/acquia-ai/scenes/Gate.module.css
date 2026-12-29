@@ -644,3 +644,16 @@
     transform: none;
   }
 }
+
+/* In the dark ----------------------------------------------------------------- */
+
+:root[data-theme="dark"] .ground {
+  --done: #12293a;
+  --tone: #2f93d8;
+}
+
+:root[data-theme="dark"] .ground[data-alarm] {
+  --asked: #2b1719;
+  --done: #451b1f;
+  --tone: #e5484d;
+}

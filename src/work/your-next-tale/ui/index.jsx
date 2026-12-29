@@ -8,6 +8,9 @@ export { COVERS };
 const cx = (...names) => names.filter(Boolean).join(" ");
 
 /** Wraps anything built from this library: supplies its tokens and type. */
+/** For what's straight on one of the site's cards, so that it can be read in the dark. */
+export const { loose } = styles;
+
 export function TaleUI({ className, ...props }) {
   return <div className={cx(styles.root, fontVariables, className)} {...props} />;
 }

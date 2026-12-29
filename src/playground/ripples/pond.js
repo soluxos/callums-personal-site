@@ -122,7 +122,6 @@ export class Pond {
         gl.getUniformLocation(program, name),
       ])
     );
-    gl.uniform3f(this.at.uInk, 0.09, 0.09, 0.1);
     gl.uniform3f(this.at.uTouch, 0, 0.565, 1);
   }
 
@@ -137,6 +136,12 @@ export class Pond {
     this.gl.uniform2f(this.at.uSize, this.canvas.width, this.canvas.height);
     this.gl.uniform1f(this.at.uDot, Math.max(1, Math.round(this.dot * sharp)));
     this.gl.uniform1f(this.at.uUnit, this.unit * sharp);
+  }
+
+  /** What it's drawn in, as CSS says it: `rgb(23, 23, 26)`. */
+  set ink(colour) {
+    const parts = colour.match(/[\d.]+/g).slice(0, 3);
+    this.gl.uniform3f(this.at.uInk, ...parts.map(part => part / 255));
   }
 
   /** `x` and `y` are in pixels from the top left, and `touched` is for one that somebody made. */

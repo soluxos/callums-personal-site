@@ -8,7 +8,12 @@
 .root {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   --ink: #111111;
+  --ink-hover: #2c2c31;
+  --ink-press: #3d3d44;
+  --paper: #ffffff;
   --blue: #5fb0dd;
   --pink: #e883bf;
   --red: #f2512c;
@@ -17,6 +22,15 @@
 
   color: var(--ink);
   font-family: var(--nifty-font), system-ui, sans-serif;
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose {
+  --only-ink: #f4f4f6;
+  --ink: #f4f4f6;
+  --ink-hover: #dcdce1;
+  --ink-press: #c6c6cd;
+  --paper: var(--color-card);
 }
 
 .headline {
@@ -35,7 +49,7 @@
   padding: 0 calc(20 * var(--px)) 0 calc(17 * var(--px));
   border-radius: calc(10 * var(--px));
   background: var(--ink);
-  color: #ffffff;
+  color: var(--paper);
   font-size: calc(15 * var(--px));
   font-weight: 560;
   letter-spacing: -0.015em;
@@ -54,13 +68,13 @@
 
 @media (hover: hover) {
   .button:hover {
-    background: #2c2c31;
+    background: var(--ink-hover);
   }
 }
 
 .button:is(:active, [data-pressed]) {
   scale: 0.93;
-  background: #3d3d44;
+  background: var(--ink-press);
   transition:
     scale var(--down),
     background-color var(--down);
@@ -271,7 +285,7 @@
   position: absolute;
   inset: calc(var(--piece-line, 7.5) * var(--px));
   border-radius: inherit;
-  background: #ffffff;
+  background: var(--paper);
 }
 
 .piece[data-place="0"]::before {

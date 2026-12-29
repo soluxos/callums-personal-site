@@ -3,6 +3,12 @@
   inset: 0;
   touch-action: pan-y;
   user-select: none;
+  /* What its dots are drawn in. */
+  color: #17171a;
+}
+
+:root[data-theme="dark"] .water {
+  color: #e4e4ea;
 }
 
 .water canvas {

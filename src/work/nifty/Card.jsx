@@ -3,7 +3,7 @@
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
 import styles from "./Card.module.css";
-import { Button, Doodle, Headline, NiftyUI } from "./ui";
+import { Button, Doodle, Headline, loose, NiftyUI } from "./ui";
 
 // Where everything lands, on a card 340 square: [shape, middle x, middle y, width, turned by].
 const SETS = [
@@ -74,7 +74,7 @@ export default function Card({ mode }) {
 
   return (
     <Stage mode={mode}>
-      <NiftyUI className={styles.scene}>
+      <NiftyUI className={`${styles.scene} ${loose}`}>
         {[handful - 1, handful]
           .filter(n => n >= 0)
           .map(n => (

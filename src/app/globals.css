@@ -30,12 +30,20 @@
 @theme {
   --font-sans: "Satoshi", "Satoshi Fallback", system-ui, -apple-system, sans-serif;
 
+  /* The page itself, and paper: something white lying on a card. */
+  --color-page: #ffffff;
+  --color-paper: #ffffff;
   --color-ink: #000000;
+  --color-body: #404044;
   --color-muted: #69696b;
   --color-subtle: #737373;
   --color-card: #f4f4f6;
   --color-card-hover: #eeeef0;
   --color-card-press: #e7e7ea;
+  /* A rule, the edge of something, and the line under a link in a sentence. */
+  --color-line: rgb(0 0 0 / 0.1);
+  --color-edge: rgb(0 0 0 / 0.06);
+  --color-underline: rgb(0 0 0 / 0.2);
   --color-focus: #0090ff;
 
   --radius-card: 10px;
@@ -47,9 +55,31 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * The same page with the lights off. Not turned inside out: the page is nearly black, cards are a step up
+ * from it, and what's on a card is a step up again. The blue is the same blue. A product keeps its own colours,
+ * because that's what it looks like. See "In the dark" in src/work/README.md.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-page: #0d0d0f;
+  --color-paper: #26262a;
+  --color-ink: #f4f4f6;
+  --color-body: #bdbdc4;
+  --color-muted: #97979e;
+  --color-subtle: #8d8d94;
+  --color-card: #18181b;
+  --color-card-hover: #1e1e22;
+  --color-card-press: #242428;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-edge: rgb(255 255 255 / 0.05);
+  --color-underline: rgb(255 255 255 / 0.28);
+}
+
 @layer base {
   html {
-    background: #ffffff;
+    background: var(--color-page);
     color: var(--color-ink);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
@@ -113,8 +143,8 @@
 }
 
 *::selection {
-  background: #000000;
-  color: #ffffff;
+  background: var(--color-ink);
+  color: var(--color-page);
 }
 
 /*
@@ -174,6 +204,23 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Light to dark, or back: all of the page at once, the navigation too. */
+:root[data-switching] {
+  header {
+    view-transition-name: none !important;
+  }
+
+  &::view-transition {
+    pointer-events: none;
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease;
   }
 }
 

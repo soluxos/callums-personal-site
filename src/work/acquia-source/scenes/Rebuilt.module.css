@@ -297,3 +297,8 @@
     font-size: max(var(--least), calc(10.5 * var(--px)));
   }
 }
+
+/* GEL's blue is too deep for the number on its own in the dark. */
+:root[data-theme="dark"] .tally {
+  --system: #4c9be8;
+}

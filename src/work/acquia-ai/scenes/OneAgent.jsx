@@ -2,7 +2,16 @@
 
 import Stage from "@/components/Stage/Stage";
 import { useSequence } from "@/components/Stage/useSequence";
-import { AcquiaUI, ActionCard, Bubble, Composer, Processing, ProjectPicker, Stream } from "../ui";
+import {
+  AcquiaUI,
+  ActionCard,
+  Bubble,
+  Composer,
+  loose,
+  Processing,
+  ProjectPicker,
+  Stream,
+} from "../ui";
 import {
   Avatar,
   FAVOURITES,
@@ -64,7 +73,7 @@ export default function OneAgent({ mode }) {
             <AcquiaUI className={styles.thread} data-finished={finished || undefined}>
               <Bubble>Draft three hero headlines.</Bubble>
               <div>
-                <p>Three options are staged as drafts.</p>
+                <p className={loose}>Three options are staged as drafts.</p>
                 <ActionCard verb="edit" target="Signal UK" project={PROJECT} status="executed" />
               </div>
               <Bubble>{REQUEST}</Bubble>
@@ -75,6 +84,7 @@ export default function OneAgent({ mode }) {
                 <Stream
                   text="The four dead footer links now point at the right pages."
                   shown={finished}
+                  className={loose}
                   pace={34}
                 />
                 <ActionCard verb="edit" target="Signal UK" project={PROJECT} status="executed" />

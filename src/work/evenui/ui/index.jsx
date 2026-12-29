@@ -21,8 +21,8 @@ export const { control } = styles;
 const holding = off =>
   off ? { "aria-disabled": true, onClick: event => event.preventDefault() } : null;
 
-/** Wraps anything built from this library: supplies its tokens and type, light or dark. */
-export function EvenUI({ theme = "light", className, ...props }) {
+/** Wraps anything built from this library: supplies its tokens and type. It's whichever the site is, unless it's told. */
+export function EvenUI({ theme, className, ...props }) {
   return (
     <div className={cx(styles.root, fontVariables, className)} data-theme={theme} {...props} />
   );

@@ -316,3 +316,13 @@
     clip-path: inset(calc(-300 * var(--px)) calc(-40 * var(--px)) calc(-212 * var(--px)));
   }
 }
+
+/* In the dark -------------------------------------------------------------------- */
+
+:root[data-theme="dark"] .slot:not([data-here], [data-away]) {
+  opacity: 0.16;
+}
+
+:root[data-theme="dark"] .lint {
+  background: #26303a;
+}

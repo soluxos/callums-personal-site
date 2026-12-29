@@ -4,7 +4,7 @@ import { memo, use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LoadContext } from "@/components/Stage/ScenePhoto";
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
-import { Cursor, IconButton, LayoutCanvas, scaled, StudioUI } from "../ui";
+import { Cursor, IconButton, LayoutCanvas, loose, scaled, StudioUI } from "../ui";
 import { change } from "../ui/layout";
 import { HOME } from "./Inspace";
 import { eraser, LINES, write } from "./lines";
@@ -129,7 +129,7 @@ const Screen = memo(function Screen({ n, now, at, code, width, mode }) {
           count={count}
         />
       )}
-      <p className={styles.count} data-gap>
+      <p className={`${styles.count} ${loose}`} data-gap>
         <b ref={count}>{gone ? "0" : say(LINES)}</b>
         lines of AngularJS
       </p>

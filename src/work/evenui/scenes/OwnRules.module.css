@@ -444,3 +444,12 @@
     font-size: var(--type-detail);
   }
 }
+
+/* In the dark the bars are light, so what's on them isn't. */
+:root[data-theme="dark"] .lines > i {
+  background: #3a3a41;
+}
+
+:root[data-theme="dark"] .label {
+  color: #18181b;
+}

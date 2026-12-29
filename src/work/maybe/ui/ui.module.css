@@ -8,6 +8,8 @@
 .root {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   --ink: #0d0d0d;
   --text-quiet: #8a8a8e;
   --page: var(--card-surface, var(--color-card));

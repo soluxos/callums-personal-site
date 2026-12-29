@@ -5,13 +5,13 @@
   height: 100%;
   padding: calc(22 * var(--px)) calc(20 * var(--px));
   overflow: clip;
-  border: 1px solid rgb(0 0 0 / 0.06);
+  border: 1px solid var(--color-edge);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--color-paper);
   font-size: calc(10.5 * var(--px));
   letter-spacing: -0.005em;
   line-height: 1.6;
-  color: #404044;
+  color: var(--color-body);
 }
 
 .sheet p + p {
@@ -23,7 +23,7 @@
 }
 
 .sheet[data-selected] p > span:first-child {
-  background: rgb(0 144 255 / 0.2);
+  background: rgb(0 144 255 / 0.25);
 }
 
 /* Where the next word goes. It takes up no room, so it can be anywhere in a line. */

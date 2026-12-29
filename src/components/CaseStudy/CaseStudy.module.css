@@ -3,7 +3,7 @@
  * one edge to read down. Text on the page starts on a column's edge, and only text in a card is inset.
  */
 .page {
-  --body: #404044;
+  --body: var(--color-body);
   --gap: var(--spacing-gutter);
   --screen: calc(100svh - var(--spacing-nav));
 
@@ -54,7 +54,7 @@
   /* A few words at most, so they stay together, and with their arrow. */
   white-space: nowrap;
   text-decoration: underline;
-  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-decoration-color: var(--color-underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   color: var(--color-ink);
@@ -482,7 +482,7 @@
   aspect-ratio: var(--a) / var(--d);
   overflow: clip;
   border-radius: var(--radius-card);
-  background: #ffffff;
+  background: var(--color-paper);
 }
 
 .part img {

@@ -12,6 +12,7 @@ import {
   Control,
   GrindPicker,
   Header,
+  loose,
   MORE_COFFEES,
   Mug,
   Notes,
@@ -26,13 +27,17 @@ import { useMoment } from "./ui/useMoment";
 
 function Sizes() {
   const [active, setActive] = useState("200g");
-  return <SizePicker sizes={VERDE_ALTO.sizes} active={active} onChange={setActive} />;
+  return (
+    <div className={loose}>
+      <SizePicker sizes={VERDE_ALTO.sizes} active={active} onChange={setActive} />
+    </div>
+  );
 }
 
 function Grinds() {
   const [active, setActive] = useState("cafetiere");
   return (
-    <div className={styles.grinds}>
+    <div className={`${styles.grinds} ${loose}`}>
       <GrindPicker active={active} onChange={setActive} />
     </div>
   );
@@ -89,7 +94,7 @@ const LEVELS = ["Light", "Medium", "Dark"];
 function Roasts() {
   const [level, setLevel] = useState(1);
   return (
-    <div className={styles.roast}>
+    <div className={`${styles.roast} ${loose}`}>
       <Roast level={level} onChange={setLevel} />
       <p>
         <Swap on={level}>{LEVELS[level]}</Swap>
@@ -103,7 +108,7 @@ function Tasting() {
   const coffee = COFFEES[index % COFFEES.length];
   return (
     <Control
-      className={styles.tasting}
+      className={`${styles.tasting} ${loose}`}
       aria-label={`${coffee.name}: notes of ${coffee.notes}. Show the next coffee`}
       onClick={() => setIndex(index + 1)}
     >

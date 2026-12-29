@@ -3,7 +3,7 @@
  * posts to read after it.
  */
 .page {
-  --body: #404044;
+  --body: var(--color-body);
 
   padding: calc(var(--spacing-nav) + 56px) var(--spacing-gutter) var(--spacing-gutter);
 }
@@ -268,7 +268,7 @@
 
 .link {
   text-decoration: underline;
-  text-decoration-color: rgb(0 0 0 / 0.2);
+  text-decoration-color: var(--color-underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   color: var(--color-ink);
@@ -328,7 +328,7 @@
 .body hr {
   width: 32px;
   margin-block: 40px;
-  border-top: 1px solid rgb(0 0 0 / 0.2);
+  border-top: 1px solid var(--color-underline);
 }
 
 /* In one piece, unless it's longer than a whole line. */
@@ -392,9 +392,9 @@
   width: calc(186 * var(--px));
   height: calc(216 * var(--px));
   padding: calc(22 * var(--px)) calc(20 * var(--px));
-  border: 1px solid rgb(0 0 0 / 0.06);
+  border: 1px solid var(--color-edge);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--color-paper);
   translate: -50% -50%;
 }
 
@@ -425,7 +425,7 @@
 .sheet span {
   height: calc(5 * var(--px));
   border-radius: 1px;
-  background: #ededf0;
+  background: color-mix(in srgb, var(--color-ink) 7%, var(--color-paper));
 }
 
 .sheet span:last-child {

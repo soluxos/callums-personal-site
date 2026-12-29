@@ -200,6 +200,10 @@
   gap: calc(14 * var(--px));
 }
 
+:root[data-theme="dark"] .answer {
+  --used: #93a0ac;
+}
+
 .answer > :last-child {
   display: flex;
   flex-direction: row;

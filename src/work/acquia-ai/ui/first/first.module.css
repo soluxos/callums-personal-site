@@ -736,3 +736,11 @@
     inset: min(0px, (100% - 40px) / 2) 0;
   }
 }
+
+/* In the dark, a message with no colour of its own has nothing white under it. */
+:root[data-theme="dark"] .message:not([data-tone]) {
+  --text-strong: #e6e7ea;
+  --text-faint: #85878f;
+
+  color: #abadb6;
+}

@@ -8,10 +8,16 @@
 .root {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   --ink: #1b1b1c;
   --text: #5c5b66;
   --paper: #fafaf9;
   --line: rgb(20 18 30 / 0.13);
+  --track: rgb(20 18 30 / 0.14);
+  --knob-fill: #ffffff;
+  --star-off: rgb(20 18 30 / 0.16);
+  --star-near: rgb(20 18 30 / 0.36);
   --serif: var(--tale-serif), serif;
   --mono: var(--tale-mono), monospace;
 
@@ -21,6 +27,16 @@
 .root :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose {
+  --ink: #f1f0ee;
+  --text: #a9a8b2;
+  --track: rgb(255 255 255 / 0.16);
+  --knob-fill: var(--color-card);
+  --star-off: rgb(255 255 255 / 0.18);
+  --star-near: rgb(255 255 255 / 0.4);
 }
 
 /* Books ------------------------------------------------------------------- */
@@ -287,8 +303,8 @@
   width: 100%;
   height: calc(28 * var(--px));
   margin: calc(4 * var(--px)) 0 0;
-  background: linear-gradient(90deg, var(--ink) var(--at), rgb(20 18 30 / 0.14) var(--at)) center /
-    100% calc(3 * var(--px)) no-repeat;
+  background: linear-gradient(90deg, var(--ink) var(--at), var(--track) var(--at)) center / 100%
+    calc(3 * var(--px)) no-repeat;
   appearance: none;
   cursor: grab;
 }
@@ -306,7 +322,7 @@
   height: var(--knob);
   border: calc(1.5 * var(--px)) solid var(--ink);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--knob-fill);
   appearance: none;
   transition:
     scale var(--up),
@@ -319,7 +335,7 @@
   height: var(--knob);
   border: calc(1.5 * var(--px)) solid var(--ink);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--knob-fill);
   transition:
     scale var(--up),
     background-color var(--hover);
@@ -352,7 +368,7 @@
 
 .stars button {
   padding: calc(5 * var(--px));
-  color: rgb(20 18 30 / 0.16);
+  color: var(--star-off);
   transition:
     color var(--hover),
     scale var(--up);
@@ -379,7 +395,7 @@
 
   .stars button:not([data-on]):hover,
   .stars button:not([data-on]):has(~ button:hover) {
-    color: rgb(20 18 30 / 0.36);
+    color: var(--star-near);
   }
 }
 

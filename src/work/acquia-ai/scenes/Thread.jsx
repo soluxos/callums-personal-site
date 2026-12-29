@@ -6,6 +6,7 @@ import {
   ActionTag,
   Approval,
   Bubble,
+  loose,
   Processing,
   Provenance,
   Resolved,
@@ -18,7 +19,7 @@ function Message({ message, project }) {
   switch (kind) {
     case "greeting":
       return (
-        <p className={styles.greeting}>
+        <p className={`${styles.greeting} ${loose}`}>
           Hi, Wendy. How can I help you today?
           <br />
           I’d also like to point out that I can perform some actions, such as:{" "}
@@ -46,7 +47,7 @@ function Message({ message, project }) {
           {prompt.seconds ? (
             <Provenance seconds={prompt.seconds} sources={prompt.sources} live />
           ) : null}
-          <Stream text={prompt.text} shown={settled} />
+          <Stream text={prompt.text} shown={settled} className={loose} />
           {prompt.card ? (
             <ActionCard {...prompt.card} project={project} className={styles.record} />
           ) : null}

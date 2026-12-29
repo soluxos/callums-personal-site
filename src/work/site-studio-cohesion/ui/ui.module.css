@@ -8,6 +8,8 @@
 .root {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   /* On white, things turn blue. On blue, they go a shade deeper. */
   --blue: #0e68a7;
   --blue-deep: #0b5185;
@@ -55,6 +57,14 @@
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0;
+  color: var(--text);
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose {
+  --text: var(--color-ink);
+  --text-quiet: var(--color-muted);
+
   color: var(--text);
 }
 
