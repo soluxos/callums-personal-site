@@ -25,9 +25,9 @@ const ACROSS = "(width >= 1712px) 50vw, (width >= 1032px) 66vw, (width >= 672px)
 const all = ({ films, books }) => [
   {
     slug: "laptop",
-    title: "I got my first laptop when I was about 10",
+    title: "I made my first website when I was 10",
     long: true,
-    meta: ["Computers"],
+    meta: ["Websites"],
     object: [0.6, 1.26],
     Card: Laptop,
   },
