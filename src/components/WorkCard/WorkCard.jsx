@@ -31,12 +31,18 @@ export default function WorkCard({
   first,
   aside,
 }) {
-  const { ref, mode, near, handlers, onLap } = useStage({ turns: true });
+  const { ref, mode, near, lifted, handlers, onLap } = useStage({ turns: true });
   const isOpened = useIsOpened(slug);
   const external = href?.startsWith("http");
 
   return (
-    <article ref={ref} {...handlers} className={styles.card} data-linked={href ? true : undefined}>
+    <article
+      ref={ref}
+      {...handlers}
+      className={styles.card}
+      data-linked={href ? true : undefined}
+      data-lifted={lifted || undefined}
+    >
       <h2 className={styles.title} data-long={long || undefined}>
         {href ? (
           <Link
