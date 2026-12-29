@@ -10,7 +10,7 @@ import Photo from "./Photo";
 let arrived = false;
 
 /**
- * A whole page of cards: Home, Work and Posts. `intro` is what goes on a card of its own before the rest.
+ * A whole page of cards: Home, Work, Posts and About. `intro` is what goes on a card of its own before the rest.
  * A card with a `photo` is only that. With `even` they're all the same size, and up to four across.
  */
 export default function Cards({ intro, cards, even }) {
@@ -25,28 +25,30 @@ export default function Cards({ intro, cards, even }) {
 
   return (
     <Masonry upright={!even} even={even}>
-      {all.map(({ slug, title, long, meta, href, object, details, Card, photo, intro }, index) => (
-        <div
-          key={slug}
-          {...cells[index]}
-          className={intro ? `${cells[index].className} ${styles.intro}` : cells[index].className}
-        >
+      {all.map(
+        ({ slug, title, long, meta, href, object, details, Card, aside, photo, intro }, index) => (
           <div
-            className={styles.card}
-            data-arriving={arriving}
-            style={{ "--turn": Math.min(index, 6) }}
+            key={slug}
+            {...cells[index]}
+            className={intro ? `${cells[index].className} ${styles.intro}` : cells[index].className}
           >
-            {intro}
-            {photo ? <Photo {...photo} /> : null}
-            {href ? (
-              <WorkCard
-                {...{ slug, title, long, meta, href, object, details, Card }}
-                first={index === first}
-              />
-            ) : null}
+            <div
+              className={styles.card}
+              data-arriving={arriving}
+              style={{ "--turn": Math.min(index, 6) }}
+            >
+              {intro}
+              {photo ? <Photo {...photo} /> : null}
+              {href || Card ? (
+                <WorkCard
+                  {...{ slug, title, long, meta, href, object, details, Card, aside }}
+                  first={index === first}
+                />
+              ) : null}
+            </div>
           </div>
-        </div>
-      ))}
+        )
+      )}
     </Masonry>
   );
 }

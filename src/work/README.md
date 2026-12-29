@@ -23,8 +23,9 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
 | Work       | Every piece of work                      | A folder here, and an entry in `registry.js`               |
 | Posts      | Every post, newest first                 | A Markdown file in `src/posts`. The draft there shows how  |
 | Playground | Every little thing                       | A folder in `src/playground`, and an entry in its registry |
+| About      | What Callum is into outside of work      | An entry in `src/components/About/Everything.jsx`          |
 
-- Home, Work and Posts are the same layout, `Catalogue/Cards.jsx`. Work and Posts have only cards in them: no
+- Home, Work, Posts and About are the same layout, `Catalogue/Cards.jsx`. Work and Posts have only cards in them: no
   title and no words. Posts are all a quarter of the page wide, then a third, a half and all of it.
 - A post is one centred column (`Posts/Column.jsx`), 544px wide. Pictures and code
   are as wide as the text. Callum doesn't want words in a column beside a post.
@@ -32,6 +33,15 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
   is full however many there are. `wide: 1` puts a card first in the queue for it.
 - Home has a few of Callum's photos in it, to break up the boxes. They fill their cards, have no words, don't move,
   and go to About. A trial.
+- About has no work history on it. Callum doesn't want it there, and the CVs in the first card have it. Everything on
+  the page has to be something Callum has said, or comes from one of the accounts below.
+- The films are from Letterboxd (`src/lib/letterboxd.js`), and are read again twice a day. If that can't be reached,
+  the ones in `films.json` are used.
+- The books are from Your Next Tale (`src/lib/yourNextTale.js`), which needs `NEXT_PUBLIC_SUPABASE_URL` and
+  `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to be set in Netlify. Without them the card doesn't say which books, only that
+  Callum likes fantasy and sci-fi, and it goes to the case study.
+- A card with no `href` doesn't go anywhere, and what's on it can be played with.
+- The end of every page is `Ending`. The address has to be readable in full at every width.
 - A draft post is only there while the site runs locally, on Home as well as on Posts.
 - A Playground piece has a `Card`, which plays by itself, and a `Toy`, which is the thing to play with. Its page
   is made from its entry in the registry.

@@ -1,0 +1,283 @@
+/* Drawn 300 by 238. The lid faces us, and the keyboard lies down in front of it. */
+.laptop {
+  --px: calc(100cqi / 300);
+  --shell: #cfd2d8;
+  --shell-dark: #b3b7bf;
+
+  position: absolute;
+  top: calc(50% - 119 * var(--px));
+  left: 0;
+  width: calc(300 * var(--px));
+  height: calc(238 * var(--px));
+}
+
+:root[data-theme="dark"] .laptop {
+  --shell: #a9adb6;
+  --shell-dark: #878b95;
+}
+
+.lid {
+  position: absolute;
+  top: 0;
+  left: calc(38 * var(--px));
+  width: calc(224 * var(--px));
+  height: calc(158 * var(--px));
+  padding: calc(5 * var(--px));
+  border-radius: calc(9 * var(--px)) calc(9 * var(--px)) calc(3 * var(--px)) calc(3 * var(--px));
+  background: var(--shell);
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: calc(9 * var(--px)) solid #202126;
+  border-radius: calc(5 * var(--px));
+  background: #ffffff;
+}
+
+/* Its browser -------------------------------------------------------------- */
+
+.bar {
+  display: flex;
+  flex: none;
+  gap: calc(5 * var(--px));
+  align-items: center;
+  height: calc(17 * var(--px));
+  padding: 0 calc(4 * var(--px));
+  background: #d6d3cb;
+}
+
+.bar b {
+  display: grid;
+  width: calc(12 * var(--px));
+  height: calc(12 * var(--px));
+  place-items: center;
+  border: 1px solid;
+  border-color: #ffffff #8c897f #8c897f #ffffff;
+}
+
+.bar b[data-pressed] {
+  border-color: #8c897f #ffffff #ffffff #8c897f;
+}
+
+.bar svg {
+  width: calc(8 * var(--px));
+  fill: none;
+  stroke: #33322e;
+  stroke-width: 1.4;
+}
+
+.bar span {
+  flex: 1;
+  padding: 0 calc(4 * var(--px));
+  border: 1px solid;
+  border-color: #8c897f #ffffff #ffffff #8c897f;
+  background: #ffffff;
+  color: #33322e;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: calc(6.6 * var(--px));
+  line-height: calc(11 * var(--px));
+}
+
+/* The page on it ---------------------------------------------------------- */
+
+.page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(8 * var(--px));
+  align-items: center;
+  justify-content: center;
+}
+
+.page > * {
+  visibility: hidden;
+}
+
+.page > [data-on] {
+  visibility: visible;
+}
+
+.sky {
+  --star: rgb(255 255 255 / 0.9);
+
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, var(--star) calc(0.7 * var(--px)), transparent calc(1 * var(--px)))
+      calc(6 * var(--px)) calc(4 * var(--px)) / calc(34 * var(--px)) calc(30 * var(--px)),
+    radial-gradient(circle, #ffe56b calc(0.6 * var(--px)), transparent calc(0.9 * var(--px)))
+      calc(22 * var(--px)) calc(17 * var(--px)) / calc(34 * var(--px)) calc(30 * var(--px)),
+    radial-gradient(circle, #8fc6ff calc(0.5 * var(--px)), transparent calc(0.8 * var(--px))) 0
+      calc(22 * var(--px)) / calc(17 * var(--px)) calc(30 * var(--px)),
+    #0b0b3b;
+}
+
+/* It comes in from the top, as much as has arrived so far. */
+.sky[data-coming] {
+  animation: arrive 0.6s steps(5, end);
+}
+
+@keyframes arrive {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.title {
+  position: relative;
+  display: flex;
+  color: #ffee3b;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  font-size: calc(26 * var(--px));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.title span {
+  animation: wave 2.4s calc(var(--nth) * 0.12s) ease-in-out infinite;
+}
+
+.title span:nth-child(4n + 2) {
+  color: #ff6ad5;
+}
+
+.title span:nth-child(4n + 3) {
+  color: #63f5ff;
+}
+
+.title span:nth-child(4n) {
+  color: #7dff7a;
+}
+
+@keyframes wave {
+  50% {
+    transform: translateY(-9%);
+  }
+}
+
+.rule {
+  position: relative;
+  width: 72%;
+  height: calc(4 * var(--px));
+  background: linear-gradient(90deg, #ff3b3b, #ffa53b, #ffee3b, #5dff5a, #3bd1ff, #a55dff, #ff3b3b)
+    0 0 / 200% 100%;
+  animation: along 3.2s linear infinite;
+}
+
+@keyframes along {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.visits {
+  position: relative;
+}
+
+.counter {
+  display: flex;
+  gap: 1px;
+  padding: calc(2 * var(--px));
+  border: 1px solid #5e5e8c;
+  background: #000000;
+}
+
+.counter span {
+  width: calc(9 * var(--px));
+  height: calc(13 * var(--px));
+  overflow: hidden;
+  background: #17171c;
+  color: #ffb02e;
+  font-family: "Courier New", Courier, monospace;
+  font-size: calc(12 * var(--px));
+  font-weight: 700;
+  line-height: calc(13.5 * var(--px));
+  text-align: center;
+}
+
+.counter i {
+  display: block;
+  font-style: normal;
+}
+
+/* The bottom half ---------------------------------------------------------- */
+
+.hinge {
+  position: absolute;
+  top: calc(157 * var(--px));
+  left: calc(66 * var(--px));
+  width: calc(168 * var(--px));
+  height: calc(6 * var(--px));
+  background: #6d7078;
+}
+
+.base {
+  position: absolute;
+  top: calc(162 * var(--px));
+  left: calc(38 * var(--px));
+  width: calc(224 * var(--px));
+  height: calc(50 * var(--px));
+  perspective: calc(520 * var(--px));
+  perspective-origin: 50% 0;
+}
+
+.deck {
+  height: calc(118 * var(--px));
+  padding: calc(9 * var(--px)) calc(12 * var(--px));
+  border-radius: calc(4 * var(--px)) calc(4 * var(--px)) 0 0;
+  background: var(--shell);
+  transform: rotateX(64deg);
+  transform-origin: 50% 0;
+}
+
+.keys {
+  display: grid;
+  gap: calc(2 * var(--px));
+  padding: calc(3 * var(--px));
+  border-radius: calc(3 * var(--px));
+  background: #85888f;
+}
+
+.keys > div {
+  display: flex;
+  gap: calc(2 * var(--px));
+}
+
+.keys i {
+  flex: 1;
+  height: calc(10.5 * var(--px));
+  border-radius: calc(1.5 * var(--px));
+  background: #2b2c32;
+}
+
+.keys .space {
+  flex: 6;
+}
+
+.pad {
+  width: calc(52 * var(--px));
+  height: calc(28 * var(--px));
+  margin: calc(6 * var(--px)) auto 0;
+  border-radius: calc(3 * var(--px));
+  background: var(--shell-dark);
+}
+
+/* The front edge, which is what makes it an old one. */
+.lip {
+  position: absolute;
+  top: calc(226.5 * var(--px));
+  left: calc(9 * var(--px));
+  width: calc(282 * var(--px));
+  height: calc(11 * var(--px));
+  border-radius: calc(1 * var(--px)) calc(1 * var(--px)) calc(8 * var(--px)) calc(8 * var(--px));
+  background: var(--shell-dark);
+}

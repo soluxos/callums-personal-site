@@ -1,0 +1,22 @@
+/* A good deal larger than what's drawn, so that the bat can be moved from anywhere on the card. */
+.court {
+  position: absolute;
+  inset: -60%;
+  outline: none;
+  /* Across is for the bat, and up and down is still for the page. */
+  touch-action: pan-y;
+}
+
+.court canvas {
+  position: absolute;
+  top: calc(100% * 0.6 / 2.2);
+  left: calc(100% * 0.6 / 2.2);
+  width: calc(100% / 2.2);
+  height: calc(100% / 2.2);
+  border-radius: 4px;
+}
+
+.court:focus-visible canvas {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 12px;
+}
