@@ -19,7 +19,7 @@ import { registry } from "@/work/registry";
 const MIX = [
   { work: "drupal-canvas", wide: 1 },
   { work: "acquia-ai", wide: 3 },
-  { photo: "image-2.jpg", alt: "A street of painted shopfronts", focus: "92% 50%" },
+  { photo: "image-13.jpg", alt: "Inside a bookshop, with its door open", focus: "62% 50%" },
   { toy: "daylight", wide: 5, object: [0.62, 1.5] },
   { work: "union-roasted" },
   { post: true },
