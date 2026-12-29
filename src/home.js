@@ -19,7 +19,7 @@ import { registry } from "@/work/registry";
 const MIX = [
   { work: "drupal-canvas", wide: 1 },
   { work: "acquia-ai", wide: 3 },
-  { photo: "image-12.jpg", alt: "A boat moored on a cobbled quay in Stockholm", focus: "56% 50%" },
+  { photo: "image-2.jpg", alt: "A street of painted shopfronts", focus: "92% 50%" },
   { toy: "daylight", wide: 5, object: [0.62, 1.5] },
   { work: "union-roasted" },
   { post: true },
@@ -29,7 +29,7 @@ const MIX = [
   { work: "evenui" },
   { post: true },
   { toy: "ripples" },
-  { photo: "image-11.jpg", alt: "A glass full of mint on a table by a lake", focus: "62% 50%" },
+  { photo: "image-4.jpg", alt: "Pink rhododendrons in flower", focus: "56% 50%" },
   { work: "acquia-source", wide: 4 },
 ];
 
