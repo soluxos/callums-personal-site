@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { onTheme } from "@/components/Theme/theme";
+import { whenLost } from "../lost";
 import { Pond } from "./pond";
 import styles from "./Water.module.css";
 
@@ -24,6 +25,10 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
   const canvas = useRef(null);
   const [pond, setPond] = useState(null);
   const next = useRef(0.8);
+  // How many times it's had to be made again.
+  const [again, setAgain] = useState(0);
+  // With less motion asked for, nothing falls in it, but it still answers to a finger.
+  const [stirred, setStirred] = useState(false);
 
   useEffect(() => {
     // A canvas can't have a second context once its first is thrown away, so each go gets a new one.
@@ -42,6 +47,7 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
     };
     dip();
     const stop = onTheme(dip);
+    const stopListening = whenLost(node, () => setAgain(count => count + 1));
     let started = false;
     const watch = new ResizeObserver(() => {
       const { clientWidth: width, clientHeight: height } = holder;
@@ -56,11 +62,12 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
     return () => {
       watch.disconnect();
       stop();
+      stopListening();
       made.end();
       node.remove();
       setPond(null);
     };
-  }, []);
+  }, [again]);
 
   useEffect(() => {
     if (!pond) return;
@@ -70,13 +77,19 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
 
   const pause = every[mode === "play" ? 1 : 0];
   const moving = mode === "play" || mode === "rest";
+  const still = mode === "still";
   useEffect(() => {
-    if (!pond || !moving) return;
+    if (!pond || !(moving || (still && stirred))) return;
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
       frame = requestAnimationFrame(tick);
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
+      if (still) {
+        pond.frame(dt, true);
+        if (!pond.busy) setStirred(false);
+        return;
+      }
       next.current -= dt;
       if (next.current <= 0) {
         pond.rain(0.75 + Math.random() * 0.4);
@@ -85,12 +98,12 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
       pond.frame(dt);
     });
     return () => cancelAnimationFrame(frame);
-  }, [pond, moving, pause]);
+  }, [pond, moving, still, stirred, pause]);
 
   // Where the last one landed, so that a pointer going across leaves a trail of them, evenly spaced.
   const trail = useRef(null);
   const touch = (event, hard, gap = 0) => {
-    if (!pond || !moving) return;
+    if (!pond || !(moving || still)) return;
     const box = event.currentTarget.getBoundingClientRect();
     const at = [event.clientX - box.left, event.clientY - box.top];
     const from = trail.current;
@@ -98,6 +111,7 @@ export default function Water({ mode, every = [1.9, 1.3], shape = 0, ...props })
     trail.current = at;
     if (gap && !from) return;
     pond.drop(...at, { hard, touched: true });
+    if (still) setStirred(true);
   };
 
   return (

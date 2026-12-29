@@ -15,7 +15,7 @@ export default function Toy({ slug }) {
         title={title}
         facts={facts}
         hero={
-          <Scene shape="hero" window={window}>
+          <Scene shape="hero" window={window} phone={420}>
             {Toy}
           </Scene>
         }

@@ -6,14 +6,15 @@ import { Life } from "./life";
 import styles from "./Wall.module.css";
 
 /** Hangs the light on `node`, and moves it along. Whoever asks for it says where in the day it is. */
-async function light(node, advance) {
+async function light(node, advance, onLost) {
   // three.js and the shaders are most of the page's weight, so they come once there's a use for them.
   const { dayAt, Room } = await import("./room");
-  const room = new Room(node);
+  const room = new Room(node, { onLost });
   const life = new Life();
   let frame = 0;
   let last = 0;
   let moved = 0;
+  let held = false;
 
   const draw = (dt, still) => {
     const place = advance(dt);
@@ -22,11 +23,12 @@ async function light(node, advance) {
     const day = dayAt(place);
     life.update(dt, { place, push, still, windowWidth: room.windowWidth });
     room.render(day, life);
-    node.style.setProperty(
-      "--ink",
-      `rgb(${day.ink.map(part => Math.round(part * 255)).join(" ")})`
-    );
+    const ink = day.ink.map(part => Math.round(part * 255)).join(" ");
+    node.style.setProperty("--ink", `rgb(${ink})`);
+    node.style.setProperty("--ink-faint", `rgb(${ink} / 0.3)`);
   };
+  // A new size wipes it, and there may not be another frame coming.
+  room.onResize = () => frame || draw(0, held);
   const tick = now => {
     frame = requestAnimationFrame(tick);
     // Never backwards, and never a leap after it's been away.
@@ -38,6 +40,7 @@ async function light(node, advance) {
   return {
     stir: distance => (moved += distance),
     run() {
+      held = false;
       if (frame) return;
       last = performance.now();
       frame = requestAnimationFrame(tick);
@@ -49,6 +52,7 @@ async function light(node, advance) {
     /** Once, as it is, with nothing moving. */
     hold() {
       this.stop();
+      held = true;
       draw(1, true);
     },
     end() {
@@ -67,6 +71,8 @@ async function light(node, advance) {
 export default function Wall({ mode, advance, place, children }) {
   const wall = useRef(null);
   const [shown, setShown] = useState(null);
+  // How many times it's had to be made again.
+  const [again, setAgain] = useState(0);
   const near = use(LoadContext) !== "later";
   const latest = useRef(advance);
   useEffect(() => {
@@ -78,7 +84,8 @@ export default function Wall({ mode, advance, place, children }) {
     const node = wall.current;
     let gone = false;
     let made = null;
-    light(node, dt => latest.current(dt)).then(
+    const onLost = () => setAgain(count => count + 1);
+    light(node, dt => latest.current(dt), onLost).then(
       it => {
         if (gone) return it.end();
         made = it;
@@ -92,7 +99,7 @@ export default function Wall({ mode, advance, place, children }) {
       made?.end();
       setShown(null);
     };
-  }, [near]);
+  }, [near, again]);
 
   useEffect(() => {
     if (!shown) return;
@@ -106,12 +113,22 @@ export default function Wall({ mode, advance, place, children }) {
     if (shown && mode === "still") shown.hold();
   }, [shown, mode, place]);
 
+  // Measured from the last place it was, because an iPhone doesn't say how far a finger has moved.
+  const from = useRef(null);
+  const stir = ({ clientX: x, clientY: y }) => {
+    if (from.current) shown?.stir(Math.hypot(x - from.current[0], y - from.current[1]));
+    from.current = [x, y];
+  };
+  const letGo = () => (from.current = null);
+
   return (
     <div
       ref={wall}
       className={styles.wall}
       data-lit={shown ? true : undefined}
-      onPointerMove={event => shown?.stir(Math.hypot(event.movementX, event.movementY))}
+      onPointerMove={stir}
+      onPointerLeave={letGo}
+      onPointerCancel={letGo}
     >
       {children}
     </div>

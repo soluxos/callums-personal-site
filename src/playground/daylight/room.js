@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { leafTexture } from "./leaves";
 import { DAY } from "./day";
+import { whenLost } from "../lost";
 
 /*
  * A wall with the light of a window on it, from the background of the last version of this site.
@@ -684,13 +685,15 @@ class Layer {
     this.a.dispose();
     this.b.dispose();
     this.renderer.dispose();
+    // A phone only allows so many of these, and won't clear them away until it feels like it.
+    if (!this.renderer.getContext().isContextLost()) this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 }
 
-/** The lit wall, in `container`. */
+/** The lit wall, in `container`. `onLost` is called if it can't be drawn on any more. */
 export class Room {
-  constructor(container) {
+  constructor(container, { onLost }) {
     this.container = container;
     // A small one can afford every pixel there is.
     this.pixelRatio = Math.min(window.devicePixelRatio, container.clientWidth < 500 ? 2 : 1.5);
@@ -776,7 +779,11 @@ export class Room {
       this.pixelRatio
     );
 
-    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.stopListening = whenLost(this.wall.renderer.domElement, onLost);
+    this.resizeObserver = new ResizeObserver(() => {
+      this.resize();
+      this.onResize?.();
+    });
     this.resizeObserver.observe(container);
     this.resize();
   }
@@ -905,6 +912,7 @@ export class Room {
   }
 
   dispose() {
+    this.stopListening();
     this.resizeObserver.disconnect();
     this.wall.dispose();
     this.boughLeaves.dispose();
