@@ -229,7 +229,7 @@
   height: calc(38 * var(--px));
   padding: 0 calc(15 * var(--px));
   border-radius: calc(8 * var(--px));
-  background: #18181b;
+  background: var(--e-night);
   color: #a1a1aa;
   font-family: var(--mono);
   font-size: calc(15 * var(--px));
@@ -314,7 +314,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: rgb(9 9 11 / 0.5);
+  background: color-mix(in srgb, var(--e-text) 50%, transparent);
   opacity: 0;
 }
 
@@ -333,4 +333,9 @@
     opacity: 0;
     transform: translateY(calc(100cqb - 100%));
   }
+}
+
+/* Its background is lighter in the dark, so this is too. */
+:root[data-theme="dark"] .finding p {
+  color: #b4b4bc;
 }

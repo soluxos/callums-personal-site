@@ -129,7 +129,7 @@ function Leaf({ type, props }) {
           <div data-crop>
             {PHOTOS.map((name, index) => (
               <span key={name} data-shown={index === props.photo || undefined}>
-                <Photo name={name} width={640} />
+                <Photo name={name} width={510} />
               </span>
             ))}
           </div>

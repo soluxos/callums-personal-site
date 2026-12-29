@@ -16,6 +16,9 @@ const cx = (...names) => names.filter(Boolean).join(" ");
 /** The states every control has, for one a scene needs of its own. It names its colours in CSS. */
 export const { control } = styles;
 
+/** For what's straight on one of the site's cards, so that it can be read in the dark. */
+export const { loose } = styles;
+
 /** Wraps anything built from this library: supplies its tokens and type. */
 export function SourceUI({ className, ...props }) {
   return <div className={cx(styles.root, fontVariables, className)} {...props} />;

@@ -13,7 +13,9 @@ import {
   Choice,
   Icon,
   InsightCard,
+  landing,
   LevelFilter,
+  loose,
   Message,
   MetricCard,
   ORGANISATIONS,
@@ -24,7 +26,6 @@ import {
   Tag,
   Toggle,
   Used,
-  landing,
 } from "./ui";
 
 /** Goes back to `resting` a while after it was last changed. */
@@ -137,7 +138,7 @@ function DesignerTools() {
         </span>
         <Outline name="GelCard" shown={system} />
       </Card>
-      <div className={styles.switches}>
+      <div className={`${styles.switches} ${loose}`}>
         <Toggle
           label="GEL components"
           on={system}
@@ -218,7 +219,7 @@ function Metrics() {
 const CHANGES = [TRAFFIC.metrics[2], AEO.metrics[0]];
 
 const Change = () => (
-  <dl className={styles.change}>
+  <dl className={`${styles.change} ${loose}`}>
     {CHANGES.map(([label, , change, verdict]) => (
       <div key={label}>
         <dt>{label}</dt>

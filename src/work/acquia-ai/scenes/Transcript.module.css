@@ -329,3 +329,42 @@
     transform: translate(calc(-40 * var(--u)), calc(200 * var(--u)));
   }
 }
+
+/* In the dark --------------------------------------------------------------------- */
+
+:root[data-theme="dark"] .scene > header > b {
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] .scene li::before {
+  background: #303036;
+}
+
+/* A row is on the card until it lights up, and its words change as its ground does. */
+:root[data-theme="dark"] .scene li > :nth-child(2) :is(p, b, small) {
+  transition: color 0.2s;
+}
+
+:root[data-theme="dark"] .scene li:not([data-fresh], [data-open]) > :nth-child(2) {
+  :is(p, b) {
+    color: #c9d4dc;
+  }
+
+  small {
+    color: #93a1ab;
+  }
+
+  :is(p, b, small) {
+    transition: color 0.6s 0.7s;
+  }
+}
+
+/* The sheet's white, so what was said on it is as it was. */
+:root[data-theme="dark"] .scene .conversation > p[class] {
+  background: var(--quiet);
+  color: inherit;
+}
+
+:root[data-theme="dark"] .scene .conversation {
+  --provenance: var(--text-quiet);
+}

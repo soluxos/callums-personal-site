@@ -15,7 +15,7 @@ function ImageText({ heading, photo, side }) {
       <div className={styles.splitPhotos}>
         {PLACE_PHOTOS.map((name, index) => (
           <span key={name} data-shown={index === photo || undefined}>
-            <Photo name={name} width={430} />
+            <Photo name={name} width={460} />
           </span>
         ))}
       </div>
@@ -88,7 +88,7 @@ export const COMPONENTS = {
     ],
     draw: props => (
       <div className={styles.hero}>
-        <Hero {...props} width={860} />
+        <Hero {...props} width={780} />
       </div>
     ),
   },

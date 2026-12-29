@@ -40,7 +40,7 @@ page's title and description, and `public/images/social/<slug>.jpg` is its pictu
 
 ## The idea
 
-Incredibly animation rich, yet minimal. White page, quiet grey cards, Satoshi for the site's own
+Incredibly animation rich, yet minimal. White page (nearly black in the dark), quiet grey cards, Satoshi for the site's own
 text, and nothing decorative around the work. All the richness is inside the cards, where the real
 product is rebuilt small and does its job. Few words, each one earning its place.
 
@@ -77,6 +77,22 @@ What Callum has asked for along the way:
 - Corners inside product UI stay tight. Nothing pill-soft unless the product is.
 - No decorative graphics, no filters, no backgrounds behind text on the page.
 - Projects never share UI. Don't import from another project's folder.
+
+## In the dark
+
+The site is light or dark, as `data-theme` on `<html>`. It's whatever the visitor's computer is set to until they
+press the switch in the top right, and then it's what they chose. `src/components/Theme` does all of that.
+
+- The site's own colours are in `globals.css`, once for light and once for dark. Use those and there's nothing
+  else to do.
+- A product keeps its own colours, because that's what it looks like. A white panel stays white on a dark card.
+  EvenUI is the exception, because the real app has a dark mode, so it changes with the site.
+- Anything of a product's that's straight on a card, with no panel behind it, has to be readable on both. Where a
+  library needs that, its `ui/index.jsx` exports `loose`. Put it on what's around the piece, and never on something
+  that has a white panel in it.
+- For anything else, write `:root[data-theme="dark"] .thing` in the module that `.thing` is in. Don't use
+  `prefers-color-scheme`, because it doesn't know about the switch.
+- `useDark` is for what CSS can't do. EvenUI's library uses it, so that its theme switch starts on the right one.
 
 ## The homepage card
 
@@ -204,6 +220,8 @@ picture is as wide as there's room for, about 310px.
 - `@/components/Stage/picture`: `picture`, for a control that has nowhere to go.
 - `@/components/Stage/ScenePhoto`: every photo in a scene. It loads when the scene is nearly on screen, so
   pictures never hold up the scripts. Only the one a hero opens on takes `priority`.
+  How wide it says it is has to be the widest it ever gets while the scene plays, in CSS pixels. Any less and
+  it's soft on a dense screen, and any more is only slower. A window 1711 wide is where cards are at their largest.
 - `@/components/Masonry/Masonry`: `arrange` + `Masonry fit`, for the library.
 - Easings: `--spring-snap`, `--spring-glide`, `--ease-out-soft`. Timings for states: `--hover`,
   `--down`, `--up`.
@@ -321,6 +339,7 @@ real label, works by keyboard and touch, and never traps focus or scrolling.
 - Every scene watched beat by beat, including the step from last to first.
 - The hero used by mouse, keyboard only, and at phone size.
 - Reduced motion: every scene composed and still.
+- All of it again in the dark, at 390 and 1440.
 - Every control hovered, pressed, tabbed to and, where it can be, switched off.
 - Left for another page while each scene is playing, with the console open. See "Building a scene".
 - No console errors. `npx eslint` and `npx prettier --check` pass on the folder.

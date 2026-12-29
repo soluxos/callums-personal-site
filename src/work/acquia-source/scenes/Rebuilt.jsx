@@ -2,7 +2,7 @@
 
 import Stage from "@/components/Stage/Stage";
 import { useLoop } from "@/components/Stage/useSequence";
-import { Button, Icon, Outline, Select, SourceUI, Tag } from "../ui";
+import { Button, Icon, loose, Outline, Select, SourceUI, Tag } from "../ui";
 import styles from "./Rebuilt.module.css";
 
 // The page's own rows. Each has two parts that were custom, and become GEL's in turn.
@@ -72,7 +72,7 @@ export default function Rebuilt({ mode }) {
   return (
     <Stage mode={mode}>
       <SourceUI className={styles.scene} data-step={step}>
-        <div className={styles.tally} data-shown={shown || undefined}>
+        <div className={`${styles.tally} ${loose}`} data-shown={shown || undefined}>
           <Count value={count} />
           <p>
             <i />

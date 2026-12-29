@@ -15,7 +15,7 @@
   content: "";
   position: absolute;
   inset: 4px;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-page);
   border-radius: 6px;
   box-shadow: 0 0 0 2px var(--color-ink);
 }

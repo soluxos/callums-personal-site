@@ -65,6 +65,11 @@
     scale var(--up);
 }
 
+/* It's round the outside, so it's on the card. */
+:root[data-theme="dark"] .option::after {
+  border-color: #f4f4f6;
+}
+
 @media (hover: hover) {
   .option:hover::after {
     opacity: 0.22;

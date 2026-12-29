@@ -109,6 +109,17 @@
   color: var(--purple);
 }
 
+:root[data-theme="dark"] .basket > :first-child {
+  --purple: #e6dcf4;
+
+  color: var(--purple);
+}
+
+/* The beans are nearly as dark as the card. */
+:root[data-theme="dark"] .roast {
+  color: #a9714c;
+}
+
 /* Navigation: the whole top of the page, edge to edge -------------------------------- */
 
 .navigation {

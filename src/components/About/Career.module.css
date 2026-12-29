@@ -41,7 +41,7 @@
   top: calc(var(--spacing-nav) - var(--full) + var(--short));
   height: var(--full);
   margin: 20px calc(-1 * var(--spacing-gutter)) 0;
-  background: #ffffff;
+  background: var(--color-page);
   transition:
     opacity 0.3s,
     visibility 0.3s;
@@ -53,7 +53,7 @@
   position: absolute;
   inset: 100% 0 auto;
   height: 24px;
-  background: linear-gradient(#ffffff, rgb(255 255 255 / 0));
+  background: linear-gradient(var(--color-page), transparent);
   opacity: var(--low, 0);
   pointer-events: none;
 }
@@ -86,9 +86,9 @@
 
 .lit {
   --design: #0090ff;
-  --engineering: #000000;
+  --engineering: var(--color-ink);
 
-  background: #ffffff;
+  background: var(--color-page);
   clip-path: inset(0 calc(100% - var(--lit-to)) 0 var(--lit-from));
   color: #ffffff;
   transition:
@@ -101,6 +101,17 @@
   --engineering: #e6e6e9;
 
   color: rgb(0 0 0 / 0.5);
+}
+
+.lit .engineering {
+  color: var(--color-page);
+}
+
+:root[data-theme="dark"] .quiet {
+  --design: #10283d;
+  --engineering: #29292d;
+
+  color: rgb(255 255 255 / 0.55);
 }
 
 /* The two bands -------------------------------------------------------------- */
@@ -148,7 +159,7 @@
  * either end.
  */
 .head {
-  --color-card: #ffffff;
+  --color-card: var(--color-page);
   --large: 15px;
 
   position: absolute;

@@ -12,6 +12,9 @@ const cx = (...names) => names.filter(Boolean).join(" ");
 const on = value => value || undefined;
 
 /** Wraps anything built from this library: supplies its tokens and type. */
+/** For what's straight on one of the site's cards, so that it can be read in the dark. */
+export const { loose } = styles;
+
 export function AcquiaUI({ className, ...props }) {
   return <div className={cx(styles.root, fontVariables, className)} {...props} />;
 }

@@ -6,7 +6,16 @@ import { picture } from "@/components/Stage/picture";
 import styles from "./Library.module.css";
 import { PERMISSIONS } from "./scenes/permissions";
 import { NAMES, PROJECTS } from "./scenes/signal";
-import { AcquiaUI, Permission, Processing, ProjectCard, Provenance, StatusTag, Usage } from "./ui";
+import {
+  AcquiaUI,
+  loose,
+  Permission,
+  Processing,
+  ProjectCard,
+  Provenance,
+  StatusTag,
+  Usage,
+} from "./ui";
 import { AgentChip, FAVOURITES, FirstUI, Teammate } from "./ui/first";
 
 /** Goes back to `resting` a while after it was last changed. */
@@ -115,7 +124,7 @@ const LEVELS = [36, 62, 84, 100];
 function Meter() {
   const [index, setIndex] = useState(0);
   return (
-    <div className={styles.usage}>
+    <div className={`${styles.usage} ${loose}`}>
       <Usage
         percent={LEVELS[index]}
         aria-label={`Usage: ${LEVELS[index]}%. Use some more`}

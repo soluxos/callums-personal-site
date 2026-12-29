@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Stage from "@/components/Stage/Stage";
-import { AddButton, Book, COVERS, TaleUI } from "../ui";
+import { AddButton, Book, COVERS, loose, TaleUI } from "../ui";
 import styles from "./Discover.module.css";
 
 // In order. The first three are all there's room for on a phone.
@@ -67,7 +67,7 @@ export default function Discover({ mode }) {
               </span>
             </button>
             <div className={styles.under}>
-              <p>
+              <p className={loose}>
                 <span>No. {index + 1}</span>
                 {COVERS[name].title}
               </p>

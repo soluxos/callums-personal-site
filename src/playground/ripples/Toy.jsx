@@ -22,7 +22,7 @@ export default function Toy({ mode }) {
           every={[1.6, 1.6]}
           shape={shape}
           role="img"
-          aria-label="Ripples spreading over a pond, drawn in black dots. Touching it makes more, in blue."
+          aria-label="Ripples spreading over a pond, drawn in dots. Touching it makes more, in blue."
         />
       </div>
       <div role="radiogroup" aria-label="Ripples" className={styles.shapes}>

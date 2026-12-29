@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Stage from "@/components/Stage/Stage";
-import { About, Book, PageSlider, Stars, TaleUI } from "../ui";
+import { About, Book, loose, PageSlider, Stars, TaleUI } from "../ui";
 import styles from "./Progress.module.css";
 
 // [book, how many pages, where each sitting got to, stars out of five]
@@ -90,7 +90,7 @@ export default function Progress({ mode }) {
   return (
     <Stage mode={mode}>
       <TaleUI
-        className={styles.scene}
+        className={`${styles.scene} ${loose}`}
         data-new={last !== null || undefined}
         onFocusCapture={event => event.target.matches(":focus-visible") && setTaken(true)}
       >

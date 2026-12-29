@@ -60,7 +60,7 @@ const spread = ms => REACH * clamp((ms - 350) / 3700) ** 1.35;
 const Photos = memo(() =>
   PHOTOS.map(name => (
     <div key={name}>
-      <Photo name={name} width={310} />
+      <Photo name={name} width={320} />
     </div>
   ))
 );
@@ -74,7 +74,7 @@ function Front({ site, skin }) {
   const says = {
     head: <b>{name}</b>,
     nav: LINKS.map(link => <span key={link}>{link}</span>),
-    picture: <Photo name={photo} width={620} />,
+    picture: <Photo name={photo} width={360} />,
     title,
     words: WORDS,
     action: "Read more",

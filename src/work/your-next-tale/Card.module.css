@@ -65,6 +65,10 @@
   background: #ffffff;
 }
 
+:root[data-theme="dark"] .board {
+  background: #3a3a40;
+}
+
 /* The book in hand -------------------------------------------------------- */
 
 .held {

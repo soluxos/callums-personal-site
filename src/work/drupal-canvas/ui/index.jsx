@@ -11,6 +11,9 @@ const cx = (...names) => names.filter(Boolean).join(" ");
 /** Finds the control around whatever a demo's cursor is pointed at. */
 export const { control } = styles;
 
+/** For what's straight on one of the site's cards, so that it can be read in the dark. */
+export const { loose } = styles;
+
 /** Text with a selection drawn over it. */
 export function Selected(props) {
   return <span className={styles.selected} {...props} />;

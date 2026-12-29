@@ -24,7 +24,7 @@ const InLine = memo(function InLine({ coffee, from, done, filling, pressed }) {
     <div className={styles.bag} style={{ "--from": from }}>
       <BagShadow />
       <div data-filling={filling || undefined}>
-        <Bag grind={done ? "wholebean" : undefined} width={330}>
+        <Bag grind={done ? "wholebean" : undefined} width={220}>
           <div
             className={styles.label}
             data-on={done || undefined}
@@ -62,7 +62,7 @@ export default function Roastery({ mode }) {
     <Stage mode={mode}>
       <UnionUI className={styles.scene} ref={scene} data-step={step}>
         <div className={styles.farm}>
-          <Photo name="picker" width={1900} />
+          <Photo name="picker" width={1280} />
           <h4>Farm</h4>
         </div>
         <div className={styles.roast}>

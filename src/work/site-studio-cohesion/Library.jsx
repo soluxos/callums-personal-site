@@ -8,13 +8,14 @@ import Photo from "./scenes/Photo";
 import { inspaceFont } from "./scenes/siteFonts";
 import {
   Bar,
-  Choices,
   charcoal,
+  Choices,
   Element,
   ElementGroup,
   Field,
   IconButton,
   LayoutCanvas,
+  loose,
   Menu,
   menuHeight,
   NumberField,
@@ -280,7 +281,7 @@ function Publish() {
   return (
     <div className={styles.publish} data-on={on || undefined}>
       <div>
-        <Photo name="square" width={320} />
+        <Photo name="square" width={300} />
       </div>
       <PublishSwitch on={on} onChange={setOn} />
     </div>
@@ -346,7 +347,7 @@ function History() {
 function Pictures() {
   const [active, setActive] = useState(0);
   return (
-    <div className={`${scaled} ${styles.pictures}`}>
+    <div className={`${scaled} ${styles.pictures} ${loose}`}>
       <Choices label="Image" names={PHOTO_NAMES} active={active} onChange={setActive}>
         {PHOTOS.map(name => (
           <span key={name}>

@@ -8,6 +8,7 @@ import { HERO_PHOTOS, MINIATURES } from "./scenes/TravelSite";
 import {
   CanvasUI,
   Field,
+  loose,
   PaletteTile,
   Panel,
   Property,
@@ -100,15 +101,21 @@ function LiveToolbar() {
 function Amount() {
   const [value, setValue] = useState(40);
   return (
-    <Property label="Shade" value={`${value}%`}>
-      <Slider label="Shade" value={value} onChange={setValue} />
-    </Property>
+    <div className={loose}>
+      <Property label="Shade" value={`${value}%`}>
+        <Slider label="Shade" value={value} onChange={setValue} />
+      </Property>
+    </div>
   );
 }
 
 function TextField() {
   const [value, setValue] = useState("Stay a while");
-  return <Field label="Heading" value={value} onChange={setValue} autoComplete="off" />;
+  return (
+    <div className={loose}>
+      <Field label="Heading" value={value} onChange={setValue} autoComplete="off" />
+    </div>
+  );
 }
 
 const PHOTO_NAMES = ["Sunset", "Drinks", "Marina"];

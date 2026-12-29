@@ -9,6 +9,8 @@
 :where(.root) {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   /* What's pressed is a step on from what's hovered. Purple gets lighter, and the rest roast. */
   --purple: #2c104e;
   --purple-hover: #43206f;
@@ -24,6 +26,8 @@
 
   --purple-rule: #8f8c9f;
   --purple-pale: #b9b3c6;
+  --purple-pale-hover: #77698f;
+  --purple-pale-press: #56436f;
   --cream: #f8f7f3;
   --grey: #757373;
 
@@ -57,6 +61,19 @@
   line-height: 1.4;
   letter-spacing: 0.02em;
   color: var(--purple);
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose {
+  --purple: #e6dcf4;
+  --purple-pale: #7f7394;
+  --purple-pale-hover: #a89cbd;
+  --purple-pale-press: #c7bcd9;
+  --rust: #e58a54;
+  --rust-hover: #f09c68;
+  --rust-press: #f7b186;
+  --sand: #29282b;
+  --sand-press: #343237;
 }
 
 /* Small capitals, wide apart: nearly everything that isn't a sentence. */
@@ -461,8 +478,8 @@
 
 :is(.sizes, .grinds) > * {
   --ink: var(--purple-pale);
-  --ink-hover: #77698f;
-  --ink-press: #56436f;
+  --ink-hover: var(--purple-pale-hover);
+  --ink-press: var(--purple-pale-press);
   --give: 0.88;
 
   display: grid;

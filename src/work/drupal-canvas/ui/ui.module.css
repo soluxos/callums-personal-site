@@ -8,6 +8,8 @@
 .root {
   --px: var(--scale, 1px);
 
+  color-scheme: light;
+
   /*
    * Radix's own scales, which Canvas is built on. 3 is a tint, with 4 and 5 for hover and pressed.
    * 9 is the colour itself, with 10 and 11 for hover and pressed.
@@ -73,6 +75,13 @@
   line-height: 1.35;
   letter-spacing: -0.006em;
   color: var(--text);
+}
+
+/* For what's straight on one of the site's cards, with nothing white under it. It only matters in the dark. */
+:root[data-theme="dark"] .loose :is(.propertyLabel, .slider) {
+  --text: var(--color-ink);
+  --text-quiet: var(--color-muted);
+  --track: #36363c;
 }
 
 /* Worked out again for anything marked data-px, which has a design pixel of its own. */

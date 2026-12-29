@@ -5,6 +5,8 @@
  * name beside it.
  */
 .scene {
+  --ink: #141416;
+  --number: #96969f;
   --scale: calc(100cqi / 1536);
 
   --tile: 192;
@@ -38,7 +40,7 @@
   width: calc(var(--tile) * var(--px));
   height: calc(var(--tile) * var(--px));
   border-radius: calc(40 * var(--px));
-  background: #141416;
+  background: var(--ink);
   color: var(--e-chrome);
   transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
   transition:
@@ -59,7 +61,7 @@
   left: calc(20 * var(--px));
   font-size: calc(18 * var(--px));
   font-weight: 500;
-  color: #96969f;
+  color: var(--number);
   transition: opacity 0.2s;
 }
 
@@ -153,7 +155,7 @@
   --from: calc(var(--chosen) * var(--tile) / 2);
   --round: 0.4167;
 
-  background: #141416;
+  background: var(--ink);
 }
 
 .zoom > :last-child {
@@ -234,13 +236,13 @@
   width: calc(84 * var(--px));
   height: calc(84 * var(--px));
   border-radius: calc(17.5 * var(--px));
-  background: #141416;
+  background: var(--ink);
   color: var(--e-chrome);
 }
 
 .small > i[data-light] {
   background: var(--e-surface);
-  color: #141416;
+  color: var(--ink);
 }
 
 .small > i:nth-child(3) {
@@ -260,7 +262,7 @@
 }
 
 .name[data-dark] {
-  background: #141416;
+  background: var(--ink);
   color: var(--e-chrome);
 }
 
@@ -311,4 +313,10 @@
   .small > i[data-light] {
     display: none;
   }
+}
+
+/* In the dark it's the other way round, so going into one still ends up on the card. */
+:root[data-theme="dark"] .scene {
+  --ink: #ececef;
+  --number: #6b6b74;
 }

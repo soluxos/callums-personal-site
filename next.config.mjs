@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The only quality there is, so every picture gets it. Left out, Next quietly uses 75.
-  images: { qualities: [90] },
+  images: {
+    // Photos get 80, because it's the nearest to what Next asks for by default. Anything with text in it asks
+    // for 90, or the letters go fuzzy.
+    qualities: [80, 90],
+    // Closer together than Next's own, so that a picture is never sent much larger than it's shown.
+    deviceSizes: [640, 750, 828, 960, 1080, 1200, 1440, 1600, 1920, 2400, 3840],
+    imageSizes: [32, 48, 64, 96, 128, 192, 256, 384, 512],
+  },
   experimental: {
     // Morphs a card into the page it opens. Browsers without support just navigate.
     viewTransition: true,

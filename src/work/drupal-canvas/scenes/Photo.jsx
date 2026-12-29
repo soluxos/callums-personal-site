@@ -11,7 +11,7 @@ const SOURCES = {
 };
 
 /** Fills its (positioned) parent. `width` is roughly how wide it is shown, in CSS pixels. */
-export default function Photo({ name, width = 80, priority, ...props }) {
+export default function Photo({ name, width = 100, priority, ...props }) {
   const { src, position } = SOURCES[name];
   return (
     <ScenePhoto

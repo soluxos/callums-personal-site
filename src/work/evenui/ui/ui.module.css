@@ -154,6 +154,8 @@
 
 .root {
   --px: var(--scale, 1px);
+
+  color-scheme: light;
   --mono: var(--evenui-font-mono), ui-monospace, Menlo, monospace;
   --hairline: max(0.5px, calc(1 * var(--px)));
 
@@ -225,7 +227,9 @@
   --type-row: max(11px, 14 * var(--px));
 }
 
-.root[data-theme="dark"] {
+.root[data-theme="dark"],
+:root[data-theme="dark"] .root:not([data-theme]) {
+  color-scheme: dark;
   --e-chrome: #08080a;
   --e-canvas: #08080a;
   --e-dot: #242428;
@@ -259,6 +263,15 @@
   --e-fix: #152e23;
   --e-fix-line: #21694a;
   --e-token: #90bdf6;
+}
+
+/* On one of the site's cards, which is a step lighter than its own background. */
+:root[data-theme="dark"] .root:not([data-theme]) {
+  --e-chrome: var(--color-card);
+  --e-canvas: #111113;
+  --e-dot: #29292e;
+  --e-surface: #232327;
+  --e-raised: #2c2c31;
 }
 
 /* States ---------------------------------------------------------------------- */

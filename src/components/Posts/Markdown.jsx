@@ -203,6 +203,7 @@ async function Picture({ slug, src, alt, caption }) {
           alt={alt}
           width={across}
           height={down}
+          quality={90}
           sizes={`(width < ${COLUMN + 32}px) calc(100vw - 32px), ${Math.min(size, COLUMN)}px`}
           style={{ width: size }}
         />

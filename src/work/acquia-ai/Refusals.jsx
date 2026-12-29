@@ -1,4 +1,4 @@
-import { AcquiaUI, ActionCard } from "./ui";
+import { AcquiaUI, ActionCard, loose } from "./ui";
 import { FirstUI, Message, Thought } from "./ui/first";
 import styles from "./Refusals.module.css";
 
@@ -27,8 +27,8 @@ export const FirstRefusal = () => (
 
 export const SourceRefusal = () => (
   <AcquiaUI className={styles.source}>
-    <small>Completed in 13s</small>
-    <p>
+    <small className={loose}>Completed in 13s</small>
+    <p className={loose}>
       Signal Relaunch doesn’t have publish permission for Signal UK. Grant it on the project’s Agent
       access page, or use a project that has it, like Signal BAU.
     </p>

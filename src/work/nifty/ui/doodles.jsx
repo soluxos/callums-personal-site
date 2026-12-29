@@ -2,6 +2,8 @@
 // a little off the colour, as if it was printed in a hurry.
 
 const INK = "#10131f";
+// For the two that are nothing but ink. Straight on a card in the dark, they have to be light.
+const ONLY_INK = "var(--only-ink, #10131f)";
 const BLUE = "#4fb0dc";
 const PINK = "#f07fb4";
 const RED = "#f3471f";
@@ -170,13 +172,14 @@ export const DOODLES = {
   },
   spark: {
     size: [40, 40],
-    art: <path d="M20 1q2 17 19 19-17 2-19 19-2-17-19-19 17-2 19-19Z" fill={INK} />,
+    art: <path d="M20 1q2 17 19 19-17 2-19 19-2-17-19-19 17-2 19-19Z" fill={ONLY_INK} />,
   },
   ring: {
     size: [70, 76],
     art: (
       <path
         {...ink}
+        stroke={ONLY_INK}
         strokeWidth="9.500"
         d="M38 7C20 5 8 20 8 40c0 18 12 30 28 29 16-2 27-16 26-34C61 20 52 9 34 9"
       />

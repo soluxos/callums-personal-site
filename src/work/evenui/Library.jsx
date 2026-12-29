@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { arrange, Masonry } from "@/components/Masonry/Masonry";
+import { useDark } from "@/components/Theme/useDark";
 import styles from "./Library.module.css";
 import Photo from "./scenes/Photo";
 import {
@@ -135,7 +136,7 @@ function Page() {
           far={!near}
           onGo={() => setNear(!near)}
         >
-          <Photo name="sky" width={240} position="62% 60%" />
+          <Photo name="sky" width={180} position="62% 60%" />
         </PageCard>
       </div>
       <ZoomBar
@@ -270,10 +271,13 @@ const PIECES = [
 ];
 
 export default function Library() {
-  const [theme, setTheme] = useState("light");
+  // Whichever the site is, until it's changed here.
+  const site = useDark() ? "dark" : "light";
+  const [chosen, setChosen] = useState(null);
+  const theme = chosen ?? site;
   const [turning, setTurning] = useMoment(false, 600);
   const turn = next => {
-    setTheme(next);
+    setChosen(next);
     setTurning(true);
   };
   const cells = arrange(PIECES.map(([, , size]) => size));
@@ -281,7 +285,11 @@ export default function Library() {
     <Masonry fit>
       {PIECES.map(([name, use, , Piece, half], index) => (
         <div key={name} {...cells[index]} data-half={half && ""}>
-          <EvenUI theme={theme} className={styles.piece} data-turning={turning || undefined}>
+          <EvenUI
+            theme={theme === site ? undefined : theme}
+            className={styles.piece}
+            data-turning={turning || undefined}
+          >
             <div className={styles.stand}>
               <Piece {...(Piece === Theme ? { theme, setTheme: turn } : null)} />
             </div>

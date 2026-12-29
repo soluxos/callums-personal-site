@@ -27,11 +27,11 @@ function Page({ place }) {
         title="The bookshop"
         src="/images/work/crisp/the-bookshop.webp"
         focus="50% 40%"
-        sizes="480px"
+        sizes="650px"
       />
       <div className={styles.pair}>
-        <Project title="Plant life" src="/images/about/image-4.jpg" focus="52% 50%" sizes="360px" />
-        <Project title="House cat" src="/images/about/image-5.jpg" focus="58% 50%" sizes="360px" />
+        <Project title="Plant life" src="/images/about/image-4.jpg" focus="52% 50%" sizes="330px" />
+        <Project title="House cat" src="/images/about/image-5.jpg" focus="58% 50%" sizes="330px" />
       </div>
     </div>
   );

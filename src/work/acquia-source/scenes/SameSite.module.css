@@ -272,3 +272,8 @@
     align-self: end;
   }
 }
+
+/* White fading into a dark card looks like a smear, so it only happens at the very edge. */
+:root[data-theme="dark"] .scene {
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}

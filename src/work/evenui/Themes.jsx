@@ -10,7 +10,8 @@ const REPORT = {
   width: 2400,
   height: 1500,
   // How wide it's drawn at each arrangement in the stylesheet.
-  sizes: "(width >= 1112px) min(100vw, 1600px), (width >= 672px) 136vw, 368vw",
+  sizes: "(width >= 1112px) min(80vw, 1160px), (width >= 672px) 136vw, 368vw",
+  quality: 90,
   draggable: false,
 };
 const SRC = "/images/case-studies/evenui/report";

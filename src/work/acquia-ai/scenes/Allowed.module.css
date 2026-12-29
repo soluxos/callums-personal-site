@@ -305,3 +305,7 @@
     bottom: calc(100% - var(--edge) - 7.5 * var(--row) + 44 * var(--u));
   }
 }
+
+:root[data-theme="dark"] .count.count > span {
+  color: #3f9bdd;
+}

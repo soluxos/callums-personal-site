@@ -298,3 +298,22 @@
     flex-direction: row-reverse;
   }
 }
+
+/* In the dark --------------------------------------------------------------------------------- */
+
+:root[data-theme="dark"] .map > svg {
+  stroke: #4b4b53;
+}
+
+:root[data-theme="dark"] .path > i:first-child {
+  background: #3c3c43;
+}
+
+:root[data-theme="dark"] .stepName {
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] .step:not([data-passed]) .stepName b {
+  background: #36363c;
+  color: #c4c4cc;
+}
