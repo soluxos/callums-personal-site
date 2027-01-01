@@ -83,12 +83,20 @@ function Links({ pathname, onFollow, all }) {
 /** Set on the same columns as the cards. On phones the links move into a sheet, and the light switch stays out. */
 export default function Nav() {
   const pathname = usePathname();
+  const header = useRef(null);
   const toggle = useRef(null);
   const [openOn, setOpenOn] = useState(null);
   // Tied to the page it was opened on, so following a link closes it.
   const open = openOn === pathname;
 
   useEffect(() => arriveAt(pathname), [pathname]);
+
+  useEffect(() => {
+    const look = () => header.current?.toggleAttribute("data-top", window.scrollY <= 0);
+    look();
+    window.addEventListener("scroll", look, { passive: true });
+    return () => window.removeEventListener("scroll", look);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -107,6 +115,7 @@ export default function Nav() {
 
   return (
     <header
+      ref={header}
       className={styles.header}
       data-open={open || undefined}
       // Inline because CSS modules would rename it, and globals.css refers to it.

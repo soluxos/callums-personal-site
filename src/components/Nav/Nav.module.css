@@ -7,11 +7,17 @@
   position: sticky;
   z-index: 50;
   top: 0;
-  /* Stops just short, so the focus ring on the first row of cards isn't cut off. */
-  background: linear-gradient(var(--color-page), var(--color-page)) top / 100% calc(100% - 6px)
-    no-repeat;
+  background: linear-gradient(var(--color-page), var(--color-page)) top / 100% no-repeat;
   font-size: 14px;
   letter-spacing: -0.008em;
+}
+
+/*
+ * At the top of the page there's nothing under it yet, so it stops just short, where it can't be seen to. That
+ * leaves room for the focus ring on the first row of cards.
+ */
+.header[data-top]:not([data-open]) {
+  background-size: 100% calc(100% - 6px);
 }
 
 .bar {
@@ -238,11 +244,6 @@
 
   .menu[inert] {
     pointer-events: none;
-  }
-
-  /* Nothing to leave room for: all the way down, to meet the menu. */
-  .header[data-open] {
-    background-size: 100%;
   }
 
   .header[data-open] .menu {
